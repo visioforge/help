@@ -99,6 +99,8 @@ var encoder = new AMFHEVCEncoderSettings
 
 La technologie NVENC de NVIDIA fournit du matériel d'encodage dédié sur les GPU GeForce et professionnels, offrant d'excellentes performances et qualité à divers débits.
 
+Sur une machine disposant de plusieurs GPU NVIDIA, [Sélection du GPU NVENC](nvenc-gpu-selection.md) épingle l'encodeur sur celui que vous choisissez.
+
 ### Capacités clés
 
 - **Prise en charge de plusieurs profils** :

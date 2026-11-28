@@ -1,10 +1,10 @@
 # VisioForge — Media Blocks SDK, part 1 of 7
 
-> Full text of 13 pages. All parts: https://www.visioforge.com/llms-full.txt; index: https://www.visioforge.com/llms.txt.
+> Full text of 12 pages. All parts: https://www.visioforge.com/llms-full.txt; index: https://www.visioforge.com/llms.txt.
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-27 20:41:07 UTC (c5e129a2023)
+**Generated:** 2026-11-28 17:35:20 UTC (dde91f5ac96)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 
 ---
@@ -4032,6 +4032,48 @@ reverb.ShowEditor(new WindowInteropHelper(this).Handle);
 
 The [VST3 Audio Effects Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/VST3%20Audio%20Effects%20Demo) (WPF) plays a microphone or a file through up to four plug-ins, with bypass, parameter sliders and the editor window for each, to the speakers and optionally to an MP3 file. It lists free plug-ins to try.
 
+#### Video tutorial
+
+The video runs this host on a live microphone in the VST3 Audio Effects Demo: RNNoise removes the room noise, Airwindows DeBess tames the sibilance, Dragonfly Room Reverb adds a small room and Airwindows ClipOnly3 keeps the peaks safe, each with a bypass switch, its parameters as sliders and its own editor window, and the result is recorded to MP3.
+
+#### The short version
+
+A complete console app: it records a microphone through the free RNNoise plug-in to `clean.mp3` until Enter is pressed. `SystemAudioSourceBlock` opens the microphone whose name contains the first command-line argument, or the default microphone, or else the first one that is not a loopback. `VST3AudioBlock` runs the plug-in from its `.vst3` bundle, and `MP3OutputBlock` writes the file.
+
+```
+using System;
+using System.Linq;
+using VisioForge.Core;
+using VisioForge.Core.MediaBlocks;
+using VisioForge.Core.MediaBlocks.AudioProcessing;
+using VisioForge.Core.MediaBlocks.Sinks;
+using VisioForge.Core.MediaBlocks.Sources;
+using VisioForge.Core.Types.X.AudioEncoders;
+
+await VisioForgeX.InitSDKAsync();
+await using var pipeline = new MediaBlocksPipeline();
+pipeline.OnError += (_, e) => Console.WriteLine(e.Message);
+
+// The microphone named on the command line, the default one, or the first that is not a loopback.
+var mics = await DeviceEnumerator.Shared.AudioSourcesAsync();
+var mic = args.Length > 0
+    ? mics.First(d => !d.IsLoopback && d.Name.Contains(args[0]))
+    : mics.FirstOrDefault(d => d.IsDefault) ?? mics.First(d => !d.IsLoopback);
+var source = new SystemAudioSourceBlock(mic.CreateSourceSettings());
+
+var denoise = new VST3AudioBlock(@"C:\Program Files\Common Files\VST3\rnnoise.vst3");
+pipeline.Connect(source.Output, denoise.Input);
+
+var mp3 = new MP3OutputBlock("clean.mp3", new MP3EncoderSettings());
+pipeline.Connect(denoise.Output, mp3.Input);
+
+if (!await pipeline.StartAsync()) return;
+Console.ReadLine();
+await pipeline.StopAsync();
+```
+
+The full project is [vst3-short-console](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/_VideoTutorials/vst3-short-console), a Windows x64 console app that references `VisioForge.DotNet.MediaBlocks`, `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Core.Windows.Adds.x64`, which carries the VST 3 host.
+
 #### Platforms
 
 Windows x64, macOS (Apple Silicon and Intel) and Linux x64, shipped in the `VisioForge.CrossPlatform.Core.Windows.Adds.x64`, `VisioForge.CrossPlatform.Core.macOS.Adds` and `VisioForge.CrossPlatform.Core.Linux.Adds.x64` packages. On Linux the system GStreamer must be 1.22 or newer. Windows x86 and ARM64, Linux ARM64, iOS and Android are not supported yet. The plug-in must be built for the same architecture as the application: a 64-bit application loads 64-bit plug-ins.
@@ -5894,6 +5936,7 @@ var decklinkAudioSink = new DecklinkAudioSinkBlock(audioSinkSettings);
 The `DecklinkAudioSinkSettings` class includes properties like:
 
 - `DeviceNumber`: The output device instance to use.
+- `PersistentID`: The device's persistent ID, taken from the device info. When set, the block opens that physical device whatever order the driver enumerates its cards in; leave it at -1 to select by `DeviceNumber`.
 - `BufferTime`: Minimum latency reported by the sink (default: 50ms).
 - `AlignmentThreshold`: Timestamp alignment threshold (default: 40ms).
 - `DiscontWait`: Time to wait before creating a discontinuity (default: 1s).
@@ -5953,6 +5996,7 @@ var audioSource = new DecklinkAudioSourceBlock(audioSourceSettings);
 The `DecklinkAudioSourceSettings` class includes properties like:
 
 - `DeviceNumber`: The input device instance to use.
+- `PersistentID`: The device's persistent ID, taken from the device info. When set, the block opens that physical device whatever order the driver enumerates its cards in; leave it at -1 to select by `DeviceNumber`.
 - `Channels`: Audio channels to capture (e.g., `DecklinkAudioChannels.Ch2`, `Ch8`, `Ch16`). Default `Ch2`.
 - `Format`: Audio sample format (e.g., `DecklinkAudioFormat.S16LE`). Default `S16LE`. Sample rate is fixed at 48000 Hz.
 - `Connection`: Audio connection type (e.g., `DecklinkAudioConnection.Embedded`, `AES`, `Analog`). Default `Auto`.
@@ -6018,7 +6062,8 @@ var decklinkVideoSink = new DecklinkVideoSinkBlock(videoSinkSettings);
 The `DecklinkVideoSinkSettings` class includes properties like:
 
 - `DeviceNumber`: The output device instance to use (read-only, set via constructor).
-- `Mode`: Specifies the video resolution and frame rate (e.g., `DecklinkMode.HD1080i60`, `HD720p60`). **Required** - must be specified in the constructor.
+- `PersistentID`: The device's persistent ID, taken from the device info. When set, the block opens that physical device whatever order the driver enumerates its cards in; leave it at -1 to select by `DeviceNumber`.
+- `Mode`: Specifies the video resolution and frame rate (e.g., `DecklinkMode.HD1080i60`, `HD720p60`). **Required** - must be specified in the constructor. An interlaced mode such as `HD1080i60` accepts a progressive source; the sink weaves it to interleaved fields. An already-interlaced source is left unchanged.
 - `VideoFormat`: Defines the pixel format using `DecklinkVideoFormat` enum (e.g., `DecklinkVideoFormat.YUV_8bit`, `YUV_10bit`). Default `YUV_8bit`.
 - `KeyerMode`: Controls keying/compositing options using `DecklinkKeyerMode`. Default `Off`. Keying needs a card and profile that support it — on multi-connector cards such as the DeckLink Duo 2 that is a full-duplex profile (`Profile = DecklinkProfileID.OneSubDeviceFull`). A profile applies to the whole connector group and stays active in the driver after the app exits: in `OneSubDeviceFull` the other sub-devices of the group become inactive (on the DeckLink Duo 2, the other connector of the pair). On Windows, a start with `Internal` or `External` on a device that cannot key in the selected profile fails, and `OnError` names the device, the mode and the profile.
 - `KeyerLevel`: Sets the keyer level (0-255). Default `255`.
@@ -6075,6 +6120,7 @@ var videoSourceBlock = new DecklinkVideoSourceBlock(videoSourceSettings);
 The `DecklinkVideoSourceSettings` class includes properties like:
 
 - `DeviceNumber`: The input device instance to use.
+- `PersistentID`: The device's persistent ID, taken from the device info. When set, the block opens that physical device whatever order the driver enumerates its cards in; leave it at -1 to select by `DeviceNumber`.
 - `Mode`: Specifies the expected input resolution and frame rate (e.g., `DecklinkMode.HD1080i60`). Default `Unknown`.
 - `Connection`: Defines which physical input to use, using `DecklinkConnection` enum (e.g., `DecklinkConnection.HDMI`, `DecklinkConnection.SDI`). Default `Auto`.
 - `VideoFormat`: Specifies the video format type for input, using `DecklinkVideoFormat` enum. Default `Auto` (especially when `Mode` is `Auto`).
@@ -6730,187 +6776,6 @@ if (autoDemuxBlock.AudioOutput != null)
 ### Platforms
 
 Windows, macOS, Linux, iOS, Android. (Platform support for specific formats may depend on underlying GStreamer plugins.)
-
----END OF PAGE---
-
-
-
-## ElevenLabs Text-to-Speech and Voice Cloning Blocks for .NET
-**URL:** https://www.visioforge.com/help/docs/dotnet/mediablocks/ElevenLabs/
-**Description:** Add ElevenLabs cloud text-to-speech and voice cloning from live audio to your C# .NET audio pipelines with the cross-platform Media Blocks SDK .NET.
-**Tags:** Media Blocks SDK, .NET, MediaBlocksPipeline, Windows, macOS, Linux, ElevenLabs, Text-to-Speech, Voice Cloning, AI, C#
-**API:** ElevenLabsSynthesizerBlock, ElevenLabsSynthesizerSettings, ElevenLabsVoiceClonerBlock, ElevenLabsVoiceClonerSettings, ElevenLabsOverflow
-
-# ElevenLabs Blocks
-
-[Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net)
-
-## Overview
-
-The ElevenLabs blocks bring [ElevenLabs](https://elevenlabs.io/) AI audio directly into your [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net) pipelines. Two cloud-backed blocks are available:
-
-- [`ElevenLabsSynthesizerBlock`](#elevenlabs-synthesizer) — text-to-speech: takes text input and produces speech audio.
-- [`ElevenLabsVoiceClonerBlock`](#elevenlabs-voice-cloner) — voice cloning: clones the speaker's voice from audio input into your ElevenLabs account and passes the audio through unchanged.
-
-Both blocks call the ElevenLabs cloud API, so they require a valid **ElevenLabs API key** and network access. Get a key from the [ElevenLabs dashboard](https://elevenlabs.io/app). Each block exposes a static `IsAvailable()` method so you can verify the underlying GStreamer ElevenLabs plugin is present before creating an instance.
-
-## ElevenLabs Synthesizer
-
-The `ElevenLabsSynthesizerBlock` converts a text stream into spoken audio using the ElevenLabs text-to-speech API. It has a text input pad and an audio output pad, so you can route the synthesized speech into an encoder, a renderer, or a mixer.
-
-Configure it with `ElevenLabsSynthesizerSettings`. The constructor takes the API key; the most common extra settings are the `VoiceId` (which ElevenLabs voice to use), the `ModelId`, and an optional ISO 639-1 `LanguageCode`.
-
-### Block info
-
-Name: ElevenLabsSynthesizerBlock.
-
-| Pin direction | Media type | Pins count |
-| --- | --- | --- |
-| Input | text | one |
-| Output audio | audio/x-raw | one |
-
-### Settings
-
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `ApiKey` | `string` | — | ElevenLabs API key (set via the constructor). |
-| `VoiceId` | `string` | `"9BWtsMINqrJLrRacOk9x"` | ElevenLabs Voice ID. See the [voice library](https://elevenlabs.io/app/voice-library). |
-| `ModelId` | `string` | `"eleven_flash_v2_5"` | ElevenLabs Model ID. |
-| `LanguageCode` | `string` | `null` | Optional ISO 639-1 language code, useful with certain models. |
-| `Latency` | `uint` | `2000` | Milliseconds of latency to allow ElevenLabs. |
-| `MaxOverflow` | `uint` | `2000` | Milliseconds a text cue may overflow its duration (compress mode). |
-| `MaxPreviousRequests` | `uint` | `0` | How many previous request IDs to track for continuity. |
-| `Overflow` | `ElevenLabsOverflow` | `Clip` | How audio longer than the input text is handled: `Clip`, `Overlap`, or `Shift`. |
-| `RetryWithSpeed` | `bool` | `true` | Retry with higher speed when synthesis produces a longer duration. |
-| `UseVoiceIdEvents` | `bool` | `true` | Use received `elevenlabs/speaker-voice` events to pick the current voice. |
-
-### The sample pipeline
-
-```
-graph LR;
-    SubtitleSourceBlock-- text -->ElevenLabsSynthesizerBlock;
-    ElevenLabsSynthesizerBlock-- audio -->AudioRendererBlock;
-```
-
-### Sample code
-
-```
-using VisioForge.Core.MediaBlocks;
-using VisioForge.Core.MediaBlocks.AudioRendering;
-using VisioForge.Core.MediaBlocks.ElevenLabs;
-using VisioForge.Core.MediaBlocks.Sources;
-using VisioForge.Core.Types.X.ElevenLabs;
-using VisioForge.Core.Types.X.Sources;
-
-var pipeline = new MediaBlocksPipeline();
-
-// Text-to-speech settings. Replace with your ElevenLabs API key.
-var ttsSettings = new ElevenLabsSynthesizerSettings("YOUR_ELEVENLABS_API_KEY")
-{
-    VoiceId = "9BWtsMINqrJLrRacOk9x",
-    ModelId = "eleven_flash_v2_5",
-    Overflow = ElevenLabsOverflow.Clip
-};
-
-var synthesizer = new ElevenLabsSynthesizerBlock(ttsSettings);
-
-// Source of text to speak (e.g. a subtitle/text file).
-var textSource = new SubtitleSourceBlock(new SubtitleSourceSettings("script.srt"));
-
-// Render the synthesized speech to the default audio output device.
-var audioRenderer = new AudioRendererBlock();
-
-pipeline.Connect(textSource.Output, synthesizer.Input);
-pipeline.Connect(synthesizer.Output, audioRenderer.Input);
-
-await pipeline.StartAsync();
-```
-
-## ElevenLabs Voice Cloner
-
-The `ElevenLabsVoiceClonerBlock` takes an audio stream and clones the speaker's voice with the ElevenLabs API. The audio itself passes through the block unchanged. The block accepts 16-bit interleaved PCM (S16LE) only, so put an `AudioConverterBlock` in front of it for any other format. The clone is created in your ElevenLabs account as a voice named after the speaker and is updated with each further segment of audio. Every pipeline run creates a new voice, even with the same speaker name. To speak with the cloned voice, take its voice ID from the block's `OnVoiceCreated` event (see below) and set it as `VoiceId` on an `ElevenLabsSynthesizerBlock`. The block never deletes the voices it creates — remove them in the dashboard, or the account runs out of voice slots and new voices can no longer be created. Voice cloning requires an ElevenLabs plan that includes Instant Voice Cloning.
-
-Do not seek or loop a pipeline that contains the block, and do not set its `StartPosition`, `StopPosition` or a playback rate other than 1.0 — those seek when the pipeline starts. A flushing seek resets the block, and after that it neither uploads nor passes audio through.
-
-On stop, the block holds end-of-stream while it uploads the segments still queued, including the last, partial one. The pipeline waits about 10 seconds for end-of-stream; after that it stops anyway, the upload in progress still delays `StopAsync` until it finishes (the uploads have no network timeout), and the segments not yet uploaded are dropped. Keep the block off the path to a file sink — a recorder behind it may be left unfinalized. Feed it from its own `TeeBlock` branch instead, so the recording gets its end-of-stream independently.
-
-Not every failure reaches `OnError`. An ElevenLabs API refusal (a wrong key, a plan without voice cloning, an exhausted quota, no free voice slot) or an unreadable server reply is not reported: a refused first upload leaves the run without a voice, and a refused update skips that segment. After a reported network error, the block uploads nothing more for the rest of the run. Confirm the create through the `OnVoiceCreated` event — if it has not fired by the end of the run, no voice was created.
-
-Configure it with `ElevenLabsVoiceClonerSettings`. The constructor takes the API key. By default the block stores 10 seconds of audio per voice update and asks ElevenLabs to remove background noise from segments longer than 5 seconds. Always set `Speaker`: it treats all incoming audio as a single speaker and names the voice. Without it the pipeline refuses to build and reports an error.
-
-### Block info
-
-Name: ElevenLabsVoiceClonerBlock.
-
-| Pin direction | Media type | Pins count |
-| --- | --- | --- |
-| Input audio | audio/x-raw (S16LE) | one |
-| Output audio | audio/x-raw (S16LE) | one |
-
-### Settings
-
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `ApiKey` | `string` | — | ElevenLabs API key (set via the constructor). |
-| `RemoveBackgroundNoise` | `bool` | `true` | Ask ElevenLabs to remove background noise (applied to segments longer than 5 seconds). |
-| `SegmentDuration` | `uint` | `10000` | Milliseconds of audio to store before creating/updating a voice. A segment is sent once it passes this length or reaches about 10 MB; the remainder is sent on stop. Do not change the audio format during a run: the block does not start a new segment for it. |
-| `Speaker` | `string` | `null` | Speaker name, also used as the voice name. All audio is treated as one speaker. Required: the pipeline refuses to build without it. |
-
-### Events
-
-- `OnVoiceCreated`: Occurs when the block has created or updated a voice. Provides `ElevenLabsVoiceCreatedEventArgs` with the speaker name (`Speaker`) and the ElevenLabs voice ID (`VoiceId`).
-
-### The sample pipeline
-
-```
-graph LR;
-    SystemAudioSourceBlock-- audio -->ElevenLabsVoiceClonerBlock;
-    ElevenLabsVoiceClonerBlock-- audio -->NullRendererBlock;
-```
-
-### Sample code
-
-```
-using VisioForge.Core.MediaBlocks;
-using VisioForge.Core.MediaBlocks.ElevenLabs;
-using VisioForge.Core.MediaBlocks.Sources;
-using VisioForge.Core.MediaBlocks.Special;
-using VisioForge.Core.Types.X.ElevenLabs;
-
-var pipeline = new MediaBlocksPipeline();
-
-// Voice cloning settings. Replace with your ElevenLabs API key.
-var clonerSettings = new ElevenLabsVoiceClonerSettings("YOUR_ELEVENLABS_API_KEY")
-{
-    RemoveBackgroundNoise = true,
-    SegmentDuration = 10000,
-    Speaker = "narrator"
-};
-
-var cloner = new ElevenLabsVoiceClonerBlock(clonerSettings);
-
-// The voice ID arrives here once ElevenLabs has created the voice.
-cloner.OnVoiceCreated += (s, e) => Console.WriteLine($"Voice '{e.Speaker}' created: {e.VoiceId}");
-
-// Audio source to clone (system audio capture in this example).
-var audioSource = new SystemAudioSourceBlock();
-
-// The audio passes through unchanged; discard it so captured audio is not played back into the microphone.
-var nullRenderer = new NullRendererBlock(MediaBlockPadMediaType.Audio);
-
-pipeline.Connect(audioSource.Output, cloner.Input);
-pipeline.Connect(cloner.Output, nullRenderer.Input);
-
-await pipeline.StartAsync();
-```
-
-## Availability
-
-Call `ElevenLabsSynthesizerBlock.IsAvailable()` or `ElevenLabsVoiceClonerBlock.IsAvailable()` to verify the ElevenLabs blocks are available in the current environment before creating an instance.
-
-## Platforms
-
-Windows, macOS, Linux, iOS, Android.
 
 ---END OF PAGE---
 

@@ -103,6 +103,7 @@ var decklinkAudioSink = new DecklinkAudioSinkBlock(audioSinkSettings);
 The `DecklinkAudioSinkSettings` class includes properties like:
 
 - `DeviceNumber`: The output device instance to use.
+- `PersistentID`: The device's persistent ID, taken from the device info. When set, the block opens that physical device whatever order the driver enumerates its cards in; leave it at -1 to select by `DeviceNumber`.
 - `BufferTime`: Minimum latency reported by the sink (default: 50ms).
 - `AlignmentThreshold`: Timestamp alignment threshold (default: 40ms).
 - `DiscontWait`: Time to wait before creating a discontinuity (default: 1s).
@@ -162,6 +163,7 @@ var audioSource = new DecklinkAudioSourceBlock(audioSourceSettings);
 The `DecklinkAudioSourceSettings` class includes properties like:
 
 - `DeviceNumber`: The input device instance to use.
+- `PersistentID`: The device's persistent ID, taken from the device info. When set, the block opens that physical device whatever order the driver enumerates its cards in; leave it at -1 to select by `DeviceNumber`.
 - `Channels`: Audio channels to capture (e.g., `DecklinkAudioChannels.Ch2`, `Ch8`, `Ch16`). Default `Ch2`.
 - `Format`: Audio sample format (e.g., `DecklinkAudioFormat.S16LE`). Default `S16LE`. Sample rate is fixed at 48000 Hz.
 - `Connection`: Audio connection type (e.g., `DecklinkAudioConnection.Embedded`, `AES`, `Analog`). Default `Auto`.
@@ -227,7 +229,8 @@ var decklinkVideoSink = new DecklinkVideoSinkBlock(videoSinkSettings);
 The `DecklinkVideoSinkSettings` class includes properties like:
 
 - `DeviceNumber`: The output device instance to use (read-only, set via constructor).
-- `Mode`: Specifies the video resolution and frame rate (e.g., `DecklinkMode.HD1080i60`, `HD720p60`). **Required** - must be specified in the constructor.
+- `PersistentID`: The device's persistent ID, taken from the device info. When set, the block opens that physical device whatever order the driver enumerates its cards in; leave it at -1 to select by `DeviceNumber`.
+- `Mode`: Specifies the video resolution and frame rate (e.g., `DecklinkMode.HD1080i60`, `HD720p60`). **Required** - must be specified in the constructor. An interlaced mode such as `HD1080i60` accepts a progressive source; the sink weaves it to interleaved fields. An already-interlaced source is left unchanged.
 - `VideoFormat`: Defines the pixel format using `DecklinkVideoFormat` enum (e.g., `DecklinkVideoFormat.YUV_8bit`, `YUV_10bit`). Default `YUV_8bit`.
 - `KeyerMode`: Controls keying/compositing options using `DecklinkKeyerMode`. Default `Off`. Keying needs a card and profile that support it — on multi-connector cards such as the DeckLink Duo 2 that is a full-duplex profile (`Profile = DecklinkProfileID.OneSubDeviceFull`). A profile applies to the whole connector group and stays active in the driver after the app exits: in `OneSubDeviceFull` the other sub-devices of the group become inactive (on the DeckLink Duo 2, the other connector of the pair). On Windows, a start with `Internal` or `External` on a device that cannot key in the selected profile fails, and `OnError` names the device, the mode and the profile.
 - `KeyerLevel`: Sets the keyer level (0-255). Default `255`.
@@ -284,6 +287,7 @@ var videoSourceBlock = new DecklinkVideoSourceBlock(videoSourceSettings);
 The `DecklinkVideoSourceSettings` class includes properties like:
 
 - `DeviceNumber`: The input device instance to use.
+- `PersistentID`: The device's persistent ID, taken from the device info. When set, the block opens that physical device whatever order the driver enumerates its cards in; leave it at -1 to select by `DeviceNumber`.
 - `Mode`: Specifies the expected input resolution and frame rate (e.g., `DecklinkMode.HD1080i60`). Default `Unknown`.
 - `Connection`: Defines which physical input to use, using `DecklinkConnection` enum (e.g., `DecklinkConnection.HDMI`, `DecklinkConnection.SDI`). Default `Auto`.
 - `VideoFormat`: Specifies the video format type for input, using `DecklinkVideoFormat` enum. Default `Auto` (especially when `Mode` is `Auto`).

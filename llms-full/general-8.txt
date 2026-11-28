@@ -4,7 +4,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-27 20:41:07 UTC (c5e129a2023)
+**Generated:** 2026-11-28 17:35:20 UTC (dde91f5ac96)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 
 ---
@@ -4206,6 +4206,8 @@ var encoderSettings = new AMFAV1EncoderSettings
 
 NVIDIA's NVENC AV1 encoder provides hardware-accelerated encoding using NVIDIA GPUs.
 
+On a machine with more than one NVIDIA GPU, [NVENC GPU Selection](../nvenc-gpu-selection/) pins the encoder to the one you choose.
+
 ### Features
 
 - Multiple encoding presets
@@ -4483,6 +4485,8 @@ The hardware picks the H.264 level; the `Level` property is not applied.
 ## NVIDIA NVENC H264 Encoder
 
 NVIDIA's hardware-based video encoder provides efficient H264 encoding on NVIDIA GPUs.
+
+On a machine with more than one NVIDIA GPU, [NVENC GPU Selection](../nvenc-gpu-selection/) pins the encoder to the one you choose.
 
 ### Key Features
 

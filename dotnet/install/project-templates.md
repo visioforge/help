@@ -1,6 +1,6 @@
 ---
 title: VisioForge Project Templates for Visual Studio 2026
-description: "Start a VisioForge .NET app from a template: camera preview, media player or Media Blocks player for WPF, WinForms, Avalonia and .NET MAUI."
+description: "Start a VisioForge .NET app from a template: camera preview and MP4 recording, media player or Media Blocks player for WPF, WinForms, Avalonia and .NET MAUI."
 tags:
   - Video Capture SDK
   - Media Player SDK
@@ -24,7 +24,7 @@ primary_api_classes:
 
 [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net){ .md-button .md-button--primary target="_blank" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net){ .md-button .md-button--primary target="_blank" } [Media Player SDK .NET](https://www.visioforge.com/media-player-sdk-net){ .md-button .md-button--primary target="_blank" }
 
-The VisioForge project templates create a small, complete .NET 10 app that already works: a camera preview, a media player or a Media Blocks player. The NuGet packages are referenced, the SDK is initialized and shut down, and the video view is in place. Build it, press F5 and extend it from there.
+The VisioForge project templates create a small, complete .NET 10 app that already works: a camera preview and MP4 recording, a media player or a Media Blocks player. The NuGet packages are referenced, the SDK is initialized and shut down, and the video view is in place. Build it, press F5 and extend it from there.
 
 The templates come two ways: the **VisioForge .NET Media SDK Templates** extension for Visual Studio 2026, and the `VisioForge.DotNet.Templates` package for `dotnet new`. Both carry the same eight templates.
 
@@ -32,22 +32,23 @@ The Windows setup of the SDKs installs the `dotnet new` package for you when you
 
 ## Templates
 
-| Template | Short name | SDK | Platforms |
-|----------|------------|-----|-----------|
-| VisioForge Video Capture App (WPF) | `vf-capture-wpf` | Video Capture SDK .NET | Windows x64 |
-| VisioForge Video Capture App (WinForms) | `vf-capture-winforms` | Video Capture SDK .NET | Windows x64 |
-| VisioForge Video Capture App (Avalonia) | `vf-capture-avalonia` | Video Capture SDK .NET | Windows x64; macOS and Linux when built on them |
-| VisioForge Video Capture App (.NET MAUI) | `vf-capture-maui` | Video Capture SDK .NET | Windows x64; iOS and Mac Catalyst when built on macOS |
-| VisioForge Media Player App (WPF) | `vf-player-wpf` | Media Player SDK .NET | Windows x64 |
-| VisioForge Media Player App (WinForms) | `vf-player-winforms` | Media Player SDK .NET | Windows x64 |
-| VisioForge Media Blocks Player App (WPF) | `vf-mediablocks-wpf` | Media Blocks SDK .NET | Windows x64 |
-| VisioForge Media Blocks Player App (WinForms) | `vf-mediablocks-winforms` | Media Blocks SDK .NET | Windows x64 |
+| Template | Short name | SDK | Platforms | Records |
+|----------|------------|-----|-----------|---------|
+| VisioForge Video Capture App (WPF) | `vf-capture-wpf` | Video Capture SDK .NET | Windows x64 | MP4 |
+| VisioForge Video Capture App (WinForms) | `vf-capture-winforms` | Video Capture SDK .NET | Windows x64 | MP4 |
+| VisioForge Video Capture App (Avalonia) | `vf-capture-avalonia` | Video Capture SDK .NET | Windows x64; macOS and Linux when built on them | MP4 |
+| VisioForge Video Capture App (.NET MAUI) | `vf-capture-maui` | Video Capture SDK .NET | Windows x64; iOS and Mac Catalyst when built on macOS | MP4 |
+| VisioForge Media Player App (WPF) | `vf-player-wpf` | Media Player SDK .NET | Windows x64 | — |
+| VisioForge Media Player App (WinForms) | `vf-player-winforms` | Media Player SDK .NET | Windows x64 | — |
+| VisioForge Media Blocks Player App (WPF) | `vf-mediablocks-wpf` | Media Blocks SDK .NET | Windows x64 | — |
+| VisioForge Media Blocks Player App (WinForms) | `vf-mediablocks-winforms` | Media Blocks SDK .NET | Windows x64 | — |
 
-The capture templates open the first camera and show its preview; a list or a button switches cameras. The player templates have **Open file...** and **Stop** buttons and play any file the SDK can decode.
+The capture templates open the first camera and show its preview; a list or a button switches cameras, and **Record MP4** records the camera to an MP4 file and shows where it was saved. The player templates have **Open file...** and **Stop** buttons and play any file the SDK can decode.
 
 ## Requirements
 
 - The .NET 10 SDK. Visual Studio 2026 installs it; with Visual Studio 2022, install it separately.
+- The **Record MP4** button needs the PREMIUM edition of Video Capture SDK .NET or an active trial: the SDK rates the MP4 output at PREMIUM. The camera preview alone runs on any edition.
 - MAUI template: the `maui` workload (`dotnet workload install maui`, or the .NET MAUI workload in the Visual Studio installer). Its Windows app is a packaged MSIX: run it from Visual Studio 2026, not with `dotnet run`. iOS and Mac Catalyst build on a Mac with Xcode: run Mac Catalyst with `dotnet run -f net10.0-maccatalyst`; for iOS, which needs a physical device, see [MAUI](maui.md).
 - Avalonia template: Xcode and the `macos` workload (`dotnet workload install macos`) on a Mac; the system GStreamer on Linux, installed as described in [Ubuntu](../deployment-x/Ubuntu.md).
 

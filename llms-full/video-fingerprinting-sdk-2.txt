@@ -4,7 +4,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-27 20:41:07 UTC (c5e129a2023)
+**Generated:** 2026-11-28 17:35:20 UTC (dde91f5ac96)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 
 ---

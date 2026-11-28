@@ -4,7 +4,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-27 20:41:07 UTC (c5e129a2023)
+**Generated:** 2026-11-28 17:35:20 UTC (dde91f5ac96)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 
 ---
@@ -1666,7 +1666,9 @@ Pipeline-based multimedia processing framework
 
 Not sure which SDK fits? Try them all
 
-[Download free trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download free trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 ## Migration Guides
 
@@ -1724,7 +1726,9 @@ Which C# Video SDK to Choose in 2026
 
 Last updated: November 2026
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -2095,7 +2099,9 @@ Cost is often a deciding factor. Here is how Media Blocks SDK .NET compares to t
 
 Media Blocks SDK costs more upfront but includes commercial support and a native pipeline architecture that eliminates the need to manage ffmpeg binaries. FFMpegCore is free but shifts the maintenance burden to your team.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -2292,7 +2298,9 @@ Last updated: November 2026
 
 Looking for a LEADTOOLS alternative for your .NET multimedia project? This comparison evaluates Media Blocks SDK .NET and LEADTOOLS Multimedia SDK across architecture, pricing, video capture, video editing, cross-platform support, and code examples — helping you choose the right C# video SDK for your next application.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -2529,7 +2537,9 @@ Cost is often a deciding factor. Media Blocks SDK offers dramatically lower pric
 
 For a team of 5 developers over 3 years, Media Blocks SDK costs €1,800 one-time, while LEADTOOLS per-developer licences and maintenance alone total up to $21,010 over the same period. Deployment licences are quoted individually (price on application). Contact LEADTOOLS sales for exact quotes. LEADTOOLS prices are ComponentSource reseller prices in USD as of 18 November 2026; LEADTOOLS does not publish prices on its own site.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -2657,7 +2667,9 @@ Last updated: November 2026
 
 Looking for a LibVLCSharp alternative for your .NET video processing project? This comparison evaluates Media Blocks SDK .NET and LibVLCSharp across architecture, real-time video processing, live streaming, video capture, pricing, and code examples — helping you choose the right C# video SDK for playback, recording, or custom media pipelines.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -2979,7 +2991,9 @@ Media Blocks SDK .NET is a commercial SDK priced from €500 per year: the licen
 
 Both options leave an LGPL duty for the native libraries they ship — GStreamer with Media Blocks SDK, LibVLC with LibVLCSharp: keep them replaceable and include the license notice. LibVLCSharp is free, or $800 per year for a Videolabs commercial license that does not cover LibVLC itself. Media Blocks SDK costs more; what it adds is a commercial license for the SDK code, royalty-free distribution and email support from one vendor.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -3161,7 +3175,9 @@ Which C# Video SDK to Choose in 2026
 
 Last updated: November 2026
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -3450,7 +3466,9 @@ Medialooks lists no MFormats prices on its own site; the MFormats figures below 
 
 Media Blocks SDK prices are published by VisioForge; MFormats is sold through ComponentSource from €4,413.97 per year for up to four developers. Media Blocks perpetual licenses keep working indefinitely.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -3571,7 +3589,9 @@ Cross-Platform Video Pipeline vs IP Camera SDK
 
 Last updated: November 2026
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -3851,7 +3871,9 @@ The two SDKs use fundamentally different licensing models: Media Blocks SDK char
 
 For multi-camera applications, the per-developer licensing of Media Blocks SDK can be significantly more cost-effective than Ozeki's per-camera model, especially at scale.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -3989,7 +4011,9 @@ Last updated: November 2026
 
 Looking for a TVideoGrabber alternative for your .NET video capture project? This comparison evaluates Media Blocks SDK .NET and Datastead TVideoGrabber across architecture, cross-platform support, video capture, live streaming, pricing, and code examples — helping you choose the right C# video SDK for webcam capture, IP camera recording, or custom media pipelines.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 
@@ -4178,7 +4202,9 @@ Media Blocks SDK has one license per developer or one team license; TVideoGrabbe
 
 Media Blocks SDK Lifetime·Team (€1,800, all developers at one location) costs less than the TVideoGrabber Suite (€2,100 per developer) and adds cross-platform support, GPU effects, and OCR.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800
 

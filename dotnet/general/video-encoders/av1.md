@@ -108,6 +108,8 @@ var encoderSettings = new AMFAV1EncoderSettings
 
 NVIDIA's NVENC AV1 encoder provides hardware-accelerated encoding using NVIDIA GPUs.
 
+On a machine with more than one NVIDIA GPU, [NVENC GPU Selection](nvenc-gpu-selection.md) pins the encoder to the one you choose.
+
 ### Features
 
 - Multiple encoding presets

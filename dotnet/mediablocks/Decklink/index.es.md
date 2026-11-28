@@ -103,6 +103,7 @@ var decklinkAudioSink = new DecklinkAudioSinkBlock(audioSinkSettings);
 La clase `DecklinkAudioSinkSettings` incluye propiedades como:
 
 - `DeviceNumber`: La instancia del dispositivo de salida a usar.
+- `PersistentID`: El identificador persistente del dispositivo, tomado de la información del dispositivo. Cuando está establecido, el bloque abre ese dispositivo físico sin importar el orden en que el controlador enumera las tarjetas; déjelo en -1 para seleccionar por `DeviceNumber`.
 - `BufferTime`: Latencia mínima reportada por el sink (predeterminado: 50ms).
 - `AlignmentThreshold`: Umbral de alineación de marca de tiempo (predeterminado: 40ms).
 - `DiscontWait`: Tiempo de espera antes de crear una discontinuidad (predeterminado: 1s).
@@ -162,6 +163,7 @@ var audioSource = new DecklinkAudioSourceBlock(audioSourceSettings);
 La clase `DecklinkAudioSourceSettings` incluye propiedades como:
 
 - `DeviceNumber`: La instancia del dispositivo de entrada a usar.
+- `PersistentID`: El identificador persistente del dispositivo, tomado de la información del dispositivo. Cuando está establecido, el bloque abre ese dispositivo físico sin importar el orden en que el controlador enumera las tarjetas; déjelo en -1 para seleccionar por `DeviceNumber`.
 - `Channels`: Canales de audio a capturar (ej., `DecklinkAudioChannels.Ch2`, `Ch8`, `Ch16`). Predeterminado `Ch2`.
 - `Format`: Formato de muestra de audio (ej., `DecklinkAudioFormat.S16LE`). Predeterminado `S16LE`. La tasa de muestreo es fija a 48000 Hz.
 - `Connection`: Tipo de conexión de audio (ej., `DecklinkAudioConnection.Embedded`, `AES`, `Analog`). Predeterminado `Auto`.
@@ -227,7 +229,8 @@ var decklinkVideoSink = new DecklinkVideoSinkBlock(videoSinkSettings);
 La clase `DecklinkVideoSinkSettings` incluye propiedades como:
 
 - `DeviceNumber`: La instancia del dispositivo de salida a usar (solo lectura, se establece via constructor).
-- `Mode`: Especifica la resolución de video y tasa de frames (ej., `DecklinkMode.HD1080i60`, `HD720p60`). **Requerido** - debe especificarse en el constructor.
+- `PersistentID`: El identificador persistente del dispositivo, tomado de la información del dispositivo. Cuando está establecido, el bloque abre ese dispositivo físico sin importar el orden en que el controlador enumera las tarjetas; déjelo en -1 para seleccionar por `DeviceNumber`.
+- `Mode`: Especifica la resolución de video y tasa de frames (ej., `DecklinkMode.HD1080i60`, `HD720p60`). **Requerido** - debe especificarse en el constructor. Un modo entrelazado como `HD1080i60` acepta una fuente progresiva; el sink la entrelaza. Una fuente ya entrelazada no se modifica.
 - `VideoFormat`: Define el formato de píxel usando enum `DecklinkVideoFormat` (ej., `DecklinkVideoFormat.YUV_8bit`, `YUV_10bit`). Predeterminado `YUV_8bit`.
 - `KeyerMode`: Controla opciones de keying/composición usando `DecklinkKeyerMode`. Predeterminado `Off`. El keying requiere una tarjeta y un perfil que lo admitan: en tarjetas con varios conectores, como la DeckLink Duo 2, es un perfil full duplex (`Profile = DecklinkProfileID.OneSubDeviceFull`). Un perfil se aplica a todo el grupo de conectores y sigue activo en el controlador después de cerrar la aplicación: en `OneSubDeviceFull`, los demás subdispositivos del grupo quedan inactivos (en la DeckLink Duo 2, el otro conector del par). En Windows, un inicio con `Internal` o `External` en un dispositivo que no puede hacer keying en el perfil elegido falla, y `OnError` indica el dispositivo, el modo y el perfil.
 - `KeyerLevel`: Establece el nivel de keyer (0-255). Predeterminado `255`.
@@ -284,6 +287,7 @@ var videoSourceBlock = new DecklinkVideoSourceBlock(videoSourceSettings);
 La clase `DecklinkVideoSourceSettings` incluye propiedades como:
 
 - `DeviceNumber`: La instancia del dispositivo de entrada a usar.
+- `PersistentID`: El identificador persistente del dispositivo, tomado de la información del dispositivo. Cuando está establecido, el bloque abre ese dispositivo físico sin importar el orden en que el controlador enumera las tarjetas; déjelo en -1 para seleccionar por `DeviceNumber`.
 - `Mode`: Especifica la resolución de entrada esperada y tasa de frames (ej., `DecklinkMode.HD1080i60`). Predeterminado `Unknown`.
 - `Connection`: Define qué entrada física usar, usando enum `DecklinkConnection` (ej., `DecklinkConnection.HDMI`, `DecklinkConnection.SDI`). Predeterminado `Auto`.
 - `VideoFormat`: Especifica el tipo de formato de video para entrada, usando enum `DecklinkVideoFormat`. Predeterminado `Auto` (especialmente cuando `Mode` es `Auto`).

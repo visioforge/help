@@ -591,7 +591,7 @@ Propriétés et paramètres clés de `UniversalSourceSettings` :
 - `StartPosition` (`TimeSpan?`) : définit la position de départ de la lecture.
 - `StopPosition` (`TimeSpan?`) : définit la position d'arrêt de la lecture.
 - `VideoCustomFrameRate` (`VideoFrameRate?`) : si défini, les images vidéo seront supprimées ou dupliquées pour correspondre à cette fréquence d'images personnalisée.
-- `UseAdvancedEngine` (bool) : si `true` (par défaut, sauf sur Android où la valeur est `false`), utilise un moteur avancé prenant en charge la sélection de flux.
+- `UseAdvancedEngine` (bool) : si `true` (par défaut, sauf sur Android où la valeur est `false`), utilise un moteur avancé prenant en charge la sélection de flux. Avec `false` (le moteur classique), `MediaPlayerCoreX.Audio_Stream_Select` change tout de même la piste audio, y compris sur Android ; la sélection du flux vidéo nécessite le moteur avancé.
 - `DisableHWDecoders` (bool) : si `true` (par défaut `false`, sauf sur Android où c'est `true`), les décodeurs accélérés matériellement sont désactivés, forçant le décodage logiciel.
 - `MPEGTSProgramNumber` (int) : pour les flux MPEG-TS, spécifie le numéro de programme à sélectionner (par défaut -1, ce qui signifie sélection automatique ou premier programme).
 - `ReadInfoAsync()` : lit de façon asynchrone les informations du fichier multimédia (`MediaFileInfo`). Cette méthode est appelée en interne par `CreateAsync` sauf si `ignoreMediaInfoReader` vaut true.
@@ -3768,6 +3768,13 @@ Nom : UniversalSourceBlockV2.
 | `StartPosition` | `TimeSpan?` | `null` | Position de début de lecture |
 | `StopPosition` | `TimeSpan?` | `null` | Position d'arrêt de lecture |
 | `VideoCustomFrameRate` | `VideoFrameRate?` | `null` | Remplace la fréquence d'images en sortie |
+
+Un émetteur NDI se lit depuis un URI `ndi://` : `ndi://<host>:<port>/` se connecte à l'adresse de l'émetteur (le port est obligatoire), et `ndi:///<MACHINE (Source)>` trouve l'émetteur par son nom NDI complet, encodé en URL. Si l'URI contient les deux, le nom est utilisé.
+
+```csharp
+var settings = await UniversalSourceSettingsV2.CreateAsync(new Uri("ndi://192.168.1.45:5961/"));
+var source = new UniversalSourceBlockV2(settings);
+```
 
 #### Exemple de pipeline
 

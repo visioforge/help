@@ -4,7 +4,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-27 20:41:07 UTC (c5e129a2023)
+**Generated:** 2026-11-28 17:35:20 UTC (dde91f5ac96)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 
 ---
@@ -21,7 +21,9 @@ Last updated: November 2026
 
 VisioForge Media Player SDK .NET is a .NET video playback SDK with two native engines. MediaPlayerCoreX, built on GStreamer, runs on Windows, macOS, Linux, iOS, Android and Unity; MediaPlayerCore, built on DirectShow and Media Foundation with optional FFmpeg and VLC source modes, runs on Windows. FFmpeg wrappers such as FFMpegCore (MIT license) and Xabe.FFmpeg (paid license for commercial use) are .NET libraries that run the ffmpeg command-line binary as a child process. For example, a WPF kiosk player needs the SDK; a thumbnail server needs only a wrapper.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -426,7 +428,9 @@ Plus FFmpeg binary licensing
 
 Important: The wrapper library license is separate from the FFmpeg license. If your project is proprietary (closed-source), distributing FFmpeg binaries requires careful LGPL compliance.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -575,7 +579,9 @@ Comprehensive .NET Video Player Comparison
 
 Looking for a LEADTOOLS alternative for .NET video playback? This comparison evaluates Media Player SDK .NET and LEADTOOLS Multimedia SDK across DVD navigation, real-time audio effects, virtual camera output, motion detection, cross-platform support, and pricing — helping you choose the right C# video player SDK for desktop, mobile, or cross-platform media player apps.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -769,7 +775,9 @@ Separate runtime licenses required, contact sales
 
 Media Player SDK saves over 90% over 3 years. LEADTOOLS prices modules such as DVD, streaming, and MPEG-2 separately, and deployment licensing is quoted individually. LEADTOOLS prices are ComponentSource reseller prices in USD as of 18 November 2026; LEADTOOLS does not publish prices on its own site.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -1093,7 +1101,9 @@ Professional .NET Video Player Comparison
 
 Looking for a LibVLCSharp alternative with DVD navigation, audio effects, virtual camera output, and motion detection? This comparison evaluates VisioForge Media Player SDK .NET against LibVLCSharp for .NET video player development — covering WPF, WinForms, Avalonia, and cross-platform playback scenarios. Whether you need a DirectShow-based Windows player or a GStreamer-powered cross-platform solution, this guide helps you choose the right .NET media player SDK.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -1309,7 +1319,9 @@ LibVLCSharp and libvlc are licensed under LGPL 2.1+. This means you can use them
 
 While LGPL is more permissive than GPL, compliance still requires careful attention to linking and distribution requirements. Media Player SDK itself is commercially licensed with royalty-free distribution; the open-source libraries it bundles, such as GStreamer, keep their own licenses; GStreamer is LGPL, so the same linking and distribution requirements apply to it.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -1749,7 +1761,9 @@ Dedicated Playback Framework vs Broadcast Frame-Based SDK
 
 Choosing between VisioForge Media Player SDK .NET and Medialooks MFormats SDK is a decision between a dedicated media playback framework and a broadcast-oriented frame-based engine. Media Player SDK delivers dual-engine playback with DVD menu navigation, Blu-ray playback, 40+ audio effects, VU metering, and virtual camera output. MFormats pulls frames from sources and pushes them to SDI hardware. This guide compares architecture, features, platform support, pricing, and real-world code so you can pick the right SDK for your .NET video player or broadcast playout project.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -1943,7 +1957,9 @@ What the published MFormats licensing information says:
 
 Media Player SDK lifetime licenses continue working indefinitely after purchase — no expiration, with prices published on the site.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -2213,7 +2229,9 @@ Professional Media Player SDK vs Windows-Only Capture Component
 
 Looking for a TVideoGrabber alternative for .NET video playback? This comparison evaluates VisioForge Media Player SDK .NET and Datastead TVideoGrabber across media playback, audio effects, DVD navigation, virtual camera output, cross-platform support, and pricing — helping you choose the right C# video player SDK for WPF, WinForms, Avalonia, or cross-platform media player apps.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -2393,7 +2411,9 @@ Media Player SDK Professional lifetime license at €1,200 covers all developers
 -   ⚠SDK covers 5 platforms — TVideoGrabber covers Windows only
 -   ⚠TVideoGrabber + NDI costs €968 per developer, so the SDK team license costs less from two developers
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -2609,7 +2629,9 @@ Professional Media Player SDK vs Windows ActiveX Playback Component
 
 Looking for a Viscomsoft Movie Player Pro alternative for .NET video playback? This comparison evaluates VisioForge Media Player SDK .NET — a professional dual-engine playback framework with DVD navigation, Blu-ray playback, 40+ audio effects, and cross-platform support — against Viscomsoft Movie Player Pro SDK, a Windows-only ActiveX component for file playback. We examine architecture, features, platform support, pricing, and real-world code so you can choose the right C# video player SDK for WPF, WinForms, Avalonia, or cross-platform media player apps.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -2778,7 +2800,9 @@ One-time license, adding Flash decoding and overlay, plus Decklink output
 
 Viscomsoft also sells Team Developer licenses at €1,080 to €1,580 and Site Wide licenses at €1,680 to €1,999. There is no cross-platform support, no RTSP or HLS playback, and no control for modern UI frameworks. The Media Player SDK Lifetime·Team license starts at €900 and covers all developers at one location.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -3010,7 +3034,9 @@ Replace archived Accord.NET with modern .NET 6-10 alternatives
 
 Accord.NET is an open-source .NET library for video capture, computer vision and machine learning that is archived on GitHub and no longer maintained; its last release, 3.8.0 from October 2017, ships .NET Framework and .NET Standard 2.0 builds. This guide maps each Accord.NET namespace to a maintained replacement for .NET 6-10. Accord.Video and Accord.Video.DirectShow, which reuse the AForge.Video classes MJPEGStream, ScreenCaptureStream and VideoCaptureDevice, move to VisioForge Video Capture SDK .NET and its VideoCaptureCoreX engine. Accord.Vision and Accord.Imaging move to the computer vision built into VisioForge .NET SDK: Haar cascade and DNN face detector blocks with built-in blur and pixelation, plus a DLib face detector, in Media Blocks SDK, and a HOG pedestrian detector that plugs into VideoCaptureCoreX. Additionally, standalone OpenCvSharp replaces Accord.Imaging filters used outside a video pipeline. Accord.MachineLearning and Accord.Neuro move to ML.NET or ONNX Runtime. For example, a webcam app that detects faces can replace both Accord.Video and Accord.Vision with one Media Blocks SDK pipeline that captures the camera and runs the detector.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -3347,7 +3373,9 @@ Can I migrate from Accord.NET incrementally?
 
 Yes. VisioForge SDKs can coexist with Accord.NET packages during migration. Replace one component at a time — start with video capture, then vision, then ML — and remove Accord.NET NuGet packages as each migration step completes.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -3389,7 +3417,9 @@ Replace abandoned AForge.NET with a modern, cross-platform .NET SDK
 
 AForge.NET is an open-source C# framework for video capture, computer vision and image processing that has been abandoned since July 2013 and targets .NET Framework 2.0. This guide maps each AForge.NET namespace to VisioForge .NET SDK for .NET 6-10. AForge.Video classes move to VideoCaptureCoreX in Video Capture SDK .NET: VideoCaptureDevice becomes VideoCaptureDeviceSourceSettings, MJPEGStream becomes HTTPMJPEGSourceSettings, and ScreenCaptureStream becomes a screen source for Windows, macOS or Linux. AForge.Vision motion detection moves to MotionDetectionExSettings in VideoCaptureCoreX or to CVMotionCellsBlock in Media Blocks SDK. Additionally, AForge.NET never had face or pedestrian detection: VisioForge adds Haar cascade and DNN face detectors with privacy blur, plus a HOG-based pedestrian detector. AForge.Imaging filters map partly to VisioForge CV blocks such as Canny edge detection and histogram equalization, and the rest to OpenCvSharp. For example, a webcam recorder with motion alerts needs one VideoCaptureCoreX engine instead of a separate capture device, motion detector and file writer.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -3832,7 +3862,9 @@ Can I migrate from AForge.NET incrementally?
 
 Yes. VisioForge SDKs can coexist with AForge.NET packages during migration. Replace one component at a time — start with video capture, then detection, then imaging — and remove AForge NuGet packages as each step completes.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -3874,7 +3906,9 @@ Step-by-step guide to migrate from DirectShow.NET (abandoned) to VisioForge .NET
 
 C# developers migrating from DirectShow.NET (directshowlib) to a modern .NET 6-10 video capture, playback, and processing SDK
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -4434,7 +4468,9 @@ Can I migrate from DirectShow.NET incrementally?
 
 Yes. VisioForge SDKs can coexist with DirectShow.NET in the same project. Replace one filter graph at a time.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -4484,7 +4520,9 @@ Comprehensive .NET Video Capture Comparison
 
 VisioForge Video Capture SDK .NET is a commercial .NET SDK for capturing video from webcams, IP cameras and screens, with two engines: VideoCaptureCore, built on DirectShow and Media Foundation for Windows, and VideoCaptureCoreX, built on GStreamer for Windows, macOS, Linux, iOS and Android. FFmpeg wrappers are .NET libraries around FFmpeg: FFMpegCore and Xabe.FFmpeg start the ffmpeg binary as a child process, while FFmpeg.AutoGen calls the libav\* C libraries through P/Invoke. The SDK draws a live preview in a VideoView control, adds text and image overlays, detects motion, records to MP4 and streams to RTMP. For example, the four-camera recorder with motion alerts and hourly files in Example 4 below takes about 50 lines with the SDK. By contrast, an FFmpeg wrapper offers wider codec coverage and, except for Xabe.FFmpeg in commercial use, no license fee, but leaves preview and device handling to the developer, plus managing the ffmpeg process with FFMpegCore and Xabe.FFmpeg.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -4735,7 +4773,9 @@ FFmpeg itself is licensed under LGPL 2.1 or GPL 2/3 depending on build configura
 
 Companies shipping FFmpeg in proprietary products should budget for a legal review of their build.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -5376,7 +5416,9 @@ Comprehensive .NET Video Capture Comparison
 
 VisioForge Video Capture SDK .NET is a C# library for recording and streaming video from webcams, IP cameras, screens and capture cards. LEADTOOLS Multimedia is a Windows-only module of the LEADTOOLS SDK suite, which is best known for document imaging, OCR and medical DICOM. The two products differ first in architecture. Video Capture SDK ships two engines: VideoCaptureCore uses DirectShow and runs on Windows, while VideoCaptureCoreX is built on GStreamer and runs on Windows, macOS, Linux, Android and iOS. LEADTOOLS Multimedia wraps DirectShow and Media Foundation through COM interop, supports Windows x64 only, and has not been released above version 23. A Video Capture SDK licence costs €250 to €500 per developer per year, or €900 to €1,800 one-time for a team. The reseller ComponentSource lists the LEADTOOLS Multimedia module at $2,368.80 per developer, and LEADTOOLS adds a deployment licence for each deployment of the end-user software. This guide compares architecture, features, platforms, pricing and code.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 
@@ -5606,7 +5648,9 @@ Negotiated pricing for large-scale distribution
 
 LEADTOOLS pricing is modular — multimedia capture is one module among many. Features outside the module, such as barcode and OCR, are licensed separately. LEAD's deployment licenses are required for each deployment of the end-user software, whether used internally or distributed commercially; internal and hosted deployments renew annually, version upgrades are priced at 40% of the new version's deployment price, and deployments must be reported — quarterly for commercial deployments, annually for internal ones. Deployment prices are not published — they are quoted individually. LEADTOOLS prices are ComponentSource reseller prices in USD as of 18 November 2026; LEADTOOLS does not publish prices on its own site.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900
 

@@ -4,7 +4,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-27 20:41:07 UTC (c5e129a2023)
+**Generated:** 2026-11-28 17:35:20 UTC (dde91f5ac96)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 
 ---
@@ -17,7 +17,9 @@
 
 VisioForge .NET SDKs capture, play, edit and stream video on Windows, macOS, Linux, iOS and Android, with royalty-free distribution, from €250 per developer per year.
 
-[Download Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/buy)[NuGet](/help/docs/dotnet/install/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/buy)[NuGet](/help/docs/dotnet/install/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 Capture, playback and editing from cameras, IP streams, screens and files — for C#, VB.NET and Delphi.
 
@@ -232,7 +234,9 @@ Thomas Brown - Mobile Developer
 
 Download the fully functional 30-day trial and see how quickly you can build video capture, playback, and editing features. Production use and distribution require a paid license.
 
-[Download Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/buy)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/buy)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 ---END OF PAGE---
 
@@ -246,7 +250,9 @@ Download the fully functional 30-day trial and see how quickly you can build vid
 
 Capture webcams, IP cameras (RTSP/ONVIF) and screens to MP4, WebM or AVI from C# on Windows, Linux, macOS, Android and iOS — plus Blackmagic Decklink and GenICam industrial cameras on Windows, Linux and macOS.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](https://www.visioforge.com/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](https://www.visioforge.com/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900 [Bundles from €700/year](https://www.visioforge.com/video-capture-sdk-net#bundles)
 
@@ -284,7 +290,9 @@ You can add text, images, or GIF logos, adjust brightness, contrast, saturation,
 
 Incorporate an equalizer into your application, allowing users to fine-tune their audio experience. This feature allows them to adjust specific audio frequencies, such as treble, midrange, and bass, to achieve their desired sound profile. Additionally, users can normalize audio levels or amplify volume, providing precise control over the audio output. Many other audio effects are also at their disposal for further customization.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[View Pricing](https://www.visioforge.com/video-capture-sdk-net#pricing)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
+
+[View Pricing](https://www.visioforge.com/video-capture-sdk-net#pricing)
 
 ## Installation
 
@@ -295,6 +303,14 @@ Install the SDK directly in your project using Package Manager Console:
 `Install-Package VisioForge.DotNet.VideoCapture`Copy
 
 Or search for VisioForge.DotNet.VideoCapture in Visual Studio's NuGet Package Manager.[View on NuGet.org →](https://www.nuget.org/packages/VisioForge.DotNet.VideoCapture/)[View installation guide →](https://www.visioforge.com/help/docs/dotnet/install/)
+
+Or start from a project template:
+
+`dotnet new install VisioForge.DotNet.Templates`Copy
+
+Then `dotnet new vf-capture-wpf -n MyCaptureApp` creates a .NET 10 WPF app that previews the first camera and records it to MP4 with one button. The NuGet packages are referenced and the SDK is initialized and shut down. Templates for WinForms, Avalonia and .NET MAUI too.
+
+The Windows setup installs the templates when you click Finish, if the .NET 10 SDK is installed. In Visual Studio 2026, use the [VisioForge .NET Media SDK Templates](https://marketplace.visualstudio.com/items?itemName=RomanMinyaylov.VisioForgeDotNetTemplates) extension.[Project templates guide →](/help/docs/dotnet/install/project-templates/)
 
 ## Key Features
 
@@ -1243,7 +1259,9 @@ Prefer to feed the entire documentation to your agent? It is also available as p
 
 The fully functional trial lasts 30 days. Depending on the SDK engine and output, it may display a watermark or an unregistered notice.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
+
+[Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
 
 ## Frequently Asked Questions
 
@@ -1287,6 +1305,10 @@ Yes. Register YOLOObjectDetectorBlock, ObjectAnalyticsBlock, or FaceRecognitionB
 
 Yes. Register a SpeechToTextBlock with VideoCaptureCoreX.Audio\_Processing\_AddBlock before StartAsync. It transcribes the microphone locally with Whisper and Silero VAD, and can render live subtitles or write SRT/VTT files alongside the recording.
 
+### Is there a Visual Studio or dotnet new project template for Video Capture SDK .NET?
+
+Yes. Run dotnet new install VisioForge.DotNet.Templates, then dotnet new vf-capture-wpf -n MyCaptureApp: you get a .NET 10 app that previews the first camera and records it to MP4, with the NuGet packages referenced and the SDK initialized. Capture templates exist for WPF, WinForms, Avalonia and .NET MAUI. In Visual Studio 2026, install the VisioForge .NET Media SDK Templates extension, or let the Windows setup install the templates.
+
 ---END OF PAGE---
 
 
@@ -1299,7 +1321,9 @@ Yes. Register a SpeechToTextBlock with VideoCaptureCoreX.Audio\_Processing\_AddB
 
 Media Player SDK .NET is a video player SDK for C# that embeds video and audio playback in WPF, WinForms, MAUI, Avalonia and Unity apps. It plays H.264, HEVC and AV1 files and RTSP, HLS and MPEG-DASH streams, with hardware-accelerated decoding, on Windows, macOS, Linux, Android and iOS.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](https://www.visioforge.com/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](https://www.visioforge.com/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900 [Bundles from €700/year](https://www.visioforge.com/media-player-sdk-net#bundles)
 
@@ -1316,6 +1340,14 @@ Get started in seconds with our NuGet package
 `Install-Package VisioForge.DotNet.MediaPlayer`Copy
 
 Or search for VisioForge.DotNet.MediaPlayer in Visual Studio's NuGet Package Manager.[View on NuGet.org →](https://www.nuget.org/packages/VisioForge.DotNet.MediaPlayer)
+
+Or start from a project template:
+
+`dotnet new install VisioForge.DotNet.Templates`Copy
+
+Then `dotnet new vf-player-wpf -n MyPlayerApp` creates a .NET 10 WPF app with Open file and Stop buttons that plays any file the SDK can decode. The NuGet packages are referenced and the SDK is initialized and shut down. A WinForms template too.
+
+The Windows setup installs the templates when you click Finish, if the .NET 10 SDK is installed. In Visual Studio 2026, use the [VisioForge .NET Media SDK Templates](https://marketplace.visualstudio.com/items?itemName=RomanMinyaylov.VisioForgeDotNetTemplates) extension.[Project templates guide →](/help/docs/dotnet/install/project-templates/)
 
 ## Key Benefits
 
@@ -2030,7 +2062,9 @@ Prefer to feed the entire documentation to your agent? It is also available as p
 
 The fully functional trial lasts 30 days. Depending on the SDK engine and output, it may display a watermark or an unregistered notice.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
+
+[Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
 
 ## Frequently Asked Questions
 
@@ -2078,6 +2112,10 @@ Yes. Register YOLOObjectDetectorBlock, ObjectAnalyticsBlock, or FaceRecognitionB
 
 Yes. Register a SpeechToTextBlock with MediaPlayerCoreX.Audio\_Processing\_AddBlock before OpenAsync/PlayAsync (with Audio\_Play set to true). It transcribes the file's audio track locally with Whisper and Silero VAD, and can render live captions or write SRT/VTT files.
 
+### Is there a Visual Studio or dotnet new project template for Media Player SDK .NET?
+
+Yes. Run dotnet new install VisioForge.DotNet.Templates, then dotnet new vf-player-wpf -n MyPlayerApp: you get a .NET 10 app with Open file and Stop buttons that plays any file the SDK can decode, with the NuGet packages referenced and the SDK initialized. Player templates exist for WPF and WinForms. In Visual Studio 2026, install the VisioForge .NET Media SDK Templates extension, or let the Windows setup install the templates.
+
 ---END OF PAGE---
 
 
@@ -2092,7 +2130,9 @@ Video Edit SDK .NET is a video editing SDK for WPF, WinForms, MAUI, Avalonia and
 
 Cross-platform support for Windows, macOS, Linux, Android, and iOS
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](https://www.visioforge.com/video-edit-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](https://www.visioforge.com/video-edit-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €250/year · Lifetime from €900 [Bundles from €700/year](https://www.visioforge.com/video-edit-sdk-net#bundles)
 
@@ -2761,7 +2801,9 @@ Prefer to feed the entire documentation to your agent? It is also available as p
 
 The fully functional trial lasts 30 days. Depending on the SDK engine and output, it may display a watermark or an unregistered notice.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
+
+[Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
 
 ## Compare Video Edit SDK .NET
 
@@ -2833,7 +2875,9 @@ No. The SDK runs inside .NET applications on Windows, macOS, Linux, Android and 
 
 Build video pipelines from blocks in C# — camera, codec, effect, output — recording to MP4, MKV or AVI and streaming over HLS, RTMP or RTSP.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](https://www.visioforge.com/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](https://www.visioforge.com/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 From €500/year · Lifetime from €1,800 [Bundles from €700/year](https://www.visioforge.com/media-blocks-sdk-net#bundles)
 
@@ -3372,6 +3416,14 @@ Install the SDK directly in your project using Package Manager Console:
 
 Or search for VisioForge.DotNet.MediaBlocks in Visual Studio's NuGet Package Manager. [View installation guide →](https://www.visioforge.com/help/docs/dotnet/install/)
 
+Or start from a project template:
+
+`dotnet new install VisioForge.DotNet.Templates`Copy
+
+Then `dotnet new vf-mediablocks-wpf -n MyMediaBlocksApp` creates a .NET 10 WPF app with a Media Blocks pipeline (a universal source, a video renderer and an audio renderer) that plays a file. The NuGet packages are referenced and the SDK is initialized and shut down. A WinForms template too.
+
+The Windows setup installs the templates when you click Finish, if the .NET 10 SDK is installed. In Visual Studio 2026, use the [VisioForge .NET Media SDK Templates](https://marketplace.visualstudio.com/items?itemName=RomanMinyaylov.VisioForgeDotNetTemplates) extension.[Project templates guide →](/help/docs/dotnet/install/project-templates/)
+
 ## System Requirements
 
 Minimum requirements for development and deployment across platforms
@@ -3471,7 +3523,9 @@ Prefer to feed the entire documentation to your agent? It is also available as p
 
 Download the free trial and start building your media pipeline today
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
+
+[Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
 
 ## Frequently Asked Questions
 
@@ -3524,6 +3578,10 @@ Unity's Video Player is fine for bundled clips, but it has no RTSP / IP-camera i
 ### Can I record or stream video from a Unity app?
 
 Yes. From inside a Unity build you can record to MP4, MKV, or WebM and broadcast over RTMP, SRT, HLS, or a built-in RTSP server, using hardware-accelerated H.264 / H.265 encoders on mobile. Combine sources, overlays, and a video mixer to compose exactly what you record or stream — on desktop and mobile.
+
+### Is there a Visual Studio or dotnet new project template for Media Blocks SDK .NET?
+
+Yes. Run dotnet new install VisioForge.DotNet.Templates, then dotnet new vf-mediablocks-wpf -n MyMediaBlocksApp: you get a .NET 10 app with a Media Blocks pipeline (universal source, video renderer, audio renderer) that plays a file, with the NuGet packages referenced and the SDK initialized. Media Blocks templates exist for WPF and WinForms. In Visual Studio 2026, install the VisioForge .NET Media SDK Templates extension, or let the Windows setup install the templates.
 
 ### Can I build AI video analytics pipelines in C#?
 

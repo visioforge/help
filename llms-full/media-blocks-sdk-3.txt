@@ -4,7 +4,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-27 20:41:07 UTC (c5e129a2023)
+**Generated:** 2026-11-28 17:35:20 UTC (dde91f5ac96)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 
 ---
@@ -3673,6 +3673,10 @@ graph LR;
     WHEPSourceBlock -- "decoded audio" --> AudioRendererBlock;
     VideoRendererBlock --> VideoView;
 ```
+
+## Video Tutorial: Play a WebRTC Stream over WHEP in C# WPF
+
+The tutorial builds this player: a `WHEPSourceBlock` with the server's URL, a `VideoRendererBlock` with `IsSync` off, Start and Stop, audio when the stream has it, and errors in the title bar. A clock captured on the same computer and played back next to itself shows the latency on screen.
 
 ## Prerequisites
 

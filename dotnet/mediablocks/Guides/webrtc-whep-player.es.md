@@ -20,6 +20,10 @@ primary_api_classes:
   - VideoRendererBlock
   - AudioRendererBlock
   - MediaBlocksPipeline
+video:
+  id: K0K_Cg0NJkY
+  upload_date: 2026-11-23T19:23:55Z
+  duration: PT8M29S
 
 ---
 
@@ -49,6 +53,14 @@ graph LR;
     WHEPSourceBlock -- "audio decodificado" --> AudioRendererBlock;
     VideoRendererBlock --> VideoView;
 ```
+
+## Tutorial en video: reproducir un stream WebRTC por WHEP en C# WPF
+
+El tutorial construye este reproductor: un `WHEPSourceBlock` con la URL del servidor, un `VideoRendererBlock` con `IsSync` desactivado, Start y Stop, audio cuando el stream lo tiene y los errores en la barra de título. Un reloj capturado en el mismo equipo y reproducido junto a sí mismo muestra la latencia en pantalla.
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/K0K_Cg0NJkY?controls=1" title="Reproducir un stream WebRTC por WHEP en C# WPF - tutorial de YouTube" frameborder="0" allowfullscreen></iframe>
+</div>
 
 ## Requisitos previos
 

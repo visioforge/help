@@ -18,6 +18,10 @@ primary_api_classes:
   - AudioMixerBlock
   - AudioDelayBlock
 
+video:
+  id: x3Hsd4z-5Ts
+  upload_date: 2026-11-28T16:29:09Z
+  duration: PT5M39S
 ---
 
 # Bloques de procesamiento y efectos de audio para .NET
@@ -2023,6 +2027,52 @@ reverb.ShowEditor(new WindowInteropHelper(this).Handle);
 #### Aplicación de ejemplo
 
 La [VST3 Audio Effects Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/VST3%20Audio%20Effects%20Demo) (WPF) reproduce un micrófono o un archivo a través de hasta cuatro plug-ins, con bypass, controles deslizantes de parámetros y la ventana del editor de cada uno, hacia los altavoces y, opcionalmente, a un archivo MP3. Incluye una lista de plug-ins gratuitos para probar.
+
+#### Tutorial en vídeo
+
+El vídeo ejecuta este host sobre un micrófono en directo en la demo VST3 Audio Effects Demo: RNNoise elimina el ruido de la sala, Airwindows DeBess suaviza las sibilantes, Dragonfly Room Reverb añade una sala pequeña y Airwindows ClipOnly3 mantiene los picos a salvo, cada uno con un interruptor de bypass, sus parámetros como controles deslizantes y su propia ventana de editor, y el resultado se graba en MP3.
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/x3Hsd4z-5Ts?controls=1" frameborder="0" allowfullscreen></iframe>
+</div>
+
+#### La versión corta
+
+Una aplicación de consola completa: graba un micrófono a través del plug-in gratuito RNNoise en `clean.mp3` hasta que se pulsa Enter. `SystemAudioSourceBlock` abre el micrófono cuyo nombre contiene el primer argumento de la línea de comandos, o el micrófono predeterminado, o en su defecto el primero que no sea de loopback. `VST3AudioBlock` ejecuta el plug-in desde su paquete `.vst3` y `MP3OutputBlock` escribe el archivo.
+
+```csharp
+using System;
+using System.Linq;
+using VisioForge.Core;
+using VisioForge.Core.MediaBlocks;
+using VisioForge.Core.MediaBlocks.AudioProcessing;
+using VisioForge.Core.MediaBlocks.Sinks;
+using VisioForge.Core.MediaBlocks.Sources;
+using VisioForge.Core.Types.X.AudioEncoders;
+
+await VisioForgeX.InitSDKAsync();
+await using var pipeline = new MediaBlocksPipeline();
+pipeline.OnError += (_, e) => Console.WriteLine(e.Message);
+
+// El micrófono indicado en la línea de comandos, el predeterminado o el primero que no sea de loopback.
+var mics = await DeviceEnumerator.Shared.AudioSourcesAsync();
+var mic = args.Length > 0
+    ? mics.First(d => !d.IsLoopback && d.Name.Contains(args[0]))
+    : mics.FirstOrDefault(d => d.IsDefault) ?? mics.First(d => !d.IsLoopback);
+var source = new SystemAudioSourceBlock(mic.CreateSourceSettings());
+
+var denoise = new VST3AudioBlock(@"C:\Program Files\Common Files\VST3\rnnoise.vst3");
+pipeline.Connect(source.Output, denoise.Input);
+
+var mp3 = new MP3OutputBlock("clean.mp3", new MP3EncoderSettings());
+pipeline.Connect(denoise.Output, mp3.Input);
+
+if (!await pipeline.StartAsync()) return;
+Console.ReadLine();
+await pipeline.StopAsync();
+```
+
+El proyecto completo es [vst3-short-console](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/_VideoTutorials/vst3-short-console), una aplicación de consola para Windows x64 que hace referencia a `VisioForge.DotNet.MediaBlocks`, `VisioForge.CrossPlatform.Core.Windows.x64` y `VisioForge.CrossPlatform.Core.Windows.Adds.x64`, que incluye el host VST 3.
 
 #### Plataformas
 

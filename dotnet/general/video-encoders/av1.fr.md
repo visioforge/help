@@ -109,6 +109,8 @@ var encoderSettings = new AMFAV1EncoderSettings
 
 L'encodeur NVENC AV1 de NVIDIA fournit un encodage accéléré par le matériel utilisant les GPU NVIDIA.
 
+Sur une machine disposant de plusieurs GPU NVIDIA, [Sélection du GPU NVENC](nvenc-gpu-selection.md) épingle l'encodeur sur celui que vous choisissez.
+
 ### Fonctionnalités
 
 - Plusieurs préréglages d'encodage

@@ -99,6 +99,8 @@ var encoder = new AMFHEVCEncoderSettings
 
 NVIDIA's NVENC technology provides dedicated encoding hardware on GeForce and professional GPUs, offering excellent performance and quality across various bitrates.
 
+On a machine with more than one NVIDIA GPU, [NVENC GPU Selection](nvenc-gpu-selection.md) pins the encoder to the one you choose.
+
 ### Key Capabilities
 
 - **Multiple Profile Support**:

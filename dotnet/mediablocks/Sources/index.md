@@ -595,7 +595,7 @@ Key properties and parameters for `UniversalSourceSettings`:
 - `StartPosition` (`TimeSpan?`): Sets the starting position for playback.
 - `StopPosition` (`TimeSpan?`): Sets the stopping position for playback.
 - `VideoCustomFrameRate` (`VideoFrameRate?`): If set, video frames will be dropped or duplicated to match this custom frame rate.
-- `UseAdvancedEngine` (bool): If `true` (default, except Android where it's `false`), uses an advanced engine with stream selection support.
+- `UseAdvancedEngine` (bool): If `true` (default, except Android where it's `false`), uses an advanced engine with stream selection support. With `false` (the classic engine) `MediaPlayerCoreX.Audio_Stream_Select` still switches the audio track, on Android too; video stream selection needs the advanced engine.
 - `DisableHWDecoders` (bool): If `true` (default `false`, except Android where it's `true`), hardware-accelerated decoders will be disabled, forcing software decoding.
 - `MPEGTSProgramNumber` (int): For MPEG-TS streams, specifies the program number to select (default -1, meaning automatic selection or first program).
 - `ReadInfoAsync()`: Asynchronously reads media file information (`MediaFileInfo`). This is called internally by `CreateAsync` unless `ignoreMediaInfoReader` is true.
@@ -3772,6 +3772,13 @@ Name: UniversalSourceBlockV2.
 | `StartPosition` | `TimeSpan?` | `null` | Playback start position |
 | `StopPosition` | `TimeSpan?` | `null` | Playback stop position |
 | `VideoCustomFrameRate` | `VideoFrameRate?` | `null` | Override output frame rate |
+
+An NDI sender plays from an `ndi://` URI: `ndi://<host>:<port>/` connects to the sender's address (the port is required), and `ndi:///<MACHINE (Source)>` finds the sender by its full NDI name, URL-encoded. When the URI has both, the name is used.
+
+```csharp
+var settings = await UniversalSourceSettingsV2.CreateAsync(new Uri("ndi://192.168.1.45:5961/"));
+var source = new UniversalSourceBlockV2(settings);
+```
 
 #### The sample pipeline
 

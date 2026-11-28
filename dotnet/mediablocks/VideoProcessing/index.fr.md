@@ -2597,7 +2597,7 @@ var mixerSettings = new VideoMixerSettings(outputWidth, outputHeight, outputFram
 var videoMixer = new VideoMixerBlock(mixerSettings);
 ```
 
-Définissez `IgnoreInactivePads = true` dans `VideoMixerSettings` lorsque des entrées en direct apparaissent et disparaissent indépendamment, afin que le mélangeur continue de composer les entrées restantes après la fin de l'une d'elles. Le mélangeur démarre alors en outre à la première image fournie par une entrée et l'attend sans délai maximal : la première image de sortie porte l'horodatage de cette entrée au lieu de zéro, et un mélangeur dont les entrées ne fournissent jamais d'image attend au lieu de terminer le flux. Seul le mélangeur CPU prend en charge ce réglage.
+Définissez `IgnoreInactivePads = true` dans `VideoMixerSettings` lorsque des entrées en direct apparaissent et disparaissent indépendamment, afin que le mélangeur continue de composer les entrées restantes après la fin de l'une d'elles. Le mélangeur démarre alors en outre à la première image fournie par une entrée et l'attend sans délai maximal : la première image de sortie porte l'horodatage de cette entrée au lieu de zéro, et un mélangeur dont les entrées ne fournissent jamais d'image attend au lieu de terminer le flux. Les mélangeurs CPU et Direct3D 11 prennent en charge ce réglage ; le mélangeur OpenGL non.
 
 #### 2. Compositeur vidéo Direct3D 11 (D3D11VideoCompositorSettings)
 
@@ -2624,6 +2624,8 @@ var videoMixer = new VideoMixerBlock(d3dMixerSettings);
 ```
 
 Les propriétés de mélange de `D3D11VideoCompositorStream` (`BlendSourceRGB`, `BlendDestRGB` et les autres) sont obsolètes et sans effet : l'élément `d3d11compositor` fourni avec le SDK n'a pas d'états de mélange (blend states) par facteur à définir, seulement un opérateur de mélange, que le SDK n'expose pas.
+
+`IgnoreInactivePads = true` dans `D3D11VideoCompositorSettings` fonctionne comme pour le mélangeur CPU : le compositeur ignore les entrées inactives, continue de composer les autres et démarre à la première image fournie par une entrée.
 
 #### 3. Mélangeur vidéo OpenGL (GLVideoMixerSettings)
 

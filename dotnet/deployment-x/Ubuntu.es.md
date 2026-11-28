@@ -209,6 +209,10 @@ sudo usermod -a -G video,audio $USER
 
 Recuerde cerrar sesión y volver a entrar para que los cambios de grupo tomen efecto.
 
+### El inicio de la reproducción no termina (GStreamer 1.24.11 y posteriores)
+
+GStreamer 1.24.11 y posteriores, tal como se distribuyen en Debian 13 (1.26) y Ubuntu 26.04 LTS (1.28), contienen un error de GStreamer ([gstreamer#4472](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/4472)): en muy raras ocasiones, el inicio de la reproducción de un archivo nunca termina, y detener o liberar el reproductor después también se bloquea. Ubuntu 22.04, Ubuntu 24.04 y Debian 12 incluyen versiones anteriores de GStreamer y no se ven afectados. Se ha propuesto una corrección en GStreamer ([!13249](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13249)). Si su aplicación no puede tolerarlo, despliéguela en Ubuntu 24.04 LTS o Debian 12.
+
 ### Optimización de rendimiento
 
 Para rendimiento óptimo en Ubuntu:

@@ -61,11 +61,10 @@ Voici le code fondamental pour créer une sortie MXF :
 var mxfOutput = new MXFOutput(
     filename: "output.mxf",
     videoStreamType: MXFVideoStreamType.H264,
-    audioStreamType: MXFAudioStreamType.MPEG
-);
+    audioStreamType: MXFAudioStreamType.Uncompressed);
 ```
 
-Cela crée une sortie MXF valide avec les paramètres d'encodage par défaut. Pour les applications professionnelles, vous voudrez généralement personnaliser les paramètres d'encodage.
+Cela crée une sortie MXF valide avec les paramètres d'encodage par défaut. L'audio par défaut est du PCM non compressé, que GStreamer peut ouvrir à côté du H.264. Pour les applications professionnelles, vous voudrez généralement personnaliser les paramètres d'encodage.
 
 ## Options d'encodage vidéo pour MXF
 
@@ -141,13 +140,32 @@ Le multiplexeur MXF n'a pas d'entrée HEVC : `MXFOutput` prend uniquement des en
 
 ## Encodage audio pour les fichiers MXF
 
-Bien que la vidéo attire souvent le plus d'attention, un encodage audio approprié est crucial pour les sorties MXF professionnelles. Le multiplexeur MXF accepte l'audio MPEG-1/2, pas l'AAC : `MXFOutput` encode donc l'audio avec `MP3EncoderSettings`, son encodeur par défaut. Pour des options de configuration détaillées, consultez la [documentation de l'encodeur MP3](../audio-encoders/mp3.md).
+Bien que la vidéo attire souvent le plus d'attention, un encodage audio approprié est crucial pour les sorties MXF professionnelles. Le multiplexeur MXF accepte l'audio MPEG-1/2 (MP2/MP3) ou le PCM non compressé (Broadcast Wave). Il n'accepte pas l'AAC.
 
-> Le `Bitrate` des encodeurs audio dans l'espace de noms X est également en **Kbps** (donc 192 = 192 kbps). `MP3EncoderSettings` n'a pas de setter de fréquence d'échantillonnage et suit le format audio de la source en amont ; la disposition des canaux suit l'audio en amont à moins d'être reformée en amont (par ex. via `AudioResamplerBlock`).
+Passez `MXFAudioStreamType.Uncompressed` et laissez `Audio` non défini : `MXFOutput` utilise alors du PCM non compressé (`UncompressedAudioEncoderSettings`). C'est le défaut sur toutes les plateformes.
+
+Un fichier MXF qui associe H.264 et MP3 est bien écrit, mais le mxfdemux de GStreamer ne peut pas l'ouvrir : les pistes vidéo et audio n'ont pas le même edit rate. D'autres outils (par exemple ffprobe) peuvent encore le lire. L'AAC n'est pas accepté par le multiplexeur.
+
+Pour la configuration MP3, consultez la [documentation de l'encodeur MP3](../audio-encoders/mp3.md).
+
+> Le `Bitrate` des encodeurs audio dans l'espace de noms X est également en **Kbps** (donc 192 = 192 kbps). `MP3EncoderSettings` n'a pas de setter de fréquence d'échantillonnage et suit le format audio de la source en amont ; la disposition des canaux suit l'audio en amont à moins d'être reformée en amont (par ex. via `AudioResamplerBlock`). Le PCM non compressé n'a pas de débit : le convertisseur négocie le format, la fréquence et les canaux avec le pad BWF MXF.
+
+### PCM non compressé
+
+C'est le défaut sur toutes les plateformes, et le couple que GStreamer peut ouvrir à côté du H.264 :
+
+```csharp
+var mxfOutput = new MXFOutput(
+    filename: "output.mxf",
+    videoStreamType: MXFVideoStreamType.H264,
+    audioStreamType: MXFAudioStreamType.Uncompressed);
+```
+
+Laissez `Audio` non défini, ou définissez `mxfOutput.Audio = new UncompressedAudioEncoderSettings();`. Ne forcez pas une fréquence d'échantillonnage ni un nombre de canaux : le convertisseur suit le pad du multiplexeur.
 
 ### Encodeur MP3
 
-Pour une compatibilité maximale :
+Passez `MXFAudioStreamType.MPEG` et `MP3EncoderSettings` explicitement. Avec du H.264, GStreamer ne peut pas ouvrir le fichier obtenu (voir la limite ci-dessus) :
 
 ```csharp
 var mp3Settings = new MP3EncoderSettings
@@ -156,6 +174,7 @@ var mp3Settings = new MP3EncoderSettings
     ForceMono = false      // Par défaut ; définir à true pour fusionner en mono
 };
 
+mxfOutput.Sink.AudioStreamType = MXFAudioStreamType.MPEG;
 mxfOutput.Audio = mp3Settings;
 ```
 
@@ -187,12 +206,11 @@ mxfOutput.Sink.Filename = "new_output.mxf";
 Construire des applications qui fonctionnent sur différentes plateformes nécessite une planification soignée :
 
 ```csharp
-// Sélection d'encodeur spécifique à la plateforme
+// Sélection d'encodeur vidéo spécifique à la plateforme. L'audio par défaut est du PCM non compressé.
 var mxfOutput = new MXFOutput(
     filename: "output.mxf",
     videoStreamType: MXFVideoStreamType.H264,
-    audioStreamType: MXFAudioStreamType.MPEG
-);
+    audioStreamType: MXFAudioStreamType.Uncompressed);
 
 #if NET_WINDOWS
     if (QSVH264EncoderSettings.IsAvailable())
@@ -202,9 +220,6 @@ var mxfOutput = new MXFOutput(
 #else
     mxfOutput.Video = new OpenH264EncoderSettings { Bitrate = 8000 };
 #endif
-
-// MXF prend l'audio MP3 sur toutes les plateformes
-mxfOutput.Audio = new MP3EncoderSettings { Bitrate = 320 };
 ```
 
 ## Gestion des erreurs et validation
@@ -218,7 +233,7 @@ try
     var mxfOutput = new MXFOutput(
         filename: Path.Combine(outputDirectory, "output.mxf"),
         videoStreamType: MXFVideoStreamType.H264,
-        audioStreamType: MXFAudioStreamType.MPEG
+        audioStreamType: MXFAudioStreamType.Uncompressed
     );
 
     // Valider la disponibilité de l'encodeur
@@ -263,7 +278,7 @@ Voici un exemple complet démontrant l'implémentation MXF avec options de repli
 var mxfOutput = new MXFOutput(
     filename: "output.mxf",
     videoStreamType: MXFVideoStreamType.H264,
-    audioStreamType: MXFAudioStreamType.MPEG
+    audioStreamType: MXFAudioStreamType.Uncompressed
 );
 
 // Configurer l'encodeur vidéo avec une chaîne de repli priorisée (débit en Kbps)
@@ -284,8 +299,8 @@ else
     mxfOutput.Video = new OpenH264EncoderSettings { Bitrate = 8000 };
 }
 
-// Configurer l'audio (Kbps) ; le multiplexeur MXF prend le MP3, pas l'AAC
-mxfOutput.Audio = new MP3EncoderSettings { Bitrate = 192 };
+// L'audio par défaut est du PCM non compressé. H.264 + MP3 est écrit si vous définissez MP3EncoderSettings
+// avec MXFAudioStreamType.MPEG, mais le mxfdemux de GStreamer ne peut pas ouvrir ce fichier.
 
 // Attacher à VideoCaptureCoreX (ou à VideoEditCoreX : videoEdit.Output_Format = mxfOutput;)
 videoCapture.Outputs_Add(mxfOutput, autostart: true);
@@ -302,11 +317,11 @@ var pipeline = new MediaBlocksPipeline();
 
 var mxfSettings = new MXFSinkSettings("output.mxf",
     videoStreamType: MXFVideoStreamType.H264,
-    audioStreamType: MXFAudioStreamType.MPEG);
+    audioStreamType: MXFAudioStreamType.Uncompressed);
 
 var mxfSink = new MXFSinkBlock(mxfSettings);
 
-// videoEncoder est une instance existante de H264EncoderBlock ; audioEncoder est new MP3EncoderBlock(new MP3EncoderSettings(), addParser: true), car mxfmux exige du MP3 analysé
+// videoEncoder est une instance existante de H264EncoderBlock. Pour le PCM non compressé, audioEncoder est un AudioConverterBlock vers le pad BWF. Pour l'audio MPEG, audioEncoder est new MP3EncoderBlock(new MP3EncoderSettings(), addParser: true) — mxfmux exige du MP3 analysé. H.264 + MP3 est écrit, mais le mxfdemux de GStreamer ne peut pas ouvrir ce fichier.
 pipeline.Connect(videoEncoder.Output, mxfSink.CreateNewInput(MediaBlockPadMediaType.Video));
 pipeline.Connect(audioEncoder.Output, mxfSink.CreateNewInput(MediaBlockPadMediaType.Audio));
 

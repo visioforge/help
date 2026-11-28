@@ -209,6 +209,10 @@ sudo usermod -a -G video,audio $USER
 
 N'oubliez pas de vous déconnecter puis de vous reconnecter pour que les modifications de groupe prennent effet.
 
+### Le démarrage de la lecture ne se termine pas (GStreamer 1.24.11 et versions ultérieures)
+
+GStreamer 1.24.11 et les versions ultérieures, tels que fournis par Debian 13 (1.26) et Ubuntu 26.04 LTS (1.28), comportent un bogue de GStreamer ([gstreamer#4472](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/4472)) : dans de très rares cas, le démarrage de la lecture d'un fichier ne se termine jamais, et l'arrêt ou la libération du lecteur se bloquent ensuite également. Ubuntu 22.04, Ubuntu 24.04 et Debian 12 fournissent des versions antérieures de GStreamer et ne sont pas concernés. Un correctif a été proposé à GStreamer ([!13249](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13249)). Si votre application ne peut pas le tolérer, déployez-la sur Ubuntu 24.04 LTS ou Debian 12.
+
 ### Optimisation des performances
 
 Pour des performances optimales sous Ubuntu :

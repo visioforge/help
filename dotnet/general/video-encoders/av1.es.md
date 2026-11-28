@@ -109,6 +109,8 @@ var encoderSettings = new AMFAV1EncoderSettings
 
 El codificador NVENC AV1 de NVIDIA proporciona codificación acelerada por hardware usando GPUs NVIDIA.
 
+En un equipo con más de una GPU NVIDIA, [Selección de GPU NVENC](nvenc-gpu-selection.md) fija el codificador a la GPU que usted elija.
+
 ### Características
 
 - Múltiples preajustes de codificación

@@ -99,6 +99,8 @@ var encoder = new AMFHEVCEncoderSettings
 
 La tecnología NVENC de NVIDIA proporciona hardware de codificación dedicado en GPUs GeForce y profesionales, ofreciendo excelente rendimiento y calidad a través de varias tasas de bits.
 
+En un equipo con más de una GPU NVIDIA, [Selección de GPU NVENC](nvenc-gpu-selection.md) fija el codificador a la GPU que usted elija.
+
 ### Capacidades principales
 
 - **Soporte de múltiples perfiles**:

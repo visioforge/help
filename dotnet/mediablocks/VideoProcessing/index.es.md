@@ -2596,7 +2596,7 @@ var mixerSettings = new VideoMixerSettings(outputWidth, outputHeight, outputFram
 var videoMixer = new VideoMixerBlock(mixerSettings);
 ```
 
-Establezca `IgnoreInactivePads = true` en `VideoMixerSettings` cuando las entradas en vivo aparecen y desaparecen de forma independiente, para que el mezclador siga componiendo las entradas restantes después de que una termine. El mezclador además empieza en el primer fotograma que entrega una entrada y lo espera sin tiempo límite: el primer fotograma de salida lleva la marca de tiempo de esa entrada en lugar de cero, y un mezclador cuyas entradas nunca entregan un fotograma espera en lugar de terminar el flujo. Solo el mezclador de CPU admite este ajuste.
+Establezca `IgnoreInactivePads = true` en `VideoMixerSettings` cuando las entradas en vivo aparecen y desaparecen de forma independiente, para que el mezclador siga componiendo las entradas restantes después de que una termine. El mezclador además empieza en el primer fotograma que entrega una entrada y lo espera sin tiempo límite: el primer fotograma de salida lleva la marca de tiempo de esa entrada en lugar de cero, y un mezclador cuyas entradas nunca entregan un fotograma espera en lugar de terminar el flujo. Los mezcladores de CPU y Direct3D 11 admiten este ajuste; el mezclador OpenGL no.
 
 #### 2. Compositor de video Direct3D 11 (D3D11VideoCompositorSettings)
 
@@ -2623,6 +2623,8 @@ var videoMixer = new VideoMixerBlock(d3dMixerSettings);
 ```
 
 Las propiedades de blend de `D3D11VideoCompositorStream` (`BlendSourceRGB`, `BlendDestRGB` y las demás) están obsoletas y no tienen efecto: el elemento `d3d11compositor` que incluye el SDK no tiene estados de blend por factor que configurar, solo un operador de blend, que el SDK no expone.
+
+`IgnoreInactivePads = true` en `D3D11VideoCompositorSettings` funciona igual que en el mezclador de CPU: el compositor omite las entradas inactivas, sigue componiendo las restantes y empieza en el primer fotograma que entrega una entrada.
 
 #### 3. Mezclador de video OpenGL (GLVideoMixerSettings)
 

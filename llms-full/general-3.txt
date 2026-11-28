@@ -4,7 +4,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-27 20:41:07 UTC (c5e129a2023)
+**Generated:** 2026-11-28 17:35:20 UTC (dde91f5ac96)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 
 ---
@@ -1586,6 +1586,10 @@ sudo usermod -a -G video,audio $USER
 ```
 
 Remember to log out and back in for group changes to take effect.
+
+### Playback Start That Never Completes (GStreamer 1.24.11 and Later)
+
+GStreamer 1.24.11 and later, as shipped with Debian 13 (1.26) and Ubuntu 26.04 LTS (1.28), carries an upstream bug ([gstreamer#4472](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/4472)): very rarely, starting playback of a file never completes, and stopping or disposing the player afterwards hangs as well. Ubuntu 22.04, Ubuntu 24.04 and Debian 12 ship earlier GStreamer versions and are not affected. A fix has been proposed upstream ([!13249](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13249)). If your application cannot tolerate this, deploy it on Ubuntu 24.04 LTS or Debian 12.
 
 ### Performance Optimization
 

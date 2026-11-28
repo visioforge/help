@@ -20,6 +20,10 @@ primary_api_classes:
   - VideoRendererBlock
   - AudioRendererBlock
   - MediaBlocksPipeline
+video:
+  id: K0K_Cg0NJkY
+  upload_date: 2026-11-23T19:23:55Z
+  duration: PT8M29S
 
 ---
 
@@ -49,6 +53,14 @@ graph LR;
     WHEPSourceBlock -- "decoded audio" --> AudioRendererBlock;
     VideoRendererBlock --> VideoView;
 ```
+
+## Video Tutorial: Play a WebRTC Stream over WHEP in C# WPF
+
+The tutorial builds this player: a `WHEPSourceBlock` with the server's URL, a `VideoRendererBlock` with `IsSync` off, Start and Stop, audio when the stream has it, and errors in the title bar. A clock captured on the same computer and played back next to itself shows the latency on screen.
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/K0K_Cg0NJkY?controls=1" title="Play a WebRTC stream over WHEP in C# WPF - YouTube tutorial" frameborder="0" allowfullscreen></iframe>
+</div>
 
 ## Prerequisites
 

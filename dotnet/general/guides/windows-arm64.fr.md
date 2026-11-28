@@ -32,12 +32,42 @@ quels paquets référencer, et où se trouvent les deux problèmes connus.
 |---|---|
 | Media Blocks SDK .NET (`MediaBlocksPipeline`) | Oui. GStreamer, les plugins de codecs, le moteur de rendu vidéo et les décodeurs de fichiers sont ARM64. |
 | `VideoCaptureCoreX`, `VideoEditCoreX`, `MediaPlayerCoreX` | Oui. |
-| `VideoCaptureCore`, `VideoEditCore`, `MediaPlayerCore` (DirectShow) | En partie. `VisioForge.DotNet.Core.Redist.Base.arm64` contient les filtres de base, les effets vidéo, les mélangeurs vidéo et audio, le moteur de rendu audio WASAPI et la capture d'écran Desktop Duplication ; `Redist.MP4.arm64` les sorties MP4, MPEG-TS, MKV et HLS avec les encodeurs H.264/H.265 de Media Foundation ; `Redist.FFMPEG.arm64` le filtre FFMPEG Source et les décodeurs vidéo et audio FFMPEG, si bien que `MediaPlayerCore` lit les fichiers en natif avec `MediaPlayerSourceMode.FFMPEG`. Les filtres LAV et les encodeurs et muxers DirectShow x64 hérités n'ont pas de version ARM64 : une application DirectShow qui décode des fichiers via LAV échoue dans un processus ARM64 : passez-la au mode source FFMPEG, ou compilez-la en x64 et laissez Windows l'exécuter en émulation. |
+| `VideoCaptureCore`, `VideoEditCore`, `MediaPlayerCore` (DirectShow) | En partie. `VisioForge.DotNet.Core.Redist.Base.arm64` contient les filtres de base, les effets vidéo, l'améliorateur audio, les mélangeurs vidéo et audio, le moteur de rendu audio WASAPI et la capture d'écran Desktop Duplication ; `Redist.MP4.arm64` les sorties MP4, MPEG-TS, MKV et HLS avec les encodeurs H.264/H.265 de Media Foundation ; `Redist.FFMPEG.arm64` le filtre FFMPEG Source et les décodeurs vidéo et audio FFMPEG, si bien que `MediaPlayerCore` lit les fichiers en natif avec `MediaPlayerSourceMode.FFMPEG`. Les composants de la liste ci-dessous n'ont pas de version ARM64. |
 
 NDI et les SDK de caméras Basler, Allied Vision et Spinnaker n'ont pas de version ARM64, et leurs
 blocs signalent une erreur dans un processus ARM64. Les caméras GenICam et RealSense et les blocs
 ElevenLabs fonctionnent nativement avec `VisioForge.CrossPlatform.GenICam.Windows.arm64`,
 `VisioForge.CrossPlatform.RealSense.Windows.arm64` et `VisioForge.CrossPlatform.ElevenLabs.Windows.arm64`.
+
+## Composants des moteurs classiques sans version ARM64
+
+Un processus ARM64 natif ne peut pas charger un filtre DirectShow x64. Ces composants des moteurs
+classiques n'ont pas de version ARM64 :
+
+| Composant | Fonction et moteur |
+|---|---|
+| Decklink Source | Capture Decklink dans `VideoCaptureCore`. |
+| ASIO Source | Entrée audio ASIO dans `VideoCaptureCore`. |
+| What You Hear Source | Capture de l'audio du système dans `VideoCaptureCore`. |
+| MJPEG Decoder | Le repli pour les caméras MJPEG quand les décodeurs FFMPEG sont absents, dans `VideoCaptureCore` ; avec `Redist.FFMPEG.arm64`, les caméras MJPEG fonctionnent en natif. |
+| GMFBridge | La capture séparée (la valeur par défaut, `SeparateCapture_GMFMode = true`) et la capture de tuner TV (BDA) dans `VideoCaptureCore` ; avec `SeparateCapture_GMFMode = false`, les filtres bridge ARM64 assurent la capture séparée en natif. |
+| Matroska Muxer | La sortie MKV héritée, `MKVv1Output`, dans `VideoCaptureCore`. |
+| VSFilter | Sous-titres externes dans `MediaPlayerCore`. |
+| Memory Source | Lecture d'un flux en mémoire via un splitter personnalisé dans `MediaPlayerCore` ; sans splitter personnalisé, la source FFMPEG le lit en natif. |
+| Audio Tempo | Le réglage du tempo audio, de 0,5× à 4×, dans `MediaPlayerCore`. |
+| Network Streamer, RTSP Sink et SSF Muxer | Streaming réseau, y compris les sorties RTSP et Smooth Streaming, dans `VideoCaptureCore` et `VideoEditCore`. |
+| Encryptor et Decryptor v8 et v9 | Lecture de fichiers chiffrés dans `MediaPlayerCore` ; enregistrement chiffré dans `VideoCaptureCore` et `VideoEditCore`. |
+| FFMPEG Encoder | Sortie FFmpeg, `FFMPEGOutput`, dans `VideoCaptureCore` et `VideoEditCore`. |
+| LAV Filters | Décodage via les filtres LAV que vous désignez vous-même avec `Custom_Splitter` ou `Custom_Video_Decoder` dans `MediaPlayerCore`. |
+| Filtres WebM et Xiph | Les sorties WebM, FLAC, Ogg Vorbis et Speex dans `VideoCaptureCore` et `VideoEditCore`. |
+| Encodeurs et muxers DirectShow hérités | La sortie MP4 héritée, `MP4Output`, avec ses encodeurs H.264, AAC et NVENC, dans `VideoCaptureCore` et `VideoEditCore`. |
+
+Les modes source LAV et GPU de `MediaPlayerCore` et `IPSourceEngine.Auto_LAV` sont obsolètes et
+lisent via la source FFMPEG : ils fonctionnent donc déjà en ARM64. Une application qui a besoin
+d'une autre fonction de la liste se compile en x64 et s'exécute en émulation sous Windows on Arm.
+
+Une application ARM64 native prend les bibliothèques natives du SDK dans les paquets NuGet ; il
+n'existe pas d'installateur redistribuable ARM64.
 
 ## Réglages du projet
 

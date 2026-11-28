@@ -4,7 +4,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-27 20:41:07 UTC (c5e129a2023)
+**Generated:** 2026-11-28 17:35:20 UTC (dde91f5ac96)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 
 ---
@@ -2810,7 +2810,9 @@ We offer tailored solutions for unique requirements, including custom features, 
 
 Read QR codes and 1D barcodes in C# from a webcam, an IP camera, the screen or a video file. The barcode detector is a block in a .NET video pipeline, so you can scan the same video you preview, record or stream, on Windows, macOS, Linux, Android and iOS.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 [Buy a license](/buy)
 
@@ -2961,7 +2963,9 @@ Prices are in euros; VAT is added at checkout where it applies. One license cove
 
 [Buy a license](/buy)
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 [Read the barcode guide](/help/docs/dotnet/mediablocks/Guides/barcode-qr-reader-guide/)
 
@@ -2977,7 +2981,9 @@ Prices are in euros; VAT is added at checkout where it applies. One license cove
 
 Build professional live streaming and broadcasting applications with VisioForge SDKs. Stream to YouTube, Facebook, and custom RTMP servers. HLS adaptive streaming, SRT low-latency transport, NDI network video, DeckLink hardware output — all from C# and .NET.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 ## Broadcasting Development Challenges
 
@@ -3102,7 +3108,9 @@ High-level SDK for camera capture with built-in network streaming support. Faste
 
 Learn more →
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 [View Documentation](/help/docs/dotnet/mediablocks/)
 
@@ -3118,7 +3126,9 @@ Learn more →
 
 Media Blocks SDK .NET is a commercial .NET SDK built on GStreamer. You build pipelines in C# from typed blocks — sources, encoders, effects and sinks — instead of string pipelines and raw elements, and you can still wrap any GStreamer element as a block when you need one.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 ## Is there a commercial GStreamer SDK for .NET?
 
@@ -3272,7 +3282,9 @@ Player SDK: MediaPlayerCoreX plays files and network streams on the same GStream
 
 Learn more →
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 [Read the Media Blocks guide](/help/docs/dotnet/mediablocks/)
 
@@ -3288,7 +3300,9 @@ Learn more →
 
 Read KLV telemetry out of MPEG-TS, decode MISB ST 0601 elements, and record or restream live MISB feeds with the metadata kept — from C# and .NET.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 ## What KLV and MISB are
 
@@ -3368,7 +3382,9 @@ Capture SDK for Windows: record or restream live MISB feeds from IP cameras and 
 
 Learn more →
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 [Read the KLV guide](/help/docs/dotnet/mediablocks/Guides/klv-metadata-mpegts-csharp/)
 
@@ -3384,7 +3400,9 @@ Learn more →
 
 Read vehicle license plates from IP cameras, webcams and video files in C#. LicensePlateRecognizerBlock finds each plate, reads it and reports the text with a timestamp — on the device, in the same pipeline that previews, records and streams the video.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 ## A plate reader is not general OCR pointed at a car
 
@@ -3533,7 +3551,9 @@ Player SDK: add the block to MediaPlayerCoreX and read plates from the files and
 
 Learn more →
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 [Read the ANPR guide](/help/docs/dotnet/general/ai/license-plate-recognition/)
 
@@ -3549,7 +3569,9 @@ Learn more →
 
 Build a screen recorder in C# with one API for Windows, macOS, Linux, Android and iOS: the full screen, a window or a region, with sound, the cursor and click highlights, to MP4 or a live stream. Video Capture SDK .NET and Media Blocks SDK .NET use the native capture API of each platform.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.VideoCapture/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.VideoCapture/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 ## A screenshot loop is not a screen recorder
 
@@ -3713,7 +3735,9 @@ Pipeline SDK: ScreenSourceBlock on Windows, macOS, Linux, Android and iOS, combi
 
 Learn more →
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-capture-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.VideoCapture/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/video-capture-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.VideoCapture/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 [Read the screen capture guide](/help/docs/dotnet/videocapture/video-sources/screen/)
 
@@ -3729,7 +3753,9 @@ Learn more →
 
 Build professional IP camera surveillance and security systems with VisioForge SDKs. RTSP/ONVIF camera support, multi-camera recording, motion detection, face detection, and cross-platform deployment — all from C# and .NET.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 ## Surveillance Development Challenges
 
@@ -3855,7 +3881,9 @@ High-level SDK for camera capture and recording with built-in IP camera support.
 
 Learn more →
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 [View Documentation](/help/docs/dotnet/mediablocks/)
 
@@ -3871,7 +3899,9 @@ Learn more →
 
 Build professional video editing and post-production applications with VisioForge SDKs. Video joining, multi-layer compositing with chroma key, GPU-accelerated effects, LUT color grading, audio track replacement — all from C# and .NET.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 ## Video Editing Development Challenges
 
@@ -3988,7 +4018,9 @@ High-level SDK for video joining, trimming, and format conversion. Faster integr
 
 Learn more →
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 [View Documentation](/help/docs/dotnet/mediablocks/)
 
@@ -4004,7 +4036,9 @@ Learn more →
 
 Recognize text in RTSP camera streams, webcams and video files from C#. OCR runs as a block of the Media Blocks SDK .NET pipeline — on the device, next to preview, recording and streaming.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 ## Video OCR is not image OCR in a loop
 
@@ -4155,7 +4189,9 @@ Player SDK: add OcrBlock to MediaPlayerCoreX and read text from the files and st
 
 Learn more →
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+
+[View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 [Read the OCR guide](/help/docs/dotnet/general/ai/ocr/)
 
@@ -4776,13 +4812,13 @@ What to ship with your application and how to include the filters in your instal
 
 ## Download the VisioForge .NET SDK Trial
 **URL:** https://www.visioforge.com/download
-**Description:** Download the free 30-day VisioForge .NET SDK trial for Windows (.exe). Send the link to the computer where you build.
+**Description:** Download the free 30-day VisioForge .NET SDK trial for Windows (.exe) or macOS (.pkg). Send the link to the computer where you build.
 
 # Download the Trial
 
-The installer covers the .NET SDKs — Video Capture, Video Edit, Media Player and Media Blocks — and runs on desktop Windows. A phone or tablet cannot run it, so open this page on the computer you build on, or send yourself the link.
+The installer covers the .NET SDKs — Video Capture, Video Edit, Media Player and Media Blocks — and runs on desktop Windows and macOS. A phone or tablet cannot run it, so open this page on the computer you build on, or send yourself the link.
 
-[Download for Windows (.exe)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)
+[Download for Windows (.exe)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Download for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
 
 The trial is fully functional for 30 days. Depending on the SDK engine and output, it may display a watermark or an unregistered notice.
 

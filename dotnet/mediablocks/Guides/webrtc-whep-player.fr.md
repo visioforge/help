@@ -20,6 +20,10 @@ primary_api_classes:
   - VideoRendererBlock
   - AudioRendererBlock
   - MediaBlocksPipeline
+video:
+  id: K0K_Cg0NJkY
+  upload_date: 2026-11-23T19:23:55Z
+  duration: PT8M29S
 
 ---
 
@@ -49,6 +53,14 @@ graph LR;
     WHEPSourceBlock -- "audio décodé" --> AudioRendererBlock;
     VideoRendererBlock --> VideoView;
 ```
+
+## Tutoriel vidéo : lire un flux WebRTC en WHEP en C# WPF
+
+Le tutoriel construit ce lecteur : un `WHEPSourceBlock` avec l'URL du serveur, un `VideoRendererBlock` avec `IsSync` désactivé, Start et Stop, l'audio quand le flux en a, et les erreurs dans la barre de titre. Une horloge capturée sur le même ordinateur et lue à côté d'elle-même montre la latence à l'écran.
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/K0K_Cg0NJkY?controls=1" title="Lire un flux WebRTC en WHEP en C# WPF - tutoriel YouTube" frameborder="0" allowfullscreen></iframe>
+</div>
 
 ## Prérequis
 

@@ -209,6 +209,10 @@ sudo usermod -a -G video,audio $USER
 
 Remember to log out and back in for group changes to take effect.
 
+### Playback Start That Never Completes (GStreamer 1.24.11 and Later)
+
+GStreamer 1.24.11 and later, as shipped with Debian 13 (1.26) and Ubuntu 26.04 LTS (1.28), carries an upstream bug ([gstreamer#4472](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/4472)): very rarely, starting playback of a file never completes, and stopping or disposing the player afterwards hangs as well. Ubuntu 22.04, Ubuntu 24.04 and Debian 12 ship earlier GStreamer versions and are not affected. A fix has been proposed upstream ([!13249](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13249)). If your application cannot tolerate this, deploy it on Ubuntu 24.04 LTS or Debian 12.
+
 ### Performance Optimization
 
 For optimal performance on Ubuntu:
