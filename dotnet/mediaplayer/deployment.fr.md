@@ -73,7 +73,7 @@ Les paquets NuGet fournissent la méthode de déploiement la plus simple, géran
 
 ##### Prise en charge des formats multimédias
 
-* **Paquet FFMPEG** (pour la lecture de fichiers en mode source FFMPEG) :
+* **Paquet FFMPEG** (le mode source par défaut `FFMPEG` : fichiers, flux réseau, flux en mémoire, Blu-ray, miniatures et capture d'images) :
   * [Version x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86/)
   * [Version x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/)
   * [Version ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.arm64/)
@@ -97,13 +97,7 @@ Les paquets NuGet fournissent la méthode de déploiement la plus simple, géran
   * [Version x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x86/)
   * [Version x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x64/)
 
-##### Prise en charge des filtres
-
-* **Paquet de filtres LAV** :
-  * [Version x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x86/)
-  * [Version x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x64/)
-
-> **Windows ARM64 :** les filtres LAV existent uniquement en x86 et x64. Il n'en existe aucune version ARM64 en amont, le SDK ne fournit donc pas de paquet LAV ARM64. `LAV` est la valeur par défaut de `Source_Mode` dans `MediaPlayerCore` : une application `MediaPlayerCore` exécutée en tant que processus ARM64 ne peut donc pas lire de fichier. Les applications AnyCPU s'y exécutent généralement aussi en ARM64. Sous Windows ARM64, définissez `Source_Mode` sur `MediaPlayerSourceMode.FFMPEG` et ajoutez le paquet FFMPEG ARM64 (lecture native), définissez-le sur `MediaPlayerSourceMode.File_VLC` et ajoutez le paquet VLC ARM64 (la lecture fonctionne, mais les filtres VisioForge qui n'ont pas encore de version ARM64, comme YUV2RGB, déclenchent encore `OnError`), utilisez `MediaPlayerCoreX` ou Media Blocks SDK .NET, ou compilez l'application pour x64 (`PlatformTarget` défini sur `x64` ; elle s'exécute alors en émulation).
+> **Filtres LAV :** `MediaPlayerCore` n'utilise plus les filtres LAV et ne nécessite aucun paquet LAV. Les modes source `LAV` et `GPU` sont obsolètes et lisent via FFMPEG Source ; définissez `Source_FFMPEG_HWDecoder` pour choisir un décodeur matériel. Les filtres LAV que vous installez vous-même peuvent toujours être désignés avec `Custom_Splitter` et `Custom_Video_Decoder`.
 
 ## Programmes d'installation silencieux automatiques
 
@@ -135,14 +129,6 @@ Pour les scénarios où vous préférez un déploiement basé sur un installeur,
 * **Paquet de formats XIPH** (sortie/source Ogg, Vorbis, FLAC) :
   * [Installeur x86](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x86.exe)
   * [Installeur x64](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x64.exe)
-
-#### Prise en charge des filtres
-
-* **Paquet de filtres LAV** :
-  * [Installeur x86](https://files.visioforge.com/redists_net/redist_dotnet_lav_x86.exe)
-  * [Installeur x64](https://files.visioforge.com/redists_net/redist_dotnet_lav_x64.exe)
-
-> **Note** : pour désinstaller un paquet installé, exécutez l'exécutable avec des privilèges administratifs en utilisant les paramètres : `/x //`
 
 ## Installation manuelle
 
@@ -226,7 +212,7 @@ Le SDK utilise divers filtres DirectShow pour des fonctionnalités spécifiques.
 
 * VisioForge_RTSP_Source.ax
 * VisioForge_RTSP_Source_Live555.ax
-* Filtres FFMPEG, VLC ou LAV
+* Filtres FFMPEG ou VLC
 
 #### Sources de format audio
 
@@ -244,10 +230,6 @@ Le SDK utilise divers filtres DirectShow pour des fonctionnalités spécifiques.
 #### Accélération GPU
 
 * VisioForge_DXP.dll / VisioForge_DXP64.dll (effets vidéo GPU DirectX 11)
-
-#### Source LAV
-
-* Contenu complet de redist\LAV\x86(x64), avec tous les fichiers .ax enregistrés
 
 ### Astuce pour l'enregistrement des filtres
 

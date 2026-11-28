@@ -166,6 +166,8 @@ Al seleccionar un formato de salida, considere estos factores clave:
 
 ### Integración FFMPEG
 
+La [salida FFMPEG Encoder](ffmpeg.md) (`FFMPEGOutput`) codifica dentro del proceso con la compilación de FFmpeg del propio SDK, con vídeo o solo audio, en `VideoCaptureCore` y `VideoEditCore`.
+
 La integración [FFMPEG EXE](ffmpeg-exe.md) proporciona acceso a la extensa biblioteca de códecs de FFMPEG.
 
 **Características clave:**

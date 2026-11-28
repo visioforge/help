@@ -96,8 +96,8 @@ Nuestro SDK proporciona un enfoque universal para manejar la mayoría de las fue
     El SDK soporta múltiples motores subyacentes para procesar flujos de red, proporcionando flexibilidad para diferentes escenarios:
     
     * `Auto_VLC` - Utiliza el motor VLC, ofreciendo amplio soporte de protocolos y compatibilidad
-    * `Auto_FFMPEG` - Utiliza el motor FFMPEG, proporcionando amplio soporte de formatos y personalización
-    * `Auto_LAV` - Utiliza el motor LAV, optimizado para entornos Windows
+    * `Auto_FFMPEG` - Utiliza el motor FFMPEG, proporcionando amplio soporte de formatos y personalización (el predeterminado)
+    * `Auto_LAV` - Obsoleto: abre el flujo con el motor FFMPEG, igual que `Auto_FFMPEG`
     
     ### Personalización de Configuraciones FFMPEG para Usuarios Avanzados
     

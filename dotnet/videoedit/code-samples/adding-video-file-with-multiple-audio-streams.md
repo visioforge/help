@@ -30,68 +30,33 @@ Multiple audio streams serve several important purposes in video applications:
 
 ## Technical Background on Audio Stream Handling
 
-### Understanding DirectShow Architecture
+### How VideoEditCore Opens a Clip
 
-When working with video files containing multiple audio streams, it's crucial to understand how the underlying DirectShow architecture processes these streams. DirectShow uses a filter graph architecture where each component (filter) processes specific aspects of media data.
+VideoEditCore builds its timeline with DirectShow Editing Services (DES). DES takes an audio stream of a clip by the number of the source filter's audio output pin, and `AudioSource.StreamNumber` (the `streamNumber` argument of the `AudioSource` constructor) is that number.
 
-The Video Edit SDK leverages DirectShow Editing Services (DES) engine for media processing, which comes with specific limitations and capabilities regarding multiple audio stream handling. These limitations stem from how DES interacts with different types of splitter filters.
+VideoEditCore opens WMV, ASF, WMA, WAV and MP3 files through the Windows filters, and every other clip (MP4, MKV, MOV, AVI, MPEG-TS, WebM and the rest) through the VisioForge FFMPEG Source from the `VisioForge.DotNet.Core.Redist.FFMPEG` package. LAV Filters are not used, even when they are installed, and `DirectShow_Filters_Blacklist_Add` does not change which filter opens a clip.
 
-### Splitter Filter Types and Limitations
+## Selecting an Audio Stream
 
-Splitter filters parse source files and extract various streams (video, audio, subtitles) for processing. There are two primary mechanisms through which splitters expose multiple audio streams:
+The FFMPEG Source gives DES one audio pin: the first audio stream of the file.
 
-1. **Multiple output pins**: Some splitters create separate output pins for each audio stream
-2. **IAMStreamSelect interface**: Others use this interface to allow selection from multiple streams through a single output pin
+- `StreamNumber = 0`, the default, takes the first audio stream.
+- `StreamNumber = 1` or higher on a clip opened through the FFMPEG Source fails: `OnError` reports `Invalid stream number for a source` (`HRESULT=0x80040265`) and `StartAsync` returns `false`. This was measured on MP4, MKV and AVI files with two audio streams.
 
-The DirectShow Editing Services engine has specific limitations when working with the first type of splitter. If you need to access any audio stream other than the first one, you may encounter restrictions with certain splitter types.
-
-## Format-Specific Considerations
-
-### AVI Format Support
-
-The AVI splitter provides excellent support for multiple audio streams. When working with AVI files, you can typically access and manipulate all available audio streams without significant issues.
-
-This is demonstrated in the filter graph visualization below:
-
-![Filter graph for AVI](adding-video-1.webp)
-
-As visible in the diagram, the AVI splitter creates separate pathways for each audio stream, making them independently accessible through the SDK's API.
-
-### Challenges with Modern Container Formats
-
-Modern container formats like MP4, MKV, and MOV often use more sophisticated splitters such as LAV Splitter. While these splitters support a wide range of formats and codecs, they can present challenges when attempting to access multiple audio streams simultaneously.
-
-The filter graph for LAV Splitter demonstrates this limitation:
-
-![Filter graph for LAV](adding-video-2.webp)
-
-LAV Splitter, though excellent for format support, does not expose multiple audio streams in a way that allows direct access to secondary streams through the DES engine. This limitation necessitates alternative approaches.
-
-## Recommended Approaches
+## Recommended Approach
 
 ### External Audio File Method
 
-The most reliable approach for handling multiple audio streams is to extract and work with audio tracks as separate external files. This method completely bypasses the limitations of splitter filters and provides maximum flexibility.
-
-Steps for implementing this approach:
-
-1. Extract the desired audio streams from the source video file
-2. Process each audio stream independently
-3. Combine the processed audio with the video during final output
-
-This method ensures compatibility across all format types and splitter configurations.
-
-### Splitter Selection and Configuration
-
-In scenarios where external audio files are not feasible, you can control which splitter filter is used to parse your source files. By selectively allowing only certain splitters, you can ensure that your application uses splitters that properly expose multiple audio streams.
-
-Use the `DirectShow_Filters_Blacklist_Add` method to exclude incompatible splitters:
+To use a stream other than the first one, save it to its own WAV or MP3 file and add that file as the audio input, next to the video from the original file:
 
 ```csharp
-// Example: Exclude LAV Splitter to force the use of native splitters
-videoEdit.DirectShow_Filters_Blacklist_Add("LAV Splitter Source");
-videoEdit.DirectShow_Filters_Blacklist_Add("LAV Splitter");
+// The video from the original file, the audio from its second stream saved as WAV
+var duration = TimeSpan.FromSeconds(60);
+await videoEdit.Input_AddVideoFileAsync(new VideoSource("movie.mkv", TimeSpan.Zero, duration));
+await videoEdit.Input_AddAudioFileAsync(new AudioSource("movie-audio2.wav", TimeSpan.Zero, duration));
 ```
+
+Any tool that extracts an audio stream does this; with the FFmpeg command line, `ffmpeg -i movie.mkv -map 0:a:1 movie-audio2.wav` saves the second audio stream. Use WAV or MP3 for that file: VideoEditCore refuses an audio-only file in another container, such as M4A or MKA, with `No audio streams found in input file`.
 
 For more detailed implementation examples, refer to the [merge video and audio without re-encoding](output-file-from-multiple-sources.md) tutorial.
 
@@ -109,12 +74,13 @@ Working with multiple audio streams can impact performance, especially with high
 To implement the techniques described in this guide, you'll need to include the following dependencies:
 
 - Video Edit SDK redist [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VideoEdit.x86/) [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VideoEdit.x64/)
+- FFMPEG redist, which opens MP4, MKV, MOV, AVI and the other clips [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86/) [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/)
 
 For information on deploying these dependencies to end-user systems, refer to the [deployment documentation](../deployment.md).
 
 ## Conclusion
 
-Effectively handling multiple audio streams in video files requires understanding the underlying architecture and limitations of DirectShow components. By using the appropriate techniques—whether external audio files, splitter selection, or specialized API methods—developers can create robust video applications that properly support multilingual content, commentary tracks, and other multi-audio scenarios.
+VideoEditCore takes the first audio stream of a clip. To use another one, save it as a separate WAV or MP3 file and add that file as the audio input, as shown above.
 
 For advanced implementation scenarios and additional code examples, check out our [GitHub repository](https://github.com/visioforge/.Net-SDK-s-samples).
 

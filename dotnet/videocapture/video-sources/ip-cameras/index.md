@@ -96,8 +96,8 @@ Our SDK provides a universal approach to handling most network video sources inc
     The SDK supports multiple underlying engines for processing network streams, providing flexibility for different scenarios:
     
     * `Auto_VLC` - Uses the VLC engine, offering broad protocol support and compatibility
-    * `Auto_FFMPEG` - Uses the FFMPEG engine, providing extensive format support and customization
-    * `Auto_LAV` - Uses the LAV engine, optimized for Windows environments
+    * `Auto_FFMPEG` - Uses the FFMPEG engine, providing extensive format support and customization (the default)
+    * `Auto_LAV` - Obsolete: opens the stream through the FFMPEG engine, as `Auto_FFMPEG` does
     
     ### Customizing FFMPEG Settings for Advanced Users
     

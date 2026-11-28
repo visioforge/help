@@ -40,7 +40,7 @@ WinUI 3 desktop apps use the plain **`Microsoft.NET.Sdk`** SDK (not `WindowsDesk
 <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
 ```
 
-WinUI 3 apps are commonly pinned to **x64** rather than AnyCPU — both because Windows App SDK ships separate x64/x86/arm64 native binaries and because the redist packages used here are `.x64`-only. If you need x86, swap the redist suffixes to `.x86` and add the matching RID to `<Platforms>` / `<RuntimeIdentifiers>`. There is no arm64 swap: these redists, LAV included, ship no `.arm64` variant (LAV Filters have no upstream ARM64 build). For Windows ARM64 keep the app on x64 (it runs under emulation) or use `VideoCaptureCoreX`. `<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>` bundles the WinAppSDK runtime so end users don't have to install it separately.
+WinUI 3 apps are commonly pinned to **x64** rather than AnyCPU — both because Windows App SDK ships separate x64/x86/arm64 native binaries and because the redist packages used here are `.x64`-only. If you need x86, swap the redist suffixes to `.x86` and add the matching RID to `<Platforms>` / `<RuntimeIdentifiers>`. There is no arm64 swap: the `VideoCapture` redist ships no `.arm64` variant. For Windows ARM64 keep the app on x64 (it runs under emulation) or use `VideoCaptureCoreX`. `<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>` bundles the WinAppSDK runtime so end users don't have to install it separately.
 
 ### NuGet packages
 
@@ -54,7 +54,7 @@ WinUI requires **two** VisioForge packages — the SDK itself and the WinUI-spec
 <ItemGroup>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoCapture.x64" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.MP4.x64" Version="[2026.11.27]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.LAV.x64" Version="[2026.11.27]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.11.27]"/>
 </ItemGroup>
 ```
 
@@ -207,7 +207,7 @@ Five most common production issues in WinUI 3 — flag any of them on first run.
 
 ### 1. `DllNotFoundException` / "Unable to load DLL 'VisioForge_*'" (unpackaged)
 
-**Cause**: in unpackaged mode the native DLLs from `VisioForge.DotNet.Core.Redist.*.x64` need to be in the executable's directory. The redist packages' build targets copy them there (some packages, such as LAV, FFMPEG, VLC and XIPH, into its `x64` subfolder), as in WPF and WinForms, but only for a project that references the redist packages itself: the targets do not flow through another project's references.
+**Cause**: in unpackaged mode the native DLLs from `VisioForge.DotNet.Core.Redist.*.x64` need to be in the executable's directory. The redist packages' build targets copy them there (some packages, such as FFMPEG, VLC and XIPH, into its `x64` subfolder), as in WPF and WinForms, but only for a project that references the redist packages itself: the targets do not flow through another project's references.
 
 **Fix**: reference the redist packages in the app project itself (see `references/Sample.csproj`), then rebuild or publish (for a self-contained unpackaged app: `dotnet publish -c Release -r win-x64 --self-contained true /p:WindowsAppSDKSelfContained=true /p:WindowsPackageType=None`). Verify by listing the output folder — the `VisioForge_*` files must sit next to the .exe or in its `x64` folder.
 
@@ -227,7 +227,7 @@ Five most common production issues in WinUI 3 — flag any of them on first run.
 
 **Cause**: output format depends on a redist not referenced by the project (e.g. `VisioForge.DotNet.Core.Redist.WebM.x64` for WebM, `VisioForge.DotNet.Core.Redist.FFMPEG.x64` for FFMPEG-based muxers).
 
-**Fix**: add the corresponding redist NuGet package, pin it to the same version as the main package, and rebuild. The bundled `Sample.csproj` already includes VideoCapture, MP4, and LAV; that covers MP4 (CPU and GPU), AVI, WMV, MOV, MPEG-TS, and animated GIF.
+**Fix**: add the corresponding redist NuGet package, pin it to the same version as the main package, and rebuild. The bundled `Sample.csproj` already includes VideoCapture, MP4, and FFMPEG; that covers MP4 (CPU and GPU), AVI, WMV, MOV, MPEG-TS, and animated GIF.
 
 ### 5. Preview is black; `VideoView` constructed too early
 
@@ -240,13 +240,13 @@ Five most common production issues in WinUI 3 — flag any of them on first run.
 Run through these after first integration:
 
 - [ ] `dotnet build` succeeds with the bundled `references/` files copied into a fresh project folder (after adding `Assets/` PNGs from any WinUI 3 desktop template).
-- [ ] `VisioForge_*.dll` natives from the `VideoCapture`, `MP4`, and `LAV` redists are present next to the .exe (unpackaged) or under `\runtimes\win-x64\native\` inside the `.msix` (packaged). Missing natives produce `DllNotFoundException` on the first `StartAsync`.
+- [ ] `VisioForge_*.dll` natives from the `VideoCapture`, `MP4`, and `FFMPEG` redists are present next to the .exe (unpackaged) or under `\runtimes\win-x64\native\` inside the `.msix` (packaged). Missing natives produce `DllNotFoundException` on the first `StartAsync`.
 - [ ] WindowsAppSDK runtime is bundled (`<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>`) or installed on the target machine — otherwise the app fails to launch with a "Windows App Runtime" missing dialog before any SDK code runs.
 - [ ] `Video_CaptureDevices()` returns at least one device on the target machine and preview shows a non-black frame within ~1-2 s of `StartAsync` — confirms DirectShow / Media Foundation device enumeration works under the WinUI process.
 - [ ] Stopping and restarting capture from the UI does not leak `VideoCaptureCore` (always call `VideoCapture1.Dispose()` on `Window.Closed`).
 - [ ] If recording: output file is finalised correctly when the app exits cleanly (`StopAsync` runs to completion before `Dispose`); the chosen output format's redist is referenced (MP4 needs `MP4.x64`, WebM needs `WebM.x64`, etc.).
 - [ ] If a purchased licence is in use: `SetLicenseCertificateAsync` is called on every `VideoCaptureCore` instance before its `StartAsync` (otherwise the app runs in 30-day trial mode and aborts after 30 days with `"SDK TRIAL period (30 days) is over. Buy a license: https://www.visioforge.com/buy?utm_source=sdk-trial"`). Under MSIX, the certificate path is resolved via `Package.Current.InstalledLocation.Path`.
-- [ ] If publishing unpackaged: `dotnet publish -c Release -r win-x64 --self-contained true /p:WindowsAppSDKSelfContained=true /p:WindowsPackageType=None` — verify the redist files (`VisioForge_*` DLLs and `.ax` files, LAV and VLC libraries) land in the publish root or its `x64` folder.
+- [ ] If publishing unpackaged: `dotnet publish -c Release -r win-x64 --self-contained true /p:WindowsAppSDKSelfContained=true /p:WindowsPackageType=None` — verify the redist files (`VisioForge_*` DLLs and `.ax` files, FFMPEG and VLC libraries) land in the publish root or its `x64` folder.
 - [ ] If publishing MSIX: open the `.msix` ZIP and confirm its root or its `x64` folder contains the VisioForge + redist DLLs and `.ax` files and that `Package.appxmanifest` declares the `runFullTrust` capability.
 
 ## Bundled references

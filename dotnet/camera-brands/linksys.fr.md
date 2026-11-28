@@ -130,7 +130,7 @@ Les caméras Linksys WVC ont une prise en charge RTSP limitée. De nombreux mod�
 Les flux ASF (Advanced Streaming Format) des caméras WVC utilisent un conteneur propriétaire Microsoft. Le SDK VisioForge gère les flux ASF automatiquement. Si vous rencontrez des problèmes :
 
 - Assurez-vous de vous connecter via HTTP, pas RTSP, pour les URL ASF
-- Les flux ASF peuvent nécessiter des composants Windows Media ou des filtres LAV sur certains systèmes
+- Les flux ASF peuvent nécessiter des composants Windows Media sur certains systèmes
 
 ### Flux du protocole MMS
 

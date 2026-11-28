@@ -53,16 +53,18 @@ La película del video es [Big Buck Bunny](https://peach.blender.org/) (c) Blend
 
 El video crea el proyecto con .NET 10, que requiere Visual Studio 2026; en Visual Studio 2022, elija .NET 8 o .NET 9.
 
+El video instala el redist LAV. El SDK ya no usa los filtros LAV, así que instale en su lugar el redist FFMPEG, como se indica abajo; el código no cambia.
+
 ## Paquetes NuGet requeridos
 
 - [VisioForge.DotNet.Core](https://www.nuget.org/packages/VisioForge.DotNet.Core/) — el SDK con `MediaPlayerCore` y el `VideoView` de WPF
 - [VisioForge.DotNet.Core.Redist.MediaPlayer.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MediaPlayer.x64/) — los filtros DirectShow del SDK, entre ellos la fuente que lee el stream
-- [VisioForge.DotNet.Core.Redist.LAV.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x64/) — el divisor y los decodificadores LAV, que encuentran las pistas de video y audio en el stream y las decodifican
+- [VisioForge.DotNet.Core.Redist.FFMPEG.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/) — la fuente FFMPEG, que encuentra las pistas de video y audio en el stream y las decodifica
 
 ```xml
 <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.11.27]" />
 <PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.11.27]" />
-<PackageReference Include="VisioForge.DotNet.Core.Redist.LAV.x64" Version="[2026.11.27]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.11.27]" />
 ```
 
 Son los paquetes x64, por lo que el proyecto establece `<PlatformTarget>x64</PlatformTarget>`; una aplicación de 32 bits usa los paquetes `.x86`. Consulte la [guía de despliegue](../deployment.md) para ver la lista completa.
@@ -205,8 +207,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Un stream .NET con búsqueda, envuelto como el IStream COM que lee el reproductor; el
-        // divisor LAV encuentra en él el video y el audio
+        // Un stream .NET con búsqueda, envuelto como el IStream COM que lee el reproductor; la
+        // fuente FFMPEG encuentra en él el video y el audio
         _player.Source_MemoryStream = new MemoryStreamSource(new ManagedIStream(_source), _source.Length);
         _player.Source_Mode = MediaPlayerSourceMode.Memory_DS;
 
@@ -313,7 +315,7 @@ public partial class MainWindow : Window
 ## Cómo funciona
 
 1. **La fuente** — con *Byte array* marcado, `File.ReadAllBytesAsync` lee el archivo completo en memoria y un `MemoryStream` envuelve el array; si no, un `FileStream` abierto con `FileAccess.Read` lee el archivo a medida que el reproductor lo pide. Un archivo inexistente o bloqueado va al registro y la ventana sigue detenida.
-2. **Reproducción desde memoria** — `ManagedIStream` (espacio de nombres `VisioForge.Core`) envuelve el stream .NET como el `IStream` COM que lee el motor DirectShow. `MemoryStreamSource` lo recibe junto con la longitud del stream, y `Source_Mode = MediaPlayerSourceMode.Memory_DS` hace que el reproductor lea de él. Con el paquete LAV instalado, el divisor LAV encuentra las pistas de video y audio en el stream, así que basta con el constructor de dos argumentos.
+2. **Reproducción desde memoria** — `ManagedIStream` (espacio de nombres `VisioForge.Core`) envuelve el stream .NET como el `IStream` COM que lee el motor DirectShow. `MemoryStreamSource` lo recibe junto con la longitud del stream, y `Source_Mode = MediaPlayerSourceMode.Memory_DS` hace que el reproductor lea de él. La fuente FFMPEG encuentra las pistas de video y audio en el stream, así que basta con el constructor de dos argumentos.
 3. **Reproducir** — `PlayAsync` devuelve `false` cuando el stream no se puede reproducir, y el motivo llega por `OnError`. Si `State()` devuelve `PlaybackState.Free`, no se reprodujo o un archivo muy corto ya terminó. En caso contrario, `Duration_TimeAsync` se lee una vez, para la escala de la línea de tiempo.
 4. **La vida del stream** — el reproductor lee el stream y busca en él mientras reproduce, por eso `Stopped()` es el único lugar que lo libera: después de `StopAsync`, o cuando `OnStop` informa del final del archivo. Un bloque `using` alrededor de `PlayAsync` cerraría el stream mientras se reproduce el video.
 5. **Línea de tiempo** — un `DispatcherTimer` lee `Position_Get_TimeAsync` dos veces por segundo en el hilo de la interfaz. La marca `_timerMovesSlider` distingue los movimientos del temporizador de los del usuario, así el temporizador nunca busca. Un clic en la pista busca al instante; un arrastre busca una vez, en `Thumb.DragCompleted`. `Position_Set_TimeAsync` busca dentro del stream.
@@ -321,11 +323,11 @@ public partial class MainWindow : Window
 
 ## Notas
 
-- El stream debería ser legible y admitir búsqueda, y su `Length` debería conocerse: el reproductor busca en él para encontrar las pistas y seguir la línea de tiempo. Un stream que no admite búsqueda (un stream de red o de descompresión) solo se reproduce sin el paquete LAV, a través de la fuente FFMPEG (2026.11.23.6 o posterior), y solo de principio a fin: toda búsqueda se rechaza con un error, también una selección (`Selection_Start`, `Selection_Stop`), y un MP4 cuyo índice (`moov`) va después de los datos multimedia no se abre. Para buscar en un stream así, cópielo antes en un `MemoryStream`.
+- El stream debería ser legible y admitir búsqueda, y su `Length` debería conocerse: el reproductor busca en él para encontrar las pistas y seguir la línea de tiempo. Un stream que no admite búsqueda (un stream de red o de descompresión) solo se reproduce de principio a fin: toda búsqueda se rechaza con un error, también una selección (`Selection_Start`, `Selection_Stop`), y un MP4 cuyo índice (`moov`) va después de los datos multimedia no se abre. Para buscar en un stream así, cópielo antes en un `MemoryStream`.
 - El reproductor espera en `Read` tanto como el stream, `StopAsync` incluido: dé a un stream de red un tiempo de espera de lectura (`NetworkStream.ReadTimeout`), para que un extremo que deja de enviar termine la reproducción.
 - Un array de bytes mantiene todo el archivo en memoria. Para un archivo grande, un `FileStream` lee solo lo que el reproductor necesita.
-- Sin el paquete LAV, la fuente FFMPEG (2026.11.23.6 o posterior) encuentra por sí misma las pistas del stream. Con una fuente FFMPEG anterior, use el constructor `MemoryStreamSource(IStream stream, bool? videoPresent, bool? audioPresent, long size)` y establezca ambas marcas según lo que el stream contiene realmente.
-- `ManagedIStream` lee a través de cualquier `Stream`, así que una clase de stream propia — por ejemplo, un stream que descifra — se reproduce igual, siempre que sea legible; y que admita búsqueda, para buscar en él y reproducirlo con LAV.
+- La fuente FFMPEG (2026.11.23.6 o posterior) encuentra por sí misma las pistas del stream. Con una fuente FFMPEG anterior, use el constructor `MemoryStreamSource(IStream stream, bool? videoPresent, bool? audioPresent, long size)` y establezca ambas marcas según lo que el stream contiene realmente.
+- `ManagedIStream` lee a través de cualquier `Stream`, así que una clase de stream propia — por ejemplo, un stream que descifra — se reproduce igual, siempre que sea legible; y que admita búsqueda, para buscar en él.
 
 ## Aplicaciones de ejemplo
 
@@ -345,11 +347,11 @@ Normalmente el stream se libera demasiado pronto, por ejemplo con un bloque `usi
 
 ### ¿Puedo reproducir un stream descargado de la red?
 
-Cópielo antes en un `MemoryStream`: un stream de red no admite búsqueda. Sin el paquete LAV, la fuente FFMPEG lo reproduce tal cual, de principio a fin, y rechaza toda búsqueda.
+Cópielo antes en un `MemoryStream`: un stream de red no admite búsqueda. La fuente FFMPEG lo reproduce tal cual, de principio a fin, y rechaza toda búsqueda.
 
 ### ¿Qué formatos se reproducen desde memoria?
 
-Los que el divisor y los decodificadores LAV leen de un archivo, o sin LAV la fuente FFMPEG: MP4, MKV, AVI, MOV, WMV, WebM, MPEG-TS y otros. El stream contiene los mismos bytes que el archivo.
+Los que la fuente FFMPEG lee de un archivo: MP4, MKV, AVI, MOV, WMV, WebM, MPEG-TS y otros. El stream contiene los mismos bytes que el archivo.
 
 ## Transcripción del video
 

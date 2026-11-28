@@ -38,11 +38,11 @@ Video Capture SDK .NET 2026.x supports `net472`, `netcoreapp3.1`, `net5.0-window
   <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoCapture.x64" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.MP4.x64" Version="[2026.11.27]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.LAV.x64" Version="[2026.11.27]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.11.27]"/>
 </ItemGroup>
 ```
 
-`VisioForge.DotNet.Core.Redist.VideoCapture.x64` carries the capture filters and brings `VisioForge.DotNet.Core.Redist.Base.x64`; `VisioForge.DotNet.Core.Redist.MP4.x64` carries the H.264/AAC encoders and the MP4 muxer. Without them, on a machine without the SDK installer, preview or recording fails (see failure #1).
+`VisioForge.DotNet.Core.Redist.VideoCapture.x64` carries the capture filters and brings `VisioForge.DotNet.Core.Redist.Base.x64`; `VisioForge.DotNet.Core.Redist.MP4.x64` carries the H.264/AAC encoders and the MP4 muxer. `VisioForge.DotNet.Core.Redist.FFMPEG.x64` decodes H.264 and MJPEG camera formats and IP camera streams (without it an MJPEG camera falls back to the SDK's MJPEG decoder and an H.264 format opens only through a decoder installed on the system). Without them, on a machine without the SDK installer, preview or recording fails (see failure #1).
 
 If you add codec-heavy outputs (WebM, certain GPU-accelerated MP4 paths), add the matching redist explicitly — see "Optional codec packages" below.
 
@@ -167,8 +167,7 @@ Add these only if your output format or source uses them. MP4 output (Media Foun
 | Output / source | Add to csproj |
 |---|---|
 | WebM (VP8/VP9 + Vorbis/Opus) | `VisioForge.DotNet.Core.Redist.WebM.x64` |
-| FFmpeg-based output (custom muxers, network sinks) | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
-| LAV-based decoding (uncommon legacy formats) | `VisioForge.DotNet.Core.Redist.LAV.x64` |
+| IP cameras (`IPSourceEngine.Auto_FFMPEG`, the default), H.264 camera formats, FFmpeg-based output (custom muxers, network sinks) | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
 | VLC-based source | `VisioForge.DotNet.Core.Redist.VLC.x64` |
 | Xiph (Vorbis/Theora) standalone codecs | `VisioForge.DotNet.Core.Redist.XIPH.x64` |
 

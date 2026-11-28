@@ -72,7 +72,7 @@ videoCapture1.IP_Camera_Source = new IPCameraSourceSettings
     URL = new Uri("rtsp://192.168.1.100:554/stream1"),
     Login = "admin",
     Password = "admin123",
-    Type = IPSourceEngine.Auto_LAV,
+    Type = IPSourceEngine.Auto_FFMPEG,
     DisconnectEventInterval = TimeSpan.FromSeconds(5)
 };
 

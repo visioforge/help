@@ -53,16 +53,18 @@ Le film de la vidéo est [Big Buck Bunny](https://peach.blender.org/) (c) Blende
 
 La vidéo crée le projet en .NET 10, qui nécessite Visual Studio 2026 ; dans Visual Studio 2022, choisissez .NET 8 ou .NET 9.
 
+La vidéo installe le redist LAV. Le SDK n'utilise plus les filtres LAV : installez plutôt le redist FFMPEG, comme indiqué ci-dessous ; le code reste le même.
+
 ## Paquets NuGet requis
 
 - [VisioForge.DotNet.Core](https://www.nuget.org/packages/VisioForge.DotNet.Core/) — le SDK avec `MediaPlayerCore` et le `VideoView` WPF
 - [VisioForge.DotNet.Core.Redist.MediaPlayer.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MediaPlayer.x64/) — les filtres DirectShow du SDK, dont la source qui lit le flux
-- [VisioForge.DotNet.Core.Redist.LAV.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x64/) — le séparateur et les décodeurs LAV, qui trouvent les pistes vidéo et audio dans le flux et les décodent
+- [VisioForge.DotNet.Core.Redist.FFMPEG.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/) — la source FFMPEG, qui trouve les pistes vidéo et audio dans le flux et les décode
 
 ```xml
 <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.11.27]" />
 <PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.11.27]" />
-<PackageReference Include="VisioForge.DotNet.Core.Redist.LAV.x64" Version="[2026.11.27]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.11.27]" />
 ```
 
 Ce sont les paquets x64 : le projet définit donc `<PlatformTarget>x64</PlatformTarget>` ; une application 32 bits prend les paquets `.x86`. Consultez le [guide de déploiement](../deployment.md) pour la liste complète.
@@ -205,8 +207,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Un flux .NET positionnable, enveloppé dans l'IStream COM que lit le lecteur ; le
-        // séparateur LAV y trouve la vidéo et l'audio
+        // Un flux .NET positionnable, enveloppé dans l'IStream COM que lit le lecteur ; la
+        // source FFMPEG y trouve la vidéo et l'audio
         _player.Source_MemoryStream = new MemoryStreamSource(new ManagedIStream(_source), _source.Length);
         _player.Source_Mode = MediaPlayerSourceMode.Memory_DS;
 
@@ -313,7 +315,7 @@ public partial class MainWindow : Window
 ## Fonctionnement
 
 1. **La source** — avec *Byte array* coché, `File.ReadAllBytesAsync` lit le fichier entier en mémoire et un `MemoryStream` enveloppe le tableau ; sinon, un `FileStream` ouvert avec `FileAccess.Read` lit le fichier au fur et à mesure des demandes du lecteur. Un fichier absent ou verrouillé va dans le journal, et la fenêtre reste arrêtée.
-2. **Lecture depuis la mémoire** — `ManagedIStream` (espace de noms `VisioForge.Core`) enveloppe le flux .NET dans l'`IStream` COM que lit le moteur DirectShow. `MemoryStreamSource` le reçoit avec la longueur du flux, et `Source_Mode = MediaPlayerSourceMode.Memory_DS` fait lire le lecteur depuis celui-ci. Avec le paquet LAV installé, le séparateur LAV trouve les pistes vidéo et audio dans le flux : le constructeur à deux arguments suffit.
+2. **Lecture depuis la mémoire** — `ManagedIStream` (espace de noms `VisioForge.Core`) enveloppe le flux .NET dans l'`IStream` COM que lit le moteur DirectShow. `MemoryStreamSource` le reçoit avec la longueur du flux, et `Source_Mode = MediaPlayerSourceMode.Memory_DS` fait lire le lecteur depuis celui-ci. La source FFMPEG trouve les pistes vidéo et audio dans le flux : le constructeur à deux arguments suffit.
 3. **Lecture** — `PlayAsync` renvoie `false` quand le flux ne peut pas être lu, et la raison arrive par `OnError`. Si `State()` renvoie `PlaybackState.Free`, la lecture n'a pas démarré, ou un fichier très court est déjà terminé. Sinon, `Duration_TimeAsync` est lue une fois, pour l'échelle de la timeline.
 4. **La durée de vie du flux** — le lecteur lit le flux et s'y positionne tant qu'il joue : `Stopped()` est donc le seul endroit qui le libère, après `StopAsync` ou quand `OnStop` signale la fin du fichier. Un bloc `using` autour de `PlayAsync` fermerait le flux pendant la lecture de la vidéo.
 5. **Timeline** — un `DispatcherTimer` lit `Position_Get_TimeAsync` deux fois par seconde sur le thread de l'interface. L'indicateur `_timerMovesSlider` distingue les mouvements du minuteur de ceux de l'utilisateur : le minuteur ne déplace jamais la lecture. Un clic sur la piste se positionne aussitôt ; un glissement se positionne une fois, dans `Thumb.DragCompleted`. `Position_Set_TimeAsync` se positionne dans le flux.
@@ -321,11 +323,11 @@ public partial class MainWindow : Window
 
 ## Remarques
 
-- Le flux devrait être lisible et positionnable, et sa `Length` connue : le lecteur s'y positionne pour trouver les pistes et suivre la timeline. Un flux non positionnable (un flux réseau ou de décompression) ne se lit que sans le paquet LAV, par la source FFMPEG (2026.11.23.6 ou ultérieure), et seulement du début à la fin : tout positionnement est refusé avec une erreur, une sélection (`Selection_Start`, `Selection_Stop`) aussi, et un MP4 dont l'index (`moov`) suit les données multimédias ne s'ouvre pas. Pour se positionner dans un tel flux, copiez-le d'abord dans un `MemoryStream`.
+- Le flux devrait être lisible et positionnable, et sa `Length` connue : le lecteur s'y positionne pour trouver les pistes et suivre la timeline. Un flux non positionnable (un flux réseau ou de décompression) ne se lit que du début à la fin : tout positionnement est refusé avec une erreur, une sélection (`Selection_Start`, `Selection_Stop`) aussi, et un MP4 dont l'index (`moov`) suit les données multimédias ne s'ouvre pas. Pour se positionner dans un tel flux, copiez-le d'abord dans un `MemoryStream`.
 - Le lecteur attend dans `Read` aussi longtemps que le flux, `StopAsync` compris : donnez à un flux réseau un délai de lecture (`NetworkStream.ReadTimeout`), pour qu'un pair qui cesse d'envoyer termine la lecture.
 - Un tableau d'octets garde tout le fichier en mémoire. Pour un gros fichier, un `FileStream` ne lit que ce dont le lecteur a besoin.
-- Sans le paquet LAV, la source FFMPEG (2026.11.23.6 ou ultérieure) trouve elle-même les pistes du flux. Avec une source FFMPEG plus ancienne, utilisez le constructeur `MemoryStreamSource(IStream stream, bool? videoPresent, bool? audioPresent, long size)` et réglez les deux indicateurs selon ce que le flux contient réellement.
-- `ManagedIStream` lit à travers n'importe quel `Stream` : une classe de flux personnalisée — un flux qui déchiffre, par exemple — se lit de la même façon, à condition d'être lisible ; et positionnable, pour s'y positionner et le lire avec LAV.
+- La source FFMPEG (2026.11.23.6 ou ultérieure) trouve elle-même les pistes du flux. Avec une source FFMPEG plus ancienne, utilisez le constructeur `MemoryStreamSource(IStream stream, bool? videoPresent, bool? audioPresent, long size)` et réglez les deux indicateurs selon ce que le flux contient réellement.
+- `ManagedIStream` lit à travers n'importe quel `Stream` : une classe de flux personnalisée — un flux qui déchiffre, par exemple — se lit de la même façon, à condition d'être lisible ; et positionnable, pour s'y positionner.
 
 ## Applications d'exemple
 
@@ -345,11 +347,11 @@ Le plus souvent, le flux est libéré trop tôt, par exemple par un bloc `using`
 
 ### Puis-je lire un flux téléchargé depuis le réseau ?
 
-Copiez-le d'abord dans un `MemoryStream` : un flux réseau n'est pas positionnable. Sans le paquet LAV, la source FFMPEG le lit tel quel, du début à la fin, et refuse tout positionnement.
+Copiez-le d'abord dans un `MemoryStream` : un flux réseau n'est pas positionnable. La source FFMPEG le lit tel quel, du début à la fin, et refuse tout positionnement.
 
 ### Quels formats se lisent depuis la mémoire ?
 
-Ceux que le séparateur et les décodeurs LAV lisent depuis un fichier, ou sans LAV la source FFMPEG : MP4, MKV, AVI, MOV, WMV, WebM, MPEG-TS et d'autres. Le flux contient les mêmes octets que le fichier.
+Ceux que la source FFMPEG lit depuis un fichier : MP4, MKV, AVI, MOV, WMV, WebM, MPEG-TS et d'autres. Le flux contient les mêmes octets que le fichier.
 
 ## Transcription de la vidéo
 

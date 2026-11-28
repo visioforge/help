@@ -38,11 +38,11 @@ Media Player SDK .NET 2026.x supports `net472`, `netcoreapp3.1`, `net5.0-windows
 <ItemGroup>
   <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.11.27]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.LAV.x64" Version="[2026.11.27]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.11.27]"/>
 </ItemGroup>
 ```
 
-The default `Source_Mode` is `LAV`: the SDK loads the LAV filters from `VisioForge.DotNet.Core.Redist.LAV.x64` without registering them, so without that package, on a machine without the SDK installer, files do not open.
+The default `Source_Mode` is `FFMPEG`: the SDK loads the VisioForge FFMPEG Source from `VisioForge.DotNet.Core.Redist.FFMPEG.x64` without registering it, so without that package, on a machine without the SDK installer, files do not open. LAV Filters are no longer used: the obsolete `LAV` and `GPU` modes play through the FFMPEG Source too.
 
 If your inputs need codec-heavy decoding (WebM/VP9, certain HEVC paths, exotic containers), add the matching redist explicitly — see "Optional codec packages" below.
 
@@ -163,9 +163,9 @@ namespace YourApp
 
 ## Supported input formats
 
-With the bundled set (the default `LAV` source mode, `VisioForge.DotNet.Core.Redist.LAV.x64`): MP4 / MOV / M4V / M4A (H.264, H.265 via Media Foundation), AVI, WMV / ASF, MP3, WAV, AAC, FLAC, MPEG-TS, MPEG-PS. Network protocols: `http://`, `https://`, `rtsp://`, `udp://`, `rtmp://`, `mms://`.
+With the bundled set (the default `FFMPEG` source mode, `VisioForge.DotNet.Core.Redist.FFMPEG.x64`): MP4 / MOV / M4V / M4A (H.264, H.265 via Media Foundation), AVI, WMV / ASF, MP3, WAV, AAC, FLAC, MPEG-TS, MPEG-PS. Network protocols: `http://`, `https://`, `rtsp://`, `udp://`, `rtmp://`, `mms://`.
 
-For **WebM (VP8/VP9 + Vorbis/Opus)** and many MKV variants you need the WebM redist. For exotic containers and codecs (e.g. DV, Theora, HEVC HDR via FFmpeg, raw network sinks), add the FFMPEG or LAV redist — see the table in the next section.
+For **WebM (VP8/VP9 + Vorbis/Opus)** and many MKV variants you need the WebM redist. For exotic containers and codecs (e.g. DV, Theora, HEVC HDR via FFmpeg, raw network sinks), the FFMPEG redist of the bundled set covers most of them — see the table in the next section.
 
 ## Optional codec packages
 
@@ -174,9 +174,7 @@ Add these only if your inputs use them. Plain MP4/H.264, WMV, AVI, MP3, WAV and 
 | Input format / source | Add to csproj |
 |---|---|
 | WebM (VP8/VP9 + Vorbis/Opus) | `VisioForge.DotNet.Core.Redist.WebM.x64` |
-| FFmpeg-based decoding (exotic containers, custom protocols) | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
-| LAV-based decoding (uncommon legacy formats, robust MKV) | `VisioForge.DotNet.Core.Redist.LAV.x64` |
-| VLC-based source (when LAV/FFmpeg can't open a stream) | `VisioForge.DotNet.Core.Redist.VLC.x64` |
+| VLC-based source (when FFmpeg can't open a stream) | `VisioForge.DotNet.Core.Redist.VLC.x64` |
 | Xiph (Vorbis/Theora) standalone codecs | `VisioForge.DotNet.Core.Redist.XIPH.x64` |
 
 Pin all redist packages to **the same version as `VisioForge.DotNet.MediaPlayer`** — version drift between main and redist is undefined behaviour.
@@ -203,7 +201,7 @@ These are the four most common production issues — flag any of them on first r
 
 **Cause**: input file or stream uses a codec/container not covered by the default redist set. Most common offenders: WebM/VP9, MKV with HEVC, DV in AVI, Theora/Vorbis in OGG.
 
-**Fix**: add the corresponding redist NuGet package (see "Optional codec packages" above) and rebuild. For WebM/VP9 input add `VisioForge.DotNet.Core.Redist.WebM.x64`; for stubborn MKVs and exotic codecs add `VisioForge.DotNet.Core.Redist.LAV.x64` or `VisioForge.DotNet.Core.Redist.FFMPEG.x64`. If the source is a flaky network stream that LAV can't open, fall back to `VisioForge.DotNet.Core.Redist.VLC.x64`.
+**Fix**: add the corresponding redist NuGet package (see "Optional codec packages" above) and rebuild. For WebM/VP9 input add `VisioForge.DotNet.Core.Redist.WebM.x64`; for stubborn MKVs and exotic codecs keep `VisioForge.DotNet.Core.Redist.FFMPEG.x64` referenced with `Source_Mode = FFMPEG`. If the source is a flaky network stream that the FFMPEG Source can't open, fall back to `VisioForge.DotNet.Core.Redist.VLC.x64`.
 
 ### 4. Network stream stalls or drops every few seconds
 

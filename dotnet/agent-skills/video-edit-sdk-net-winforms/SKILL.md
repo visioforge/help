@@ -40,7 +40,6 @@ Video Edit SDK .NET 2026.x supports `net472`, `netcoreapp3.1`, `net5.0-windows`,
   <PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoEdit.x64" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.11.27]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.LAV.x64" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.MP4.x64" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.XIPH.x64" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.WebM.x64" Version="[2026.11.27]"/>
@@ -137,13 +136,12 @@ For a minimal cut-only hello-world without preview, swap the timeline calls for 
 
 ## Optional codec packages
 
-The bundled set (see "NuGet packages" above) already carries every package below. Keep the FFMPEG package in every project: `FastEdit_*Async` runs its `vfffmpeg64.exe`, and the timeline opens every video and audio input except WMV, ASF, WMA, WAV and MP3 through its FFMPEG Source filter when LAV Filters are not registered on the machine (an app deployed with NuGet packages only) or are blacklisted, or the timeline has transitions (they disable LAV). Add the others only if your output format or inputs use them.
+The bundled set (see "NuGet packages" above) already carries every package below. Keep the FFMPEG package in every project: `FastEdit_*Async` runs its `vfffmpeg64.exe`, and the timeline opens every video and audio input except WMV, ASF, WMA, WAV and MP3 through its FFMPEG Source filter (LAV Filters are not used, even when they are installed). Add the others only if your output format or inputs use them.
 
 | Output / source | Add to csproj |
 |---|---|
 | WebM (VP8/VP9 + Vorbis/Opus) | `VisioForge.DotNet.Core.Redist.WebM.x64` |
-| `FastEdit_*Async` (cut, join); timeline inputs other than WMV, ASF, WMA, WAV and MP3 without registered LAV Filters, with them blacklisted, or with transitions; FFmpeg-based output (custom muxers, network sinks) | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
-| LAV Filters decoding, only where LAV Filters are registered on the machine (the package does not register them) | `VisioForge.DotNet.Core.Redist.LAV.x64` |
+| `FastEdit_*Async` (cut, join); timeline inputs other than WMV, ASF, WMA, WAV and MP3; FFmpeg-based output (custom muxers, network sinks) | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
 | Xiph (Vorbis/Theora/FLAC/Speex) standalone codecs | `VisioForge.DotNet.Core.Redist.XIPH.x64` |
 
 Pin all redist packages to **the same version as `VisioForge.DotNet.VideoEdit`** — version drift between main and redist is undefined behaviour. For a 32-bit deployment swap `.x64` for `.x86` and set `<PlatformTarget>x86</PlatformTarget>`.
@@ -170,7 +168,7 @@ These are the four most common production issues — flag any of them on first r
 
 **Fix (output)**: add the corresponding redist NuGet package and rebuild — for example, `VideoEdit1.Output_Format = new WebMOutput()` without `VisioForge.DotNet.Core.Redist.WebM.x64` triggers this on the WebM filter graph instantiation.
 
-**Fix (input)**: add `VisioForge.DotNet.Core.Redist.FFMPEG.x64`. Without registered LAV Filters (or with them blacklisted), or on a timeline with transitions, the timeline opens every input except WMV, ASF, WMA, WAV and MP3 through its FFMPEG Source filter, and writes the warning `add the VisioForge.DotNet.Core.Redist.FFMPEG package` to the SDK log (not to `OnError`) when it is missing. `VisioForge.DotNet.Core.Redist.LAV.x64` helps only where LAV Filters are registered on the machine; the package does not register them. Or transcode the input through `ffmpeg` to a known-good format first. The bundled `references/Form1.cs` exposes a `linkLabelDecoders` link to the LAV redist help page; that applies only where LAV Filters are registered.
+**Fix (input)**: add `VisioForge.DotNet.Core.Redist.FFMPEG.x64`. The timeline opens every input except WMV, ASF, WMA, WAV and MP3 through its FFMPEG Source filter, and writes the warning `add the VisioForge.DotNet.Core.Redist.FFMPEG package` to the SDK log (not to `OnError`) when it is missing. Or transcode the input through `ffmpeg` to a known-good format first. The bundled `references/Form1.cs` exposes a `linkLabelDecoders` link to the FFMPEG redist download page.
 
 ### 4. Output file is 0 bytes / corrupt after `OnStop` fires
 
@@ -194,7 +192,7 @@ The `references/` folder is self-contained — copy all of it into a fresh proje
 
 - `references/Sample.csproj` — minimal working WinForms csproj, version-pinned to the same NuGet release as the prose (see "Pinned NuGet version" in the intro). Multi-targets `net472;net10.0-windows`.
 - `references/Program.cs` — WinForms application entry point (`Application.Run(new Form1())`).
-- `references/Form1.cs` — full code-behind for the multi-file timeline join with output-format dialogs (MP4, AVI, MKV, WMV, MOV, WebM, MP3, M4A, FLAC, GIF, …), `OnError` / `OnProgress` / `OnStop` wiring, and a `linkLabelDecoders` link pointing at the LAV redist help page (useful only where LAV Filters are registered). Use as a copy-paste starting template. (Runs in trial mode by design; add a `SetLicenseCertificateAsync` call yourself when integrating a purchased licence — see "License registration".)
+- `references/Form1.cs` — full code-behind for the multi-file timeline join with output-format dialogs (MP4, AVI, MKV, WMV, MOV, WebM, MP3, M4A, FLAC, GIF, …), `OnError` / `OnProgress` / `OnStop` wiring, and a `linkLabelDecoders` link pointing at the FFMPEG redist download page. Use as a copy-paste starting template. (Runs in trial mode by design; add a `SetLicenseCertificateAsync` call yourself when integrating a purchased licence — see "License registration".)
 - `references/Form1.Designer.cs` — auto-generated UI layout for `Form1`. Hosts the `VisioForge.Core.UI.WinForms.VideoView` control (`VideoView1`) plus all the upstream demo controls. Its `Dispose` override correctly tears down both the engine and every settings dialog. The upstream form's `this.Icon = ...` line was deliberately removed.
 - `references/Form1.resx` — RESX for `Form1` (paired with `Form1.Designer.cs`). Trimmed: the upstream form's `<data name="$this.Icon">` block (and the matching `<ApplicationIcon>` in `Sample.csproj` plus the `app.manifest` reference) was deliberately removed — the SDK's own branding icon shouldn't ship into a user's app via this skill.
 

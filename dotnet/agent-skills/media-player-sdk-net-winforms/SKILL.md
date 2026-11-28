@@ -12,7 +12,7 @@ Pinned NuGet version: **`2026.11.27`** (matches the [official Simple Video Playe
 ## When to use this skill
 
 - Playing local video/audio files (MP4, AVI, MKV, MOV, WebM, MP3, WAV, FLAC, AAC, …) inside a WinForms app.
-- Playing network streams (HTTP/HTTPS progressive, HLS / `.m3u8`, RTSP, RTMP, UDP, MMS) with the LAV / FFMPEG / VLC source backends.
+- Playing network streams (HTTP/HTTPS progressive, HLS / `.m3u8`, RTSP, RTMP, UDP, MMS) with the FFMPEG / VLC source backends.
 - Building a custom playback UI with timeline scrubbing, pause/resume, frame-step, variable speed, and per-output volume/balance.
 - Hosting the video surface in a WinForms surface using the `VideoView` control.
 
@@ -38,14 +38,13 @@ Media Player SDK .NET 2026.x supports `net472`, `netcoreapp3.1`, `net5.0-windows
   <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.11.27]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.LAV.x64" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.VLC.x64" Version="[2026.11.27]"/>
 </ItemGroup>
 ```
 
-The default `Source_Mode` is `LAV`: the SDK loads the LAV filters from `VisioForge.DotNet.Core.Redist.LAV.x64` without registering them, so without that package, on a machine without the SDK installer, files do not open.
+The default `Source_Mode` is `FFMPEG`: the SDK loads the VisioForge FFMPEG Source from `VisioForge.DotNet.Core.Redist.FFMPEG.x64` without registering it, so without that package, on a machine without the SDK installer, files do not open. LAV Filters are no longer used: the obsolete `LAV` and `GPU` modes play through the FFMPEG Source too.
 
-If you need codec-heavy formats (WebM VP8/VP9, certain legacy LAV-only inputs) or VLC-backed network sources, add the matching redist explicitly — see "Optional codec packages" below.
+If you need VLC-backed playback or the standalone WebM/Xiph decoders, add the matching redist explicitly — see "Optional codec packages" below.
 
 ### Full minimal csproj
 
@@ -122,7 +121,7 @@ namespace YourApp
                     _mediaPlayer = new MediaPlayerCore(VideoView1);
                 }
 
-                _mediaPlayer.Source_Mode = MediaPlayerSourceMode.LAV;  // default; works for most files + network streams
+                _mediaPlayer.Source_Mode = MediaPlayerSourceMode.FFMPEG;  // default; works for most files + network streams
                 _mediaPlayer.Playlist_Clear();
                 _mediaPlayer.Playlist_Add(@"C:\samples\video.mp4");
 
@@ -143,7 +142,7 @@ namespace YourApp
 }
 ```
 
-`references/Form1.cs` (paired with `Form1.Designer.cs`) ships the full pattern with timeline scrubbing, pause/resume, frame-step (next/previous frame), variable playback speed (0.5×–2.5×), per-output volume/balance, source-mode selector (LAV / DirectShow / FFMPEG / VLC), debug logging toggle, and `OnError` / `OnStop` event wiring.
+`references/Form1.cs` (paired with `Form1.Designer.cs`) ships the full pattern with timeline scrubbing, pause/resume, frame-step (next/previous frame), variable playback speed (0.5×–2.5×), per-output volume/balance, source-mode selector (FFMPEG / DirectShow / VLC), debug logging toggle, and `OnError` / `OnStop` event wiring.
 
 ## Supported input formats
 
@@ -151,24 +150,21 @@ The set of decodable formats depends on the **`Source_Mode`** selected:
 
 | `Source_Mode` | Backend | Best for |
 |---|---|---|
-| `LAV` *(default)* | LAV Filters (FFmpeg-based DirectShow) | Most local files (MP4, MKV, AVI, MOV, WebM, WMV, FLV, MP3, AAC, FLAC, WAV) — recommended starting point. |
+| `FFMPEG` *(default)* | VisioForge FFMPEG Source | Most local files (MP4, MKV, AVI, MOV, WebM, WMV, FLV, MP3, AAC, FLAC, WAV) and network streams (HTTP, HTTPS, HLS, RTSP, RTMP, UDP, MMS) — recommended starting point. `Source_FFMPEG_HWDecoder` picks a GPU decoder. Needs `VisioForge.DotNet.Core.Redist.FFMPEG.x64`. |
 | `File_DS` | System DirectShow codecs | Legacy formats handled by codecs already installed on the host (e.g. K-Lite Codec Pack environments). |
-| `FFMPEG` | FFmpeg | Network streams (HTTP, HTTPS, HLS, RTSP, RTMP, UDP, MMS), exotic containers, and anything LAV won't decode. Add `VisioForge.DotNet.Core.Redist.FFMPEG.x64`. |
 | `File_VLC` | VLC | Fallback for unusual formats VLC handles natively, plus alternative network-stream backend. Add `VisioForge.DotNet.Core.Redist.VLC.x64`. |
 
-Common extensions decoded with `LAV` and the bundled set: `.mp4`, `.m4v`, `.mov`, `.mkv`, `.webm`, `.avi`, `.wmv`, `.asf`, `.flv`, `.ts`, `.mts`, `.m2ts`, `.mp3`, `.aac`, `.m4a`, `.flac`, `.wav`, `.ogg`, `.opus`. DRM-protected content is not supported.
+Common extensions decoded with `FFMPEG` and the bundled set: `.mp4`, `.m4v`, `.mov`, `.mkv`, `.webm`, `.avi`, `.wmv`, `.asf`, `.flv`, `.ts`, `.mts`, `.m2ts`, `.mp3`, `.aac`, `.m4a`, `.flac`, `.wav`, `.ogg`, `.opus`. DRM-protected content is not supported.
 
 ## Optional codec packages
 
-You only need these if your `Source_Mode` (or the input format) actually uses them. Default LAV-based file playback needs `VisioForge.DotNet.Core.Redist.LAV.x64`, already in the bundled set.
+You only need these if your `Source_Mode` (or the input format) actually uses them. Default `FFMPEG` playback needs `VisioForge.DotNet.Core.Redist.FFMPEG.x64`, already in the bundled set.
 
 | Source / format | Add to csproj |
 |---|---|
-| `Source_Mode = FFMPEG` (network streams, exotic containers) | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
 | `Source_Mode = File_VLC` | `VisioForge.DotNet.Core.Redist.VLC.x64` |
 | WebM (VP8/VP9 + Vorbis/Opus) standalone decode path | `VisioForge.DotNet.Core.Redist.WebM.x64` |
 | Xiph (Vorbis/Theora) standalone decoders | `VisioForge.DotNet.Core.Redist.XIPH.x64` |
-| Uncommon legacy formats via LAV explicit redist | `VisioForge.DotNet.Core.Redist.LAV.x64` |
 
 Pin all redist packages to **the same version as `VisioForge.DotNet.MediaPlayer`** — version drift between main and redist is undefined behaviour.
 
@@ -192,9 +188,9 @@ These are the four most common production issues — flag any of them on first r
 
 ### 3. `OnError` fires with "Codec not found" / "Filter not registered" / "Unsupported format"
 
-**Cause**: input file uses a codec the chosen `Source_Mode` cannot decode — most often a non-LAV format played with `Source_Mode = LAV`, or a network stream played with `Source_Mode = LAV` (LAV is local-file-oriented; switch to `FFMPEG` for HTTP/RTSP/HLS/UDP).
+**Cause**: input file uses a codec the chosen `Source_Mode` cannot decode — most often a file played with `Source_Mode = File_DS` on a machine without the matching DirectShow codec, or the FFMPEG package missing for `Source_Mode = FFMPEG`.
 
-**Fix**: switch `Source_Mode` (`FFMPEG` is the most permissive — covers nearly everything LAV does plus all network protocols) and add the matching redist NuGet (see "Optional codec packages" above). If the file plays in VLC but not the SDK, try `Source_Mode = File_VLC` plus the VLC redist.
+**Fix**: switch `Source_Mode` (`FFMPEG` is the most permissive — local files and all network protocols) and add the matching redist NuGet (see "Optional codec packages" above). If the file plays in VLC but not the SDK, try `Source_Mode = File_VLC` plus the VLC redist.
 
 ### 4. Video surface is black / frozen on first frame
 
@@ -218,7 +214,7 @@ The `references/` folder is self-contained — copy all of it into a fresh proje
 
 - `references/Sample.csproj` — minimal working WinForms csproj, version-pinned to the same NuGet release as the prose (see the "Pinned NuGet version" line in the intro paragraph). Multi-targets `net472;net10.0-windows`.
 - `references/Program.cs` — WinForms application entry point (`Application.Run(new Form1())`).
-- `references/Form1.cs` — full code-behind with file open, playback, pause/resume, stop, frame-step (next/previous), timeline scrubbing, variable speed, per-output volume/balance, source-mode selector (LAV / DirectShow / FFMPEG / VLC), debug-mode toggle, and `OnError` / `OnStop` wiring. Use as a copy-paste starting template. (Runs in trial mode by design; add a `SetLicenseCertificateAsync` call yourself when integrating a purchased licence.) The upstream demo's `linkLabel1` "Watch video tutorials" handler (which depended on `VisioForge.Core.UI.HelpLinks`) and the `cbLicensing` info checkbox are deliberately removed — the SDK's branding shouldn't ship into a user's app via this skill.
+- `references/Form1.cs` — full code-behind with file open, playback, pause/resume, stop, frame-step (next/previous), timeline scrubbing, variable speed, per-output volume/balance, source-mode selector (FFMPEG / DirectShow / VLC), debug-mode toggle, and `OnError` / `OnStop` wiring. Use as a copy-paste starting template. (Runs in trial mode by design; add a `SetLicenseCertificateAsync` call yourself when integrating a purchased licence.) The upstream demo's `linkLabel1` "Watch video tutorials" handler (which depended on `VisioForge.Core.UI.HelpLinks`) and the `cbLicensing` info checkbox are deliberately removed — the SDK's branding shouldn't ship into a user's app via this skill.
 - `references/Form1.Designer.cs` — auto-generated UI layout for `Form1`. Hosts the `VisioForge.Core.UI.WinForms.VideoView` control (`VideoView1`) plus all the upstream demo controls (minus the dropped link label and licence-info checkbox). Its `Dispose` override correctly tears down the engine.
 - `references/Form1.resx` — RESX for `Form1` (paired with `Form1.Designer.cs`). Trimmed: the upstream form's `<data name="$this.Icon">` block (and the matching `<ApplicationIcon>` in `Sample.csproj` plus `this.Icon = ...` line in `Form1.Designer.cs`) was deliberately removed — the SDK's own branding icon shouldn't ship into a user's app via this skill.
 

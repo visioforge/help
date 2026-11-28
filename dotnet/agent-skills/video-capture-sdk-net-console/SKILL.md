@@ -152,8 +152,7 @@ Add these only if your output format or source uses them. MP4 output (`MP4HWOutp
 | Output / source | Add to csproj |
 |---|---|
 | WebM (VP8/VP9 + Vorbis/Opus) | `VisioForge.DotNet.Core.Redist.WebM.x64` |
-| FFmpeg-based output (custom muxers, network sinks) | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
-| LAV-based decoding (uncommon legacy formats) | `VisioForge.DotNet.Core.Redist.LAV.x64` |
+| IP cameras (`IPSourceEngine.Auto_FFMPEG`, the default), H.264 camera formats, FFmpeg-based output (custom muxers, network sinks) | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
 | VLC-based source | `VisioForge.DotNet.Core.Redist.VLC.x64` |
 | Xiph (Vorbis/Theora) standalone codecs | `VisioForge.DotNet.Core.Redist.XIPH.x64` |
 

@@ -34,11 +34,11 @@ Si ninguna de las respuestas siguientes le sirve, implemente el evento `OnError`
 
 ### "Unable to create filter" o "Unable to add … filter"
 
-Mensajes como `Unable to create filter: VisioForge Resize`, `Unable to add Video Effects filter`, `Unable to create LAV Splitter Source filter` o `Unable to add filter: … REGDB_E_CLASSNOTREG (0x80040154)` proceden de los motores de Windows (`VideoCaptureCore`, `MediaPlayerCore`, `VideoEditCore`). Significan que un filtro DirectShow que el motor necesita no está disponible en ese equipo.
+Mensajes como `Unable to create filter: VisioForge Resize`, `Unable to add Video Effects filter` o `Unable to add filter: … REGDB_E_CLASSNOTREG (0x80040154)` proceden de los motores de Windows (`VideoCaptureCore`, `MediaPlayerCore`, `VideoEditCore`). Significan que un filtro DirectShow que el motor necesita no está disponible en ese equipo.
 
 La solución es desplegar los redistribuibles:
 
-1. **NuGet (recomendado):** añada los paquetes `VisioForge.DotNet.Core.Redist.*` que necesiten sus funciones: el paquete base, el paquete de su SDK y los paquetes de funciones (MP4, FFMPEG, LAV, VLC, etc.). Sus archivos se copian a la carpeta de salida al compilar y se cargan desde allí sin registro.
+1. **NuGet (recomendado):** añada los paquetes `VisioForge.DotNet.Core.Redist.*` que necesiten sus funciones: el paquete base, el paquete de su SDK y los paquetes de funciones (MP4, FFMPEG, VLC, etc.). Sus archivos se copian a la carpeta de salida al compilar y se cargan desde allí sin registro.
 2. **Instalador o despliegue manual:** ejecute el instalador de redistribuibles, o copie y registre los filtros como se describe en la guía de despliegue.
 
 La arquitectura del paquete debe coincidir con la del proceso: un proceso x64 no puede cargar filtros x86. Si funciona en el equipo de desarrollo pero no en uno limpio, compare las carpetas de salida: la causa habitual es un paquete instalado solo en el equipo de desarrollo.

@@ -166,6 +166,8 @@ When selecting an output format, consider these key factors:
 
 ### FFMPEG Integration
 
+[FFMPEG Encoder output](ffmpeg.md) (`FFMPEGOutput`) encodes in-process through the SDK's own FFmpeg build, video or audio only, in `VideoCaptureCore` and `VideoEditCore`.
+
 [FFMPEG EXE](ffmpeg-exe.md) integration provides access to FFMPEG's extensive codec library.
 
 **Key features:**

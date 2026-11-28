@@ -170,7 +170,7 @@ the `VisioForge.CrossPlatform.*` packages version independently of the managed S
 exactly one set of libraries. Applications carrying different packages (an extra OpenCV or AWS plugin, a newer
 FFMPEG redist, a DLL you copied next to the natives) get folders of their own, each with its own registry, and
 never load each other's libraries. The libraries of the other redistributables that share the native folder -
-the DirectShow filters and the LAV, VLC, XIPH, WebM, MP4 and Shared redists (`VisioForge_MFP*`, `VisioForge_DXP*`, the x64/x86 VAP,
+the DirectShow filters and the VLC, XIPH, WebM, MP4 and Shared redists (`VisioForge_MFP*`, `VisioForge_DXP*`, the x64/x86 VAP,
 ONVIF, MediaInfo and the VC++ runtime) - are not mirrored
 and not part of the stamp; they load from your application's folder. A cache the SDK created and nothing has started for 30 days is removed; a folder left by
 an older SDK that used the previous shared layout is left alone, because applications built on that release

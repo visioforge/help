@@ -70,7 +70,7 @@ Conéctate a cualquier cámara RTSP usando uno de los tres enfoques del VisioFor
     videoCapture.IP_Camera_Source = new IPCameraSourceSettings()
     {
         URL = new Uri("rtsp://admin:password@192.168.1.100:554/stream1"),
-        Type = IPSourceEngine.Auto_LAV
+        Type = IPSourceEngine.Auto_FFMPEG
     };
 
     videoCapture.Audio_PlayAudio = true;

@@ -172,7 +172,7 @@ gestionado - de modo que una carpeta siempre contiene exactamente un conjunto de
 con paquetes distintos (un plugin adicional de OpenCV o AWS, un redistribuible FFMPEG más reciente, una DLL que
 usted copió junto a las nativas) obtienen carpetas propias, cada una con su propio registro, y nunca cargan las
 bibliotecas de otra. Las bibliotecas de los demás redistribuibles que comparten la carpeta nativa - los filtros
-DirectShow y los redistribuibles LAV, VLC, XIPH, WebM, MP4 y Shared (`VisioForge_MFP*`, `VisioForge_DXP*`, VAP de x64/x86, ONVIF,
+DirectShow y los redistribuibles VLC, XIPH, WebM, MP4 y Shared (`VisioForge_MFP*`, `VisioForge_DXP*`, VAP de x64/x86, ONVIF,
 MediaInfo y el runtime de VC++) - no se copian ni forman parte
 de la huella; se cargan desde la carpeta de su aplicación. Una
 caché creada por el SDK que no se ha iniciado durante 30 días se elimina; una carpeta dejada por un SDK anterior

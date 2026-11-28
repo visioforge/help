@@ -172,7 +172,7 @@ si bien qu'un dossier contient toujours exactement un jeu de bibliothèques. Des
 différents (un plugin OpenCV ou AWS supplémentaire, un redistribuable FFMPEG plus récent, une DLL que vous avez
 copiée à côté des bibliothèques natives) obtiennent chacune leur propre dossier, avec son propre registre, et ne
 chargent jamais les bibliothèques d'une autre. Les bibliothèques des autres redistribuables qui partagent le
-dossier natif - les filtres DirectShow et les redistribuables LAV, VLC, XIPH, WebM, MP4 et Shared (`VisioForge_MFP*`,
+dossier natif - les filtres DirectShow et les redistribuables VLC, XIPH, WebM, MP4 et Shared (`VisioForge_MFP*`,
 `VisioForge_DXP*`, VAP x64/x86, ONVIF, MediaInfo et le runtime VC++) - ne sont ni recopiées ni prises dans l'empreinte ; elles se chargent depuis le dossier de votre application. Un cache créé par le SDK et qui n'a pas été démarré depuis
 30 jours est supprimé ; un dossier laissé par un SDK antérieur utilisant l'ancienne disposition partagée est
 laissé intact, car les applications construites avec cette version y chargent toujours.

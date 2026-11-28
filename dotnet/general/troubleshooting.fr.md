@@ -34,11 +34,11 @@ Si aucune des réponses ci-dessous ne vous aide, implémentez l'événement `OnE
 
 ### « Unable to create filter » ou « Unable to add … filter »
 
-Les messages comme `Unable to create filter: VisioForge Resize`, `Unable to add Video Effects filter`, `Unable to create LAV Splitter Source filter` ou `Unable to add filter: … REGDB_E_CLASSNOTREG (0x80040154)` proviennent des moteurs Windows (`VideoCaptureCore`, `MediaPlayerCore`, `VideoEditCore`). Ils signifient qu'un filtre DirectShow nécessaire au moteur n'est pas disponible sur cet ordinateur.
+Les messages comme `Unable to create filter: VisioForge Resize`, `Unable to add Video Effects filter` ou `Unable to add filter: … REGDB_E_CLASSNOTREG (0x80040154)` proviennent des moteurs Windows (`VideoCaptureCore`, `MediaPlayerCore`, `VideoEditCore`). Ils signifient qu'un filtre DirectShow nécessaire au moteur n'est pas disponible sur cet ordinateur.
 
 La solution consiste à déployer les redistribuables :
 
-1. **NuGet (recommandé) :** ajoutez les paquets `VisioForge.DotNet.Core.Redist.*` dont vos fonctions ont besoin : le paquet de base, le paquet de votre SDK et les paquets de fonctions (MP4, FFMPEG, LAV, VLC, etc.). Leurs fichiers sont copiés dans le dossier de sortie à la compilation et chargés depuis cet emplacement sans enregistrement.
+1. **NuGet (recommandé) :** ajoutez les paquets `VisioForge.DotNet.Core.Redist.*` dont vos fonctions ont besoin : le paquet de base, le paquet de votre SDK et les paquets de fonctions (MP4, FFMPEG, VLC, etc.). Leurs fichiers sont copiés dans le dossier de sortie à la compilation et chargés depuis cet emplacement sans enregistrement.
 2. **Programme d'installation ou déploiement manuel :** exécutez le programme d'installation des redistribuables, ou copiez et enregistrez les filtres comme décrit dans le guide de déploiement.
 
 L'architecture du paquet doit correspondre à celle du processus : un processus x64 ne peut pas charger de filtres x86. Si l'application fonctionne sur le poste de développement mais pas sur un ordinateur vierge, comparez les dossiers de sortie : la cause habituelle est un paquet installé uniquement sur le poste de développement.

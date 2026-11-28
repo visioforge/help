@@ -57,15 +57,14 @@ Add the required NuGet packages to your application project, and after building,
 
 **Feature-Specific Packages:**
 
-- FFMPEG Integration (for file output/network streaming): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64)
+- FFMPEG Integration (IP cameras with the default `Auto_FFMPEG` engine, H.264 camera formats, file output and network streaming): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64)
 - MP4 Output Support: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x64) | [ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.arm64) (`MP4HWOutput` and the other Media Foundation outputs with Microsoft encoders, and the low-latency RTSP source)
 - VLC Source Integration (for file/IP camera sources): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VLC.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VLC.x64) | [ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VLC.arm64)
 - WebM Output Format: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.WebM.x86)
 - XIPH Format Support (Ogg, Vorbis, FLAC): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x64)
-- LAV Filters: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x64)
 - Virtual Camera Support: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VirtualCamera.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VirtualCamera.x64) | [ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VirtualCamera.arm64)
 
-> **Windows ARM64:** LAV Filters exist for x86 and x64 only. There is no upstream ARM64 build, so the SDK has no ARM64 LAV package, and most other DirectShow filters of the classic engines have no ARM64 build yet either. An app running as an ARM64 process cannot load them. AnyCPU apps usually run as ARM64 there too. On Windows ARM64, use `VideoCaptureCoreX` or Media Blocks SDK .NET, or build the app for x64 (`PlatformTarget` set to `x64`; it runs under emulation).
+> **Windows ARM64:** Most DirectShow filters of the classic engines have no ARM64 build yet. An app running as an ARM64 process cannot load them. AnyCPU apps usually run as ARM64 there too. On Windows ARM64, use `VideoCaptureCoreX` or Media Blocks SDK .NET, or build the app for x64 (`PlatformTarget` set to `x64`; it runs under emulation).
 
 > **Note:** When using the Virtual Camera package, additional registration of camera files is required as outlined in the Manual Installation section if you want the virtual camera to be accessible from external applications. On Windows ARM64 the x64 and ARM64 builds share one registration: register the build that matches the applications that will use the camera, because the one registered last replaces the other.
 
@@ -85,7 +84,6 @@ For scenarios where administrator access is available, silent installers provide
 - VLC Source Integration: [x86](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x64.exe)
     - The x86 and x64 installers install side by side. On a computer where an earlier x64 installer was run after the x86 one, the x64 files went into the x86 folder: install the new x64 installer, then run the x86 installer, even if it is already installed (it restores the x86 files silently).
 - Additional Format Support: WebM ([x86](https://files.visioforge.com/redists_net/redist_dotnet_webm_x86.exe)) and XIPH formats ([x86](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x64.exe))
-- LAV Filters: [x86](https://files.visioforge.com/redists_net/redist_dotnet_lav_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_lav_x64.exe)
 
 > **Uninstallation Note:** To remove the package, run the installer executable with administrator privileges using the `/x //` parameter.
 
@@ -103,7 +101,7 @@ For complete control over the deployment process or in environments with specifi
 
 5. **Configuration:** Call the `CustomRedist_Enable(true)` method in the Window Load event.
 
-6. **Architecture Handling:** For LAV filters (which use identical names for both x64 and x86 versions), use separate redist folders for each architecture.
+6. **Architecture Handling:** For the FFmpeg DLLs of the FFMPEG redist (which use identical names for both x64 and x86 versions), use separate redist folders for each architecture.
 
 7. **Path Configuration:** If your application executable resides in a different location, add the filter folder to the system `PATH` environment variable.
 
@@ -158,12 +156,13 @@ For complete control over the deployment process or in environments with specifi
 **FFMPEG Integration:**
 
 - VisioForge_FFMPEG_Source.ax / VisioForge_FFMPEG_Source_x64.ax; on Windows ARM64, VisioForge_FFMPEG_Source_ARM64.ax in the app's `arm64` folder
+- VisioForge_FFMPEG_Encoder.ax / VisioForge_FFMPEG_Encoder_x64.ax for file output through [`FFMPEGOutput`](../general/output-formats/ffmpeg.md)
 - Requires all files from Redist\FFMPEG folder (Redist\FFMPEG\arm64 for ARM64) and PATH variable updates
 
 **RTSP/RTMP/HTTP Source Support:**
 
 - VisioForge_RTSP_Source.ax, VisioForge_RTSP_Source_Live555.ax
-- Requires FFMPEG, VLC, or LAV filters
+- Requires FFMPEG or VLC filters
 
 #### Specialized Components
 

@@ -37,7 +37,7 @@ This tutorial shows a live IP camera over RTSP in a C# WinForms app with the Vid
 
 - the camera's RTSP URL, its login and its password are typed into the form, and the password field shows dots;
 - the login and the password go into their own `IPCameraSourceSettings` properties, never into the URL;
-- the LAV engine (`IPSourceEngine.Auto_LAV`) reads the stream;
+- the FFMPEG engine (`IPSourceEngine.Auto_FFMPEG`) reads the stream;
 - `IPPreview` mode shows the camera without writing a file;
 - a Pixelate check box puts a `VideoEffectMosaic` over the whole picture.
 
@@ -50,6 +50,8 @@ This tutorial uses the Windows-only VideoCaptureCore engine, the SDK's DirectSho
 <div class="video-wrapper">
   <iframe src="https://www.youtube.com/embed/dxVWXHwgFQg?controls=1" frameborder="0" allowfullscreen></iframe>
 </div>
+
+The video uses the LAV engine and the LAV redist. The SDK no longer uses LAV Filters: the code below uses `IPSourceEngine.Auto_FFMPEG` and the FFMPEG redist, and works the same way.
 
 ### The short version
 
@@ -65,7 +67,7 @@ videoCapture1.IP_Camera_Source =
         URL = url,
         Login = edLogin.Text,
         Password = edPassword.Text,
-        Type = IPSourceEngine.Auto_LAV
+        Type = IPSourceEngine.Auto_FFMPEG
     };
 
 videoCapture1.Mode =
@@ -82,17 +84,17 @@ The complete project, with the designer file, is on GitHub:
 
 ## Required Packages
 
-Install the [VisioForge.DotNet.Core](https://www.nuget.org/packages/VisioForge.DotNet.Core/) package, the video capture redist with its DirectShow filters, and the LAV redist, the decoder that reads the RTSP stream. A preview writes no file, so it needs no encoder package.
+Install the [VisioForge.DotNet.Core](https://www.nuget.org/packages/VisioForge.DotNet.Core/) package, the video capture redist with its DirectShow filters, and the FFMPEG redist, the decoder that reads the RTSP stream. A preview writes no file, so it needs no encoder package.
 
 Set `PlatformTarget` in the project file to match the redists (`x64` or `x86`).
 
 ```bash
 dotnet add package VisioForge.DotNet.Core
 dotnet add package VisioForge.DotNet.Core.Redist.VideoCapture.x64
-dotnet add package VisioForge.DotNet.Core.Redist.LAV.x64
+dotnet add package VisioForge.DotNet.Core.Redist.FFMPEG.x64
 ```
 
-For a 32-bit (x86) application, use the x86 packages instead: `VisioForge.DotNet.Core.Redist.VideoCapture.x86` and `VisioForge.DotNet.Core.Redist.LAV.x86`.
+For a 32-bit (x86) application, use the x86 packages instead: `VisioForge.DotNet.Core.Redist.VideoCapture.x86` and `VisioForge.DotNet.Core.Redist.FFMPEG.x86`.
 
 `VisioForge.DotNet.VideoCapture`, the package in the Try it block at the top of this page, works as well: it installs the same `VisioForge.DotNet.Core`. The redist packages are needed either way.
 
@@ -140,7 +142,7 @@ public partial class Form1 : Form
             URL = url,
             Login = edLogin.Text,
             Password = edPassword.Text,
-            Type = IPSourceEngine.Auto_LAV
+            Type = IPSourceEngine.Auto_FFMPEG
         };
 
         // Video only: audio playback is on by default
@@ -193,7 +195,7 @@ public partial class Form1 : Form
 ## Key Implementation Features
 
 1. **Credentials out of the URL** - `Login` and `Password` are properties of `IPCameraSourceSettings`, so the URL never carries them and they never show up wherever the address is shown or logged. The password text box sets `UseSystemPasswordChar`, so it shows dots
-2. **The engine** - `IPSourceEngine.Auto_LAV` reads RTSP and HTTP streams with LAV Filters and can decode on the GPU. Without the LAV redist the start fails with "Unable to create LAV Splitter Source filter"
+2. **The engine** - `IPSourceEngine.Auto_FFMPEG` reads RTSP and HTTP streams with the VisioForge FFMPEG Source and can decode on the GPU (`FFMPEG_HWDecoder`). Without the FFMPEG redist the start fails
 3. **The camera's address** - `rtsp://`, the camera's IP address and port (usually 554), then a path that differs per brand. Many cameras send a full-resolution main stream and a smaller sub stream; the camera's manual or web page gives the exact path, and the [IP camera brands directory](../../camera-brands/index.md) lists many of them
 4. **Preview mode** - `Mode = VideoCaptureMode.IPPreview` shows the camera and writes no file. Add the MP4 redist ([x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x64/), [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x86/)), switch to `IPCapture`, set an output file and a format, and the same app records; [Record RTSP stream to MP4](ip-camera-capture-mp4.md) shows the same recording on the cross-platform `VideoCaptureCoreX`
 5. **Audio** - `Audio_PlayAudio` is `true` by default; the sample shows video only, so it turns it off
@@ -203,7 +205,7 @@ public partial class Form1 : Form
 
 ## Troubleshooting
 
-- **The camera connects but the picture stays black** - the LAV engine receives RTSP video over UDP, and a firewall, a NAT or a VPN that blocks UDP stops it; a virtual machine on NAT networking does this too. Allow UDP from the camera, or use `IPSourceEngine.RTSP_LowLatency`, which reads RTSP over TCP by default (`RTSP_LowLatency_UseUDP` is `false`)
+- **The camera connects but the picture stays black** - RTSP video over UDP is stopped by a firewall, a NAT or a VPN that blocks UDP; a virtual machine on NAT networking does this too. Allow UDP from the camera, force TCP with `IP_Camera_Source.FFMPEG_CustomOptions.Add("rtsp_transport", "tcp")`, or use `IPSourceEngine.RTSP_LowLatency`, which reads RTSP over TCP by default (`RTSP_LowLatency_UseUDP` is `false`)
 - **The camera refuses the stream** - the path does not match the camera's brand, or the login or password is wrong
 - **Several cameras** - use one `VideoCaptureCore` and one `VideoView` for each
 - **Finding cameras** - `IP_Camera_ONVIF_ListSourcesAsync` discovers ONVIF cameras on the network

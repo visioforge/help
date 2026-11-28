@@ -74,11 +74,10 @@ Les paquets NuGet offrent la méthode de déploiement la plus simple, ne nécess
 **Composants de sources multimédias** :
 
 - FFMPEG (sortie fichier, diffusion réseau et toutes les méthodes `FastEdit_*` : découpe, jonction, multiplexage de flux, extraction audio) : [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86/) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/)
-- Filtres LAV : [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x86/) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x64/)
 
-> **Fichiers d'entrée que les filtres LAV ne peuvent pas ouvrir :** `VideoEditCore` ouvre les fichiers d'entrée via DirectShow Editing Services, qui n'utilise que les filtres enregistrés sur la machine. Lorsque les filtres LAV ne sont pas enregistrés, comme dans une application déployée uniquement avec des paquets NuGet, `VideoEditCore` ouvre ses fichiers d'entrée, vidéo comme audio (MP4, MKV, AVI, M4A, FLAC et autres), avec le filtre FFMPEG Source du paquet FFMPEG : ajoutez donc ce paquet. Les fichiers WMV, ASF, WMA, WAV et MP3 s'ouvrent toujours avec les filtres de Windows. Une timeline avec des transitions désactive les filtres LAV, tout comme l'ajout d'un séparateur ou d'un décodeur LAV à la liste noire avec `DirectShow_Filters_Blacklist_Add` (un décodeur en liste noire ne le fait que pour son propre type de flux, audio ou vidéo) : dans les deux cas, ajoutez le paquet FFMPEG même lorsque les filtres LAV sont enregistrés.
+> **Fichiers d'entrée :** `VideoEditCore` ouvre ses fichiers d'entrée, vidéo comme audio (MP4, MKV, AVI, M4A, FLAC et autres), avec le filtre FFMPEG Source du paquet FFMPEG : ajoutez donc ce paquet. Les fichiers WMV, ASF, WMA, WAV et MP3 s'ouvrent avec les filtres Windows. Les filtres LAV ne sont pas utilisés, même s'ils sont installés sur la machine.
 
-> **Windows ARM64 :** les filtres LAV existent uniquement en x86 et x64. Il n'en existe aucune version ARM64 en amont, le SDK ne fournit donc pas de paquet LAV ARM64, et la plupart des autres filtres DirectShow des moteurs classiques n'ont pas encore de version ARM64 non plus. Une application exécutée en tant que processus ARM64 ne peut pas les charger. Les applications AnyCPU s'y exécutent généralement aussi en ARM64. Sous Windows ARM64, utilisez `VideoEditCoreX` ou Media Blocks SDK .NET, ou compilez l'application pour x64 (`PlatformTarget` défini sur `x64` ; elle s'exécute alors en émulation).
+> **Windows ARM64 :** la plupart des filtres DirectShow des moteurs classiques n'ont pas encore de version ARM64. Une application exécutée en tant que processus ARM64 ne peut pas les charger. Les applications AnyCPU s'y exécutent généralement aussi en ARM64. Sous Windows ARM64, utilisez `VideoEditCoreX` ou Media Blocks SDK .NET, ou compilez l'application pour x64 (`PlatformTarget` défini sur `x64` ; elle s'exécute alors en émulation).
 
 La mise en œuvre est simple : ajoutez les paquets requis à votre projet d'application, et après la compilation, les fichiers redistribuables nécessaires seront automatiquement inclus dans le dossier de votre application.
 
@@ -93,7 +92,6 @@ Pour les scénarios où des droits administratifs sont disponibles, les installa
 **Composants de sources multimédias** :
 
 - Paquet FFMPEG : [x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
-- Filtres LAV : [x86](https://files.visioforge.com/redists_net/redist_dotnet_lav_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_lav_x64.exe)
 
 **Composants spécifiques au format** :
 
@@ -152,19 +150,15 @@ L'installation manuelle offre le plus haut niveau de contrôle sur le processus 
 
 ### Filtres de sources multimédias
 
-**Source FFMPEG** :
+**Source et encodeur FFMPEG** :
 
 - VisioForge_FFMPEG_Source.ax - Entrée multimédia basée sur FFMPEG
+- VisioForge_FFMPEG_Encoder.ax / VisioForge_FFMPEG_Encoder_x64.ax - sortie fichier avec [`FFMPEGOutput`](../general/output-formats/ffmpeg.md)
 - Copiez tous les fichiers du dossier Redist\FFMPEG et ajoutez-les au PATH Windows
 
 **Source mémoire** :
 
 - VisioForge_AsyncEx.ax - Entrée source basée sur la mémoire
-
-**Source LAV** :
-
-- Copiez tous les fichiers de Redist\LAV\x86(x64)
-- Enregistrez tous les fichiers .ax
 
 ### Filtres spécifiques aux formats
 

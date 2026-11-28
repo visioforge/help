@@ -34,11 +34,11 @@ When none of the answers below fits, implement the `OnError` event of your engin
 
 ### "Unable to create filter" or "Unable to add … filter"
 
-Messages such as `Unable to create filter: VisioForge Resize`, `Unable to add Video Effects filter`, `Unable to create LAV Splitter Source filter` or `Unable to add filter: … REGDB_E_CLASSNOTREG (0x80040154)` come from the Windows engines (`VideoCaptureCore`, `MediaPlayerCore`, `VideoEditCore`). They mean that a DirectShow filter the engine needs is not available on that computer.
+Messages such as `Unable to create filter: VisioForge Resize`, `Unable to add Video Effects filter` or `Unable to add filter: … REGDB_E_CLASSNOTREG (0x80040154)` come from the Windows engines (`VideoCaptureCore`, `MediaPlayerCore`, `VideoEditCore`). They mean that a DirectShow filter the engine needs is not available on that computer.
 
 The fix is to deploy the redistributables:
 
-1. **NuGet (recommended):** add the `VisioForge.DotNet.Core.Redist.*` packages your features need — the base package, the package of your SDK and the feature packages (MP4, FFMPEG, LAV, VLC and so on). Their files are copied to the output folder on build and are loaded from there without registration.
+1. **NuGet (recommended):** add the `VisioForge.DotNet.Core.Redist.*` packages your features need — the base package, the package of your SDK and the feature packages (MP4, FFMPEG, VLC and so on). Their files are copied to the output folder on build and are loaded from there without registration.
 2. **Installer or manual deployment:** run the redistributable installer, or copy and register the filters as the deployment guide describes.
 
 The package bitness must match the process: an x64 process cannot load x86 filters. If it works on the development machine but not on a clean one, compare the output folders — a package that is only installed on the development machine is the usual cause.

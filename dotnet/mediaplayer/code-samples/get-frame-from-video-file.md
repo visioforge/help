@@ -80,7 +80,7 @@ public void ExtractFrameWithVideoEditCore()
         "C:\\Videos\\sample.mp4",
         TimeSpan.FromSeconds(5),
         oldWay: false,
-        MediaPlayerSourceMode.LAV);
+        MediaPlayerSourceMode.FFMPEG);
     bitmap.Save("C:\\Output\\frame.png");
 }
 
@@ -95,12 +95,12 @@ public void ExtractFrameWithMediaPlayerCore()
         "C:\\Videos\\sample.mp4",
         TimeSpan.FromSeconds(10),
         oldWay: false,
-        MediaPlayerSourceMode.LAV);
+        MediaPlayerSourceMode.FFMPEG);
     bitmap.Save("C:\\Output\\frame.png");
 }
 ```
 
-The `Helpful_GetFrameFromFile` method simplifies the process by handling the file opening, seeking, and frame decoding operations in a single call. All four arguments are required: the file path, the seek timestamp, an `oldWay` flag (pass `false` for the modern decoder path), and a `MediaPlayerSourceMode` engine selector (`LAV`, `FFMPEG`, or `File_DS`).
+The `Helpful_GetFrameFromFile` method simplifies the process by handling the file opening, seeking, and frame decoding operations in a single call. All four arguments are required: the file path, the seek timestamp, an `oldWay` flag (pass `false` for the modern decoder path), and a `MediaPlayerSourceMode` engine selector (`FFMPEG` or `File_DS`).
 
 ### Cross-Platform Solutions with X-Engine
 

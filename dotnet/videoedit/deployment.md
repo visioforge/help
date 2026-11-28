@@ -74,11 +74,10 @@ NuGet packages offer the simplest deployment method, requiring no administrative
 **Media Source Components**:
 
 - FFMPEG (file output, network streaming, and every `FastEdit_*` method: cut, join, stream muxing, audio extraction): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86/) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/)
-- LAV Filters: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x86/) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x64/)
 
-> **Input files LAV Filters cannot open:** `VideoEditCore` opens input files through DirectShow Editing Services, which uses only filters registered on the machine. When LAV Filters are not registered, as in an app deployed with NuGet packages only, `VideoEditCore` opens its input files, video and audio alike (MP4, MKV, AVI, M4A, FLAC and others), with the FFMPEG Source filter from the FFMPEG package, so add that package. WMV, ASF, WMA, WAV and MP3 files still open through the Windows filters. A timeline with transitions disables LAV Filters, and so does blacklisting a LAV splitter or decoder with `DirectShow_Filters_Blacklist_Add` (a blacklisted decoder does so only for its own stream type, audio or video), so in both cases add the FFMPEG package even where LAV Filters are registered.
+> **Input files:** `VideoEditCore` opens its input files, video and audio alike (MP4, MKV, AVI, M4A, FLAC and others), with the FFMPEG Source filter from the FFMPEG package, so add that package. WMV, ASF, WMA, WAV and MP3 files open through the Windows filters. LAV Filters are not used, even where they are installed on the machine.
 
-> **Windows ARM64:** LAV Filters exist for x86 and x64 only. There is no upstream ARM64 build, so the SDK has no ARM64 LAV package, and most other DirectShow filters of the classic engines have no ARM64 build yet either. An app running as an ARM64 process cannot load them. AnyCPU apps usually run as ARM64 there too. On Windows ARM64, use `VideoEditCoreX` or Media Blocks SDK .NET, or build the app for x64 (`PlatformTarget` set to `x64`; it runs under emulation).
+> **Windows ARM64:** Most DirectShow filters of the classic engines have no ARM64 build yet. An app running as an ARM64 process cannot load them. AnyCPU apps usually run as ARM64 there too. On Windows ARM64, use `VideoEditCoreX` or Media Blocks SDK .NET, or build the app for x64 (`PlatformTarget` set to `x64`; it runs under emulation).
 
 Implementation is straightforward: add the required packages to your application project, and after building, the necessary redistributable files will be automatically included in your application folder.
 
@@ -93,7 +92,6 @@ For scenarios where administrative rights are available, silent installers provi
 **Media Source Components**:
 
 - FFMPEG Package: [x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
-- LAV Filters: [x86](https://files.visioforge.com/redists_net/redist_dotnet_lav_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_lav_x64.exe)
 
 **Format-Specific Components**:
 
@@ -152,19 +150,15 @@ Manual installation provides the highest level of control over the deployment pr
 
 ### Media Source Filters
 
-**FFMPEG Source**:
+**FFMPEG Source and Encoder**:
 
 - VisioForge_FFMPEG_Source.ax - FFMPEG-based media input
+- VisioForge_FFMPEG_Encoder.ax / VisioForge_FFMPEG_Encoder_x64.ax - file output through [`FFMPEGOutput`](../general/output-formats/ffmpeg.md)
 - Copy all files from Redist\FFMPEG folder and add to Windows PATH
 
 **Memory Source**:
 
 - VisioForge_AsyncEx.ax - Memory-based source input
-
-**LAV Source**:
-
-- Copy all files from Redist\LAV\x86(x64)
-- Register all .ax files
 
 ### Format-Specific Filters
 

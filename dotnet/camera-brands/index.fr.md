@@ -70,7 +70,7 @@ Connectez-vous à n'importe quelle caméra RTSP en utilisant l'une des trois app
     videoCapture.IP_Camera_Source = new IPCameraSourceSettings()
     {
         URL = new Uri("rtsp://admin:password@192.168.1.100:554/stream1"),
-        Type = IPSourceEngine.Auto_LAV
+        Type = IPSourceEngine.Auto_FFMPEG
     };
 
     videoCapture.Audio_PlayAudio = true;

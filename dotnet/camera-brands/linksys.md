@@ -130,7 +130,7 @@ Linksys WVC cameras have limited RTSP support. Many models primarily serve video
 The ASF (Advanced Streaming Format) streams from WVC cameras use a Microsoft proprietary container. The VisioForge SDK handles ASF streams automatically. If you encounter issues:
 
 - Ensure you are connecting via HTTP, not RTSP, for ASF URLs
-- ASF streams may require Windows Media components or LAV filters on some systems
+- ASF streams may require Windows Media components on some systems
 
 ### MMS protocol streams
 

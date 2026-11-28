@@ -53,16 +53,18 @@ The film in the video is [Big Buck Bunny](https://peach.blender.org/) (c) Blende
 
 The video creates the project on .NET 10, which needs Visual Studio 2026; in Visual Studio 2022, choose .NET 8 or .NET 9.
 
+The video installs the LAV redist. The SDK no longer uses LAV Filters, so install the FFMPEG redist instead, as listed below; the code stays the same.
+
 ## Required NuGet packages
 
 - [VisioForge.DotNet.Core](https://www.nuget.org/packages/VisioForge.DotNet.Core/) — the SDK with `MediaPlayerCore` and the WPF `VideoView`
 - [VisioForge.DotNet.Core.Redist.MediaPlayer.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MediaPlayer.x64/) — the SDK's DirectShow filters, among them the source that reads the stream
-- [VisioForge.DotNet.Core.Redist.LAV.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.LAV.x64/) — the LAV splitter and decoders, which find the video and audio tracks in the stream and decode them
+- [VisioForge.DotNet.Core.Redist.FFMPEG.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/) — the FFMPEG source, which finds the video and audio tracks in the stream and decodes them
 
 ```xml
 <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.11.27]" />
 <PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.11.27]" />
-<PackageReference Include="VisioForge.DotNet.Core.Redist.LAV.x64" Version="[2026.11.27]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.11.27]" />
 ```
 
 These are the x64 packages, so the project sets `<PlatformTarget>x64</PlatformTarget>`; a 32-bit app takes the `.x86` packages instead. See the [deployment guide](../deployment.md) for the full list.
@@ -205,7 +207,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        // A seekable .NET stream, wrapped as the COM IStream the player reads; the LAV splitter
+        // A seekable .NET stream, wrapped as the COM IStream the player reads; the FFMPEG source
         // finds the video and audio in it
         _player.Source_MemoryStream = new MemoryStreamSource(new ManagedIStream(_source), _source.Length);
         _player.Source_Mode = MediaPlayerSourceMode.Memory_DS;
@@ -313,7 +315,7 @@ public partial class MainWindow : Window
 ## How it works
 
 1. **The source** — with *Byte array* checked, `File.ReadAllBytesAsync` reads the whole file into memory and a `MemoryStream` wraps the array; otherwise a `FileStream` opened with `FileAccess.Read` reads the file as the player asks for it. A missing or locked file goes to the log, and the window stays stopped.
-2. **Memory playback** — `ManagedIStream` (namespace `VisioForge.Core`) wraps the .NET stream as the COM `IStream` the DirectShow engine reads. `MemoryStreamSource` takes it together with the stream's length, and `Source_Mode = MediaPlayerSourceMode.Memory_DS` makes the player read from it. With the LAV package installed, the LAV splitter finds the video and audio tracks in the stream, so the two-argument constructor is enough.
+2. **Memory playback** — `ManagedIStream` (namespace `VisioForge.Core`) wraps the .NET stream as the COM `IStream` the DirectShow engine reads. `MemoryStreamSource` takes it together with the stream's length, and `Source_Mode = MediaPlayerSourceMode.Memory_DS` makes the player read from it. The FFMPEG source finds the video and audio tracks in the stream, so the two-argument constructor is enough.
 3. **Play** — `PlayAsync` returns `false` when the stream cannot be played, and the reason arrives through `OnError`. `State()` returning `PlaybackState.Free` means it did not play, or a very short file has already ended. Otherwise `Duration_TimeAsync` is read once, for the timeline's scale.
 4. **The stream's lifetime** — the player reads the stream for as long as it plays and seeks in it, so `Stopped()` is the one place that disposes it: after `StopAsync`, or when `OnStop` reports the end of the file. A `using` block around `PlayAsync` would close the stream while the video plays.
 5. **Timeline** — a `DispatcherTimer` reads `Position_Get_TimeAsync` twice a second on the UI thread. The `_timerMovesSlider` flag tells the timer's own updates apart from the user's, so the timer never seeks. A click on the track seeks at once; a drag seeks once, in `Thumb.DragCompleted`. `Position_Set_TimeAsync` seeks inside the stream.
@@ -321,11 +323,11 @@ public partial class MainWindow : Window
 
 ## Notes
 
-- The stream should be readable and seekable, and its `Length` known: the player seeks in it to find the tracks and to follow the timeline. A stream that cannot seek (a network or decompression stream) plays only without the LAV package, through the FFMPEG source (2026.11.23.6 or later), and only from its start to its end: every seek is refused with an error, a selection (`Selection_Start`, `Selection_Stop`) too, and an MP4 whose index (`moov`) follows the media data does not open. To seek in such a stream, copy it into a `MemoryStream` first.
+- The stream should be readable and seekable, and its `Length` known: the player seeks in it to find the tracks and to follow the timeline. A stream that cannot seek (a network or decompression stream) plays only from its start to its end: every seek is refused with an error, a selection (`Selection_Start`, `Selection_Stop`) too, and an MP4 whose index (`moov`) follows the media data does not open. To seek in such a stream, copy it into a `MemoryStream` first.
 - The player waits in `Read` as long as the stream does, `StopAsync` included: give a network stream a read timeout (`NetworkStream.ReadTimeout`), so a peer that stops sending ends the playback.
 - A byte array holds the whole file in memory. For a large file, a `FileStream` reads only what the player needs.
-- Without the LAV package, the FFMPEG source (2026.11.23.6 or later) finds the tracks in the stream itself. With an older FFMPEG source, use the constructor `MemoryStreamSource(IStream stream, bool? videoPresent, bool? audioPresent, long size)` and set both flags to what the stream really contains.
-- `ManagedIStream` reads through any `Stream`, so a custom stream class — a decrypting stream, for example — plays the same way, as long as it is readable; seekable too, to seek in it and to play it with LAV.
+- The FFMPEG source (2026.11.23.6 or later) finds the tracks in the stream itself. With an older FFMPEG source, use the constructor `MemoryStreamSource(IStream stream, bool? videoPresent, bool? audioPresent, long size)` and set both flags to what the stream really contains.
+- `ManagedIStream` reads through any `Stream`, so a custom stream class — a decrypting stream, for example — plays the same way, as long as it is readable; seekable too, to seek in it.
 
 ## Sample Applications
 
@@ -345,11 +347,11 @@ The stream is usually disposed too early, for example by a `using` block around 
 
 ### Can I play a stream downloaded from the network?
 
-Copy it into a `MemoryStream` first: a network stream cannot seek. Without the LAV package, the FFMPEG source plays it as it is, from its start to its end, and refuses every seek.
+Copy it into a `MemoryStream` first: a network stream cannot seek. The FFMPEG source plays it as it is, from its start to its end, and refuses every seek.
 
 ### Which formats play from memory?
 
-What the LAV splitter and decoders read from a file, or without LAV the FFMPEG source: MP4, MKV, AVI, MOV, WMV, WebM, MPEG-TS and others. The stream holds the same bytes as the file.
+What the FFMPEG source reads from a file: MP4, MKV, AVI, MOV, WMV, WebM, MPEG-TS and others. The stream holds the same bytes as the file.
 
 ## Video Transcript
 

@@ -41,7 +41,7 @@ WinUI 3 desktop apps use the plain **`Microsoft.NET.Sdk`** SDK (not `WindowsDesk
 <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
 ```
 
-WinUI 3 apps are commonly pinned to **x64** rather than AnyCPU — both because Windows App SDK ships separate x64/x86/arm64 native binaries and because the redist packages used here are `.x64`-only. If you need x86, swap the redist suffixes to `.x86` and add the matching RID to `<Platforms>` / `<RuntimeIdentifiers>`. There is no arm64 swap: these redists, LAV included, ship no `.arm64` variant (LAV Filters have no upstream ARM64 build). For Windows ARM64 keep the app on x64 (it runs under emulation) or use `MediaPlayerCoreX`. A native ARM64 `MediaPlayerCore` build is limited to `File_VLC` playback; see the Windows ARM64 note in the [deployment guide](https://www.visioforge.com/help/docs/dotnet/mediaplayer/deployment/) before choosing it. `<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>` bundles the WinAppSDK runtime so end users don't have to install it separately. Note that the Media Player WinUI sample uses `<EnablePreviewMsixTooling>` (not `<EnableMsixTooling>`); both work, but match what's in the bundled `Sample.csproj` to keep diffs clean against upstream.
+WinUI 3 apps are commonly pinned to **x64** rather than AnyCPU — both because Windows App SDK ships separate x64/x86/arm64 native binaries and because the redist packages used here are `.x64`-only. If you need x86, swap the redist suffixes to `.x86` and add the matching RID to `<Platforms>` / `<RuntimeIdentifiers>`. There is no full arm64 swap: the `MediaPlayer` redist ships no `.arm64` variant. A native ARM64 `MediaPlayerCore` build takes `VisioForge.DotNet.Core.Redist.Base.arm64` and `VisioForge.DotNet.Core.Redist.FFMPEG.arm64` and plays files with `MediaPlayerSourceMode.FFMPEG`; see the [Windows ARM64 guide](https://www.visioforge.com/help/docs/dotnet/general/guides/windows-arm64/) for what it lacks. Otherwise keep the app on x64 (it runs under emulation) or use `MediaPlayerCoreX`. `<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>` bundles the WinAppSDK runtime so end users don't have to install it separately. Note that the Media Player WinUI sample uses `<EnablePreviewMsixTooling>` (not `<EnableMsixTooling>`); both work, but match what's in the bundled `Sample.csproj` to keep diffs clean against upstream.
 
 ### NuGet packages
 
@@ -52,11 +52,11 @@ WinUI requires **two** VisioForge packages — the SDK itself and the WinUI-spec
   <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.UI.WinUI" Version="[2026.11.27]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.11.27]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.LAV.x64" Version="[2026.11.27]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.11.27]"/>
 </ItemGroup>
 ```
 
-`VisioForge.DotNet.MediaPlayer` is the managed SDK only and brings no native redist, so the WinUI sample, like the WPF and WinForms ones, references the redist packages **explicitly**. Pin every redist to the same version as `VisioForge.DotNet.MediaPlayer`; version drift between main and redist is undefined behaviour. The `LAV` redist is what powers `MediaPlayerSourceMode.LAV` — the recommended source mode for the broadest format coverage (covers virtually every container and codec the LAV Filters project supports: MP4, MKV, AVI, MOV, WMV, FLV, MPEG-TS, MP3, AAC, FLAC, WAV, etc.).
+`VisioForge.DotNet.MediaPlayer` is the managed SDK only and brings no native redist, so the WinUI sample, like the WPF and WinForms ones, references the redist packages **explicitly**. Pin every redist to the same version as `VisioForge.DotNet.MediaPlayer`; version drift between main and redist is undefined behaviour. The `FFMPEG` redist is what powers `MediaPlayerSourceMode.FFMPEG` — the default and recommended source mode for the broadest format coverage (MP4, MKV, AVI, MOV, WMV, FLV, MPEG-TS, MP3, AAC, FLAC, WAV, etc.). LAV Filters are no longer used: the obsolete `LAV` and `GPU` modes play through the FFMPEG Source too.
 
 ### Full minimal csproj
 
@@ -83,12 +83,12 @@ using VisioForge.Core.UI.WinUI;
 _videoView = new VideoView(canvasControl);
 MediaPlayer1 = new MediaPlayerCore(_videoView);
 MediaPlayer1.Audio_PlayAudio = true;
-MediaPlayer1.Source_Mode = MediaPlayerSourceMode.LAV;
+MediaPlayer1.Source_Mode = MediaPlayerSourceMode.FFMPEG;
 ```
 
 Unlike the Video Capture WinUI host (which gates initialisation on `Window_Activated` because the capture engine wants a settled HWND), the Media Player WinUI sample constructs `VideoView` and `MediaPlayerCore` directly in the `MainWindow` constructor — the `CanvasControl`'s swapchain is not exercised until `PlayAsync()` runs, so the constructor timing is safe. This is a structural difference from WPF (where `<my:VideoView/>` is itself the XAML element). If you copy/paste from a WPF skill, you will get "type not found" XAML errors — there is no `<vfwinui:VideoView/>` element to drop into the XAML tree.
 
-`Source_Mode = MediaPlayerSourceMode.LAV` is the recommended default. The other file modes are `File_DS` (codecs already installed on the machine), `FFMPEG`, and `File_VLC`. `File_DS` depends on DirectShow filters the redist does not ship; `FFMPEG` needs `VisioForge.DotNet.Core.Redist.FFMPEG.x64` and `File_VLC` needs `VisioForge.DotNet.Core.Redist.VLC.x64`, neither of which the sample project references. Stick with LAV unless you have a specific reason to switch.
+`Source_Mode = MediaPlayerSourceMode.FFMPEG` is the recommended default. The other file modes are `File_DS` (codecs already installed on the machine) and `File_VLC`. `File_DS` depends on DirectShow filters the redist does not ship; `File_VLC` needs `VisioForge.DotNet.Core.Redist.VLC.x64`, which the sample project does not reference. Stick with FFMPEG unless you have a specific reason to switch. `Source_FFMPEG_HWDecoder` picks a GPU decoder.
 
 ## License registration
 
@@ -106,7 +106,7 @@ var cert = System.IO.File.ReadAllBytes("path/to/your.vflicense");
 MediaPlayer1.SetLicenseCertificateAsync(cert).GetAwaiter().GetResult();
 
 MediaPlayer1.Audio_PlayAudio = true;
-MediaPlayer1.Source_Mode = MediaPlayerSourceMode.LAV;
+MediaPlayer1.Source_Mode = MediaPlayerSourceMode.FFMPEG;
 MediaPlayer1.OnError += MediaPlayer1_OnError;
 ```
 
@@ -169,7 +169,7 @@ public sealed partial class MainWindow : Window
         _videoView = new VideoView(canvasControl);
         MediaPlayer1 = new MediaPlayerCore(_videoView);
         MediaPlayer1.Audio_PlayAudio = true;
-        MediaPlayer1.Source_Mode = MediaPlayerSourceMode.LAV;
+        MediaPlayer1.Source_Mode = MediaPlayerSourceMode.FFMPEG;
         MediaPlayer1.OnError += (_, e) => System.Diagnostics.Debug.WriteLine(e.Message);
 
         Closed += (_, _) => MediaPlayer1?.Dispose();
@@ -207,13 +207,13 @@ public sealed partial class MainWindow : Window
 
 ## Supported input formats
 
-`MediaPlayerSourceMode.LAV` (recommended default) covers:
+`MediaPlayerSourceMode.FFMPEG` (recommended default) covers:
 
 - **Video containers**: MP4, MKV, MOV, AVI, WMV, ASF, FLV, MPEG-TS, MPEG-PS, WebM, OGM, 3GP, MXF.
 - **Audio formats**: MP3, AAC, FLAC, WAV, OGG, WMA, AC3, DTS, ALAC, Opus, Monkey's Audio.
 - **Network sources**: HTTP, HTTPS, RTSP (TCP/UDP transport), UDP unicast/multicast, MMSH (`mms://`), local file paths, UNC paths.
 
-For protocols not covered by LAV (HLS `.m3u8`, DASH `.mpd`, SRT, NDI, WebRTC), use Media Blocks SDK on a different host — Media Player SDK's source modes don't include those engines. The `OnError` handler will surface "source unsupported" / "no demuxer found" messages for unsupported inputs.
+For protocols not covered here (HLS `.m3u8`, DASH `.mpd`, SRT, NDI, WebRTC), use Media Blocks SDK on a different host — Media Player SDK's source modes don't include those engines. The `OnError` handler will surface "source unsupported" / "no demuxer found" messages for unsupported inputs.
 
 ## Common deployment failures
 
@@ -221,7 +221,7 @@ Six most common production issues in WinUI 3 — flag any of them on first run.
 
 ### 1. `DllNotFoundException` / "Unable to load DLL 'VisioForge_*'" (unpackaged)
 
-**Cause**: in unpackaged mode the native DLLs from `VisioForge.DotNet.Core.Redist.*.x64` need to be in the executable's directory. The redist packages' build targets copy them there (some packages, such as LAV, FFMPEG, VLC and XIPH, into its `x64` subfolder), as in WPF and WinForms, but only for a project that references the redist packages itself: the targets do not flow through another project's references.
+**Cause**: in unpackaged mode the native DLLs from `VisioForge.DotNet.Core.Redist.*.x64` need to be in the executable's directory. The redist packages' build targets copy them there (some packages, such as FFMPEG, VLC and XIPH, into its `x64` subfolder), as in WPF and WinForms, but only for a project that references the redist packages itself: the targets do not flow through another project's references.
 
 **Fix**: reference the redist packages in the app project itself (see `references/Sample.csproj`), then rebuild or publish (for a self-contained unpackaged app: `dotnet publish -c Release -r win-x64 --self-contained true /p:WindowsAppSDKSelfContained=true /p:WindowsPackageType=None`). Verify by listing the output folder — the `VisioForge_*` files must sit next to the .exe or in its `x64` folder.
 
@@ -239,13 +239,13 @@ Six most common production issues in WinUI 3 — flag any of them on first run.
 
 ### 4. `OnError` fires with "no demuxer found" / "filter not registered" / "Codec not found"
 
-**Cause**: the source format isn't covered by the redists currently referenced. The pinned `Sample.csproj` includes `MediaPlayer` and `LAV`, which together cover the full LAV format matrix — but a project that drops `LAV` (or pins a stale version) will fail on most modern files. Some legacy formats (e.g. RealMedia, certain WMV3 variants, encrypted ASF) still aren't handled by LAV and need the DirectShow source mode plus the right third-party filter installed on the machine.
+**Cause**: the source format isn't covered by the redists currently referenced. The pinned `Sample.csproj` includes `MediaPlayer` and `FFMPEG`, which together cover the formats above — but a project that drops `FFMPEG` (or pins a stale version) will fail on most modern files. Some legacy formats (e.g. RealMedia, certain WMV3 variants, encrypted ASF) still aren't handled by the FFMPEG Source and need the DirectShow source mode plus the right third-party filter installed on the machine.
 
-**Fix**: keep `VisioForge.DotNet.Core.Redist.LAV.x64` referenced and pinned to the same version as the main package. If LAV genuinely doesn't cover the format, switch `Source_Mode` to `File_DS` — but then you depend on the end user having compatible DirectShow filters, which voids the redist guarantees.
+**Fix**: keep `VisioForge.DotNet.Core.Redist.FFMPEG.x64` referenced and pinned to the same version as the main package. If the FFMPEG Source genuinely doesn't cover the format, switch `Source_Mode` to `File_DS` — but then you depend on the end user having compatible DirectShow filters, which voids the redist guarantees.
 
 ### 5. URL plays in VLC but `OnError` fires "source unsupported" in the SDK
 
-**Cause**: HLS (`.m3u8`) and DASH (`.mpd`) live streams are not in the LAV source set. Media Player SDK's source modes don't ship an HLS/DASH demuxer.
+**Cause**: HLS (`.m3u8`) and DASH (`.mpd`) live streams are not in the FFMPEG source set. Media Player SDK's source modes don't ship an HLS/DASH demuxer.
 
 **Fix**: for HLS/DASH/SRT/NDI/WebRTC, use Media Blocks SDK on a different host (`media-blocks-sdk-net-wpf` or similar) — its GStreamer-based pipeline handles those protocols natively. Don't try to force `MediaPlayerCore` onto these sources; the engine will surface "source unsupported" and abort.
 
@@ -260,20 +260,20 @@ Six most common production issues in WinUI 3 — flag any of them on first run.
 Run through these after first integration:
 
 - [ ] `dotnet build` succeeds with the bundled `references/` files copied into a fresh project folder (after adding `Assets/` PNGs from any WinUI 3 desktop template).
-- [ ] `VisioForge_*.dll` natives from the `MediaPlayer` and `LAV` redists are present next to the .exe (unpackaged) or under `\runtimes\win-x64\native\` inside the `.msix` (packaged). Missing natives produce `DllNotFoundException` on the first `PlayAsync`.
+- [ ] `VisioForge_*.dll` natives from the `MediaPlayer` and `FFMPEG` redists are present next to the .exe (unpackaged) or under `\runtimes\win-x64\native\` inside the `.msix` (packaged). Missing natives produce `DllNotFoundException` on the first `PlayAsync`.
 - [ ] WindowsAppSDK runtime is bundled (`<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>`) or installed on the target machine — otherwise the app fails to launch with a "Windows App Runtime" missing dialog before any SDK code runs.
-- [ ] First playback of a typical MP4 / MKV file works without an `OnError` "no demuxer found" / "filter not registered" message — confirms the LAV redist resolved correctly.
+- [ ] First playback of a typical MP4 / MKV file works without an `OnError` "no demuxer found" / "filter not registered" message — confirms the FFMPEG redist resolved correctly.
 - [ ] Stopping and restarting playback from the UI does not leak `MediaPlayerCore` (always call `MediaPlayer1.Dispose()` on `Window.Closed`).
 - [ ] Position slider updates smoothly while playing and lets you seek without freezing the UI (the bundled sample uses a 500 ms `DispatcherTimer` and a `_timerTag` flag to suppress feedback loops between slider events and timer ticks — keep that pattern).
 - [ ] If a purchased licence is in use: `SetLicenseCertificateAsync` is called on every `MediaPlayerCore` instance before its `PlayAsync` (otherwise the app runs in 30-day trial mode and aborts after 30 days with `"SDK TRIAL period (30 days) is over. Buy a license: https://www.visioforge.com/buy?utm_source=sdk-trial"`). Under MSIX, the certificate path is resolved via `Package.Current.InstalledLocation.Path`.
-- [ ] If publishing unpackaged: `dotnet publish -c Release -r win-x64 --self-contained true /p:WindowsAppSDKSelfContained=true /p:WindowsPackageType=None` — verify the redist files (`VisioForge_*` DLLs and `.ax` files, LAV and VLC libraries) land in the publish root or its `x64` folder.
-- [ ] If publishing MSIX: open the `.msix` ZIP and confirm its root or its `x64` folder contains the VisioForge + LAV DLLs and `.ax` files and that `Package.appxmanifest` declares the `runFullTrust` capability.
+- [ ] If publishing unpackaged: `dotnet publish -c Release -r win-x64 --self-contained true /p:WindowsAppSDKSelfContained=true /p:WindowsPackageType=None` — verify the redist files (`VisioForge_*` DLLs and `.ax` files, FFMPEG and VLC libraries) land in the publish root or its `x64` folder.
+- [ ] If publishing MSIX: open the `.msix` ZIP and confirm its root or its `x64` folder contains the VisioForge + FFMPEG DLLs and `.ax` files and that `Package.appxmanifest` declares the `runFullTrust` capability.
 
 ## Bundled references
 
 The `references/` folder is a faithful copy of the official sample with the SDK icon stripped. Copy all of it into a fresh project folder; you'll also need the `Assets/` PNGs from any WinUI 3 desktop template (or the upstream sample) for the package to build:
 
-- `references/Sample.csproj` — minimal working WinUI 3 csproj, version-pinned to the same NuGet release as the prose. References `VisioForge.DotNet.MediaPlayer`, `VisioForge.DotNet.Core.UI.WinUI`, and the `MediaPlayer` + `LAV` redists.
+- `references/Sample.csproj` — minimal working WinUI 3 csproj, version-pinned to the same NuGet release as the prose. References `VisioForge.DotNet.MediaPlayer`, `VisioForge.DotNet.Core.UI.WinUI`, and the `MediaPlayer` + `FFMPEG` redists.
 - `references/App.xaml` + `references/App.xaml.cs` — Application entry point.
 - `references/MainWindow.xaml` — XAML with `<win2d:CanvasControl x:Name="canvasControl"/>` for the playback surface plus filename input, file-picker button, transport buttons, and a position slider.
 - `references/MainWindow.xaml.cs` — full code-behind with `MediaPlayerCore` construction, file picker, play/pause/resume/stop, 500 ms `DispatcherTimer` for duration/position display, position slider with `_timerTag` debounce, and `OnError` wiring. Runs in trial mode by design; add `SetLicenseCertificateAsync` yourself when integrating a purchased licence. The `SetIcon()` helper from the upstream sample is removed — there is no `visioforge_main_icon.ico` to set.

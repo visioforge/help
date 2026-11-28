@@ -166,6 +166,8 @@ Le [format de sortie personnalisé](custom.md) permet l'intégration avec des fi
 
 ### Intégration FFMPEG
 
+La [sortie FFMPEG Encoder](ffmpeg.md) (`FFMPEGOutput`) encode dans le processus avec la compilation FFmpeg du SDK lui-même, avec vidéo ou audio seul, dans `VideoCaptureCore` et `VideoEditCore`.
+
 L'intégration [FFMPEG EXE](ffmpeg-exe.md) donne accès à l'importante bibliothèque de codecs de FFMPEG.
 
 **Caractéristiques principales :**

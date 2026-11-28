@@ -37,7 +37,7 @@ Este tutorial muestra en directo una cámara IP por RTSP en una aplicación C# W
 
 - la URL RTSP de la cámara, su usuario y su contraseña se escriben en el formulario, y el campo de la contraseña muestra puntos;
 - el usuario y la contraseña van en sus propias propiedades de `IPCameraSourceSettings`, nunca en la URL;
-- el motor LAV (`IPSourceEngine.Auto_LAV`) lee el flujo;
+- el motor FFMPEG (`IPSourceEngine.Auto_FFMPEG`) lee el flujo;
 - el modo `IPPreview` muestra la cámara sin escribir ningún archivo;
 - una casilla Pixelate aplica un `VideoEffectMosaic` a toda la imagen.
 
@@ -50,6 +50,8 @@ Este tutorial usa el motor VideoCaptureCore, exclusivo de Windows: el motor Dire
 <div class="video-wrapper">
   <iframe src="https://www.youtube.com/embed/dxVWXHwgFQg?controls=1" frameborder="0" allowfullscreen></iframe>
 </div>
+
+El video usa el motor LAV y el redist de LAV. El SDK ya no usa los filtros LAV: el código de abajo usa `IPSourceEngine.Auto_FFMPEG` y el redist FFMPEG, y funciona igual.
 
 ### La versión corta
 
@@ -65,7 +67,7 @@ videoCapture1.IP_Camera_Source =
         URL = url,
         Login = edLogin.Text,
         Password = edPassword.Text,
-        Type = IPSourceEngine.Auto_LAV
+        Type = IPSourceEngine.Auto_FFMPEG
     };
 
 videoCapture1.Mode =
@@ -82,17 +84,17 @@ El proyecto completo, con el archivo del diseñador, está en GitHub:
 
 ## Paquetes necesarios
 
-Instale el paquete [VisioForge.DotNet.Core](https://www.nuget.org/packages/VisioForge.DotNet.Core/), el redist de captura de video con sus filtros DirectShow y el redist de LAV, el decodificador que lee el flujo RTSP. Una vista previa no escribe ningún archivo, así que no necesita un paquete de codificador.
+Instale el paquete [VisioForge.DotNet.Core](https://www.nuget.org/packages/VisioForge.DotNet.Core/), el redist de captura de video con sus filtros DirectShow y el redist FFMPEG, el decodificador que lee el flujo RTSP. Una vista previa no escribe ningún archivo, así que no necesita un paquete de codificador.
 
 Establezca `PlatformTarget` en el archivo del proyecto según los redists (`x64` o `x86`).
 
 ```bash
 dotnet add package VisioForge.DotNet.Core
 dotnet add package VisioForge.DotNet.Core.Redist.VideoCapture.x64
-dotnet add package VisioForge.DotNet.Core.Redist.LAV.x64
+dotnet add package VisioForge.DotNet.Core.Redist.FFMPEG.x64
 ```
 
-Para una aplicación de 32 bits (x86), use en su lugar los paquetes x86: `VisioForge.DotNet.Core.Redist.VideoCapture.x86` y `VisioForge.DotNet.Core.Redist.LAV.x86`.
+Para una aplicación de 32 bits (x86), use en su lugar los paquetes x86: `VisioForge.DotNet.Core.Redist.VideoCapture.x86` y `VisioForge.DotNet.Core.Redist.FFMPEG.x86`.
 
 `VisioForge.DotNet.VideoCapture`, el paquete del bloque Try it al principio de esta página, también sirve: instala el mismo `VisioForge.DotNet.Core`. Los paquetes redist son necesarios en ambos casos.
 
@@ -140,7 +142,7 @@ public partial class Form1 : Form
             URL = url,
             Login = edLogin.Text,
             Password = edPassword.Text,
-            Type = IPSourceEngine.Auto_LAV
+            Type = IPSourceEngine.Auto_FFMPEG
         };
 
         // Solo video: la reproducción de audio está activada por defecto
@@ -193,7 +195,7 @@ public partial class Form1 : Form
 ## Características clave de la implementación
 
 1. **Credenciales fuera de la URL** - `Login` y `Password` son propiedades de `IPCameraSourceSettings`, así que la URL nunca las lleva y no aparecen allí donde se muestra o se registra la dirección. El cuadro de texto de la contraseña activa `UseSystemPasswordChar`, así que muestra puntos
-2. **El motor** - `IPSourceEngine.Auto_LAV` lee flujos RTSP y HTTP con LAV Filters y puede decodificar en la GPU. Sin el redist de LAV, el inicio falla con "Unable to create LAV Splitter Source filter"
+2. **El motor** - `IPSourceEngine.Auto_FFMPEG` lee flujos RTSP y HTTP con VisioForge FFMPEG Source y puede decodificar en la GPU (`FFMPEG_HWDecoder`). Sin el redist FFMPEG, el inicio falla
 3. **La dirección de la cámara** - `rtsp://`, la dirección IP y el puerto de la cámara (normalmente 554), y luego una ruta que cambia según la marca. Muchas cámaras envían un flujo principal a resolución completa y un subflujo más pequeño; el manual de la cámara o su página web indican la ruta exacta, y el [directorio de marcas de cámaras IP](../../camera-brands/index.md) recoge muchas de ellas
 4. **Modo de vista previa** - `Mode = VideoCaptureMode.IPPreview` muestra la cámara y no escribe ningún archivo. Añada el redist de MP4 ([x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x64/), [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x86/)), cambie a `IPCapture`, indique un archivo de salida y un formato, y la misma aplicación graba; [Grabar un flujo RTSP en MP4](ip-camera-capture-mp4.md) muestra la misma grabación con el motor multiplataforma `VideoCaptureCoreX`
 5. **Audio** - `Audio_PlayAudio` es `true` por defecto; el ejemplo solo muestra video, así que lo desactiva
@@ -203,7 +205,7 @@ public partial class Form1 : Form
 
 ## Solución de problemas
 
-- **La cámara se conecta pero la imagen sigue en negro** - el motor LAV recibe el video RTSP por UDP, y un firewall, un NAT o una VPN que bloquea UDP lo detiene; una máquina virtual con red NAT hace lo mismo. Permita el UDP de la cámara, o use `IPSourceEngine.RTSP_LowLatency`, que lee RTSP por TCP de forma predeterminada (`RTSP_LowLatency_UseUDP` es `false`)
+- **La cámara se conecta pero la imagen sigue en negro** - un firewall, un NAT o una VPN que bloquea UDP detiene el video RTSP por UDP; una máquina virtual con red NAT hace lo mismo. Permita el UDP de la cámara, fuerce TCP con `IP_Camera_Source.FFMPEG_CustomOptions.Add("rtsp_transport", "tcp")`, o use `IPSourceEngine.RTSP_LowLatency`, que lee RTSP por TCP de forma predeterminada (`RTSP_LowLatency_UseUDP` es `false`)
 - **La cámara rechaza el flujo** - la ruta no corresponde a la marca de la cámara, o el usuario o la contraseña son incorrectos
 - **Varias cámaras** - use un `VideoCaptureCore` y un `VideoView` para cada una
 - **Encontrar cámaras** - `IP_Camera_ONVIF_ListSourcesAsync` descubre las cámaras ONVIF de la red

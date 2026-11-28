@@ -39,7 +39,7 @@ VideoCapture1.IP_Camera_Source = new IPCameraSourceSettings
     URL = new Uri("rtsp://192.168.1.10:554/stream1"),
     Login = "admin",
     Password = "password",
-    Type = IPSourceEngine.Auto_LAV
+    Type = IPSourceEngine.Auto_FFMPEG
 };
 
 VideoCapture1.Mode = VideoCaptureMode.IPPreview;
@@ -48,7 +48,7 @@ await VideoCapture1.StartAsync();
 
 Con `VideoCaptureCoreX` o Media Blocks SDK .NET, `RTSPSourceSettings.CreateAsync(uri, login, password, audioEnabled)` las recibe como argumentos. La mayoría de las cámaras también aceptan la forma `rtsp://login:password@host:port/path`, pero las propiedades separadas evitan problemas con caracteres especiales en la contraseña.
 
-La URL debe ser la dirección del propio flujo de video, no la de la página web de la cámara. La ruta es distinta para cada fabricante: consulte el manual de la cámara, las [guías por marca de cámara](../camera-brands/index.md), o descubra el flujo con [ONVIF](video-sources/ip-cameras/onvif.md). Puede usarse cualquier cámara compatible con RTSP, ONVIF o HTTP MJPEG, y no importa si está conectada por Wi-Fi o por cable. Una prueba rápida: si VLC abre la URL, el SDK también puede abrirla. Con `VideoCaptureCore`, una URL que no se abre se notifica con un mensaje que empieza por `Unable to set URL to network FFMPEG source filter`, `Unable to set URL to LAV Splitter Source filter` o `Unable to set URL to network VLC source filter`, según el motor.
+La URL debe ser la dirección del propio flujo de video, no la de la página web de la cámara. La ruta es distinta para cada fabricante: consulte el manual de la cámara, las [guías por marca de cámara](../camera-brands/index.md), o descubra el flujo con [ONVIF](video-sources/ip-cameras/onvif.md). Puede usarse cualquier cámara compatible con RTSP, ONVIF o HTTP MJPEG, y no importa si está conectada por Wi-Fi o por cable. Una prueba rápida: si VLC abre la URL, el SDK también puede abrirla. Con `VideoCaptureCore`, una URL que no se abre se notifica con un mensaje que empieza por `Unable to set URL to network FFMPEG source filter` o `Unable to set URL to network VLC source filter`, según el motor.
 
 ### ¿Cómo me reconecto cuando la cámara se desconecta o todavía no está en línea?
 
