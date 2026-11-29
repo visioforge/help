@@ -135,6 +135,30 @@ await player.OpenAsync(source);
 await player.PlayAsync();
 ```
 
+### Lire un flux HTTP/HTTPS en C\#
+
+`HTTPSourceSettings` ouvre une URL HTTP ou HTTPS via la source HTTP du SDK lui-même, avec les options de requête qu'une caméra IP ou un CDN attend souvent : en-têtes personnalisés, cookies, identifiant et mot de passe, proxy, user agent et délais d'attente. Utilisez-la à la place de `UniversalSourceSettings` lorsque le serveur les exige.
+
+```csharp
+var source = new HTTPSourceSettings(new Uri("https://camera.example.com/stream"), isLive: true)
+{
+    UserID = "user",
+    UserPassword = "password",
+    UserAgent = "MyApp/1.0",
+    Timeout = TimeSpan.FromSeconds(10)
+};
+
+// ExtraHeaders est un dictionnaire, on peut donc ajouter autant d'en-têtes que nécessaire.
+source.ExtraHeaders["Referer"] = "https://example.com/";
+
+await player.OpenAsync(source);
+await player.PlayAsync();
+```
+
+`isLive: true` (la valeur par défaut du constructeur) indique que le flux est en direct : il n'a pas de durée et `Position_SetAsync` ne peut pas s'y positionner. Ouvrez un enregistrement de durée fixe avec `isLive: false` pour disposer de la durée et du positionnement.
+
+La source HTTP s'appuie sur `souphttpsrc` de GStreamer : il est fourni dans les redistribuables Windows et macOS et, sous Linux, par les paquets GStreamer de la distribution. Sur Android et iOS, ouvrez l'URL via `UniversalSourceSettings`.
+
 ### Lecture audio seule
 
 Lisez des fichiers audio (MP3, AAC, FLAC, WAV) sans vue vidéo :

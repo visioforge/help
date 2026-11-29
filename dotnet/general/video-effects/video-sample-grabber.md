@@ -411,7 +411,7 @@ The `OnVideoFrameBuffer` event is faster and provides the unmanaged memory point
 
 3. Set `AllowFrameModification = true` on the `VideoSampleGrabberBlock` (Media Blocks SDK) before the pipeline starts, or on the `CustomVideoSampleGrabberEffect` (Media Blocks SDK and X-engines) before you add the effect. Without it the frame is mapped read-only, and your changes can reach another branch of a `TeeBlock` that shares the same frame.
 
-4. For processing that requires multiple frames or complex operations, consider using a buffer or queue to store frames.
+4. `e.Frame` in `OnVideoFrameBuffer` is valid only while the handler runs: the SDK reuses its memory afterwards, so do not keep the frame and do not call `Free()` on it. For processing that needs several frames, store `e.Frame.Clone()` in your buffer or queue and call `Free()` on each copy when you are done with it. `VideoSampleGrabberBlock.GetLastFrame()` (Media Blocks SDK) and `Snapshot_Get()` / `Snapshot_GetAsync()` (`VideoCaptureCoreX`, `MediaPlayerCoreX`) also return a copy that you release with `Free()`, or `null` when no frame is available or `SaveLastFrame` / `Snapshot_Grabber_Enabled` is not set.
 
 5. When using `OnVideoFrameSKBitmap`, select either RGBA or BGRA as the frame format when creating the VideoSampleGrabberBlock.
 

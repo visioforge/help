@@ -124,17 +124,31 @@ ignorée.
 
 ### Encapsuler des chaînes multi-éléments : syntaxe de bin
 
-Si votre transformation nécessite plus d'un élément GStreamer, vous
-pouvez passer une description de bin dans `[ ... ]` à la place d'un nom
-d'élément unique. Le bloc l'analyse avec `Gst.Parse.BinFromDescription`
-et ajoute le bin résultant :
+Si votre transformation nécessite plus d'un élément GStreamer, passez la
+description complète du pipeline comme nom d'élément. Les crochets
+`[ ... ]` sont facultatifs : une description se reconnaît à un espace ou à
+un `!` dans la chaîne, et un nom de fabrique GStreamer ne contient ni l'un
+ni l'autre. Le bloc l'analyse avec `Gst.Parse.BinFromDescription` et
+ajoute le bin résultant :
 
 ```csharp
-var settings = new CustomMediaBlockSettings("[ videoconvert ! videobalance saturation=0 ! videoconvert ]");
+var settings = new CustomMediaBlockSettings("videoconvert ! videobalance saturation=0 ! videoconvert");
 settings.Pads.Add(new CustomMediaBlockPad(MediaBlockPadDirection.In,  MediaBlockPadMediaType.Video));
 settings.Pads.Add(new CustomMediaBlockPad(MediaBlockPadDirection.Out, MediaBlockPadMediaType.Video));
 var block = new CustomMediaBlock(settings);
 ```
+
+Lorsque la description est entourée de `[ ... ]`, seule la paire
+extérieure est retirée, si bien qu'une plage de caps à l'intérieur
+conserve ses crochets :
+
+```csharp
+var settings = new CustomMediaBlockSettings("[ audioconvert ! audio/x-raw,rate=[8000,48000] ! audioresample ]");
+```
+
+Si la description ne peut pas être analysée, le bloc rapporte
+l'explication de GStreamer — par exemple `no element "nosuchplug"` — au
+lieu de traiter la chaîne entière comme un élément manquant.
 
 ### Pads dynamiques (éléments de type démultiplexeur)
 

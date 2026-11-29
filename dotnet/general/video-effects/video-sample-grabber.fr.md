@@ -411,7 +411,7 @@ L'événement `OnVideoFrameBuffer` est plus rapide et fournit le pointeur de mé
 
 3. Définissez `AllowFrameModification = true` sur le `VideoSampleGrabberBlock` (Media Blocks SDK) avant le démarrage du pipeline, ou sur le `CustomVideoSampleGrabberEffect` (Media Blocks SDK et moteurs X) avant d'ajouter l'effet. Sans cela, l'image est mappée en lecture seule et vos modifications peuvent atteindre une autre branche d'un `TeeBlock` qui partage la même image.
 
-4. Pour un traitement nécessitant plusieurs images ou des opérations complexes, envisagez d'utiliser un tampon ou une file d'attente pour stocker les images.
+4. `e.Frame` dans `OnVideoFrameBuffer` n'est valide que pendant l'exécution du gestionnaire : le SDK réutilise ensuite sa mémoire, ne conservez donc pas l'image et n'appelez pas `Free()` dessus. Pour un traitement qui nécessite plusieurs images, stockez `e.Frame.Clone()` dans votre tampon ou votre file d'attente et appelez `Free()` sur chaque copie lorsque vous n'en avez plus besoin. `VideoSampleGrabberBlock.GetLastFrame()` (Media Blocks SDK) et `Snapshot_Get()` / `Snapshot_GetAsync()` (`VideoCaptureCoreX`, `MediaPlayerCoreX`) renvoient également une copie que vous libérez avec `Free()`, ou `null` lorsqu'aucune image n'est disponible ou que `SaveLastFrame` / `Snapshot_Grabber_Enabled` n'est pas activé.
 
 5. Lorsque vous utilisez `OnVideoFrameSKBitmap`, sélectionnez RGBA ou BGRA comme format d'image lors de la création du VideoSampleGrabberBlock.
 

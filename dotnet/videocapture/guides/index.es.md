@@ -44,6 +44,8 @@ Explora guías especializadas sobre integración de varias funcionalidades de c�
 
 * [**Implementación de captura de foto con cámara web**](make-photo-using-webcam.md) - Más allá de la grabación continua de video, la capacidad de capturar imágenes fijas de alta calidad usando webcams es un requisito frecuente en diversas aplicaciones. Esta guía paso a paso detalla cómo implementar funcionalidad robusta de captura de fotos. Cubre selección de dispositivo, configuración de resolución, opciones de formato de imagen (como JPEG, PNG, BMP) y guardado de los cuadros capturados. Casos de uso comunes incluyen integrar captura de foto de perfil en formularios de registro de usuarios, desarrollar utilidades simples de escaneo de documentos o agregar capacidades de instantánea a aplicaciones de seguridad y monitoreo. La guía simplifica el proceso, permitiendo a los desarrolladores agregar rápidamente valiosas características de captura de imágenes fijas.
 
+* [**Captura de fotos en MAUI con PhotoCaptureView**](photo-capture-view.md) - Tome fotos a resolución completa en aplicaciones .NET MAUI y móviles nativas en Windows, Android e iOS: obtenga la lista de cámaras sin bloquear la interfaz, elija la resolución y sepa cuándo Windows toma la foto del flujo de foto propio de la cámara y cuándo del flujo de vista previa.
+
 * [**Grabación Pre-Evento**](pre-event-recording.md) - Implementa grabación de búfer circular que captura video continuamente y escribe clips de eventos a disco al activarse, incluyendo material de antes de que ocurriera el evento.
 
 ## Recursos adicionales

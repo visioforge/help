@@ -36,9 +36,9 @@ primary_api_classes:
   - MultiUDPMPEGTSSinkBlock
 
 video:
-  id: y3rY9vHSFXQ
-  upload_date: 2026-11-24T13:35:52Z
-  duration: PT52S
+  id: sl88BbHLJBY
+  upload_date: 2026-11-29T20:21:22Z
+  duration: PT11M13S
 
 ---
 
@@ -187,13 +187,17 @@ This code:
 
 The Media Blocks SDK provides cross-platform UDP streaming support using GStreamer-based blocks. These blocks work on Windows, macOS, Linux, iOS, and Android.
 
-### The Short Version
+### Video Tutorial: Webcam over UDP as MPEG-TS in C# WinForms
 
-The one-minute video runs this console app and opens the stream in ffplay.
+The tutorial builds a WinForms app that streams a webcam and its microphone live as MPEG-TS over UDP with `UDPMPEGTSSinkBlock`. A `TeeBlock` splits the camera between a local preview and `H264EncoderBlock`, the microphone goes through `AACEncoderBlock`, and `UDPSinkSettings` names the receiver: this PC, another PC's IP address, or a multicast group. The run plays the stream in ffplay, shows what `ffprobe` finds in it and how far behind live the player is, and covers VLC, multicast and what to check when the stream does not play.
 
 <div class="video-wrapper">
-  <iframe src="https://www.youtube.com/embed/y3rY9vHSFXQ?controls=1" frameborder="0" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/sl88BbHLJBY?controls=1" frameborder="0" allowfullscreen></iframe>
 </div>
+
+Its code: [udp-mpegts-winforms](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/_VideoTutorials/udp-mpegts-winforms) on GitHub.
+
+### The Short Version
 
 A complete console app: it sends a video file as an MPEG-TS stream over UDP to `udp://127.0.0.1:5004` until Enter is pressed. `UniversalSourceBlock` reads the file, `H264EncoderBlock` encodes the video, and `AACEncoderBlock` encodes the audio when the file has an audio track. `UDPMPEGTSSinkBlock` multiplexes both into MPEG-TS and sends the packets. The file is sent once, in real time: a receiver started later joins mid-file and shows the picture from the next keyframe. Open the stream with `ffplay udp://127.0.0.1:5004`; `ffprobe` reports `mpegts` with H.264, and AAC when the file has audio. To reach another machine, put its IP address, or a multicast address, into `Host`.
 

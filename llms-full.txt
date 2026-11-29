@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-29 06:50:06 UTC (e71e6902ac6)
+**Generated:** 2026-11-29 21:31:15 UTC (a1227ec2ae1)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 153 of 510 pages
+**Content:** 153 of 511 pages
 **Order:** Google Search clicks 2026-07..2026-10 (MARKETING/seo-reports-2026-11-05/gsc-page-monthly-baseline.csv); AI-answer citations (1 tracker run, newest MARKETING/archive/ai-answers/monthly/2026-11/answers-20261110T112715Z.csv.gz)
 
 ---
@@ -958,6 +958,30 @@ var source = await UniversalSourceSettings.CreateAsync(
 await player.OpenAsync(source);
 await player.PlayAsync();
 ```
+
+### Play HTTP/HTTPS Stream in C#
+
+`HTTPSourceSettings` opens an HTTP or HTTPS URL through the SDK's own HTTP source, with the request options an IP camera or a CDN often expects: custom headers, cookies, login and password, proxy, User-Agent and timeouts. Use it instead of `UniversalSourceSettings` when the server needs them.
+
+```
+var source = new HTTPSourceSettings(new Uri("https://camera.example.com/stream"), isLive: true)
+{
+    UserID = "user",
+    UserPassword = "password",
+    UserAgent = "MyApp/1.0",
+    Timeout = TimeSpan.FromSeconds(10)
+};
+
+// ExtraHeaders is a dictionary, so any number of headers can be added.
+source.ExtraHeaders["Referer"] = "https://example.com/";
+
+await player.OpenAsync(source);
+await player.PlayAsync();
+```
+
+`isLive: true` (the constructor default) tells the source the stream is live: it has no duration and `Position_SetAsync` cannot seek. Open a fixed-length recording with `isLive: false` to get the duration and seeking.
+
+The HTTP source relies on GStreamer's `souphttpsrc`: it comes with the Windows and macOS redistributables, and on Linux from the distribution's GStreamer packages. On Android and iOS, open the URL through `UniversalSourceSettings` instead.
 
 ### Audio-Only Playback
 
@@ -3550,31 +3574,144 @@ Our SDK offers robust cross-platform compatibility, ensuring seamless integratio
 
 ## SDK Overview
 
-### SDK STRUCTURE
+### SDK structure
 
 The SDK takes video from webcams, RTSP/ONVIF IP cameras, screens and windows, Blackmagic Decklink cards, USB capture devices and NDI sources, plus audio from microphones, system loopback or media files. It writes MP4 (H.264/HEVC + AAC), WebM (VP8/VP9/AV1), MKV, AVI, WMV and MPEG-TS, saves JPEG/PNG/GIF/TIFF snapshots, and streams over RTMP, SRT, HLS and NDI. Effects, overlays and audio processing run during preview and recording.
+
+1.  Your app
+
+    -   WinForms
+    -   WPF
+    -   MAUI
+    -   Avalonia
+    -   WinUI
+    -   Uno
+    -   Console
+2.  UI package · VideoView
+
+    -   `VisioForge.DotNet.Core` WinForms · WPF · Android · iOS · macOS · built into the main package
+    -   `VisioForge.DotNet.Core.UI.MAUI` MAUI
+    -   `VisioForge.DotNet.Core.UI.Avalonia` Avalonia
+    -   `VisioForge.DotNet.Core.UI.WinUI` WinUI
+    -   `VisioForge.DotNet.Core.UI.Uno` Uno
+
+    Console apps and services capture without a VideoView and take no UI package.
+
+3.  API
+
+    `VisioForge.DotNet.VideoCapture`
+
+    -   `VideoCaptureCoreX` cross-platform
+    -   `VideoCaptureCore` Windows
+
+4.  Engine
+
+    -   `GStreamer` VideoCaptureCoreX · Windows · macOS · Linux · Android · iOS
+    -   `DirectShow + Media Foundation` VideoCaptureCore · Windows
+
+5.  Native redist · NuGet
+
+    -   `VisioForge.CrossPlatform.Core.*` Windows.x64 · Windows.x86 · Windows.arm64 · macOS · Android · iOS · Linux.x64 · Linux.arm64 · Linux: GStreamer from the distribution
+    -   `VisioForge.DotNet.Core.Redist.VideoCapture.x64 / .x86` \+ VisioForge.DotNet.Core.Redist.FFMPEG.x64 / .x86 · FFMPEG: IP cameras and H.264 camera formats
 
 ## Video capture tools for developers
 
 Video Capture SDK .NET is a C# library for recording video from USB webcams, IP cameras over RTSP and ONVIF, desktop screens, and Blackmagic Decklink capture cards on Windows, macOS and Linux. The cross-platform engine, VideoCaptureCoreX, is built on GStreamer and runs on Windows, macOS, Linux, Android and iOS. The classic VideoCaptureCore engine uses DirectShow and runs on Windows only.
 
-Recordings go to MP4 with H.264 or HEVC video and AAC audio, to WebM with VP8, VP9 or AV1, or to MKV and AVI. Hardware encoding uses Intel Quick Sync, NVIDIA NVENC or AMD AMF when the GPU supports it.
+Recordings go to MP4 with H.264 or HEVC video and AAC audio, to WebM with VP8, VP9 or AV1, or to MKV and AVI. Hardware encoding uses Intel Quick Sync, NVIDIA NVENC or AMD AMF when the GPU supports it; every output format can also be encoded in software on the CPU.
 
 For example, a WPF or MAUI app can preview a webcam, record it to MP4, and stream the same feed over RTMP or SRT in one session. The SDK handles device enumeration, format selection and audio source management, so application code stays focused on its own logic. Installation starts with the VisioForge.DotNet.VideoCapture NuGet package.
 
-### VIDEO CAPTURE PIPELINE
+### Video capture pipeline
 
 During the preview or capture stages, video and audio streams can be processed with various effects. Afterward, these streams are split and directed to encoders and audio/video renderers for further processing.
 
-### OUTPUT FORMATS
+Video
+
+**Source** Camera · screen · IP camera · capture card
+
+**Video effects** Effects · overlays · filters · AI
+
+**Splitter** VideoView · Outputs
+
+**Encoder** H.264 · HEVC · VP9 · AV1 · …
+
+VideoView ← Preview
+
+Audio
+
+**Source** Audio input device
+
+**Audio effects** Volume · equalizer · …
+
+**Splitter** Monitoring · Outputs
+
+**Encoder** AAC · MP3 · Opus · FLAC · …
+
+Monitoring on any output device
+
+**Outputs** Several at once: MP4 + RTMP + …
+
+**Events** Output started · stopped · errors
+
+Video · 12
+
+-   MP4
+-   WebM
+-   MKV
+-   MOV
+-   AVI
+-   MPEG-TS
+-   MXF
+-   FLV
+-   DV
+-   WMV
+-   Ogg Theora
+-   GIF
+
+Audio only · 9
+
+-   MP3
+-   M4A
+-   FLAC
+-   WavPack
+-   Opus
+-   Ogg Vorbis
+-   Speex
+-   WAV
+-   WMA
+
+Streaming · 11
+
+-   RTMP
+-   YouTube
+-   Facebook Live
+-   SRT
+-   RIST
+-   HLS
+-   DASH
+-   NDI
+-   RTSP server
+-   WHIP
+-   HTTP MJPEG
+
+MP4: H.264 or HEVC with AAC, in software or on the GPU NVENC · Quick Sync · AMF · D3D12 · VA‑API · MediaCodec · VideoToolbox
+
+Software encoding CPU · every output format
+
+### Output formats
 
 The SDK supports a wide range of popular video, audio, and image formats and codecs, such as MP4 (using H264/HEVC for video and AAC for audio), WebM (using VP8/VP9/AV1 for video and Vorbis or OPUS for audio), as well as WMV, MP3, JPEG, GIF, and PNG.
 
-### VIDEO PROCESSING
+### Video processing
 
 You can add text, images, or GIF logos, adjust brightness, contrast, saturation, or hue, resize, crop, or rotate content, and apply chroma-keying or various video effects to enhance your content.
 
-### AUDIO PROCESSING
+Video: [Big Buck Bunny](https://peach.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+Video: [Tears of Steel](https://mango.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+### Audio processing
 
 Incorporate an equalizer into your application, allowing users to fine-tune their audio experience. This feature allows them to adjust specific audio frequencies, such as treble, midrange, and bass, to achieve their desired sound profile. Additionally, users can normalize audio levels or amplify volume, providing precise control over the audio output. Many other audio effects are also at their disposal for further customization.
 
@@ -3620,13 +3757,19 @@ MP4, WebM, AVI, WMV, and more
 
 ### Platform Support
 
-Windows10/11x86/x64/ARM64Server 2016+LinuxUbuntu 22+Debianx64/ARMmacOS12+Intel/M1/M2/M3Android7.0+ARM/x86iOS18+iPhone/iPad
+-   [**Windows** 10/11 · x86/x64/ARM64 · Server 2016+](/help/docs/dotnet/deployment-x/Windows/)
+-   [**Linux** Ubuntu 22+ · Debian · x64/ARM](/help/docs/dotnet/deployment-x/Ubuntu/)
+-   [**macOS** 12+ · Intel/M1/M2/M3](/help/docs/dotnet/deployment-x/macOS/)
+-   [**Android** 7.0+ · ARM/x86](/help/docs/dotnet/deployment-x/Android/)
+-   [**iOS** 18+ · iPhone/iPad](/help/docs/dotnet/deployment-x/iOS/)
 
 ## Live AI Detection and Captions
 
 Add on-device object detection, open-vocabulary detection, face recognition, text/plate reading, automatic privacy redaction, virtual background effects, and live captions directly to a Video Capture SDK .NET capture session.
 
 VideoCaptureCoreX hosts the same AI blocks from VisioForge.DotNet.Core.AI and VisioForge.DotNet.Core.AI.Whisper directly inside its capture graph via Video\_Processing\_AddBlock and Audio\_Processing\_AddBlock — no manual MediaBlocksPipeline required. Register a block before StartAsync and it runs on every frame or audio sample the engine captures from a webcam, IP/RTSP camera, or capture card, drawing overlays or redactions into both the live preview and any recording/streaming output. Inference runs locally through ONNX Runtime and Whisper.net/GGML, so nothing leaves the device.
+
+Video: [Tears of Steel](https://mango.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 ### Live Object Detection
 
@@ -3688,7 +3831,7 @@ Connect to network cameras over RTSP, RTSPS, and ONVIF with authentication — b
 
 ### Record to MP4 from Unity
 
-Go beyond preview: record the captured camera and microphone to MP4 with hardware-accelerated H.264 / HEVC encoding (NVENC, Quick Sync, MediaCodec, VideoToolbox) — directly from your Unity build.
+Go beyond preview: record the captured camera and microphone to MP4 with hardware-accelerated H.264 / HEVC encoding (NVENC, AMF, Quick Sync, MediaCodec, VideoToolbox) — directly from your Unity build.
 
 ### Render Anywhere in the Scene
 
@@ -3843,8 +3986,8 @@ On Linux the SDK is the same .NET SDK with the VisioForge.CrossPlatform.Core.Lin
 
 | Source | Windows | Linux | macOS | Android | iOS |
 | --- | --- | --- | --- | --- | --- |
-| Cameras: USB (UVC) and built-in | ✓ | ✓ (V4L2) | ✓ | ✓ (USB over OTG) | Built-in only |
-| USB and PCI capture cards | ✓ (DirectShow / Kernel Streaming driver) | ✓ if the vendor ships a V4L2 driver | ✓ if the vendor ships a macOS camera driver (CoreMediaIO / Camera Extension) | UVC over USB OTG | — |
+| Cameras: USB (UVC) and built-in | ✓ | ✓ (V4L2) | ✓ | ✓ (USB over OTG) | ✓ built-in; USB (UVC) on iPad (iPadOS 17+) |
+| USB and PCI capture cards | ✓ (DirectShow / Kernel Streaming driver) | ✓ if the vendor ships a V4L2 driver | ✓ if the vendor ships a macOS camera driver (CoreMediaIO / Camera Extension) | UVC over USB OTG | UVC on iPad (iPadOS 17+) |
 | Blackmagic Decklink | ✓ | ✓ | ✓ | — | — |
 | IP cameras (RTSP / ONVIF) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Screen capture | ✓ | ✓ (X11; no Wayland) | ✓ | ✓ | ✓ (ReplayKit; whole screen needs a Broadcast Extension) |
@@ -4571,7 +4714,7 @@ The SDK supports WinForms, WPF, MAUI, Uno Platform, and Avalonia on Windows. Cro
 
 ### Is hardware-accelerated encoding supported?
 
-Yes. The SDK supports GPU-accelerated encoding via NVIDIA NVENC, Intel Quick Sync Video, and AMD AMF. This significantly reduces CPU usage during capture and enables real-time recording at high resolutions including 4K.
+Yes. VideoCaptureCoreX encodes on the GPU with NVIDIA NVENC, Intel Quick Sync, AMD AMF or Direct3D 12 on Windows, VA-API on Linux, MediaCodec on Android and VideoToolbox on macOS and iOS. This significantly reduces CPU usage during capture and enables real-time recording at high resolutions including 4K. Without a GPU encoder, or by choice, it encodes in software on the CPU, which every output format supports. The classic VideoCaptureCore encodes MP4 with NVENC, Quick Sync, AMD or in software.
 
 ### Can I capture from GigE Vision and USB3 Vision cameras?
 
@@ -4583,7 +4726,7 @@ Yes. Video Capture SDK .NET ships a ready-to-import .unitypackage. The VideoCapt
 
 ### Can I record video to MP4 from a Unity app?
 
-Yes. Beyond live preview, VideoCaptureCoreX records the captured camera and microphone to MP4 with hardware-accelerated H.264 / HEVC encoding (NVENC and Quick Sync on Windows, MediaCodec on Android, VideoToolbox on macOS / iOS) — all from inside your Unity build.
+Yes. Beyond live preview, VideoCaptureCoreX records the captured camera and microphone to MP4 with hardware-accelerated H.264 / HEVC encoding (NVENC, AMF and Quick Sync on Windows, MediaCodec on Android, VideoToolbox on macOS / iOS) — all from inside your Unity build.
 
 ### Can Video Capture SDK detect objects or recognize faces from a live webcam or IP camera?
 
@@ -5512,31 +5655,98 @@ Windows, macOS, Linux, Android, and iOS support
 
 OSD, frame grabber, VR/360 video, motion detection
 
-### SDK STRUCTURE
+### SDK structure
 
 The SDK allows developers to select specific video and audio sources, apply a range of effects for processing, and then route the media for rendering. It is versatile and accommodates different UI frameworks by providing a unique VideoView control for each one — whether WPF, WinForms, MAUI, Uno Platform, Avalonia, or others — ensuring seamless integration and display of media within various application interfaces.
+
+Inputs
+
+Engine
+
+Outputs
+
+-   **Files** MP4 · MKV · MOV · AVI · MPEG-TS · WMV
+
+-   **Network streams** RTSP · RTMP · SRT · HLS · DASH
+
+-   **Memory** .NET Stream / MemoryStream
+
+-   **Discs** Blu-ray (Windows · macOS · Linux) · DVD (Windows)
+
+`MediaPlayerCoreX` Windows · macOS · Linux · Android · iOS
+
+`MediaPlayerCore` Windows · DirectShow · FFMPEG · VLC
+
+GPU decoding NVDEC · Quick Sync · D3D11 · D3D12 · VideoToolbox · VA‑API · MediaCodec
+
+Software decoding CPU · formats with no GPU decoder, or by choice
+
+-   Video effects
+-   Overlays
+-   Audio effects
+-   AI blocks
+
+-   **VideoView** WPF · WinForms · WinUI · MAUI · Avalonia · Uno · Android · iOS · macOS
+
+-   **Audio output** Any output device
+
+-   **Frames & snapshots** Raw frames · image snapshots
 
 ## Build custom apps with our media player
 
 Media Player SDK .NET is a C# library for playing video and audio files and network streams inside .NET applications. The cross-platform engine, MediaPlayerCoreX, is built on GStreamer and runs on Windows, macOS, Linux, Android and iOS. The classic MediaPlayerCore engine uses DirectShow and runs on Windows only, with FFMPEG and VLC source modes and DVD playback.
 
-The SDK opens MP4, MKV, MOV, AVI, MPEG-TS and WMV files with H.264, HEVC, AV1 or VP9 video. It also plays RTSP, RTMP, SRT, HLS and MPEG-DASH streams from cameras and media servers. Hardware decoding uses NVIDIA, Intel Quick Sync or AMD AMF when the GPU supports it, and VAAPI on Linux.
+The SDK opens MP4, MKV, MOV, AVI, MPEG-TS and WMV files with H.264, HEVC, AV1 or VP9 video. It also plays RTSP, RTMP, SRT, HLS and MPEG-DASH streams from cameras and media servers. Hardware decoding in MediaPlayerCoreX uses NVIDIA NVDEC, Intel Quick Sync or Direct3D 11/12 on Windows (Direct3D also covers AMD GPUs), VideoToolbox on macOS and iOS, VA-API on Linux and MediaCodec on Android; formats no GPU decoder handles are decoded in software on the CPU.
 
 For example, a WPF or MAUI app can open an RTSP camera, seek a recorded MP4 and draw a text overlay on the picture. Video views exist for WPF, WinForms, MAUI, Avalonia and Uno Platform, and a Unity package brings the same engine to Unity 6. Installation starts with the VisioForge.DotNet.MediaPlayer NuGet package.
 
-### MEDIA PLAYBACK PIPELINE
+### Media playback pipeline
 
 The SDK architecture separates each media source into discrete audio and video streams. These streams are then routed to their respective decoders. After decoding, the uncompressed data is processed and can be accessed directly by a sample grabber if required. This feature is handy for real-time applications that process or analyze media samples.
 
-### VIDEO PROCESSING
+**Source** File, URL, stream or disc
+
+**Demuxer** Splits video and audio
+
+Video
+
+**Decoder** GPU or software (CPU)
+
+**Effects & overlays** Color, filters · text and image overlays
+
+**Video processing** Effects · filters · AI
+
+**VideoView** WPF · MAUI · Avalonia · …
+
+Raw frames · snapshots
+
+Audio
+
+**Decoder** AAC · MP3 · Opus · Vorbis · …
+
+**Audio effects** Gain · equalizer · reverb · …
+
+**Audio processing** Effects · filters · AI
+
+**Speakers** Any output device
+
+Raw samples · VU meter
+
+Video: [Sintel](https://durian.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+### Video processing
 
 Add text, images, or GIFs to your videos to create personalized overlays. Adjust visual elements such as brightness, contrast, saturation, and hue to improve image quality. Utilize editing tools to resize, crop, or rotate footage as necessary. Apply the chroma key for green screen effects and explore a wide range of additional video effects to enhance your storytelling.
 
-### AUDIO PROCESSING
+### Audio processing
 
 Integrate an equalizer into your application to allow for precise audio tuning. Normalize audio levels, amplify the volume, or enhance the bass frequencies. A suite of additional audio effects is available for further refinement. Implement automatic or manual gain control to achieve optimal audio quality.
 
-### CUSTOM UI CONTROLS
+Video: [Sintel](https://durian.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+Video: [Sintel](https://durian.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+### Custom UI controls
 
 The SDK boasts a customizable interface with skin support, accommodating PNG/SVG icons, and personalized style options.
 
@@ -5690,7 +5900,7 @@ VisioForge Media Player SDK .NET's major features include:
 -   •Multiple output screens support
 -   •Picture-in-Picture support
 -   •4K and 8K video files support
--   •GPU accelerated decoding (DXVA2/D3D11/QuickSync/NVDEC/AMF)
+-   •GPU accelerated decoding (NVDEC/QuickSync/D3D11/D3D12/VideoToolbox/VA-API/MediaCodec; CUDA/QuickSync/D3D11/DXVA2 on MediaPlayerCore)
 -   •Backward/forward seeking
 -   •Frame capture to .NET Bitmap or image files
 -   •OSD (On-Screen Display)
@@ -6235,7 +6445,7 @@ Yes. The SDK supports RTSP, RTMP, HTTP/HTTPS, HLS, UDP, and SRT network streams.
 
 ### Is there hardware-accelerated video decoding?
 
-Yes. The SDK leverages GPU-accelerated decoding via DXVA2, D3D11, VideoToolbox (macOS), and VAAPI (Linux). This enables smooth playback of high-resolution content including 4K and 8K video with minimal CPU usage.
+Yes. MediaPlayerCoreX picks a GPU decoder automatically: NVIDIA NVDEC, Intel Quick Sync or Direct3D 11/12 on Windows (Direct3D covers AMD GPUs too), VideoToolbox on macOS and iOS, VA-API on Linux, MediaCodec on Android. Other formats, and computers without a GPU decoder, are decoded in software on the CPU; DisableHWDecoders in the source settings forces it. In the classic MediaPlayerCore, the FFMPEG source mode decodes in software unless set to NVIDIA CUDA, Quick Sync, Direct3D 11 or DXVA2.
 
 ### How do I extract frames from a video file in C#?
 
@@ -9078,7 +9288,7 @@ From €250/year · Lifetime from €900 [Bundles from €700/year](https://www.
 
 The cross-platform VideoEditCoreX engine is built on GStreamer Editing Services, and the classic VideoEditCore engine uses DirectShow on Windows only. Clips go onto the timeline through Input\_AddVideoFile and Input\_AddAudioFile, and the movie renders when Start is called. Output formats include MP4, WebM, MKV, MOV, AVI, MPEG-TS, MXF and animated GIF, plus audio-only MP3, M4A, FLAC, OPUS and WAV.
 
-Hardware encoding uses NVIDIA NVENC, Intel Quick Sync or AMD AMF when the GPU supports it. For example, a batch tool can join an intro, a screen recording and an outro, add a logo and background music, and save one MP4. Installation starts with the VisioForge.DotNet.VideoEdit NuGet package.
+Hardware encoding uses NVIDIA NVENC, Intel Quick Sync or AMD AMF when the GPU supports it; every output format can also be encoded in software on the CPU. For example, a batch tool can join an intro, a screen recording and an outro, add a logo and background music, and save one MP4. Installation starts with the VisioForge.DotNet.VideoEdit NuGet package.
 
 ## What is a video editing SDK?
 
@@ -9112,11 +9322,11 @@ Video, audio and image files and .NET streams, trimmed by start and stop time
 
 **Output**
 
-20 formats on VideoEditCoreX, including MP4, WebM, MKV, MOV, MPEG-TS, MXF, animated GIF, MP3, FLAC and WAV
+21 formats on VideoEditCoreX, including MP4, WebM, MKV, MOV, MPEG-TS, MXF, animated GIF, MP3, FLAC and WAV
 
 **Hardware encoding**
 
-NVIDIA NVENC, Intel Quick Sync, AMD AMF; MediaCodec on Android; VideoToolbox on macOS and iOS
+NVIDIA NVENC, Intel Quick Sync, AMD AMF, Direct3D 12; VA-API on Linux; MediaCodec on Android; VideoToolbox on macOS and iOS
 
 **Package**
 
@@ -9154,15 +9364,50 @@ Multi-track timeline with precise control over video and audio segments
 
 Hardware-accelerated rendering with Intel, NVIDIA, and AMD support
 
-### SDK STRUCTURE
+### SDK structure
 
 Video Edit SDK .NET has two engines. VideoEditCoreX is the cross-platform engine, built on GStreamer Editing Services, and runs on Windows, macOS, Linux, Android and iOS. VideoEditCore is the classic Windows engine, built on DirectShow.
 
 Both take video, audio and image files: AVI, MP4, MPEG-1/2, WMV, QuickTime MOV, VP8/VP9 and AV1 video, WAV, MP3, Vorbis, WMA, AAC, Speex and Opus audio, BMP, PNG, GIF, JPEG, TIFF and WebP images, and any other format for which a decoder is installed.
 
-VideoEditCoreX also reads clips and images from a .NET Stream, and every clip can be trimmed by a start and stop time when it is added. VideoEditCoreX writes 20 output formats; VideoEditCore can also stream the result over the network or send it to a Blackmagic DeckLink card.
+VideoEditCoreX also reads clips and images from a .NET Stream, and every clip can be trimmed by a start and stop time when it is added. VideoEditCoreX writes 21 output formats; VideoEditCore can also stream the result over the network or send it to a Blackmagic DeckLink card.
 
-### VIDEO EDITING PIPELINE
+Inputs
+
+Engine
+
+Outputs
+
+-   **Video files** MP4 · MOV · MKV · WebM · AVI · WMV · MPEG
+
+-   **Audio files** MP3 · AAC · WAV · Vorbis · Opus · WMA
+
+-   **Images** JPEG · PNG · BMP · GIF · TIFF · WebP
+
+-   **.NET streams** Video and images from a .NET Stream
+
+`VideoEditCoreX` GStreamer Editing Services · Windows · macOS · Linux · Android · iOS
+
+`VideoEditCore` Windows · DirectShow
+
+GPU encoding NVENC · Quick Sync · AMF · D3D12 · VA‑API · MediaCodec · VideoToolbox
+
+Software encoding CPU · every output format
+
+-   Transitions
+-   Video effects
+-   Text and logos
+-   Audio effects
+
+-   **Video file** MP4 · WebM · MKV · MOV · AVI · MPEG-TS · …
+
+-   **Audio file** MP3 · M4A · FLAC · WavPack · Opus · WAV · …
+
+-   **Preview** VideoView · seeking
+
+-   **Network and DeckLink** VideoEditCore · Windows
+
+### Video editing pipeline
 
 Editing happens on a timeline. On VideoEditCoreX, each Input\_Add call places a clip on it: Input\_AddAudioVideoFile for a clip with sound, Input\_AddVideoFile or Input\_AddAudioFile for one track, and Input\_AddImageFile for a still with a set duration.
 
@@ -9172,19 +9417,84 @@ When Start is called, the engine decodes each clip, applies transitions, effects
 
 Progress and errors arrive through the OnProgress, OnError and OnStop events.
 
-### OUTPUT FORMATS
+**Timeline** Files, images and layers
 
-VideoEditCoreX renders to 20 formats through the Output\_Format property: MP4, WebM, MKV, MOV, AVI, DV, FLV, MPEG-TS, MXF, WMV, Ogg Theora and animated GIF for video, and MP3, M4A, FLAC, Opus, Ogg Vorbis, Speex, WAV and WMA for audio only.
+**Render** Decodes the timeline, applies effects and encodes
+
+Video
+
+**Clips** Video files and images
+
+**Transitions** Between clips
+
+**Effects and titles** Filters · text overlays
+
+**Encoder** H.264 · HEVC · VP8 · VP9 · …
+
+Resize · crop · rotate
+
+Audio
+
+**Clips** Audio files
+
+**Transitions** Between clips
+
+**Audio effects** Volume · equalizer · …
+
+**Encoder** AAC · MP3 · Opus · FLAC · …
+
+Sample rate · channels
+
+**Output** MP4 · WebM · … or preview only
+
+**Events** Progress · errors · finish
+
+Video · 12
+
+-   MP4
+-   WebM
+-   MKV
+-   MOV
+-   AVI
+-   DV
+-   FLV
+-   MPEG-TS
+-   MXF
+-   WMV
+-   Ogg Theora
+-   GIF
+
+Audio only · 9
+
+-   MP3
+-   M4A
+-   FLAC
+-   WavPack
+-   Opus
+-   Ogg Vorbis
+-   Speex
+-   WAV
+-   WMA
+
+MP4: H.264 or HEVC with AAC, in software or on the GPU NVENC · Quick Sync · AMF · D3D12 · VA‑API · MediaCodec · VideoToolbox
+
+### Output formats
+
+VideoEditCoreX renders to 21 formats through the Output\_Format property: MP4, WebM, MKV, MOV, AVI, DV, FLV, MPEG-TS, MXF, WMV, Ogg Theora and animated GIF for video, and MP3, M4A, FLAC, WavPack, Opus, Ogg Vorbis, Speex, WAV and WMA for audio only.
 
 MP4 uses H.264 or HEVC video with AAC audio, encoded in software or on the GPU with NVIDIA NVENC, Intel Quick Sync or AMD AMF; on Android and Apple devices the H.264 encoder uses MediaCodec and VideoToolbox when the device has them.
 
 VideoEditCore on Windows adds FFmpeg-based outputs such as MPEG-1/2/4 and FLV, and can encode through any third-party DirectShow filter installed on the system.
 
-### VIDEO PROCESSING
+### Video processing
 
 The SDK facilitates the integration of SMPTE-compliant transitions between videos to create smooth, professional-looking transitions. It also enables adding text, images, or GIF logos to your content. Developers can adjust brightness, contrast, saturation, or hue to fine-tune the visual aspects. Furthermore, the SDK supports various operations such as resizing, cropping, and rotating, affording precise control over the video's appearance.
 
-### AUDIO PROCESSING
+Video: [Sintel](https://durian.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+Video: [Sintel](https://durian.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+### Audio processing
 
 Add an equalizer to your audio processing capabilities with the SDK. This allows you to fine-tune audio frequencies for optimal sound quality. You can also normalize audio levels, increase volume, or enhance bass frequencies to achieve the desired output (normalization and bass on VideoEditCore). The SDK also offers a wide range of other audio effects.
 
@@ -9210,7 +9520,7 @@ Preview the composed timeline in real time inside Unity before you commit — fr
 
 ### Render to MP4
 
-Render the finished timeline to MP4 with hardware-accelerated H.264 / HEVC encoding (NVENC and Quick Sync on Windows, MediaCodec on Android, VideoToolbox on macOS / iOS) — straight from your Unity build.
+Render the finished timeline to MP4 with hardware-accelerated H.264 / HEVC encoding (NVENC, AMF and Quick Sync on Windows, MediaCodec on Android, VideoToolbox on macOS / iOS) — straight from your Unity build.
 
 ### Render Anywhere in the Scene
 
@@ -9769,7 +10079,7 @@ Yes. Build each timeline in code (clips, trims, titles, transitions) and render 
 
 ### Is hardware-accelerated encoding available for video editing?
 
-Yes. The SDK supports GPU-accelerated encoding via NVIDIA NVENC, Intel Quick Sync Video, and AMD AMF. Hardware encoding dramatically speeds up video export operations, especially for high-resolution content like 4K video.
+Yes. VideoEditCoreX encodes on the GPU with NVIDIA NVENC, Intel Quick Sync, AMD AMF or Direct3D 12 on Windows, VA-API on Linux, MediaCodec on Android and VideoToolbox on macOS and iOS. Hardware encoding dramatically speeds up video export operations, especially for high-resolution content like 4K video. Without a GPU encoder, or by choice, it encodes in software on the CPU, which every output format supports. The classic VideoEditCore encodes MP4 with NVENC, Quick Sync, AMD or in software.
 
 ### What platforms are supported for video editing?
 
@@ -9781,7 +10091,7 @@ Yes. Video Edit SDK .NET ships a ready-to-import .unitypackage. The VideoEditCor
 
 ### Can I render a timeline to MP4 from a Unity app?
 
-Yes. After composing the timeline, set an MP4 output and start the VideoEditCoreX engine to render the finished movie to disk with hardware-accelerated H.264 / HEVC encoding (NVENC and Quick Sync on Windows, MediaCodec on Android, VideoToolbox on macOS / iOS).
+Yes. After composing the timeline, set an MP4 output and start the VideoEditCoreX engine to render the finished movie to disk with hardware-accelerated H.264 / HEVC encoding (NVENC, AMF and Quick Sync on Windows, MediaCodec on Android, VideoToolbox on macOS / iOS).
 
 ### Can I build an Android or iOS video editor app in C#?
 
@@ -11299,6 +11609,16 @@ View Code
 
 The simple player pipeline uses the UniversalSourceBlock to read and decode the source file, the VideoRendererBlock to display video, and the AudioRendererBlock to play audio.
 
+**Source** UniversalSourceBlock
+
+Video
+
+**Video output** VideoRendererBlock
+
+Audio
+
+**Audio output** AudioRendererBlock
+
 ```csharp
 // Create MediaBlocks pipeline
 _pipeline = new MediaBlocksPipeline();
@@ -11337,6 +11657,22 @@ C#
 View Code
 
 The advanced player pipeline includes the UniversalSourceBlock for decoding files or streams, video and audio renderers, and effects processing blocks.
+
+**Source** UniversalSourceBlock
+
+Video
+
+**Text overlay** TextOverlayBlock
+
+**Logo overlay** ImageOverlayBlock
+
+**Video output** VideoRendererBlock
+
+Audio
+
+**Equalizer** EqualizerParametricBlock
+
+**Audio output** AudioRendererBlock
 
 ```csharp
 // Create MediaBlocks pipeline
@@ -11386,6 +11722,18 @@ View Code
 
 The camera/microphone simple preview pipeline contains device source blocks and video/audio renderer blocks. Default devices will be used.
 
+Video
+
+**Camera** SystemVideoSourceBlock
+
+**Video output** VideoRendererBlock
+
+Audio
+
+**Microphone** SystemAudioSourceBlock
+
+**Audio output** AudioRendererBlock
+
 ```csharp
 // Create MediaBlocksPipeline object
 _pipeline = new MediaBlocksPipeline();
@@ -11421,6 +11769,16 @@ View Code
 
 The RTSP preview pipeline, which includes the RTSP source block (with decoders inside), video and audio renderers.
 
+**IP camera** RTSPSourceBlock
+
+Video
+
+**Video output** VideoRendererBlock
+
+Audio
+
+**Audio output** AudioRendererBlock
+
 ```csharp
 // Create Media Blocks pipeline
 _pipeline = new MediaBlocksPipeline();
@@ -11454,6 +11812,28 @@ C#
 View Code
 
 The capture pipeline has two tee blocks that are used to split video and audio streams, allowing video/audio preview along with video capture.
+
+Video
+
+**Camera** SystemVideoSourceBlock
+
+**Splitter** TeeBlock
+
+**Video output** VideoRendererBlock
+
+TeeBlock → MP4OutputBlock
+
+Audio
+
+**Microphone** SystemAudioSourceBlock
+
+**Splitter** TeeBlock
+
+**Audio output** AudioRendererBlock
+
+TeeBlock → MP4OutputBlock
+
+**MP4 recording** MP4OutputBlock · H.264 · AAC
 
 ```csharp
 // Create the pipeline
@@ -11629,6 +12009,8 @@ OcrBlock and LicensePlateRecognizerBlock read text and plates, FaceRecognitionBl
 
 SpeechToTextBlock transcribes audio locally with Whisper and Silero VAD and writes SRT or VTT subtitles. For example, an RTSP camera pipeline can count people crossing a line while it records to MP4. Model files are supplied or downloaded by the application, so teams keep control over model choice and licensing.
 
+Video: [Sintel](https://durian.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
 Browse the AI blocks
 
 ### [OCR and ANPR](/solutions/license-plate-recognition-dotnet)
@@ -11686,6 +12068,8 @@ You create it with a canvas size and frame rate — LiveVideoCompositorSettings(
 Inputs and outputs are added and removed with Input\_AddAsync and Output\_AddAsync while the composition is running, and each input runs in its own isolated pipeline, so one failing source does not stop the others.
 
 Layers are mixed with GPU-accelerated OpenGL rendering with a CPU fallback, and the result can go to several destinations at once — an MP4 or WebM recording, a YouTube or Facebook live stream, a DeckLink card and an on-screen preview.
+
+Video: [Sintel](https://durian.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 ### Dynamic Inputs & Outputs
 

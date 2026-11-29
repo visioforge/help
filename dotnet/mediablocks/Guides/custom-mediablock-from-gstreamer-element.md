@@ -117,16 +117,29 @@ Mis-typed properties are a silent no-op.
 
 ### Wrapping multi-element chains: bin syntax
 
-If your transformation needs more than one GStreamer element, you can pass
-a bin description in `[ ... ]` instead of a single element name. The block
+If your transformation needs more than one GStreamer element, pass the
+whole pipeline description as the element name. The `[ ... ]` brackets are
+optional: a description is recognized by whitespace or `!` in the string,
+neither of which a GStreamer element factory name can contain. The block
 parses it with `Gst.Parse.BinFromDescription` and adds the resulting bin:
 
 ```csharp
-var settings = new CustomMediaBlockSettings("[ videoconvert ! videobalance saturation=0 ! videoconvert ]");
+var settings = new CustomMediaBlockSettings("videoconvert ! videobalance saturation=0 ! videoconvert");
 settings.Pads.Add(new CustomMediaBlockPad(MediaBlockPadDirection.In,  MediaBlockPadMediaType.Video));
 settings.Pads.Add(new CustomMediaBlockPad(MediaBlockPadDirection.Out, MediaBlockPadMediaType.Video));
 var block = new CustomMediaBlock(settings);
 ```
+
+When the description is wrapped in `[ ... ]`, only the outer pair is
+removed, so a caps range inside keeps its brackets:
+
+```csharp
+var settings = new CustomMediaBlockSettings("[ audioconvert ! audio/x-raw,rate=[8000,48000] ! audioresample ]");
+```
+
+If the description cannot be parsed, the block reports GStreamer's own
+explanation — for example `no element "nosuchplug"` — instead of treating
+the whole string as a missing element.
 
 ### Dynamic pads (demuxer-like elements)
 

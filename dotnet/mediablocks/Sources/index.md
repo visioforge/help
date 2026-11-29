@@ -1427,6 +1427,51 @@ await pipeline.StartAsync();
 
 Windows, macOS, Linux.
 
+### HTTP Source Block with Decoding
+
+`HTTPSourceBlockWithDecoder` combines the HTTP source with automatic demuxing and decoding, so a complete media file or live stream (MP4, MKV, MPEG-TS, HLS and so on) plays without adding a demuxer and decoders yourself. For a bare MJPEG frame stream use `HTTPSourceBlock` with `JPEGDecoderBlock`. The HTTP options - custom headers, cookies, credentials, proxy, User-Agent and timeouts - are set through `HTTPSourceSettings`, exactly as for `HTTPSourceBlock`. Pass `renderSubtitle: true` to the constructor to also get a subtitle output.
+
+#### Block info
+
+Name: HTTPSourceBlockWithDecoder.
+
+| Pin direction | Media type         | Pins count |
+|---------------|:------------------:|:----------:|
+| Output video  | Uncompressed video | 1          |
+| Output audio  | Uncompressed audio | 1          |
+
+#### The sample pipeline
+
+```mermaid
+graph LR;
+    HTTPSourceBlockWithDecoder-->VideoRendererBlock;
+    HTTPSourceBlockWithDecoder-->AudioRendererBlock;
+```
+
+#### Sample code
+
+```csharp
+var pipeline = new MediaBlocksPipeline();
+
+var settings = new HTTPSourceSettings(new Uri("https://example.com/movie.mp4"), isLive: false)
+{
+    UserID = "username",
+    UserPassword = "password"
+};
+
+var source = new HTTPSourceBlockWithDecoder(settings);
+var videoRenderer = new VideoRendererBlock(pipeline, VideoView1);
+var audioRenderer = new AudioRendererBlock();
+
+pipeline.Connect(source.VideoOutput, videoRenderer.Input);
+pipeline.Connect(source.AudioOutput, audioRenderer.Input);
+
+await pipeline.StartAsync();
+```
+
+#### Platforms
+
+Windows, macOS, Linux.
 
 ### HTTP MJPEG Source Block
 

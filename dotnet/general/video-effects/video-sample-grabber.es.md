@@ -411,7 +411,7 @@ El evento `OnVideoFrameBuffer` es más rápido y proporciona el puntero de memor
 
 3. Establezca `AllowFrameModification = true` en el `VideoSampleGrabberBlock` (Media Blocks SDK) antes de iniciar la canalización, o en el `CustomVideoSampleGrabberEffect` (Media Blocks SDK y motores X) antes de agregar el efecto. Sin ello, el cuadro se asigna solo para lectura y sus cambios pueden llegar a otra rama de un `TeeBlock` que comparte el mismo cuadro.
 
-4. Para procesamiento que requiere múltiples cuadros u operaciones complejas, considere usar un buffer o cola para almacenar cuadros.
+4. `e.Frame` en `OnVideoFrameBuffer` solo es válido mientras se ejecuta el controlador: después el SDK reutiliza su memoria, así que no guarde el cuadro ni llame a `Free()` sobre él. Para un procesamiento que necesita varios cuadros, guarde `e.Frame.Clone()` en su buffer o cola y llame a `Free()` sobre cada copia cuando termine con ella. `VideoSampleGrabberBlock.GetLastFrame()` (Media Blocks SDK) y `Snapshot_Get()` / `Snapshot_GetAsync()` (`VideoCaptureCoreX`, `MediaPlayerCoreX`) también devuelven una copia que se libera con `Free()`, o `null` cuando no hay ningún cuadro disponible o `SaveLastFrame` / `Snapshot_Grabber_Enabled` no está activado.
 
 5. Al usar `OnVideoFrameSKBitmap`, seleccione RGBA o BGRA como el formato del cuadro al crear el VideoSampleGrabberBlock.
 

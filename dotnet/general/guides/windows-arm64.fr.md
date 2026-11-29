@@ -38,6 +38,8 @@ NDI et les SDK de caméras Basler, Allied Vision et Spinnaker n'ont pas de versi
 blocs signalent une erreur dans un processus ARM64. Les caméras GenICam et RealSense et les blocs
 ElevenLabs fonctionnent nativement avec `VisioForge.CrossPlatform.GenICam.Windows.arm64`,
 `VisioForge.CrossPlatform.RealSense.Windows.arm64` et `VisioForge.CrossPlatform.ElevenLabs.Windows.arm64`.
+L'effet audio Csound (`CsoundAudioEffect`, `CsoundFilterBlock`) fonctionne lui aussi nativement : son plugin
+et le runtime Csound 7 sont fournis dans `VisioForge.CrossPlatform.Core.Windows.Adds.arm64`.
 
 ## Composants des moteurs classiques sans version ARM64
 

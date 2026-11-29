@@ -1625,7 +1625,7 @@ await pipeline.StartAsync();
 
 #### Platforms
 
-Windows x64 and macOS, shipped in the `VisioForge.CrossPlatform.Core.Windows.Adds.x64` and `VisioForge.CrossPlatform.Core.macOS.Adds` packages. Linux needs the gst-plugins-rs `csound` plugin and Csound 6 installed on the system. An unpatched plugin aborts the process when the score offset is anything but 0, or when the pipeline stops before the audio format is negotiated. On Windows and macOS the SDK loads no external Csound opcode plugins unless `OPCODE6DIR64` names their directory before the SDK is initialized.
+Windows x64, Windows ARM64 and macOS, shipped in the `VisioForge.CrossPlatform.Core.Windows.Adds.x64`, `VisioForge.CrossPlatform.Core.Windows.Adds.arm64` and `VisioForge.CrossPlatform.Core.macOS.Adds` packages. Built on Csound 7. Linux needs the gst-plugins-rs `csound` plugin and Csound 7 installed on the system. An unpatched plugin aborts the process when the score offset is anything but 0, or when the pipeline stops before the audio format is negotiated. On Windows and macOS the SDK loads no external Csound opcode plugins unless `OPCODE7DIR64` names their directory before the SDK is initialized.
 
 ### EBU R128 Level
 
@@ -2077,7 +2077,7 @@ The full project is [vst3-short-console](https://github.com/visioforge/.Net-SDK-
 
 #### Platforms
 
-Windows x64, macOS (Apple Silicon and Intel) and Linux x64, shipped in the `VisioForge.CrossPlatform.Core.Windows.Adds.x64`, `VisioForge.CrossPlatform.Core.macOS.Adds` and `VisioForge.CrossPlatform.Core.Linux.Adds.x64` packages. On Linux the system GStreamer must be 1.22 or newer. Windows x86 and ARM64, Linux ARM64, iOS and Android are not supported yet. The plug-in must be built for the same architecture as the application: a 64-bit application loads 64-bit plug-ins.
+Windows x64 and ARM64, macOS (Apple Silicon and Intel) and Linux x64, shipped in the `VisioForge.CrossPlatform.Core.Windows.Adds.x64`, `VisioForge.CrossPlatform.Core.Windows.Adds.arm64`, `VisioForge.CrossPlatform.Core.macOS.Adds` and `VisioForge.CrossPlatform.Core.Linux.Adds.x64` packages. On Linux the system GStreamer must be 1.22 or newer. Windows x86, Linux ARM64, iOS and Android are not supported yet. The plug-in must be built for the same architecture as the application: a 64-bit application loads 64-bit plug-ins, and a native ARM64 process loads only ARM64 or ARM64X plug-ins - an x64 plug-in runs only in an x64 application, emulated on Windows on Arm.
 
 VST is a registered trademark of Steinberg Media Technologies GmbH.
 

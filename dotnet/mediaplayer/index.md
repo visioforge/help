@@ -135,6 +135,30 @@ await player.OpenAsync(source);
 await player.PlayAsync();
 ```
 
+### Play HTTP/HTTPS Stream in C\#
+
+`HTTPSourceSettings` opens an HTTP or HTTPS URL through the SDK's own HTTP source, with the request options an IP camera or a CDN often expects: custom headers, cookies, login and password, proxy, User-Agent and timeouts. Use it instead of `UniversalSourceSettings` when the server needs them.
+
+```csharp
+var source = new HTTPSourceSettings(new Uri("https://camera.example.com/stream"), isLive: true)
+{
+    UserID = "user",
+    UserPassword = "password",
+    UserAgent = "MyApp/1.0",
+    Timeout = TimeSpan.FromSeconds(10)
+};
+
+// ExtraHeaders is a dictionary, so any number of headers can be added.
+source.ExtraHeaders["Referer"] = "https://example.com/";
+
+await player.OpenAsync(source);
+await player.PlayAsync();
+```
+
+`isLive: true` (the constructor default) tells the source the stream is live: it has no duration and `Position_SetAsync` cannot seek. Open a fixed-length recording with `isLive: false` to get the duration and seeking.
+
+The HTTP source relies on GStreamer's `souphttpsrc`: it comes with the Windows and macOS redistributables, and on Linux from the distribution's GStreamer packages. On Android and iOS, open the URL through `UniversalSourceSettings` instead.
+
 ### Audio-Only Playback
 
 Play audio files (MP3, AAC, FLAC, WAV) without a video view:

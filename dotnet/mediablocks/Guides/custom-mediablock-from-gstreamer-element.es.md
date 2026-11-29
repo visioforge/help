@@ -121,17 +121,30 @@ silenciosamente.
 
 ### Envolver cadenas de varios elementos: sintaxis de bin
 
-Si su transformación necesita más de un elemento GStreamer, puede pasar
-una descripción de bin en `[ ... ]` en lugar del nombre de un único
-elemento. El bloque la analiza con `Gst.Parse.BinFromDescription` y añade
+Si su transformación necesita más de un elemento GStreamer, pase la
+descripción completa del pipeline como nombre del elemento. Los corchetes
+`[ ... ]` son opcionales: una descripción se reconoce por un espacio o un
+`!` en la cadena, y un nombre de fábrica de GStreamer no contiene ninguno
+de los dos. El bloque la analiza con `Gst.Parse.BinFromDescription` y añade
 el bin resultante:
 
 ```csharp
-var settings = new CustomMediaBlockSettings("[ videoconvert ! videobalance saturation=0 ! videoconvert ]");
+var settings = new CustomMediaBlockSettings("videoconvert ! videobalance saturation=0 ! videoconvert");
 settings.Pads.Add(new CustomMediaBlockPad(MediaBlockPadDirection.In,  MediaBlockPadMediaType.Video));
 settings.Pads.Add(new CustomMediaBlockPad(MediaBlockPadDirection.Out, MediaBlockPadMediaType.Video));
 var block = new CustomMediaBlock(settings);
 ```
+
+Cuando la descripción va entre `[ ... ]`, solo se quita el par exterior,
+de modo que un rango de caps dentro conserva sus corchetes:
+
+```csharp
+var settings = new CustomMediaBlockSettings("[ audioconvert ! audio/x-raw,rate=[8000,48000] ! audioresample ]");
+```
+
+Si la descripción no se puede analizar, el bloque informa de la explicación
+de GStreamer — por ejemplo `no element "nosuchplug"` — en lugar de tratar
+la cadena entera como un elemento inexistente.
 
 ### Pads dinámicos (elementos tipo demuxer)
 

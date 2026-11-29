@@ -691,7 +691,7 @@ The `CustomMediaBlockSettings` class provides settings for configuring a custom 
 
 ### Properties
 
-- `ElementName` (`string`): Gets the name of the GStreamer element or Media Blocks SDK element. To create a custom GStreamer Bin, include square brackets, e.g., `"[ videotestsrc ! videoconvert ]"`.
+- `ElementName` (`string`): Gets the name of the GStreamer element or Media Blocks SDK element. A full pipeline description is recognized by whitespace or `!` in the string and needs no brackets, e.g., `"videotestsrc ! videoconvert"`; the `[ ... ]` form still works and only its outer pair is removed.
 - `UsePadAddedEvent` (`bool`): Gets or sets a value indicating whether to use the `pad-added` event for dynamically created GStreamer pads.
 - `ElementParams` (`Dictionary<string, object>`): Gets the parameters for the element.
 - `Pads` (`List<CustomMediaBlockPad>`): Gets the list of `CustomMediaBlockPad` definitions for the block.

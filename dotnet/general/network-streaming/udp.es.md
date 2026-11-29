@@ -36,9 +36,9 @@ primary_api_classes:
   - MultiUDPMPEGTSSinkBlock
 
 video:
-  id: y3rY9vHSFXQ
-  upload_date: 2026-11-24T13:35:52Z
-  duration: PT52S
+  id: sl88BbHLJBY
+  upload_date: 2026-11-29T20:21:22Z
+  duration: PT11M13S
 
 ---
 
@@ -190,13 +190,17 @@ Este código:
 
 El Media Blocks SDK proporciona soporte multiplataforma para streaming UDP usando bloques basados en GStreamer. Estos bloques funcionan en Windows, macOS, Linux, iOS y Android.
 
-### La versión corta
+### Tutorial en vídeo: webcam por UDP como MPEG-TS en C# WinForms
 
-El vídeo de un minuto ejecuta esta aplicación de consola y abre el flujo en ffplay.
+El tutorial construye una aplicación WinForms que transmite en directo una webcam y su micrófono como MPEG-TS por UDP con `UDPMPEGTSSinkBlock`. Un `TeeBlock` divide la cámara entre una vista previa local y `H264EncoderBlock`, el micrófono pasa por `AACEncoderBlock`, y `UDPSinkSettings` indica el receptor: este PC, la dirección IP de otro PC o un grupo multicast. Después, la ejecución reproduce el flujo en ffplay, muestra qué encuentra `ffprobe` en él y cuánto va el reproductor por detrás del directo, y repasa VLC, multicast y qué comprobar cuando el flujo no se reproduce.
 
 <div class="video-wrapper">
-  <iframe src="https://www.youtube.com/embed/y3rY9vHSFXQ?controls=1" frameborder="0" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/sl88BbHLJBY?controls=1" frameborder="0" allowfullscreen></iframe>
 </div>
+
+Su código: [udp-mpegts-winforms](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/_VideoTutorials/udp-mpegts-winforms) en GitHub.
+
+### La versión corta
 
 Una aplicación de consola completa: envía un archivo de vídeo como flujo MPEG-TS por UDP a `udp://127.0.0.1:5004` hasta que se pulsa Enter. `UniversalSourceBlock` lee el archivo, `H264EncoderBlock` codifica el vídeo y `AACEncoderBlock` codifica el audio si el archivo tiene pista de audio. `UDPMPEGTSSinkBlock` multiplexa ambos en MPEG-TS y envía los paquetes. El archivo se envía una vez, en tiempo real: un receptor que se inicia más tarde se une a mitad del archivo y muestra la imagen a partir del siguiente fotograma clave. Abra el flujo con `ffplay udp://127.0.0.1:5004`; `ffprobe` indica `mpegts` con H.264, y AAC si el archivo tiene audio. Para llegar a otro equipo, ponga en `Host` su dirección IP o una dirección multicast.
 

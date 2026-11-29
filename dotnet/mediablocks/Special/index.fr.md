@@ -691,7 +691,7 @@ La classe `CustomMediaBlockSettings` fournit les paramètres de configuration d'
 
 ### Propriétés
 
-- `ElementName` (`string`) : obtient le nom de l'élément GStreamer ou de l'élément Media Blocks SDK. Pour créer un Bin GStreamer personnalisé, inclure des crochets, par ex. `"[ videotestsrc ! videoconvert ]"`.
+- `ElementName` (`string`) : obtient le nom de l'élément GStreamer ou de l'élément Media Blocks SDK. Une description complète du pipeline se reconnaît à un espace ou à un `!` dans la chaîne et n'a pas besoin de crochets, par ex. `"videotestsrc ! videoconvert"` ; la forme `[ ... ]` fonctionne toujours et seule sa paire extérieure est retirée.
 - `UsePadAddedEvent` (`bool`) : obtient ou définit une valeur indiquant s'il faut utiliser l'événement `pad-added` pour les pads GStreamer créés dynamiquement.
 - `ElementParams` (`Dictionary<string, object>`) : obtient les paramètres de l'élément.
 - `Pads` (`List<CustomMediaBlockPad>`) : obtient la liste des définitions `CustomMediaBlockPad` du bloc.

@@ -1423,6 +1423,51 @@ await pipeline.StartAsync();
 
 Windows, macOS, Linux.
 
+### Bloc source HTTP avec décodage
+
+`HTTPSourceBlockWithDecoder` combine la source HTTP avec le démultiplexage et le décodage automatiques : un fichier multimédia complet ou un flux en direct (MP4, MKV, MPEG-TS, HLS, etc.) est lu sans que vous ajoutiez vous-même le démultiplexeur et les décodeurs. Pour un flux de trames MJPEG brut, utilisez `HTTPSourceBlock` avec `JPEGDecoderBlock`. Les options HTTP — en-têtes personnalisés, cookies, identifiants, proxy, user agent et délais d'attente — se configurent avec `HTTPSourceSettings`, exactement comme pour `HTTPSourceBlock`. Passez `renderSubtitle: true` au constructeur pour obtenir aussi une sortie de sous-titres.
+
+#### Informations sur le bloc
+
+Nom : HTTPSourceBlockWithDecoder.
+
+| Direction du pin | Type de média      | Nombre de pins |
+|---------------|:------------------:|:----------:|
+| Sortie vidéo  | Vidéo non compressée | 1          |
+| Sortie audio  | Audio non compressé | 1          |
+
+#### Exemple de pipeline
+
+```mermaid
+graph LR;
+    HTTPSourceBlockWithDecoder-->VideoRendererBlock;
+    HTTPSourceBlockWithDecoder-->AudioRendererBlock;
+```
+
+#### Exemple de code
+
+```csharp
+var pipeline = new MediaBlocksPipeline();
+
+var settings = new HTTPSourceSettings(new Uri("https://example.com/movie.mp4"), isLive: false)
+{
+    UserID = "username",
+    UserPassword = "password"
+};
+
+var source = new HTTPSourceBlockWithDecoder(settings);
+var videoRenderer = new VideoRendererBlock(pipeline, VideoView1);
+var audioRenderer = new AudioRendererBlock();
+
+pipeline.Connect(source.VideoOutput, videoRenderer.Input);
+pipeline.Connect(source.AudioOutput, audioRenderer.Input);
+
+await pipeline.StartAsync();
+```
+
+#### Plateformes
+
+Windows, macOS, Linux.
 
 ### Bloc source HTTP MJPEG
 

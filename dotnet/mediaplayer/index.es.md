@@ -135,6 +135,30 @@ await player.OpenAsync(source);
 await player.PlayAsync();
 ```
 
+### Reproducir un stream HTTP/HTTPS en C\#
+
+`HTTPSourceSettings` abre una URL HTTP o HTTPS a través de la fuente HTTP del propio SDK, con las opciones de petición que una cámara IP o un CDN suelen exigir: cabeceras personalizadas, cookies, usuario y contraseña, proxy, user agent y tiempos de espera. Úselo en lugar de `UniversalSourceSettings` cuando el servidor las necesite.
+
+```csharp
+var source = new HTTPSourceSettings(new Uri("https://camera.example.com/stream"), isLive: true)
+{
+    UserID = "user",
+    UserPassword = "password",
+    UserAgent = "MyApp/1.0",
+    Timeout = TimeSpan.FromSeconds(10)
+};
+
+// ExtraHeaders es un diccionario, así que se pueden añadir tantas cabeceras como haga falta.
+source.ExtraHeaders["Referer"] = "https://example.com/";
+
+await player.OpenAsync(source);
+await player.PlayAsync();
+```
+
+`isLive: true` (el valor predeterminado del constructor) indica que el stream es en vivo: no tiene duración y `Position_SetAsync` no puede posicionarse. Abra una grabación de duración fija con `isLive: false` para obtener la duración y el posicionamiento.
+
+La fuente HTTP utiliza `souphttpsrc` de GStreamer: se incluye en los redistribuibles de Windows y macOS y, en Linux, en los paquetes de GStreamer de la distribución. En Android e iOS, abra la URL mediante `UniversalSourceSettings`.
+
 ### Reproducción solo de audio
 
 Reproduce archivos de audio (MP3, AAC, FLAC, WAV) sin vista de video:

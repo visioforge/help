@@ -44,6 +44,8 @@ Explore specialized guides on integrating various camera functionalities and mas
 
 * [**Web Camera Photo Capture Implementation**](make-photo-using-webcam.md) - Beyond continuous video recording, the ability to capture high-quality still images using webcams is a frequent requirement in diverse applications. This step-by-step guide details how to implement robust photo capture functionality. It covers device selection, resolution configuration, image format choices (like JPEG, PNG, BMP), and saving the captured frames. Common use cases include integrating profile picture capture in user registration forms, developing simple document scanning utilities, or adding snapshot capabilities to security and monitoring applications. The guide simplifies the process, enabling developers to quickly add valuable still image capture features.
 
+* [**MAUI Photo Capture with PhotoCaptureView**](photo-capture-view.md) - Take full-resolution photos in .NET MAUI and native mobile apps on Windows, Android and iOS: get the camera list without blocking the UI, choose the resolution, and learn when Windows takes the photo from the camera's own photo stream and when from the preview stream.
+
 * [**Pre-Event Recording**](pre-event-recording.md) - Implement circular buffer recording that continuously captures video and writes event clips to disk on trigger, including footage from before the event occurred.
 
 ## Additional Resources
