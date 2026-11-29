@@ -6,7 +6,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-28 19:34:58 UTC (ff1943ae30b)
+**Generated:** 2026-11-29 06:50:06 UTC (e71e6902ac6)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 **Content:** 153 of 510 pages
 **Order:** Google Search clicks 2026-07..2026-10 (MARKETING/seo-reports-2026-11-05/gsc-page-monthly-baseline.csv); AI-answer citations (1 tracker run, newest MARKETING/archive/ai-answers/monthly/2026-11/answers-20261110T112715Z.csv.gz)
@@ -58,7 +58,7 @@ VisioForge Video Capture SDK .NET is a C# library for recording video from webca
 
 For example, a surveillance app can record an IP camera around the clock, while a tutorial tool records the desktop together with microphone audio.
 
-Delphi and ActiveX developers get capture through the All-in-One Media Framework. Media Player SDK and Video Edit SDK, shown below, cover playback and editing in the same API style.
+Delphi and ActiveX developers get capture through the All-in-One Media Framework (Delphi/ActiveX). Media Player SDK and Video Edit SDK, shown below, cover playback and editing in the same API style.
 
 ## Professional SDK Products
 
@@ -102,7 +102,7 @@ Our SDKs support Windows, macOS, Linux, iOS, and Android. For .NET developers, w
 
 Which programming languages can I use?
 
-The .NET SDKs work with C# and VB.NET on .NET Framework 4.6.1+ and .NET Core 3.1+ (.NET 5–11). The All-in-One Framework supports Delphi (RAD Studio) and any ActiveX-compatible language including VB6 and C++ Builder.
+The .NET SDKs work with C# and VB.NET on .NET Framework 4.6.1+ and .NET Core 3.1+ (.NET 5–11). The All-in-One Media Framework (Delphi/ActiveX) supports Delphi (RAD Studio) and any ActiveX-compatible language including VB6 and C++ Builder.
 
 Is there a free trial available?
 
@@ -16100,7 +16100,7 @@ Need a license for educational, research, or non-profit projects? [Contact us](m
 
 This product is included in our cost-effective bundle packages. Get more products for less than buying them separately.
 
-### DirectShow All-In-One Bundle
+### DirectShow Filters Bundle
 
 Annual
 
@@ -20548,15 +20548,15 @@ The VisioForge Video Fingerprinting SDK provides the flexibility and performance
 
 
 
-## All-in-One Media Framework — Video SDK for Delphi & ActiveX
+## All-in-One Media Framework (Delphi/ActiveX) — Video SDK
 **URL:** https://www.visioforge.com/all-in-one-media-framework
 **Description:** Video capture, editing, playback, and streaming for Delphi and ActiveX in one bundle. VCL components + ActiveX controls. RAD Studio, VB6, C++ Builder.
 
-# All-in-One Media Framework — Video Capture, Edit & Playback for Delphi
+# All-in-One Media Framework (Delphi/ActiveX) — Video Capture, Edit & Playback
 
 DelphiActiveX
 
-All-in-One Media Framework is a video SDK for Delphi and ActiveX that bundles capture, playback and editing. VCL components for Delphi 6–13 and ActiveX controls for Visual Basic 6, MFC and Visual Studio record webcams, IP cameras and screens, play files and streams, and cut and re-encode video on Windows.
+All-in-One Media Framework (Delphi/ActiveX) is a video SDK that bundles capture, playback and editing. VCL components for Delphi 6–13 and ActiveX controls for Visual Basic 6, MFC and Visual Studio record webcams, IP cameras and screens, play files and streams, and cut and re-encode video on Windows.
 
 [Download Delphi Trial](https://files.visioforge.com/trials/visioforge_media_framework_delphi_trial.exe)[Download ActiveX Trial](https://files.visioforge.com/trials/visioforge_media_framework_activex_trial.exe)
 
@@ -21135,7 +21135,7 @@ Full-featured trial for testing in your environment
 
 ## Frequently Asked Questions
 
-### What does the All-in-One Media Framework include?
+### What does the All-in-One Media Framework (Delphi/ActiveX) include?
 
 The framework bundles three core libraries: Video Capture for recording from webcams, IP cameras, and screens; Video Edit for cutting, joining, and processing video files; and Media Player for playing video, audio, DVDs, and network streams. All cores include video and audio effects, frame grabbing, and on-screen display.
 
@@ -22122,7 +22122,7 @@ The source code license costs €1,500, paid once by one company, and includes t
 
 This product is included in our cost-effective bundle packages. Get more products for less than buying them separately.
 
-### DirectShow All-In-One Bundle
+### DirectShow Filters Bundle
 
 Annual
 
@@ -22954,7 +22954,7 @@ The source code license costs €1,500, paid once by one company, and includes t
 
 This product is included in our cost-effective bundle packages. Get more products for less than buying them separately.
 
-### DirectShow All-In-One Bundle
+### DirectShow Filters Bundle
 
 Annual
 
@@ -23606,7 +23606,7 @@ The source code license costs €1,500, paid once by one company, and includes t
 
 This product is included in our cost-effective bundle packages. Get more products for less than buying them separately.
 
-### DirectShow All-In-One Bundle
+### DirectShow Filters Bundle
 
 Annual
 
@@ -24184,7 +24184,7 @@ Full C++ source code access
 
 This product is included in our cost-effective bundle packages. Get more products for less than buying them separately.
 
-### DirectShow All-In-One Bundle
+### DirectShow Filters Bundle
 
 Annual
 
@@ -24442,7 +24442,7 @@ VisioForge is a small software company based in Bilbao, Spain. Since 2008 we hav
 
 ## Our History
 
-VisioForge was founded in 2008. The first products were Windows SDKs built on DirectShow. That classic engine still powers Video Capture SDK .NET, Media Player SDK .NET and Video Edit SDK .NET on Windows, together with the Delphi and ActiveX components of the All-in-One Media Framework.
+VisioForge was founded in 2008. The first products were Windows SDKs built on DirectShow. That classic engine still powers Video Capture SDK .NET, Media Player SDK .NET and Video Edit SDK .NET on Windows, together with the Delphi and ActiveX components of the All-in-One Media Framework (Delphi/ActiveX).
 
 As .NET moved beyond Windows, we built a second, cross-platform engine on top of GStreamer. The X engines — VideoCaptureCoreX, MediaPlayerCoreX and VideoEditCoreX — and the pipeline-based Media Blocks SDK .NET run the same C# code on Windows, macOS, Linux, Android and iOS.
 
@@ -24456,7 +24456,7 @@ Our mission is to empower developers by providing high-quality, reliable, and ea
 
 -   •**.NET SDKs**: Video Capture SDK .NET, Media Player SDK .NET, Video Edit SDK .NET and Media Blocks SDK .NET cover recording, playback, editing and custom media pipelines on Windows, macOS, Linux, iOS and Android. Video Edit SDK FFmpeg .NET adds FFmpeg-based editing on Windows, and Video Fingerprinting SDK, for .NET and C++, finds duplicate and pirated video.
 -   •**DirectShow filters for C++, Delphi and .NET**: The FFmpeg Source and VLC Source filters, the Encoding Filters Pack and the Processing Filters Pack plug into any DirectShow application on Windows. Video Encryption SDK protects video and audio files with AES-256, and Virtual Camera SDK adds a virtual webcam and microphone that Zoom, OBS and browsers see as real devices.
--   •**Delphi and ActiveX SDKs**: The All-in-One Media Framework brings video capture, playback and editing to Delphi (RAD Studio) as native VCL components, and to VB6, C++ Builder and other COM-compatible environments as ActiveX controls.
+-   •**Delphi and ActiveX SDKs**: The All-in-One Media Framework (Delphi/ActiveX) brings video capture, playback and editing to Delphi (RAD Studio) as native VCL components, and to VB6, C++ Builder and other COM-compatible environments as ActiveX controls.
 
 ## Cross-Platform Support
 
@@ -24709,9 +24709,9 @@ Buy Now
 -   [Media Blocks SDK .NET — License, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/6oU7sMfBtfQr39DeOMg7e32?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
 -   [Media Blocks SDK .NET — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/14A7sM2OH33F39DeOMg7e33?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
 
-[All-in-One Media Framework](/all-in-one-media-framework#pricing)
+[All-in-One Media Framework (Delphi/ActiveX)](/all-in-one-media-framework#pricing)
 
-Video SDK for Delphi & ActiveX
+Video SDK
 
 StandardDeveloper: €350 yearLifetime·Team: €800 lifetimeProfessionalDeveloper: €500 yearWorkgroup: €1,000 yearLifetime·Team: €1,200 lifetimePremiumMost PopularDeveloper: €750 yearWorkgroup: €1,500 yearLifetime·Team: €1,800 lifetime
 
@@ -24719,19 +24719,19 @@ Buy Now
 
 [💳Subscription — renews yearly](https://buy.stripe.com/9AQcMR7AG2Gab9SdSm?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)[💶One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/eVaeUZ2gm6Wq5Py2a9?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=all-in-one-media-framework&edition=premium&period=annual)
 
--   [All-in-One Media Framework — Standard, Developer: Subscription — renews yearly](https://buy.stripe.com/8wMdQV7AG6Wq7XG4hO?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Standard, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/dR6dQV4ou94ycdW9CA?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Standard, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/bJe5kEgFx0Vx4dH364g7e3d?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Professional, Developer: Subscription — renews yearly](https://buy.stripe.com/fZebIN9IOfsW6TC3dJ?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Professional, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/8wM9AF3kq1C60ve2aa?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Professional, Workgroup: Subscription — renews yearly](https://buy.stripe.com/3cI8wQexp6fReSl7mkg7e3e?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Professional, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/00w7sM891bAb39D8qog7e3f?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Professional, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/14AfZicph0Vx6lP9usg7e3g?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Premium, Developer: Subscription — renews yearly](https://buy.stripe.com/9AQcMR7AG2Gab9SdSm?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Premium, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/eVaeUZ2gm6Wq5Py2a9?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Premium, Workgroup: Subscription — renews yearly](https://buy.stripe.com/bJe4gAfBtaw77pT9usg7e3h?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Premium, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/6oUcN674X5bNbG98qog7e3i?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [All-in-One Media Framework — Premium, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/8x25kE60TcEf8tXaywg7e3j?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Standard, Developer: Subscription — renews yearly](https://buy.stripe.com/8wMdQV7AG6Wq7XG4hO?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Standard, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/dR6dQV4ou94ycdW9CA?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Standard, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/bJe5kEgFx0Vx4dH364g7e3d?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Developer: Subscription — renews yearly](https://buy.stripe.com/fZebIN9IOfsW6TC3dJ?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/8wM9AF3kq1C60ve2aa?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Workgroup: Subscription — renews yearly](https://buy.stripe.com/3cI8wQexp6fReSl7mkg7e3e?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/00w7sM891bAb39D8qog7e3f?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/14AfZicph0Vx6lP9usg7e3g?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Developer: Subscription — renews yearly](https://buy.stripe.com/9AQcMR7AG2Gab9SdSm?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/eVaeUZ2gm6Wq5Py2a9?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Workgroup: Subscription — renews yearly](https://buy.stripe.com/bJe4gAfBtaw77pT9usg7e3h?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/6oUcN674X5bNbG98qog7e3i?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/8x25kE60TcEf8tXaywg7e3j?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
 
 [Virtual Camera SDK](/virtual-camera-sdk#pricing)
 
@@ -24930,7 +24930,7 @@ Purchase Options
 -   Email support
 -   1 year of updates
 
-### DirectShow All-In-One Bundle
+### DirectShow Filters Bundle
 
 All DirectShow filters and ActiveX controls
 
@@ -24942,11 +24942,11 @@ Purchase Options
 
 [💳Subscription — renews yearly](https://buy.stripe.com/cNifZi8917jVbG9364g7e3W?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)[💶One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/3cI6oI9d5fQraC5220g7e3X?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=directshow-allinone&edition=license&period=annual)
 
--   [DirectShow All-In-One Bundle — Developer: Subscription — renews yearly](https://buy.stripe.com/cNifZi8917jVbG9364g7e3W?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [DirectShow All-In-One Bundle — Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/3cI6oI9d5fQraC5220g7e3X?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [DirectShow All-In-One Bundle — Workgroup: Subscription — renews yearly](https://buy.stripe.com/5kQeVeexp47J9y17mkg7e3T?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [DirectShow All-In-One Bundle — Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/aFabJ2bld5bNcKdaywg7e3U?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
--   [DirectShow All-In-One Bundle — Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28E00kfBtcEf4dHaywg7e3V?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [DirectShow Filters Bundle — Developer: Subscription — renews yearly](https://buy.stripe.com/cNifZi8917jVbG9364g7e3W?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [DirectShow Filters Bundle — Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/3cI6oI9d5fQraC5220g7e3X?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [DirectShow Filters Bundle — Workgroup: Subscription — renews yearly](https://buy.stripe.com/5kQeVeexp47J9y17mkg7e3T?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [DirectShow Filters Bundle — Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/aFabJ2bld5bNcKdaywg7e3U?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
+-   [DirectShow Filters Bundle — Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28E00kfBtcEf4dHaywg7e3V?prefilled_promo_code=BLACKFRIDAY2026&client_reference_id=src_md)
 
 #### What's Included:
 
@@ -25837,7 +25837,7 @@ Initial purchases may be eligible for a refund within 30 days only when the soft
 
 Standard can be upgraded to Professional or Premium. Enterprise is not a standard product edition; custom terms and volume licensing are available through sales.
 
-SDK source code is a separate license. The DirectShow filters, Virtual Camera SDK, Video Encryption SDK and Video Fingerprinting SDK sell it at the price on their product page. For Video Capture SDK .NET, Media Player SDK .NET, Video Edit SDK .NET, Video Edit SDK FFmpeg .NET, Media Blocks SDK .NET and All-in-One Media Framework (Delphi, ActiveX) it is priced from €10,000, quoted on request. The source itself may not be shared outside your company, and builds of it ship only inside your own applications, never as a standalone filter, SDK or component for other developers. [Request source code](mailto:sales@visioforge.com)
+SDK source code is a separate license. The DirectShow filters, Virtual Camera SDK, Video Encryption SDK and Video Fingerprinting SDK sell it at the price on their product page. For Video Capture SDK .NET, Media Player SDK .NET, Video Edit SDK .NET, Video Edit SDK FFmpeg .NET, Media Blocks SDK .NET and All-in-One Media Framework (Delphi/ActiveX) it is priced from €10,000, quoted on request. The source itself may not be shared outside your company, and builds of it ship only inside your own applications, never as a standalone filter, SDK or component for other developers. [Request source code](mailto:sales@visioforge.com)
 
 ## Licensing FAQ
 
@@ -44658,6 +44658,22 @@ The CPU goes into decoding, re-encoding and drawing every stream:
 - Record the original stream without re-encoding where the format allows it — see [Save the original RTSP stream](../../mediablocks/Guides/rtsp-save-original-stream/).
 - When you have to re-encode, use a GPU encoder (NVENC, Intel Quick Sync, AMD AMF) — see [H.264 encoders](../../general/video-encoders/h264/).
 - Disable rendering for cameras nobody watches: `VideoCapture1.Video_Renderer.VideoRenderer = VideoRendererMode.None;`.
+
+### How do I connect to an RTSPS camera (RTSP over TLS)?
+
+Use `VideoCaptureCore` with the `Auto_FFMPEG` engine. Put the `rtsps://` address in the URL:
+
+```
+VideoCapture1.IP_Camera_Source = new IPCameraSourceSettings
+{
+    URL = new Uri("rtsps://192.168.1.10:322/stream1"),
+    Login = "admin",
+    Password = "password",
+    Type = IPSourceEngine.Auto_FFMPEG
+};
+```
+
+The FFmpeg build in the `VisioForge.DotNet.Core.Redist.FFMPEG` packages includes TLS, so it opens `rtsps://` streams in 32-bit and 64-bit applications. The `RTSP_LowLatency` engine accepts `rtsp://` addresses only.
 
 ## Recording
 

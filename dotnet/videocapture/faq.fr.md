@@ -94,6 +94,22 @@ Le CPU est consommé par le décodage, le réencodage et l'affichage de chaque f
 - Lorsque vous devez réencoder, utilisez un encodeur GPU (NVENC, Intel Quick Sync, AMD AMF) — voir [Encodeurs H.264](../general/video-encoders/h264.md).
 - Désactivez le rendu des caméras que personne ne regarde : `VideoCapture1.Video_Renderer.VideoRenderer = VideoRendererMode.None;`.
 
+### Comment se connecter à une caméra RTSPS (RTSP sur TLS) ?
+
+Utilisez `VideoCaptureCore` avec le moteur `Auto_FFMPEG`. Mettez l'adresse `rtsps://` dans l'URL :
+
+```csharp
+VideoCapture1.IP_Camera_Source = new IPCameraSourceSettings
+{
+    URL = new Uri("rtsps://192.168.1.10:322/stream1"),
+    Login = "admin",
+    Password = "password",
+    Type = IPSourceEngine.Auto_FFMPEG
+};
+```
+
+La version de FFmpeg des paquets `VisioForge.DotNet.Core.Redist.FFMPEG` inclut TLS ; elle ouvre donc les flux `rtsps://` dans les applications 32 et 64 bits. Le moteur `RTSP_LowLatency` n'accepte que les adresses `rtsp://`.
+
 ## Enregistrement
 
 ### Comment démarrer et arrêter l'enregistrement sans arrêter l'aperçu ?

@@ -1,6 +1,6 @@
 ---
 title: Media Player SDK .NET FAQ — Streams, Seeking, Speed, WPF
-description: Answers to common Media Player SDK .NET questions — network URLs, frames after seeking, speed and frame stepping, synchronized start, WPF and karaoke.
+description: Answers to common Media Player SDK .NET questions — RTSP and network URLs, seeking, frame stepping, speed, synchronized start, WPF, MAUI, Avalonia, karaoke.
 sidebar_label: FAQ
 tags:
   - Media Player SDK
@@ -11,10 +11,13 @@ tags:
   - Playback
   - RTSP
   - WPF
+  - MAUI
+  - Avalonia
   - Troubleshooting
 primary_api_classes:
   - MediaPlayerCore
   - MediaPlayerCoreX
+  - RTSPSourceSettings
   - CDGSourceSettings
   - MediaInfoReader
   - MediaInfoReaderX
@@ -37,6 +40,33 @@ Answers to the questions developers ask most often about Media Player SDK .NET, 
 4. The port is reachable from the computer that runs the application, not only from the development machine.
 
 For IP cameras that need more than a URL, such as ONVIF discovery or a low-latency connection, see [Video Capture SDK FAQ](../videocapture/faq.md#ip-cameras).
+
+### How do I play an RTSP stream from an HD camera in a WPF app?
+
+Use `MediaPlayerCoreX` with `RTSPSourceSettings` and the WPF `VideoView` in the window. Open the camera like this:
+
+```csharp
+var settings = await RTSPSourceSettings.CreateAsync(
+    new Uri("rtsp://192.168.1.10:554/stream1"), "admin", "password", true);
+settings.AllowedProtocols = RTSPSourceProtocol.TCP;
+
+_player = new MediaPlayerCoreX(VideoView1);
+await _player.OpenAsync(settings);
+await _player.PlayAsync();
+```
+
+`AllowedProtocols = RTSPSourceProtocol.TCP` matters for 1080p and higher. A key frame of such a stream is large, and over UDP a single lost packet breaks it, so the picture stops until the next key frame arrives. Over TCP nothing is lost. A complete WPF player is in [Build a C# video player](guides/video-player-csharp.md), and the Media Blocks SDK .NET version with ONVIF discovery and recording is in [RTSP stream viewer](../mediablocks/Guides/rtsp-player-csharp.md).
+
+### How do I open a network stream in a .NET MAUI app?
+
+The MAUI demo opens a file from a picker, but `OpenAsync` takes a URL just as well, on Windows, Android, iOS and macOS. Pass the stream address:
+
+```csharp
+await _player.OpenAsync(new Uri("https://example.com/live/stream.m3u8"));
+await _player.PlayAsync();
+```
+
+`OpenAsync(Uri)` accepts HTTP, HLS and RTSP addresses. For an RTSP camera with a login, pass `RTSPSourceSettings` as in the WPF answer above. The full MAUI setup is in [MAUI video player](guides/maui-player.md).
 
 ## Seeking, speed and frames
 
@@ -76,6 +106,12 @@ This is the way to synchronize video with an external clock or audio track on Wi
 ### Can I put WPF controls over the video, or capture it with a VisualBrush?
 
 Yes. The WPF `VideoView` is a WPF element, not a hosted WinForms window, so it takes part in WPF layout, transforms and z-order when it renders in a composable mode. Use the D3D11 composable renderer for GPU rendering, or the software mode. Only the native window renderers draw over everything — see [WPF controls over video](../general/code-samples/wpf-controls-over-video.md).
+
+## Avalonia
+
+### Which Avalonia version does the SDK support?
+
+The current `VisioForge.DotNet.Core.UI.Avalonia` package is built for Avalonia 12.1.6, so the application has to use Avalonia 12.1.6 or later. A `FileNotFoundException` for `Avalonia.Layout, Version=0.10…` when the `VideoView` loads means an old VisioForge package is mixed with a newer Avalonia. Update every VisioForge package to the same version. The package list and the desktop, Android and iOS setup are in [Install in an Avalonia app](../install/avalonia.md), and a complete player is in [Avalonia video player](guides/avalonia-player.md).
 
 ## Files and formats
 

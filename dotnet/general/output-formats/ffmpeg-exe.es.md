@@ -266,6 +266,16 @@ Install-Package VisioForge.DotNet.Core.Redist.VideoEdit.x86
 Install-Package VisioForge.DotNet.Core.Redist.FFMPEG.x86
 ```
 
+### Windows ARM64
+
+Una aplicación ARM64 nativa (`win-arm64`) ejecuta la versión ARM64 del ejecutable de FFmpeg, `vfffmpeg_arm64.exe`:
+
+```cmd
+Install-Package VisioForge.DotNet.Core.Redist.FFMPEG.arm64
+```
+
+Sin ese paquete, una aplicación ARM64 ejecuta el `vfffmpeg64.exe` x64 de `Redist.FFMPEG.x64` bajo emulación. La versión ARM64 no incluye los codificadores NVENC, Intel QSV ni AMF. Los demás paquetes ARM64 que necesita una aplicación se indican en [Windows ARM64](../guides/windows-arm64.md).
+
 ## Solución de problemas y optimización
 
 ### Problemas comunes y soluciones

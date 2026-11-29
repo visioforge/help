@@ -94,6 +94,22 @@ La CPU se dedica a decodificar, recodificar y dibujar cada flujo:
 - Cuando tenga que recodificar, use un codificador de GPU (NVENC, Intel Quick Sync, AMD AMF); consulte [Codificadores H.264](../general/video-encoders/h264.md).
 - Desactive el renderizado de las cámaras que nadie mira: `VideoCapture1.Video_Renderer.VideoRenderer = VideoRendererMode.None;`.
 
+### ¿Cómo me conecto a una cámara RTSPS (RTSP sobre TLS)?
+
+Use `VideoCaptureCore` con el motor `Auto_FFMPEG`. Ponga la dirección `rtsps://` en la URL:
+
+```csharp
+VideoCapture1.IP_Camera_Source = new IPCameraSourceSettings
+{
+    URL = new Uri("rtsps://192.168.1.10:322/stream1"),
+    Login = "admin",
+    Password = "password",
+    Type = IPSourceEngine.Auto_FFMPEG
+};
+```
+
+La compilación de FFmpeg de los paquetes `VisioForge.DotNet.Core.Redist.FFMPEG` incluye TLS, así que abre flujos `rtsps://` en aplicaciones de 32 y 64 bits. El motor `RTSP_LowLatency` solo acepta direcciones `rtsp://`.
+
 ## Grabación
 
 ### ¿Cómo inicio y detengo la grabación sin detener la vista previa?

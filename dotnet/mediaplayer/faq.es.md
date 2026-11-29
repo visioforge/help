@@ -1,6 +1,6 @@
 ---
 title: Preguntas frecuentes de Media Player SDK .NET — WPF
-description: Respuestas sobre Media Player SDK .NET — URL de red, fotogramas tras una búsqueda, velocidad, paso a paso, inicio sincronizado, WPF y karaoke.
+description: Respuestas sobre Media Player SDK .NET — RTSP y URL de red, búsqueda, fotograma a fotograma, velocidad, inicio sincronizado, WPF, MAUI, Avalonia, karaoke.
 sidebar_label: FAQ
 tags:
   - Media Player SDK
@@ -11,10 +11,13 @@ tags:
   - Playback
   - RTSP
   - WPF
+  - MAUI
+  - Avalonia
   - Troubleshooting
 primary_api_classes:
   - MediaPlayerCore
   - MediaPlayerCoreX
+  - RTSPSourceSettings
   - CDGSourceSettings
   - MediaInfoReader
   - MediaInfoReaderX
@@ -37,6 +40,33 @@ Respuestas a las preguntas que los desarrolladores hacen con más frecuencia sob
 4. El puerto es accesible desde el equipo que ejecuta la aplicación, no solo desde el equipo de desarrollo.
 
 Para cámaras IP que necesitan algo más que una URL, como el descubrimiento ONVIF o una conexión de baja latencia, consulte las [Preguntas frecuentes de Video Capture SDK](../videocapture/faq.md#camaras-ip).
+
+### ¿Cómo reproduzco un flujo RTSP de una cámara HD en una aplicación WPF?
+
+Use `MediaPlayerCoreX` con `RTSPSourceSettings` y el `VideoView` de WPF en la ventana. Abra la cámara así:
+
+```csharp
+var settings = await RTSPSourceSettings.CreateAsync(
+    new Uri("rtsp://192.168.1.10:554/stream1"), "admin", "password", true);
+settings.AllowedProtocols = RTSPSourceProtocol.TCP;
+
+_player = new MediaPlayerCoreX(VideoView1);
+await _player.OpenAsync(settings);
+await _player.PlayAsync();
+```
+
+`AllowedProtocols = RTSPSourceProtocol.TCP` es importante a partir de 1080p. Un fotograma clave de un flujo así es grande y, por UDP, basta un paquete perdido para romperlo, de modo que la imagen se detiene hasta que llega el siguiente fotograma clave. Por TCP no se pierde nada. Un reproductor WPF completo está en [Crear un reproductor de video en C#](guides/video-player-csharp.md), y la versión de Media Blocks SDK .NET con descubrimiento ONVIF y grabación, en [Visor de flujos RTSP](../mediablocks/Guides/rtsp-player-csharp.md).
+
+### ¿Cómo abro un flujo de red en una aplicación .NET MAUI?
+
+La demo de MAUI abre un archivo desde un selector, pero `OpenAsync` acepta igualmente una URL, en Windows, Android, iOS y macOS. Pase la dirección del flujo:
+
+```csharp
+await _player.OpenAsync(new Uri("https://example.com/live/stream.m3u8"));
+await _player.PlayAsync();
+```
+
+`OpenAsync(Uri)` acepta direcciones HTTP, HLS y RTSP. Para una cámara RTSP con usuario, pase `RTSPSourceSettings` como en la respuesta de WPF anterior. La configuración completa de MAUI está en [Reproductor de video MAUI](guides/maui-player.md).
 
 ## Búsqueda, velocidad y fotogramas
 
@@ -76,6 +106,12 @@ Así se sincroniza el video con un reloj externo o una pista de audio en Windows
 ### ¿Puedo colocar controles WPF sobre el video o capturarlo con un VisualBrush?
 
 Sí. El `VideoView` de WPF es un elemento WPF, no una ventana de WinForms alojada, así que participa en el diseño, las transformaciones y el orden Z de WPF cuando renderiza en un modo componible. Use el renderizador componible D3D11 para renderizar por GPU, o el modo de software. Solo los renderizadores de ventana nativa dibujan por encima de todo; consulte [Superponer controles WPF sobre el video](../general/code-samples/wpf-controls-over-video.md).
+
+## Avalonia
+
+### ¿Qué versión de Avalonia admite el SDK?
+
+El paquete actual `VisioForge.DotNet.Core.UI.Avalonia` está compilado para Avalonia 12.1.6, así que la aplicación debe usar Avalonia 12.1.6 o posterior. Una `FileNotFoundException` de `Avalonia.Layout, Version=0.10…` al cargar el `VideoView` significa que un paquete antiguo de VisioForge está mezclado con un Avalonia más reciente. Actualice todos los paquetes de VisioForge a la misma versión. La lista de paquetes y la configuración para escritorio, Android e iOS están en [Instalar en una aplicación Avalonia](../install/avalonia.md), y un reproductor completo, en [Reproductor de video Avalonia](guides/avalonia-player.md).
 
 ## Archivos y formatos
 
