@@ -92,11 +92,11 @@ The Uno template uses central package management, so NuGet writes the versions t
 
 ```xml
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.11.27" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.11.27" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.11.26" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.11.26" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.26" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.11.30" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.11.30" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.11.30" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.11.30" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.11.26" />
 </ItemGroup>
 ```

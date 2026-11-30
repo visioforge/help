@@ -32,7 +32,7 @@ que referenciar y dónde están los dos problemas conocidos.
 |---|---|
 | Media Blocks SDK .NET (`MediaBlocksPipeline`) | Sí. GStreamer, los plugins de códecs, el renderizador de video y los decodificadores de archivos son ARM64. |
 | `VideoCaptureCoreX`, `VideoEditCoreX`, `MediaPlayerCoreX` | Sí. |
-| `VideoCaptureCore`, `VideoEditCore`, `MediaPlayerCore` (DirectShow) | En parte. `VisioForge.DotNet.Core.Redist.Base.arm64` contiene los filtros base, los efectos de video, el realzador de audio, los mezcladores de video y audio, el renderizador de audio WASAPI y la captura de pantalla por Desktop Duplication; `Redist.MP4.arm64` las salidas MP4, MPEG-TS, MKV y HLS con los codificadores H.264/H.265 de Media Foundation; `Redist.FFMPEG.arm64` el filtro FFMPEG Source, los decodificadores de video y audio FFMPEG y el ejecutable de FFmpeg para `FFMPEGEXEOutput`, así que `MediaPlayerCore` reproduce archivos de forma nativa con `MediaPlayerSourceMode.FFMPEG`. Los componentes de la lista siguiente no tienen versión ARM64. |
+| `VideoCaptureCore`, `VideoEditCore`, `MediaPlayerCore` (DirectShow) | En parte. `VisioForge.DotNet.Core.Redist.Base.arm64` contiene los filtros base, los efectos de video, el realzador de audio, los mezcladores de video y audio, el renderizador de audio WASAPI, la fuente de audio ASIO y la captura de pantalla por Desktop Duplication; `Redist.MP4.arm64` las salidas MP4, MPEG-TS, MKV y HLS con los codificadores H.264/H.265 de Media Foundation; `Redist.FFMPEG.arm64` el filtro FFMPEG Source, los decodificadores de video y audio FFMPEG y el ejecutable de FFmpeg para `FFMPEGEXEOutput`, así que `MediaPlayerCore` reproduce archivos de forma nativa con `MediaPlayerSourceMode.FFMPEG`. Los componentes de la lista siguiente no tienen versión ARM64. |
 
 NDI y los SDK de cámaras Basler, Allied Vision y Spinnaker no tienen versión ARM64, y sus bloques
 informan de un error en un proceso ARM64. Las cámaras GenICam y RealSense y los bloques ElevenLabs
@@ -49,7 +49,6 @@ clásicos no tienen versión ARM64:
 | Componente | Función y motor |
 |---|---|
 | Decklink Source | Captura Decklink en `VideoCaptureCore`. |
-| ASIO Source | Entrada de audio ASIO en `VideoCaptureCore`. |
 | What You Hear Source | Captura del audio del sistema en `VideoCaptureCore`. |
 | MJPEG Decoder | El respaldo para cámaras MJPEG cuando faltan los decodificadores FFMPEG, en `VideoCaptureCore`; con `Redist.FFMPEG.arm64` las cámaras MJPEG funcionan de forma nativa. |
 | GMFBridge | La captura separada (el valor predeterminado, `SeparateCapture_GMFMode = true`) y la captura de sintonizador de TV (BDA) en `VideoCaptureCore`; con `SeparateCapture_GMFMode = false`, los filtros bridge ARM64 realizan la captura separada de forma nativa. |

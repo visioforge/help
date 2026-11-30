@@ -60,14 +60,14 @@ Common use cases include surveillance dashboards, NVR (network video recorder) a
 Add the Media Blocks SDK NuGet package to your project:
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.11.27]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.11.30]"/>
 ```
 
 You also need the platform-specific runtime packages. For Windows:
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.26]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.11.26]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.11.30]"/>
 ```
 
 For other platforms (macOS, Linux, Android, iOS), see the [Deployment Guide](../../deployment-x/index.md).

@@ -2,7 +2,7 @@
 
 > VisioForge provides enterprise-grade .NET SDKs for comprehensive video/audio processing, built on proven native libraries (FFmpeg, GStreamer) with managed wrappers. Cross-platform support for Windows, macOS, Linux, iOS, and Android.
 
-**Generated:** 2026-11-29 21:31:15 UTC (a1227ec2ae1)
+**Generated:** 2026-11-30 14:54:35 UTC (b0eef39d730)
 
 ## MCP Server (for AI coding agents)
 
@@ -21,7 +21,6 @@ The MCP server returns surgical answers (single API class, single code example);
 - [Media Player SDK .NET](https://www.visioforge.com/media-player-sdk-net): Video player SDK for C# / .NET: H.264, HEVC, AV1, RTSP, HLS, DASH with GPU decoding. MAUI, Avalonia and Unity apps on Windows, macOS, Android and iOS.
 - [Video Edit SDK .NET](https://www.visioforge.com/video-edit-sdk-net): C# video editor library for .NET: cut and merge clips on a timeline, add transitions, titles and effects, export MP4 with GPU encoding. Cross-platform.
 - [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net): Build C#/.NET media pipelines with 200+ blocks, AI OCR/ANPR, object analytics, Whisper captions, Unity, and GPU acceleration.
-- [Video Edit SDK FFmpeg .NET](https://www.visioforge.com/video-edit-sdk-ffmpeg-net): Use FFmpeg from C# without building command lines: transcode to MP4, MKV, WebM or MOV, cut and join clips, NVENC/QSV encoding. Windows. Free trial.
 - [Virtual Camera SDK](https://www.visioforge.com/virtual-camera-sdk): Add a virtual webcam and microphone to your Windows app. Zoom, OBS and browser apps see them as real devices. C#, C++ and Delphi. Free trial.
 - [Video Encryption SDK](https://www.visioforge.com/video-encryption-sdk): Encrypt video/audio files with AES-256 and custom keys in C# / .NET. DRM-level protection for distributed and on-device content. Free 30-day trial.
 - [Video Fingerprinting SDK](https://www.visioforge.com/video-fingerprinting-sdk): On-premise video fingerprinting SDK. Detect duplicates, piracy, and content matches in live streams. .NET for Windows/macOS/Linux, C++ for Windows/Linux.
@@ -65,13 +64,6 @@ In the tables below, **Developer (annual)** is a yearly subscription for one nam
 | Video Edit SDK .NET Standard | €250 | €500 | €900 |
 | Video Edit SDK .NET Professional | €350 | €700 | €1200 |
 | Video Edit SDK .NET Premium | €500 | €1000 | €1800 |
-
-#### Video Edit SDK FFmpeg .NET
-| Product | Developer (annual) | Workgroup (annual) | Lifetime |
-|---------|---------|-----------------------|----------|
-| Video Edit SDK FFmpeg .NET Standard | €250 | €500 | €900 |
-| Video Edit SDK FFmpeg .NET Professional | €350 | €700 | €1200 |
-| Video Edit SDK FFmpeg .NET Premium | €500 | €1000 | €1800 |
 
 #### Media Player SDK .NET
 | Product | Developer (annual) | Workgroup (annual) | Lifetime |
@@ -138,7 +130,6 @@ In the tables below, **Developer (annual)** is a yearly subscription for one nam
 **Includes:**
 - Video Capture SDK .NET Professional
 - Video Edit SDK .NET Professional
-- Video Edit SDK FFmpeg .NET Professional
 - Media Player SDK .NET Professional
 - Media Blocks SDK .NET
 
@@ -150,7 +141,6 @@ In the tables below, **Developer (annual)** is a yearly subscription for one nam
 **Includes:**
 - Video Capture SDK .NET Premium
 - Video Edit SDK .NET Premium
-- Video Edit SDK FFmpeg .NET Premium
 - Media Player SDK .NET Premium
 - Media Blocks SDK .NET
 
@@ -196,6 +186,7 @@ Volume licensing is available through sales: contact [sales@visioforge.com](mail
 The following products from the old price list are no longer sold:
 
 - **DirectShow Source SDK for Kinect** - Discontinued due to Microsoft Kinect discontinuation
+- **Video Edit SDK FFmpeg .NET** - Replaced by Video Edit SDK .NET (FFmpeg.exe output, Premium edition) and Media Blocks SDK .NET; existing license keys keep working as Video Edit SDK .NET of the same edition
 
 ---
 
@@ -206,7 +197,7 @@ The following products from the old price list are no longer sold:
 - **Workgroup licenses** cover three named developers in one organization at the price of two Developer licenses; updates, support and renewal work as for the Developer license
 - **Lifetime·Team licenses** cover all developers in the purchasing organization at one location in one city and include perpetual use, lifetime minor and major updates, and email support
 - After an Annual subscription ends, the last SDK version covered by the subscription continues to function, but newer updates are not available
-- **Source code** of the main .NET SDKs (Video Capture, Media Player, Video Edit, Video Edit FFmpeg, Media Blocks) and of the All-in-One Media Framework (Delphi/ActiveX) is licensed separately from €10,000, quoted on request. The other products list their source price in the tables above; those listed source licenses are one-time for one company, include the Lifetime·Team license and 1 year of source updates (then 30% a year), and cover VisioForge code only. Every source license, listed or quoted, keeps the source itself inside the buyer's company; builds of it ship only inside the buyer's own applications, never as a standalone filter, SDK or component for other developers
+- **Source code** of the main .NET SDKs (Video Capture, Media Player, Video Edit, Media Blocks) and of the All-in-One Media Framework (Delphi/ActiveX) is licensed separately from €10,000, quoted on request. The other products list their source price in the tables above; those listed source licenses are one-time for one company, include the Lifetime·Team license and 1 year of source updates (then 30% a year), and cover VisioForge code only. Every source license, listed or quoted, keeps the source itself inside the buyer's company; builds of it ship only inside the buyer's own applications, never as a standalone filter, SDK or component for other developers
 - A free community license (one developer, no revenue: open-source, free apps, education, research, non-profit; the SDK keeps the trial watermark and adds the VisioForge logo) can be requested at [www.visioforge.com/community-license](https://www.visioforge.com/community-license)
 - All prices are in **Euros (€)**
 - Any product can be purchased on the product page at [www.visioforge.com](https://www.visioforge.com)

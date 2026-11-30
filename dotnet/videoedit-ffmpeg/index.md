@@ -11,6 +11,9 @@ tags:
 
 # Video Edit SDK FFmpeg for .NET Development
 
+!!! warning "No longer sold as a separate product"
+    Video Edit SDK FFmpeg .NET is no longer sold. Existing license keys keep working and unlock [Video Edit SDK .NET](../videoedit/index.md) of the same edition; renew as Video Edit SDK .NET of that edition. For new projects, use Video Edit SDK .NET with [FFmpeg.exe output](../general/output-formats/ffmpeg-exe.md) (`FFMPEGEXEOutput`, Premium edition) on Windows, or [Media Blocks SDK .NET](../mediablocks/index.md) for cross-platform conversion pipelines.
+
 ## Introduction to the SDK
 
 The Video Edit SDK FFmpeg for .NET empowers developers to seamlessly integrate video editing, conversion, and advanced processing capabilities into their .NET applications. This powerful toolkit allows you to construct professional-quality videos from various audio and video sources with minimal effort. Built on the robust and widely-adopted FFMPEG framework, our SDK provides support for virtually all industry-standard video and audio formats, delivering a complete multimedia editing and production solution for your applications.

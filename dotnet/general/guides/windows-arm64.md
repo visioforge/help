@@ -31,7 +31,7 @@ shows what to set in the project file, which packages to reference, and where th
 |---|---|
 | Media Blocks SDK .NET (`MediaBlocksPipeline`) | Yes. GStreamer, the codec plugins, the video renderer and the file decoders are ARM64. |
 | `VideoCaptureCoreX`, `VideoEditCoreX`, `MediaPlayerCoreX` | Yes. |
-| `VideoCaptureCore`, `VideoEditCore`, `MediaPlayerCore` (DirectShow) | Partly. `VisioForge.DotNet.Core.Redist.Base.arm64` carries the base filters, the video effects, the audio enhancer, the video and audio mixers, the WASAPI audio renderer and Desktop Duplication screen capture; `Redist.MP4.arm64` the MP4, MPEG-TS, MKV and HLS outputs with the Media Foundation H.264/H.265 encoders; `Redist.FFMPEG.arm64` the FFMPEG Source filter, the FFMPEG video and audio decoders and the FFmpeg executable for `FFMPEGEXEOutput`, so `MediaPlayerCore` plays files natively with `MediaPlayerSourceMode.FFMPEG`. The components in the list below have no ARM64 build. |
+| `VideoCaptureCore`, `VideoEditCore`, `MediaPlayerCore` (DirectShow) | Partly. `VisioForge.DotNet.Core.Redist.Base.arm64` carries the base filters, the video effects, the audio enhancer, the video and audio mixers, the WASAPI audio renderer, the ASIO audio source and Desktop Duplication screen capture; `Redist.MP4.arm64` the MP4, MPEG-TS, MKV and HLS outputs with the Media Foundation H.264/H.265 encoders; `Redist.FFMPEG.arm64` the FFMPEG Source filter, the FFMPEG video and audio decoders and the FFmpeg executable for `FFMPEGEXEOutput`, so `MediaPlayerCore` plays files natively with `MediaPlayerSourceMode.FFMPEG`. The components in the list below have no ARM64 build. |
 
 NDI and the Basler, Allied Vision and Spinnaker camera SDKs have no ARM64 build, and their blocks
 report an error in an ARM64 process. GenICam and RealSense cameras and the ElevenLabs blocks work natively through
@@ -48,7 +48,6 @@ have no ARM64 build:
 | Component | Feature and engine |
 |---|---|
 | Decklink Source | Decklink capture in `VideoCaptureCore`. |
-| ASIO Source | ASIO audio input in `VideoCaptureCore`. |
 | What You Hear Source | System audio capture in `VideoCaptureCore`. |
 | MJPEG Decoder | The fallback for MJPEG cameras when the FFMPEG decoders are absent, in `VideoCaptureCore`; with `Redist.FFMPEG.arm64` MJPEG cameras work natively. |
 | GMFBridge | Separate capture (the default, `SeparateCapture_GMFMode = true`) and TV tuner (BDA) capture in `VideoCaptureCore`; with `SeparateCapture_GMFMode = false` the ARM64 bridge filters run separate capture natively. |
