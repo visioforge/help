@@ -81,10 +81,10 @@ La plantilla de Avalonia usa la administración central de paquetes, así que Nu
 
 ```xml
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="2026.11.30" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="2026.12.1" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.11.26" />

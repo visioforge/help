@@ -449,6 +449,62 @@ int SetAudioEnabled([MarshalAs(UnmanagedType.Bool)] bool enabled);
 pSettings->SetAudioEnabled(FALSE);
 ```
 
+## IFFmpegSourceSettings3: Splitter Mode
+
+`IFFmpegSourceSettings3` (IID `{7AF7B95C-681A-46B1-82CB-39D2FFA240F9}`) turns the filter into a splitter: its video and audio pins carry the compressed streams instead of decoded frames, for the VisioForge FFMPEG Video Decoder and FFMPEG Audio Decoder. A file then plays without a third-party splitter, also in Windows ARM64 applications.
+
+```cpp
+MIDL_INTERFACE("7AF7B95C-681A-46B1-82CB-39D2FFA240F9")
+IFFmpegSourceSettings3 : IUnknown
+{
+    STDMETHOD(SetSplitterMode)(BOOL enabled) = 0;
+    STDMETHOD_(BOOL, GetSplitterMode)() = 0;
+};
+
+// In one .cpp, #include <initguid.h> first: elsewhere DEFINE_GUID only declares the GUID.
+// {934BBFAE-DE28-46C9-A2EC-85C84A1992BA}
+DEFINE_GUID(CLSID_FFmpegVideoDecoderFilter,
+    0x934bbfae, 0xde28, 0x46c9, 0xa2, 0xec, 0x85, 0xc8, 0x4a, 0x19, 0x92, 0xba);
+
+// {628842F2-F2E5-4D3F-8FA8-88C8B7C3CBAE}
+DEFINE_GUID(CLSID_FFmpegAudioDecoderFilter,
+    0x628842f2, 0xf2e5, 0x4d3f, 0x8f, 0xa8, 0x88, 0xc8, 0xb7, 0xc3, 0xcb, 0xae);
+
+// A pin for every audio stream: a COM class for CoCreateInstance, not a registered filter.
+// {5DC3E475-0B71-42AF-A49E-CFDE05F1278A}
+DEFINE_GUID(CLSID_FFmpegSourceAllAudio,
+    0x5dc3e475, 0x0b71, 0x42af, 0xa4, 0x9e, 0xcf, 0xde, 0x05, 0xf1, 0x27, 0x8a);
+
+// 0x80040A06
+#define FFMPEG_SOURCE_E_SPLITTER_TRIAL MAKE_HRESULT(SEVERITY_ERROR, FACILITY_ITF, 0x0A06)
+```
+
+The definition files linked above do not contain these declarations yet; copy them from this page.
+
+- `SetSplitterMode(TRUE)` takes effect at the next `Load`. The filter must be stopped, otherwise it returns `VFW_E_NOT_STOPPED`. The default is `FALSE`: the filter decodes.
+- `GetSplitterMode` returns the setting for the next `Load`, not the mode of the pins already created.
+- A stream that cannot be described as a DirectShow media type (its codec has none, its picture size, frame rate, sample rate or channels are unknown, or a property such as its LPCM bit depth is not supported) gets no pin. When no video or audio stream gets a pin, `Load` returns `VFW_E_UNSUPPORTED_STREAM`. With `CLSID_FFmpegSourceAllAudio`, an audio stream without a media type fails `Load`.
+- A file or URL with no duration (a live source) is refused: `Load` returns `VFW_E_UNSUPPORTED_STREAM`.
+- The packet pins carry the file's default video and audio streams (with `CLSID_FFmpegSourceAllAudio`, every audio stream). A file with subtitles also gets the usual decoded `Subtitle` pin. Switching streams is not available: `IAMStreamSelect::Enable` returns `E_NOTIMPL` in splitter mode.
+- H.264 from containers that store `avcC` (MP4, MOV, Matroska, FLV) is `AVC1` in an `MPEG2VIDEOINFO`, as LAV Splitter types it: length-prefixed NAL units, the NAL length size in `dwFlags` and the parameter sets in the sequence header. HEVC from containers that store `hvcC` keeps its length-prefixed NAL units and that extradata in a `VIDEOINFOHEADER2`, which other decoders may not accept. Use the VisioForge FFMPEG decoders.
+- The VisioForge FFMPEG decoders are registered with `MERIT_DO_NOT_USE`: `IGraphBuilder::Render` and `Connect` do not add them to the graph. Create them with `CoCreateInstance` and add them with `AddFilter`; then `IGraphBuilder::Connect`, `ConnectDirect` or `IPin::Connect` connect the pins to them.
+- Without a license, the pins connect only to the VisioForge FFMPEG decoders. `IPin::Connect` or `IFilterGraph::ConnectDirect` to another filter that accepts the media type fails with `FFMPEG_SOURCE_E_SPLITTER_TRIAL`; `IGraphBuilder::Connect` and `Render` report their own error.
+
+**Example (C++)**:
+
+```cpp
+CComQIPtr<IFFmpegSourceSettings3> pSplitter(pFilter);
+if (!pSplitter)
+    return; // an older FFMPEG Source without splitter mode
+if (FAILED(pSplitter->SetSplitterMode(TRUE)))
+    return; // VFW_E_NOT_STOPPED: stop the graph first
+if (FAILED(pFileSource->Load(L"C:\\Videos\\movie.mp4", nullptr)))
+    return; // for example VFW_E_UNSUPPORTED_STREAM: a live source, or no stream with a media type
+// Create the decoders with CoCreateInstance(CLSID_FFmpegVideoDecoderFilter, ...) and
+// CoCreateInstance(CLSID_FFmpegAudioDecoderFilter, ...), add them to the graph and
+// connect the "Video" and "Audio" pins to them.
+```
+
 ## Related Interfaces
 
 - **IFileSourceFilter** - Standard DirectShow interface for loading files/URLs

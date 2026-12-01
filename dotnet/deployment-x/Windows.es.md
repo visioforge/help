@@ -212,6 +212,13 @@ nativas y la guía de despliegue. Una `BadImageFormatException` puede indicar un
 para otra arquitectura. Si la redistribución está presente, compruebe sus dependencias, incluido el
 entorno de ejecución de Visual C++.
 
+Las bibliotecas nativas necesitan el entorno de ejecución de Visual C++ 14.40 o posterior. El SDK carga el
+entorno de ejecución que despliega antes de que GStreamer lo necesite. Si ya hay un `msvcp140.dll` o
+`vcruntime140.dll` más antiguo cargado en el proceso, o es el que Windows usaría (una copia local de la
+aplicación, o un Visual C++ Redistributable antiguo en System32), la inicialización del SDK lanza `InvalidOperationException` con el archivo y su versión. Instale el
+Microsoft Visual C++ Redistributable actual para la arquitectura del proceso (x64, x86 o ARM64), o
+elimine la copia antigua de la carpeta de la aplicación.
+
 `HelpLinks.DeploymentX`, en `VisioForge.Core.UI`, devuelve la guía de despliegue para la plataforma de
 destino del SDK. Visual Studio puede detenerse en la excepción original antes de que el SDK la capture
 si está activada la interrupción al lanzar excepciones; la excepción que recibe su aplicación incluye

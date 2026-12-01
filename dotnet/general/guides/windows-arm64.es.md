@@ -56,19 +56,40 @@ clásicos no tienen versión ARM64:
 | VSFilter | Subtítulos externos en `MediaPlayerCore`. |
 | Memory Source | Reproducción de un flujo en memoria mediante un splitter personalizado en `MediaPlayerCore`; sin un splitter personalizado, la fuente FFMPEG lo reproduce de forma nativa. |
 | Audio Tempo | El control de tempo de audio, de 0,5× a 4×, en `MediaPlayerCore`. |
-| Network Streamer, RTSP Sink y SSF Muxer | Streaming por red, incluidas las salidas RTSP y Smooth Streaming, en `VideoCaptureCore` y `VideoEditCore`. |
+| Network Streamer y RTSP Sink | Streaming por red, incluida la salida RTSP, en `VideoCaptureCore` y `VideoEditCore`. |
 | Encryptor y Decryptor v8 y v9 | Reproducción de archivos cifrados en `MediaPlayerCore`; grabación cifrada en `VideoCaptureCore` y `VideoEditCore`. |
 | FFMPEG Encoder | Salida FFmpeg, `FFMPEGOutput`, en `VideoCaptureCore` y `VideoEditCore`. |
 | LAV Filters | Decodificación mediante los filtros LAV que usted mismo indique con `Custom_Splitter` o `Custom_Video_Decoder` en `MediaPlayerCore`. |
 | Filtros WebM y Xiph | Las salidas WebM, FLAC, Ogg Vorbis y Speex en `VideoCaptureCore` y `VideoEditCore`. |
 | Codificadores y muxers DirectShow heredados | La salida MP4 heredada, `MP4Output`, con sus codificadores H.264, AAC y NVENC, en `VideoCaptureCore` y `VideoEditCore`. |
 
-Los modos de origen LAV y GPU de `MediaPlayerCore` y `IPSourceEngine.Auto_LAV` están obsoletos y
-reproducen mediante la fuente FFMPEG, así que ya funcionan en ARM64. Una aplicación que necesite
+El modo de origen `FFMPEG` de `MediaPlayerCore` e `IPSourceEngine.Auto_FFMPEG`, que sustituyen a los
+modos LAV y GPU y a `Auto_LAV` ya eliminados, reproducen mediante la fuente FFMPEG, así que funcionan en ARM64. Una aplicación que necesite
 cualquier otra función de la lista se compila para x64 y se ejecuta en emulación en Windows en Arm.
 
 Una aplicación ARM64 nativa toma las bibliotecas nativas del SDK de los paquetes NuGet; no hay
 instalador redistribuible para ARM64.
+
+## Aplicaciones .NET Framework
+
+Los motores clásicos se ejecutan de forma nativa en ARM64 solo en una aplicación compilada para .NET 8
+o posterior. La compilación .NET Framework del SDK no puede cargar las bibliotecas ARM64 VisioForge_MFP,
+VisioForge_MFPX, VisioForge_DXP, VisioForge_MFT y MediaInfo, así que una aplicación .NET Framework con
+`VideoCaptureCore`, `MediaPlayerCore` o `VideoEditCore` se ejecuta como proceso x64 en Windows en Arm:
+
+- Compile la aplicación como x64, o como AnyCPU con **Preferir 32 bits** desactivado. Windows 11 en Arm
+  ejecuta esa aplicación en emulación x64, también la que tiene como destino .NET Framework 4.8.1, así que
+  carga las bibliotecas nativas x64. Los proyectos ejecutables AnyCPU clásicos tienen **Preferir 32 bits**
+  activado de forma predeterminada: desactívelo.
+- Haga referencia a los paquetes redistribuibles `.x64`, como en un equipo x64.
+- No establezca `PlatformTarget` en `ARM64` ni `PreferNativeArm64` en `true` en un proyecto .NET Framework,
+  ni incluya `arm64` en `supportedArchitectures` de un manifiesto de aplicación propio (`PreferNativeArm64`
+  escribe esa entrada). La aplicación se inicia
+  entonces como proceso ARM64 nativo y el motor registra al iniciarse un error que enlaza con esta sección.
+  Una vista previa sencilla de la cámara y la reproducción FFMPEG pueden seguir iniciándose, pero toda función
+  que use una de esas bibliotecas falla: por ejemplo, `VideoEditCore` no encuentra ninguna secuencia de video
+  en sus archivos de entrada, y las llamadas a esas bibliotecas lanzan `DllNotFoundException`
+  (`BadImageFormatException` cuando hay una copia x64 de alguna en la carpeta de la aplicación).
 
 ## Ajustes del proyecto
 

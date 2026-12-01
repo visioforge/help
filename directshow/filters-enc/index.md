@@ -77,6 +77,10 @@ For detailed specifications and a comprehensive list of all supported video/audi
 
 ## Version History
 
+### 2026.12 Release
+
+- Removed the SSF muxer filter (`VisioForge_SSF_Muxer.ax`, Microsoft IIS Smooth Streaming output); Microsoft no longer maintains IIS Media Services
+
 ### 11.4 Release
 
 - Updated filter components to match current .NET SDK implementations

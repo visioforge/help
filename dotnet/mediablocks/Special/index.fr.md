@@ -526,7 +526,7 @@ Appelez `SRTPEncryptorBlock.IsAvailable()` pour vérifier la prise en charge SRT
 ### Exemple de code
 
 ```csharp
-var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F")
+var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D")
 {
     Cipher = SRTPCipher.AES_128_ICM,
     Auth = SRTPAuth.HMAC_SHA1_80
@@ -577,7 +577,7 @@ Appelez `SRTPDecryptorBlock.IsAvailable()` pour vérifier la prise en charge SRT
 ### Exemple de code
 
 ```csharp
-var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F");
+var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D");
 var decryptor = new SRTPDecryptorBlock(settings);
 ```
 
@@ -593,7 +593,7 @@ La classe `SRTPSettings` fournit la configuration des opérations de chiffrement
 
 | Propriété | Type | Par défaut | Description |
 | --- | :---: | :---: | --- |
-| Key | string | — | Clé maître sous forme de chaîne hex. 32 caractères hex (16 octets) pour AES-128-ICM ; 64 caractères hex (32 octets) pour AES-256-ICM. |
+| Key | string | — | Clé maître sous forme de chaîne hex : la clé de chiffrement suivie du sel de 14 octets. 30 octets (60 caractères hex) pour AES-128-ICM ; 46 octets (92 caractères hex) pour AES-256-ICM. |
 | Cipher | SRTPCipher | AES_128_ICM | Algorithme de chiffrement. |
 | Auth | SRTPAuth | HMAC_SHA1_80 | Méthode d'authentification. |
 | SSRC | uint | 0 | Identifiant Synchronization Source RTP. Utilisez 0 pour correspondre à toute SSRC. |
@@ -614,8 +614,8 @@ L'énumération `SRTPCipher` définit les algorithmes de chiffrement disponibles
 ### Valeurs de l'énumération
 
 - `NULL` - Pas de chiffrement. Fournit uniquement l'authentification.
-- `AES_128_ICM` - AES-128 en Integer Counter Mode. Choix le plus courant ; nécessite une clé de 16 octets (32 caractères hex).
-- `AES_256_ICM` - AES-256 en Integer Counter Mode. Sécurité maximale ; nécessite une clé de 32 octets (64 caractères hex).
+- `AES_128_ICM` - AES-128 en Integer Counter Mode. Choix le plus courant ; nécessite une clé de chiffrement de 16 octets, soit une clé maître de 30 octets (60 caractères hex) avec le sel.
+- `AES_256_ICM` - AES-256 en Integer Counter Mode. Sécurité maximale ; nécessite une clé de chiffrement de 32 octets, soit une clé maître de 46 octets (92 caractères hex) avec le sel.
 
 ### Plateformes
 

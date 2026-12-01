@@ -41,7 +41,6 @@ Les SDK VisioForge prennent en charge un large éventail de protocoles de diffus
 
 - **[HLS (HTTP Live Streaming)](hls-streaming.md)** : protocole développé par Apple qui découpe les flux en segments téléchargeables, offrant une excellente compatibilité avec les navigateurs et les appareils mobiles
 - **[Diffusion HTTP MJPEG](http-mjpeg.md)** : implémentation simple pour diffuser du Motion JPEG sur des connexions HTTP
-- **[IIS Smooth Streaming](iis-smooth-streaming.md)** : technologie de streaming adaptatif de Microsoft pour la diffusion de médias via des serveurs IIS
 
 ### Solutions spécifiques à certaines plateformes
 

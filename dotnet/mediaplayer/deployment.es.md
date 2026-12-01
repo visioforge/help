@@ -97,7 +97,7 @@ Los paquetes NuGet proporcionan el método de despliegue más simple, manejando 
   * [Versión x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x86/)
   * [Versión x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x64/)
 
-> **Filtros LAV:** `MediaPlayerCore` ya no usa los filtros LAV y no necesita ningún paquete LAV. Los modos de fuente `LAV` y `GPU` están obsoletos y reproducen a través de FFMPEG Source; establezca `Source_FFMPEG_HWDecoder` para elegir un decodificador por hardware. Los filtros LAV que instale usted mismo aún pueden indicarse con `Custom_Splitter` y `Custom_Video_Decoder`.
+> **Filtros LAV:** `MediaPlayerCore` ya no usa los filtros LAV y no necesita ningún paquete LAV. Los modos de fuente `LAV` y `GPU` se eliminaron: use `FFMPEG` y establezca `Source_FFMPEG_HWDecoder` para elegir un decodificador por hardware. Los filtros LAV que instale usted mismo aún pueden indicarse con `Custom_Splitter` y `Custom_Video_Decoder`.
 
 ## Instaladores Silenciosos Automáticos
 
@@ -175,11 +175,6 @@ El SDK usa varios filtros DirectShow para funcionalidad específica. A continuac
 #### Streaming RTSP
 
 * VisioForge_RTSP_Sink.ax
-* Filtros MP4 (legacy/modernos, excluyendo muxer)
-
-#### Streaming SSF
-
-* VisioForge_SSF_Muxer.ax
 * Filtros MP4 (legacy/modernos, excluyendo muxer)
 
 ### Filtros de Fuente

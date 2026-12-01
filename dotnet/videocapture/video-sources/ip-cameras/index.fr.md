@@ -97,7 +97,6 @@ Notre SDK propose une approche universelle pour la prise en charge de la plupart
     
     * `Auto_VLC` — Utilise le moteur VLC, offrant une large prise en charge de protocoles et de compatibilité
     * `Auto_FFMPEG` — Utilise le moteur FFMPEG, offrant une prise en charge étendue de formats et de personnalisation (par défaut)
-    * `Auto_LAV` — Obsolète : ouvre le flux avec le moteur FFMPEG, comme `Auto_FFMPEG`
     
     ### Personnalisation des paramètres FFMPEG pour utilisateurs avancés
     

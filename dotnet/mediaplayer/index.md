@@ -19,6 +19,10 @@ primary_api_classes:
   - MediaPlayerCoreX
   - VideoView
 
+video:
+  id: N8AHGRvkYSQ
+  upload_date: 2026-12-01T14:41:24Z
+  duration: PT10M16S
 ---
 
 # Media Player SDK for C# .NET — Video Player, Audio Player, and Streaming API
@@ -43,8 +47,8 @@ Add platform-specific native dependencies:
 
 ```xml
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
 
 <!-- macOS -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
@@ -158,6 +162,35 @@ await player.PlayAsync();
 `isLive: true` (the constructor default) tells the source the stream is live: it has no duration and `Position_SetAsync` cannot seek. Open a fixed-length recording with `isLive: false` to get the duration and seeking.
 
 The HTTP source relies on GStreamer's `souphttpsrc`: it comes with the Windows and macOS redistributables, and on Linux from the distribution's GStreamer packages. On Android and iOS, open the URL through `UniversalSourceSettings` instead.
+
+A live stream behind a bearer token, from a WPF window's `Loaded` handler (`_player` is a `MediaPlayerCoreX` field, `VideoView1` the window's `VideoView`):
+
+```csharp
+// In the window's Loaded handler, once per application
+await VisioForgeX.InitSDKAsync();
+
+// Answers 401 Unauthorized without the token
+var http = new HTTPSourceSettings(new Uri("http://localhost:8080/live.ts"));
+http.ExtraHeaders["Authorization"] = "Bearer demo-token";
+
+_player = new MediaPlayerCoreX(VideoView1);
+_player.OnError += (_, e) => Dispatcher.InvokeAsync(() => MessageBox.Show(e.Message));
+
+if (await _player.OpenAsync(http))
+    await _player.PlayAsync();
+```
+
+The complete WPF project: [HTTP source with a bearer token on GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/http-source-auth-short-wpf).
+
+A server that refuses the login or the token answers 401 Unauthorized. With a live stream like this one, the player reports it through `OnError` and keeps the stream open, with no `OnStop`. Call `StopAsync` to release it: `OnStop` then fires on a worker thread, so reset the UI through `Dispatcher.InvokeAsync`, as with `OnError`.
+
+The video builds this player in Visual Studio: a WPF window that opens a file behind a login and a live stream behind a bearer token, and shows the 401 when either is missing.
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/N8AHGRvkYSQ?controls=1" frameborder="0" allowfullscreen></iframe>
+</div>
+
+Source code of the player from the video: [HTTP source with headers and login on GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/http-source-auth-csharp-wpf).
 
 ### Audio-Only Playback
 

@@ -19,9 +19,9 @@ primary_api_classes:
   - ExtractFrameWithMediaPlayerCore
 
 video:
-  id: u0rO3xSzO5w
-  upload_date: 2026-11-24T06:45:00Z
-  duration: PT58S
+  id: 2GXm1FzzOxA
+  upload_date: 2026-12-01T11:10:43Z
+  duration: PT9M18S
 ---
 
 # Extraction d'images vidéo depuis des fichiers vidéo en .NET
@@ -178,11 +178,71 @@ VisioForgeX.DestroySDK();
 
 Le projet complet est [extract-frames-short-console](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/extract-frames-short-console), une application console Windows x64 qui référence les paquets natifs du SDK pour cette plateforme, `VisioForge.CrossPlatform.Core.Windows.x64` et `VisioForge.CrossPlatform.Libav.Windows.x64`. Les noms de fichier sont relatifs au répertoire de travail : placez donc `movie.mp4` dans le dossier depuis lequel vous lancez l'application.
 
-La vidéo d'une minute écrit et exécute cette application.
+Le tutoriel vidéo construit une application WPF sur le même appel : il répartit les images sur le fichier, les affiche en miniatures et les enregistre en PNG.
 
 <div class="video-wrapper">
-  <iframe src="https://www.youtube.com/embed/u0rO3xSzO5w?controls=1" frameborder="0" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/2GXm1FzzOxA?controls=1" title="Extraire des images d'une vidéo en C# WPF - tutoriel YouTube" frameborder="0" allowfullscreen></iframe>
 </div>
+
+[Code source sur GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/extract-frames-csharp-wpf)
+
+??? note "Transcription de la vidéo"
+
+    **Ce que nous construisons**
+
+    Extrayons des images et des vignettes d'un fichier vidéo dans une application C# WPF, avec le VisioForge Media Player SDK. Voici ce que nous allons construire. Choisissez un fichier vidéo et le nombre d'images souhaité. L'application les répartit uniformément sur le fichier, extrait chacune d'elles et les affiche sous forme de vignettes avec leur temps. Cliquez sur une vignette pour la voir en taille réelle, et enregistrez une image ou toutes en fichiers PNG. Voici l'application terminée, avec huit images de Big Buck Bunny, de la Blender Foundation, sous une licence Creative Commons Attribution.
+
+    **Prérequis**
+
+    Il vous faut Windows 10 ou 11, et Visual Studio 2026 avec la charge de travail Développement desktop .NET. Le projet est une application WPF sur .NET 10. Et un fichier vidéo dont le conteneur indique sa durée, comme la plupart des fichiers. L'API des images est MediaInfoReaderX, et les mêmes appels fonctionnent sur macOS, Linux, Android et iOS.
+
+    **Créer un projet WPF**
+
+    Dans Visual Studio, créez un nouveau projet. Recherchez WPF et choisissez WPF Application pour C#. Nommez le projet ExtractFramesWpf. Choisissez .NET 10 et cliquez sur Create. Visual Studio ouvre MainWindow.xaml, avec le concepteur en haut et le XAML en bas.
+
+    **Ajouter les paquets NuGet**
+
+    Ajoutez maintenant trois paquets NuGet. Le Media Player SDK lui-même. CrossPlatform Core, le runtime GStreamer sur lequel le SDK est construit. Et CrossPlatform Libav, avec les codecs FFmpeg qui décodent la plupart des fichiers vidéo. Ou utilisez le NuGet Package Manager : cliquez droit sur le projet, Manage NuGet Packages, et installez VisioForge.DotNet.MediaPlayer depuis l'onglet Browse. Installez ensuite les paquets Core et Libav pour Windows x64. L'onglet Installed liste les trois. Ce sont des paquets x64, alors définissez PlatformTarget sur x64 dans le fichier projet.
+
+    **Construire la fenêtre en XAML**
+
+    La fenêtre est écrite en XAML : la barre d'outils en haut, les vignettes à gauche et l'aperçu à droite, et le concepteur la dessine immédiatement. La fenêtre nomme ses gestionnaires Loaded et Closing. La grille a trois lignes, la barre d'outils, les images et une ligne d'état, et deux colonnes : les vignettes, et l'aperçu sur le double de leur largeur. La barre d'outils contient une zone de texte pour le fichier avec un bouton de parcours, un curseur qui choisit de quatre à seize images avec sa valeur à côté, et les boutons Extract et Save all. Les deux boutons démarrent désactivés : Extract jusqu'au chargement du SDK, et Save all jusqu'à ce qu'il y ait des images. Les vignettes sont un ListBox. Son panneau d'éléments est un WrapPanel, elles remplissent donc des rangées. Chaque élément est une image de 160 pixels de large avec son temps en dessous, liée à un objet Frame que nous écrivons ensuite. L'aperçu est une seule Image à droite. Sous les images viennent la ligne d'état et le bouton Save frame.
+
+    **Le code-behind**
+
+    MainWindow.xaml.cs commence par ces usings : les espaces de noms WPF, Microsoft.Win32 pour les boîtes de dialogue, SkiaSharp pour le bitmap de l'image, et les espaces de noms VisioForge. Chaque image extraite est une petite classe : sa position dans le fichier, le temps à afficher, avec les millisecondes, l'image en octets PNG, et la vignette à laquelle la liste se lie. La fenêtre garde une collection observable d'images, qui est la source d'éléments de la liste, et une source de jetons d'annulation, pour une fermeture pendant une extraction.
+
+    **Initialiser le SDK**
+
+    Au chargement de la fenêtre, exécutez await VisioForgeX.InitSDKAsync une fois, puis activez Extract. Si la fenêtre a été fermée entre-temps, elle se ferme maintenant que le SDK est prêt.
+
+    **Répartir les images sur le fichier**
+
+    Le bouton de parcours affiche un OpenFileDialog filtré sur les fichiers vidéo. Extract désactive les boutons, efface les anciennes images et attend ExtractAsync avec le fichier, le nombre du curseur et le jeton. Ensuite les boutons reviennent. ExtractAsync a d'abord besoin de la durée du fichier, et MediaInfoReaderX la lit. OpenAsync renvoie false quand il ne peut pas lire le fichier, et le premier flux vidéo porte la durée. Un fichier sans flux vidéo s'arrête ici avec un message, et de même un fichier qui n'indique pas sa durée. Puis une boucle, une passe par image. Elle découpe la vidéo en parts égales et prend le milieu de chacune, ainsi aucune image ne tombe sur le tout premier ni le tout dernier instant du fichier. La ligne d'état compte au fil de la progression.
+
+    **Extraire une image**
+
+    C'est toute l'extraction : un seul appel. GetFileSnapshotSKBitmap ouvre le fichier, se positionne à l'endroit voulu, décode une image et la renvoie sous forme de bitmap SkiaSharp, ou null quand il n'y a pas d'image à cet endroit. Il bloque pendant le décodage, il s'exécute donc dans Task.Run, hors du thread d'interface. Le bitmap est encodé en octets PNG immédiatement, puis libéré. Chaque image revenue rejoint la liste, avec une vignette décodée à 320 pixels de large : le double des 160 à l'écran, pour qu'elle reste nette sur un écran à haute densité. Enfin, la ligne d'état indique combien d'images sont sorties. LoadImage transforme les octets PNG en image WPF. DecodePixelWidth la décode plus petite pour une vignette, et zéro garde l'image complète. Freeze la rend en lecture seule, ce qui la rend aussi moins coûteuse à dessiner.
+
+    **Aperçu et enregistrement**
+
+    Sélectionner une vignette décode son image complète dans l'aperçu et active Save frame. Un fichier enregistré porte le nom du temps de l'image, avec les millisecondes, ainsi deux images proches ne partagent jamais un nom. Save frame affiche un SaveFileDialog avec ce nom, et écrit les octets PNG tels quels, sans second encodage. Une erreur d'écriture va dans la ligne d'état. Save all demande un dossier avec OpenFolderDialog, nouveau dans .NET 8, et y écrit chaque image sous son propre nom.
+
+    **Fermer la fenêtre**
+
+    Extract est désactivé pendant le chargement du SDK et pendant l'extraction des images. Une fermeture à ce moment-là annule le jeton et attend : l'appel d'instantané revient sans image, la boucle s'arrête et la fenêtre se ferme d'elle-même. Sinon, DestroySDK libère le SDK.
+
+    **Lancer l'application**
+
+    Exécutez l'application depuis Visual Studio. Une fois le SDK chargé, Extract est activé. Cliquez sur le bouton de parcours et choisissez la vidéo. Cliquez sur Extract. Les images arrivent une à une, chacune avec son temps. Cliquez sur une vignette pour voir l'image en taille réelle. Save frame propose un nom de fichier fait du temps de l'image. Enregistrez-le. Faites glisser le curseur à seize et extrayez de nouveau : deux fois plus d'images, plus rapprochées. Save all demande un dossier et y écrit les seize images, et la ligne d'état indique où. Fermez ensuite la fenêtre.
+
+    **Erreurs fréquentes**
+
+    Quelques erreurs courantes. Appeler GetFileSnapshotSKBitmap sur le thread d'interface : il bloque pendant le décodage, et la fenêtre se fige. Ne pas vérifier null : au-delà de la fin du fichier il n'y a pas d'image. Un fichier dans lequel on ne peut pas se positionner : l'image vient alors du début, et le temps affiché est celui que vous avez demandé, pas celui que vous avez obtenu. Certains formats donnent l'image décodable la plus proche plutôt que l'exacte. Et oublier le paquet Libav : la plupart des fichiers vidéo ne se décodent alors pas.
+
+    **Étapes suivantes**
+
+    Il existe aussi des guides pour les mêmes images en Bitmap ou en octets RGB bruts, pour un lecteur vidéo complet avec une ligne de temps, pour trouver un moment d'une vidéo en le décrivant en texte, et pour déployer les redists avec votre application. Le code source complet est sur GitHub, et la documentation sur visioforge.com/help. Merci d'avoir regardé.
 
 #### Travail avec des données RGB brutes
 

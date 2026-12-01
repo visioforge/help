@@ -75,7 +75,7 @@ NuGet packages offer the simplest deployment method, requiring no administrative
 
 - FFMPEG (file output, network streaming, and every `FastEdit_*` method: cut, join, stream muxing, audio extraction): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86/) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/)
 
-> **Input files:** `VideoEditCore` opens its input files, video and audio alike (MP4, MKV, AVI, M4A, FLAC and others), with the FFMPEG Source filter from the FFMPEG package, so add that package. WMV, ASF, WMA, WAV and MP3 files open through the Windows filters. LAV Filters are not used, even where they are installed on the machine.
+> **Input files:** `VideoEditCore` opens its input files, video and audio alike (MP4, MKV, AVI, M4A, FLAC and others), with the FFMPEG Source filter from the FFMPEG package, so add that package. WMV, ASF, WMA, WAV and MP3 files open through the Windows filters. LAV Filters are not used, even where they are installed on the machine. `FastEncrypt_Start` follows the same rule for MP4 files: it reads them with the FFMPEG Source and copies the video and up to six audio tracks into the encrypted file without re-encoding them. If the FFMPEG Source cannot open the file, or the file has more than six audio tracks, `FastEncrypt_Start` returns `false` and `OnError` gives the reason; it does not fall back to an installed LAV Splitter.
 
 > **Windows ARM64:** Most DirectShow filters of the classic engines have no ARM64 build yet. An app running as an ARM64 process cannot load them. AnyCPU apps usually run as ARM64 there too. On Windows ARM64, use `VideoEditCoreX` or Media Blocks SDK .NET, or build the app for x64 (`PlatformTarget` set to `x64`; it runs under emulation).
 
@@ -141,11 +141,6 @@ Manual installation provides the highest level of control over the deployment pr
 **RTSP Streaming**:
 
 - VisioForge_RTSP_Sink.ax - RTSP streaming output
-- All MP4 filters (legacy/modern) except Muxer
-
-**SSF Streaming**:
-
-- VisioForge_SSF_Muxer.ax - SSF format multiplexer
 - All MP4 filters (legacy/modern) except Muxer
 
 ### Media Source Filters

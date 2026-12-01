@@ -7,7 +7,7 @@ description: Integrate VisioForge Media Player SDK .NET (file/stream playback) i
 
 This skill helps you add **VisioForge Media Player SDK .NET** to a Windows Forms application. It covers playing local video/audio files and network streams (HTTP, RTSP, UDP, HLS, MMS) with frame-accurate seek, variable playback speed, looping, multi-output volume/balance, and frame-step navigation. The SDK is Windows-only (DirectShow / Media Foundation under the hood) — for cross-platform playback (macOS, iOS, Android, Linux), use one of the `media-blocks-sdk-net-{maui,avalonia,uno}` skills instead.
 
-Pinned NuGet version: **`2026.11.30`** (matches the [official Simple Video Player sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK/WinForms/CSharp/Simple%20Video%20Player)). Newer 2026.x.x patch versions are drop-in compatible.
+Pinned NuGet version: **`2026.12.1`** (matches the [official Simple Video Player sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK/WinForms/CSharp/Simple%20Video%20Player)). Newer 2026.x.x patch versions are drop-in compatible.
 
 ## When to use this skill
 
@@ -35,14 +35,14 @@ Media Player SDK .NET 2026.x supports `net472`, `netcoreapp3.1`, `net5.0-windows
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.11.30]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.11.30]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.11.30]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.VLC.x64" Version="[2026.11.30]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.VLC.x64" Version="[2026.12.1]"/>
 </ItemGroup>
 ```
 
-The default `Source_Mode` is `FFMPEG`: the SDK loads the VisioForge FFMPEG Source from `VisioForge.DotNet.Core.Redist.FFMPEG.x64` without registering it, so without that package, on a machine without the SDK installer, files do not open. LAV Filters are no longer used: the obsolete `LAV` and `GPU` modes play through the FFMPEG Source too.
+The default `Source_Mode` is `FFMPEG`: the SDK loads the VisioForge FFMPEG Source from `VisioForge.DotNet.Core.Redist.FFMPEG.x64` without registering it, so without that package, on a machine without the SDK installer, files do not open. LAV Filters are no longer used: the `LAV` and `GPU` modes were removed, use `FFMPEG`.
 
 If you need VLC-backed playback or the standalone WebM/Xiph decoders, add the matching redist explicitly — see "Optional codec packages" below.
 

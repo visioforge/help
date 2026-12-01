@@ -19,6 +19,10 @@ primary_api_classes:
   - MediaPlayerCoreX
   - VideoView
 
+video:
+  id: N8AHGRvkYSQ
+  upload_date: 2026-12-01T14:41:24Z
+  duration: PT10M16S
 ---
 
 # Media Player SDK pour C# .NET — Lecteur vidéo, lecteur audio et API de streaming
@@ -43,8 +47,8 @@ Ajoutez les dépendances natives spécifiques à la plateforme :
 
 ```xml
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
 
 <!-- macOS -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
@@ -158,6 +162,35 @@ await player.PlayAsync();
 `isLive: true` (la valeur par défaut du constructeur) indique que le flux est en direct : il n'a pas de durée et `Position_SetAsync` ne peut pas s'y positionner. Ouvrez un enregistrement de durée fixe avec `isLive: false` pour disposer de la durée et du positionnement.
 
 La source HTTP s'appuie sur `souphttpsrc` de GStreamer : il est fourni dans les redistribuables Windows et macOS et, sous Linux, par les paquets GStreamer de la distribution. Sur Android et iOS, ouvrez l'URL via `UniversalSourceSettings`.
+
+Un flux en direct protégé par un jeton Bearer, depuis le gestionnaire `Loaded` d'une fenêtre WPF (`_player` est un champ `MediaPlayerCoreX`, `VideoView1` le `VideoView` de la fenêtre) :
+
+```csharp
+// Dans le gestionnaire Loaded de la fenêtre, une fois par application
+await VisioForgeX.InitSDKAsync();
+
+// Sans le jeton, répond 401 Unauthorized
+var http = new HTTPSourceSettings(new Uri("http://localhost:8080/live.ts"));
+http.ExtraHeaders["Authorization"] = "Bearer demo-token";
+
+_player = new MediaPlayerCoreX(VideoView1);
+_player.OnError += (_, e) => Dispatcher.InvokeAsync(() => MessageBox.Show(e.Message));
+
+if (await _player.OpenAsync(http))
+    await _player.PlayAsync();
+```
+
+Le projet WPF complet : [source HTTP avec un jeton bearer sur GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/http-source-auth-short-wpf).
+
+Un serveur qui refuse les identifiants ou le jeton répond 401 Unauthorized. Avec un flux en direct comme celui-ci, le lecteur le signale via `OnError` et garde le flux ouvert, sans aucun `OnStop`. Appelez `StopAsync` pour le libérer : `OnStop` se déclenche alors sur un thread de travail, réinitialisez donc l'interface via `Dispatcher.InvokeAsync`, comme pour `OnError`.
+
+La vidéo crée ce lecteur dans Visual Studio : une fenêtre WPF qui ouvre un fichier protégé par des identifiants et un flux en direct protégé par un jeton Bearer, et affiche le 401 quand l'un des deux manque.
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/N8AHGRvkYSQ?controls=1" frameborder="0" allowfullscreen></iframe>
+</div>
+
+Code source du lecteur de la vidéo : [source HTTP avec en-têtes et identifiants sur GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/http-source-auth-csharp-wpf).
 
 ### Lecture audio seule
 

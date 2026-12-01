@@ -55,19 +55,38 @@ have no ARM64 build:
 | VSFilter | External subtitles in `MediaPlayerCore`. |
 | Memory Source | A memory stream played through a custom splitter in `MediaPlayerCore`; without a custom splitter the FFMPEG Source plays it natively. |
 | Audio Tempo | The audio tempo control, 0.5× to 4×, in `MediaPlayerCore`. |
-| Network Streamer, RTSP Sink and SSF Muxer | Network streaming, including RTSP and Smooth Streaming output, in `VideoCaptureCore` and `VideoEditCore`. |
+| Network Streamer and RTSP Sink | Network streaming, including RTSP output, in `VideoCaptureCore` and `VideoEditCore`. |
 | Encryptor and Decryptor v8 and v9 | Encrypted file playback in `MediaPlayerCore`, and encrypted recording in `VideoCaptureCore` and `VideoEditCore`. |
 | FFMPEG Encoder | FFmpeg output, `FFMPEGOutput`, in `VideoCaptureCore` and `VideoEditCore`. |
 | LAV Filters | Decoding through LAV Filters that you name yourself with `Custom_Splitter` or `Custom_Video_Decoder` in `MediaPlayerCore`. |
 | WebM and Xiph filters | WebM, FLAC, Ogg Vorbis and Speex output in `VideoCaptureCore` and `VideoEditCore`. |
 | Legacy DirectShow encoders and muxers | The legacy MP4 output, `MP4Output`, with its H.264, AAC and NVENC encoders, in `VideoCaptureCore` and `VideoEditCore`. |
 
-The LAV and GPU source modes of `MediaPlayerCore` and `IPSourceEngine.Auto_LAV` are obsolete and
-play through the FFMPEG Source, so they already work on ARM64. An app that needs any other feature
+The `FFMPEG` source mode of `MediaPlayerCore` and `IPSourceEngine.Auto_FFMPEG`, which replace the
+removed LAV and GPU modes and `Auto_LAV`, play through the FFMPEG Source, so they work on ARM64. An app that needs any other feature
 in the list builds as x64 and runs under emulation on Windows on Arm.
 
 A native ARM64 app takes the SDK's native libraries from the NuGet packages; there is no ARM64
 redistributable installer.
+
+## .NET Framework Apps
+
+The classic engines run natively on ARM64 only in an app built for .NET 8 or later. The SDK's .NET
+Framework build cannot load the ARM64 VisioForge_MFP, VisioForge_MFPX, VisioForge_DXP, VisioForge_MFT
+and MediaInfo libraries, so a .NET Framework app with `VideoCaptureCore`, `MediaPlayerCore` or
+`VideoEditCore` runs as an x64 process on Windows on Arm:
+
+- Build the app as x64, or as AnyCPU with **Prefer 32-bit** off. Windows 11 on Arm runs such an app
+  under x64 emulation, even one that targets .NET Framework 4.8.1, so it loads the x64 native libraries.
+  Classic AnyCPU executable projects have **Prefer 32-bit** on by default: turn it off.
+- Reference the `.x64` redist packages, as on an x64 machine.
+- Don't set `PlatformTarget` to `ARM64` or `PreferNativeArm64` to `true` in a .NET Framework project, and
+  don't list `arm64` in `supportedArchitectures` of an app manifest of your own (`PreferNativeArm64` writes
+  that entry). The app then starts as a native ARM64 process and the engine logs an error that links to
+  this section when it starts. A plain camera preview and FFMPEG playback can still start, but every feature
+  that uses one of those libraries fails: for example, `VideoEditCore` finds no video stream in its input
+  files, and calls into those libraries throw `DllNotFoundException` (`BadImageFormatException` when an x64
+  copy of one is in the application folder).
 
 ## Project settings
 

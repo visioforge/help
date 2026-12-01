@@ -77,6 +77,10 @@ Para especificaciones detalladas y una lista completa de todos los codificadores
 
 ## Historial de Versiones
 
+### Versión 2026.12
+
+- Eliminado el filtro muxer SSF (`VisioForge_SSF_Muxer.ax`, salida Microsoft IIS Smooth Streaming); Microsoft ya no mantiene IIS Media Services
+
 ### Versión 11.4
 
 - Componentes de filtros actualizados para coincidir con implementaciones actuales del SDK .NET

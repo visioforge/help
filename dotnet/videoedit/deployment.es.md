@@ -75,7 +75,7 @@ Los paquetes NuGet ofrecen el método de despliegue más simple, sin requerir pr
 
 - FFMPEG (salida de archivo, streaming en red y todos los métodos `FastEdit_*`: corte, unión, multiplexación de flujos, extracción de audio): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86/) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/)
 
-> **Archivos de entrada:** `VideoEditCore` abre sus archivos de entrada, tanto de video como de audio (MP4, MKV, AVI, M4A, FLAC y otros), con el filtro FFMPEG Source del paquete FFMPEG, así que añada ese paquete. Los archivos WMV, ASF, WMA, WAV y MP3 se abren con los filtros de Windows. Los filtros LAV no se usan, aunque estén instalados en el equipo.
+> **Archivos de entrada:** `VideoEditCore` abre sus archivos de entrada, tanto de video como de audio (MP4, MKV, AVI, M4A, FLAC y otros), con el filtro FFMPEG Source del paquete FFMPEG, así que añada ese paquete. Los archivos WMV, ASF, WMA, WAV y MP3 se abren con los filtros de Windows. Los filtros LAV no se usan, aunque estén instalados en el equipo. `FastEncrypt_Start` sigue la misma regla con los archivos MP4: los lee con FFMPEG Source y copia el video y hasta seis pistas de audio al archivo cifrado sin recodificarlos. Si FFMPEG Source no puede abrir el archivo, o el archivo tiene más de seis pistas de audio, `FastEncrypt_Start` devuelve `false` y `OnError` indica el motivo; no recurre a un LAV Splitter instalado.
 
 > **Windows ARM64:** la mayoría de los filtros DirectShow de los motores clásicos aún no tienen una versión ARM64. Una aplicación que se ejecuta como proceso ARM64 no puede cargarlos. Las aplicaciones AnyCPU también suelen ejecutarse allí como ARM64. En Windows ARM64, use `VideoEditCoreX` o Media Blocks SDK .NET, o compile la aplicación para x64 (`PlatformTarget` con el valor `x64`; se ejecuta en emulación).
 
@@ -141,11 +141,6 @@ La instalación manual proporciona el mayor nivel de control sobre el proceso de
 **Streaming RTSP**:
 
 - VisioForge_RTSP_Sink.ax - Salida de streaming RTSP
-- Todos los filtros MP4 (legacy/modernos) excepto Muxer
-
-**Streaming SSF**:
-
-- VisioForge_SSF_Muxer.ax - Multiplexor de formato SSF
 - Todos los filtros MP4 (legacy/modernos) excepto Muxer
 
 ### Filtros de Fuente Multimedia

@@ -42,7 +42,6 @@ Los SDKs de VisioForge soportan una amplia gama de protocolos de transmisión, c
 
 - **[HLS (HTTP Live Streaming)](hls-streaming.md)**: Protocolo desarrollado por Apple que divide las transmisiones en segmentos descargables, ofreciendo excelente compatibilidad con navegadores y dispositivos móviles
 - **[Transmisión HTTP MJPEG](http-mjpeg.md)**: Implementación simple para transmitir Motion JPEG sobre conexiones HTTP
-- **[IIS Smooth Streaming](iis-smooth-streaming.md)**: Tecnología de transmisión adaptativa de Microsoft para entregar medios a través de servidores IIS
 
 ### Soluciones Específicas de Plataforma
 

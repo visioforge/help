@@ -290,7 +290,6 @@ YourApp\
 - `VisioForge_WebM_Split.ax` — séparateur WebM
 - `VisioForge_WebM_Source.ax` — source WebM
 - `VisioForge_WebM_Ogg_Source.ax` — source Ogg
-- `VisioForge_SSF_Muxer.ax` — multiplexeur SSF
 
 **Réseau** :
 - `VisioForge_RTSP_Sink.ax` — puits RTSP
@@ -337,7 +336,6 @@ YourApp\
 - `VisioForge_WebM_Split_x64.ax`
 - `VisioForge_WebM_Source_x64.ax`
 - `VisioForge_WebM_Ogg_Source_x64.ax`
-- `VisioForge_SSF_Muxer_x64.ax`
 
 **Réseau** :
 - `VisioForge_RTSP_Sink_x64.ax`

@@ -449,6 +449,62 @@ int SetAudioEnabled([MarshalAs(UnmanagedType.Bool)] bool enabled);
 pSettings->SetAudioEnabled(FALSE);
 ```
 
+## IFFmpegSourceSettings3 : mode séparateur (splitter)
+
+`IFFmpegSourceSettings3` (IID `{7AF7B95C-681A-46B1-82CB-39D2FFA240F9}`) transforme le filtre en séparateur : ses broches vidéo et audio transportent les flux compressés au lieu d'images décodées, pour le VisioForge FFMPEG Video Decoder et le FFMPEG Audio Decoder. Un fichier se lit alors sans séparateur tiers, y compris dans les applications Windows ARM64.
+
+```cpp
+MIDL_INTERFACE("7AF7B95C-681A-46B1-82CB-39D2FFA240F9")
+IFFmpegSourceSettings3 : IUnknown
+{
+    STDMETHOD(SetSplitterMode)(BOOL enabled) = 0;
+    STDMETHOD_(BOOL, GetSplitterMode)() = 0;
+};
+
+// Dans un seul .cpp, incluez d'abord <initguid.h> : ailleurs DEFINE_GUID ne fait que déclarer le GUID.
+// {934BBFAE-DE28-46C9-A2EC-85C84A1992BA}
+DEFINE_GUID(CLSID_FFmpegVideoDecoderFilter,
+    0x934bbfae, 0xde28, 0x46c9, 0xa2, 0xec, 0x85, 0xc8, 0x4a, 0x19, 0x92, 0xba);
+
+// {628842F2-F2E5-4D3F-8FA8-88C8B7C3CBAE}
+DEFINE_GUID(CLSID_FFmpegAudioDecoderFilter,
+    0x628842f2, 0xf2e5, 0x4d3f, 0x8f, 0xa8, 0x88, 0xc8, 0xb7, 0xc3, 0xcb, 0xae);
+
+// Une broche par flux audio : une classe COM pour CoCreateInstance, pas un filtre enregistré.
+// {5DC3E475-0B71-42AF-A49E-CFDE05F1278A}
+DEFINE_GUID(CLSID_FFmpegSourceAllAudio,
+    0x5dc3e475, 0x0b71, 0x42af, 0xa4, 0x9e, 0xcf, 0xde, 0x05, 0xf1, 0x27, 0x8a);
+
+// 0x80040A06
+#define FFMPEG_SOURCE_E_SPLITTER_TRIAL MAKE_HRESULT(SEVERITY_ERROR, FACILITY_ITF, 0x0A06)
+```
+
+Les fichiers de définition liés plus haut ne contiennent pas encore ces déclarations ; copiez-les depuis cette page.
+
+- `SetSplitterMode(TRUE)` prend effet au prochain `Load`. Le filtre doit être arrêté, sinon la méthode renvoie `VFW_E_NOT_STOPPED`. La valeur par défaut est `FALSE` : le filtre décode.
+- `GetSplitterMode` renvoie le réglage du prochain `Load`, pas le mode des broches déjà créées.
+- Un flux qui ne peut pas être décrit par un type de média DirectShow (son codec n'en a pas, sa taille d'image, sa fréquence d'images, sa fréquence d'échantillonnage ou ses canaux sont inconnus, ou une propriété comme la profondeur de bits LPCM n'est pas prise en charge) n'obtient pas de broche. Si aucun flux vidéo ou audio n'obtient de broche, `Load` renvoie `VFW_E_UNSUPPORTED_STREAM`. Avec `CLSID_FFmpegSourceAllAudio`, un flux audio sans type de média fait échouer `Load`.
+- Un fichier ou une URL sans durée (une source en direct) est refusé : `Load` renvoie `VFW_E_UNSUPPORTED_STREAM`.
+- Les broches de paquets transportent les flux vidéo et audio par défaut du fichier (avec `CLSID_FFmpegSourceAllAudio`, tous les flux audio). Un fichier avec sous-titres obtient en plus la broche `Subtitle` décodée habituelle. Le changement de flux n'est pas disponible : `IAMStreamSelect::Enable` renvoie `E_NOTIMPL` en mode séparateur.
+- H.264 issu de conteneurs qui stockent `avcC` (MP4, MOV, Matroska, FLV) est `AVC1` dans un `MPEG2VIDEOINFO`, comme LAV Splitter le type : unités NAL préfixées par leur longueur, la taille de ce préfixe dans `dwFlags` et les jeux de paramètres dans l'en-tête de séquence. HEVC issu de conteneurs qui stockent `hvcC` conserve ses unités NAL préfixées par leur longueur et ces extradata dans un `VIDEOINFOHEADER2`, que d'autres décodeurs peuvent refuser. Utilisez les décodeurs VisioForge FFMPEG.
+- Les décodeurs VisioForge FFMPEG sont enregistrés avec `MERIT_DO_NOT_USE` : `IGraphBuilder::Render` et `Connect` ne les ajoutent pas au graphe. Créez-les avec `CoCreateInstance` et ajoutez-les avec `AddFilter` ; ensuite `IGraphBuilder::Connect`, `ConnectDirect` ou `IPin::Connect` y connectent les broches.
+- Sans licence, les broches ne se connectent qu'aux décodeurs VisioForge FFMPEG. `IPin::Connect` ou `IFilterGraph::ConnectDirect` vers un autre filtre qui accepte le type de média échoue avec `FFMPEG_SOURCE_E_SPLITTER_TRIAL` ; `IGraphBuilder::Connect` et `Render` renvoient leur propre erreur.
+
+**Exemple (C++)** :
+
+```cpp
+CComQIPtr<IFFmpegSourceSettings3> pSplitter(pFilter);
+if (!pSplitter)
+    return; // un FFMPEG Source plus ancien, sans mode séparateur
+if (FAILED(pSplitter->SetSplitterMode(TRUE)))
+    return; // VFW_E_NOT_STOPPED : arrêtez d'abord le graphe
+if (FAILED(pFileSource->Load(L"C:\\Videos\\movie.mp4", nullptr)))
+    return; // par exemple VFW_E_UNSUPPORTED_STREAM : une source en direct, ou aucun flux avec un type de média
+// Créez les décodeurs avec CoCreateInstance(CLSID_FFmpegVideoDecoderFilter, ...) et
+// CoCreateInstance(CLSID_FFmpegAudioDecoderFilter, ...), ajoutez-les au graphe et
+// connectez-y les broches "Video" et "Audio".
+```
+
 ## Interfaces associées
 
 - **IFileSourceFilter** — interface DirectShow standard pour le chargement de fichiers/URL

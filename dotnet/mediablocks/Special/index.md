@@ -526,7 +526,7 @@ Call `SRTPEncryptorBlock.IsAvailable()` to verify SRTP support before creating a
 ### Sample code
 
 ```csharp
-var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F")
+var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D")
 {
     Cipher = SRTPCipher.AES_128_ICM,
     Auth = SRTPAuth.HMAC_SHA1_80
@@ -577,7 +577,7 @@ Call `SRTPDecryptorBlock.IsAvailable()` to verify SRTP support before creating a
 ### Sample code
 
 ```csharp
-var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F");
+var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D");
 var decryptor = new SRTPDecryptorBlock(settings);
 ```
 
@@ -593,7 +593,7 @@ The `SRTPSettings` class provides configuration for SRTP encryption and decrypti
 
 | Property | Type | Default | Description |
 | --- | :---: | :---: | --- |
-| Key | string | — | Master key as a hex string. 32 hex chars (16 bytes) for AES-128-ICM; 64 hex chars (32 bytes) for AES-256-ICM. |
+| Key | string | — | Master key as a hex string: the cipher key followed by the 14-byte salt. 30 bytes (60 hex chars) for AES-128-ICM; 46 bytes (92 hex chars) for AES-256-ICM. |
 | Cipher | SRTPCipher | AES_128_ICM | Encryption algorithm. |
 | Auth | SRTPAuth | HMAC_SHA1_80 | Authentication method. |
 | SSRC | uint | 0 | RTP Synchronization Source identifier. Use 0 to match any SSRC. |
@@ -614,8 +614,8 @@ The `SRTPCipher` enum defines the encryption algorithms available for SRTP. (Sou
 ### Enum Values
 
 - `NULL` - No encryption. Provides authentication only.
-- `AES_128_ICM` - AES-128 in Integer Counter Mode. Most common choice; requires a 16-byte (32 hex char) key.
-- `AES_256_ICM` - AES-256 in Integer Counter Mode. Maximum security; requires a 32-byte (64 hex char) key.
+- `AES_128_ICM` - AES-128 in Integer Counter Mode. Most common choice; requires a 16-byte cipher key, so a 30-byte (60 hex chars) master key with the salt.
+- `AES_256_ICM` - AES-256 in Integer Counter Mode. Maximum security; requires a 32-byte cipher key, so a 46-byte (92 hex chars) master key with the salt.
 
 ### Platforms
 

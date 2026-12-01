@@ -525,7 +525,7 @@ Llame a `SRTPEncryptorBlock.IsAvailable()` para verificar el soporte SRTP antes 
 ### Código de muestra
 
 ```csharp
-var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F")
+var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D")
 {
     Cipher = SRTPCipher.AES_128_ICM,
     Auth = SRTPAuth.HMAC_SHA1_80
@@ -576,7 +576,7 @@ Llame a `SRTPDecryptorBlock.IsAvailable()` para verificar el soporte SRTP antes 
 ### Código de muestra
 
 ```csharp
-var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F");
+var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D");
 var decryptor = new SRTPDecryptorBlock(settings);
 ```
 
@@ -592,7 +592,7 @@ La clase `SRTPSettings` proporciona configuración para operaciones de encriptac
 
 | Propiedad | Tipo | Predeterminado | Descripción |
 | --- | :---: | :---: | --- |
-| Key | string | — | Clave maestra como cadena hex. 32 caracteres hex (16 bytes) para AES-128-ICM; 64 caracteres hex (32 bytes) para AES-256-ICM. |
+| Key | string | — | Clave maestra como cadena hex: la clave de cifrado seguida de la sal de 14 bytes. 30 bytes (60 caracteres hex) para AES-128-ICM; 46 bytes (92 caracteres hex) para AES-256-ICM. |
 | Cipher | SRTPCipher | AES_128_ICM | Algoritmo de encriptación. |
 | Auth | SRTPAuth | HMAC_SHA1_80 | Método de autenticación. |
 | SSRC | uint | 0 | Identificador de Fuente de Sincronización RTP. Use 0 para coincidir con cualquier SSRC. |
@@ -613,8 +613,8 @@ El enum `SRTPCipher` define los algoritmos de encriptación disponibles para SRT
 ### Valores del Enum
 
 - `NULL` - Sin encriptación. Solo proporciona autenticación.
-- `AES_128_ICM` - AES-128 en Modo Contador Entero. Opción más común; requiere una clave de 16 bytes (32 caracteres hex).
-- `AES_256_ICM` - AES-256 en Modo Contador Entero. Seguridad máxima; requiere una clave de 32 bytes (64 caracteres hex).
+- `AES_128_ICM` - AES-128 en Modo Contador Entero. Opción más común; requiere una clave de cifrado de 16 bytes, es decir, una clave maestra de 30 bytes (60 caracteres hex) con la sal.
+- `AES_256_ICM` - AES-256 en Modo Contador Entero. Seguridad máxima; requiere una clave de cifrado de 32 bytes, es decir, una clave maestra de 46 bytes (92 caracteres hex) con la sal.
 
 ### Plataformas
 

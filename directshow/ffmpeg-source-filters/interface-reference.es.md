@@ -438,6 +438,62 @@ int SetAudioEnabled([MarshalAs(UnmanagedType.Bool)] bool enabled);
 pSettings->SetAudioEnabled(FALSE);
 ```
 
+## IFFmpegSourceSettings3: modo divisor (splitter)
+
+`IFFmpegSourceSettings3` (IID `{7AF7B95C-681A-46B1-82CB-39D2FFA240F9}`) convierte el filtro en un divisor: sus pines de vídeo y audio entregan los flujos comprimidos en lugar de fotogramas decodificados, para el VisioForge FFMPEG Video Decoder y el FFMPEG Audio Decoder. Así un archivo se reproduce sin un divisor de terceros, también en aplicaciones Windows ARM64.
+
+```cpp
+MIDL_INTERFACE("7AF7B95C-681A-46B1-82CB-39D2FFA240F9")
+IFFmpegSourceSettings3 : IUnknown
+{
+    STDMETHOD(SetSplitterMode)(BOOL enabled) = 0;
+    STDMETHOD_(BOOL, GetSplitterMode)() = 0;
+};
+
+// En un único .cpp, incluya antes <initguid.h>: en otro lugar DEFINE_GUID solo declara el GUID.
+// {934BBFAE-DE28-46C9-A2EC-85C84A1992BA}
+DEFINE_GUID(CLSID_FFmpegVideoDecoderFilter,
+    0x934bbfae, 0xde28, 0x46c9, 0xa2, 0xec, 0x85, 0xc8, 0x4a, 0x19, 0x92, 0xba);
+
+// {628842F2-F2E5-4D3F-8FA8-88C8B7C3CBAE}
+DEFINE_GUID(CLSID_FFmpegAudioDecoderFilter,
+    0x628842f2, 0xf2e5, 0x4d3f, 0x8f, 0xa8, 0x88, 0xc8, 0xb7, 0xc3, 0xcb, 0xae);
+
+// Un pin por cada flujo de audio: una clase COM para CoCreateInstance, no un filtro registrado.
+// {5DC3E475-0B71-42AF-A49E-CFDE05F1278A}
+DEFINE_GUID(CLSID_FFmpegSourceAllAudio,
+    0x5dc3e475, 0x0b71, 0x42af, 0xa4, 0x9e, 0xcf, 0xde, 0x05, 0xf1, 0x27, 0x8a);
+
+// 0x80040A06
+#define FFMPEG_SOURCE_E_SPLITTER_TRIAL MAKE_HRESULT(SEVERITY_ERROR, FACILITY_ITF, 0x0A06)
+```
+
+Los archivos de definición enlazados arriba aún no contienen estas declaraciones; cópielas de esta página.
+
+- `SetSplitterMode(TRUE)` se aplica en el siguiente `Load`. El filtro debe estar detenido; si no, devuelve `VFW_E_NOT_STOPPED`. El valor predeterminado es `FALSE`: el filtro decodifica.
+- `GetSplitterMode` devuelve el ajuste para el siguiente `Load`, no el modo de los pines ya creados.
+- Un flujo que no puede describirse como tipo de medio DirectShow (su códec no tiene ninguno, se desconocen su tamaño de imagen, velocidad de fotogramas, frecuencia de muestreo o canales, o una propiedad como la profundidad de bits LPCM no es compatible) no recibe pin. Si ningún flujo de vídeo o audio recibe pin, `Load` devuelve `VFW_E_UNSUPPORTED_STREAM`. Con `CLSID_FFmpegSourceAllAudio`, un flujo de audio sin tipo de medio hace fallar `Load`.
+- Un archivo o URL sin duración (una fuente en directo) se rechaza: `Load` devuelve `VFW_E_UNSUPPORTED_STREAM`.
+- Los pines de paquetes entregan los flujos de vídeo y audio predeterminados del archivo (con `CLSID_FFmpegSourceAllAudio`, todos los flujos de audio). Un archivo con subtítulos recibe además el pin `Subtitle` decodificado habitual. No es posible cambiar de flujo: `IAMStreamSelect::Enable` devuelve `E_NOTIMPL` en modo divisor.
+- H.264 de contenedores que guardan `avcC` (MP4, MOV, Matroska, FLV) es `AVC1` en un `MPEG2VIDEOINFO`, como lo tipa LAV Splitter: unidades NAL con prefijo de longitud, el tamaño de ese prefijo en `dwFlags` y los conjuntos de parámetros en el encabezado de secuencia. HEVC de contenedores que guardan `hvcC` conserva sus unidades NAL con prefijo de longitud y esos extradata en un `VIDEOINFOHEADER2`, que otros decodificadores pueden no aceptar. Use los decodificadores VisioForge FFMPEG.
+- Los decodificadores VisioForge FFMPEG están registrados con `MERIT_DO_NOT_USE`: `IGraphBuilder::Render` y `Connect` no los añaden al grafo. Créelos con `CoCreateInstance` y añádalos con `AddFilter`; después `IGraphBuilder::Connect`, `ConnectDirect` o `IPin::Connect` conectan los pines a ellos.
+- Sin licencia, los pines solo se conectan a los decodificadores VisioForge FFMPEG. `IPin::Connect` o `IFilterGraph::ConnectDirect` a otro filtro que acepta el tipo de medio falla con `FFMPEG_SOURCE_E_SPLITTER_TRIAL`; `IGraphBuilder::Connect` y `Render` devuelven su propio error.
+
+**Ejemplo (C++)**:
+
+```cpp
+CComQIPtr<IFFmpegSourceSettings3> pSplitter(pFilter);
+if (!pSplitter)
+    return; // un FFMPEG Source anterior sin modo divisor
+if (FAILED(pSplitter->SetSplitterMode(TRUE)))
+    return; // VFW_E_NOT_STOPPED: detenga primero el grafo
+if (FAILED(pFileSource->Load(L"C:\\Videos\\movie.mp4", nullptr)))
+    return; // por ejemplo VFW_E_UNSUPPORTED_STREAM: una fuente en directo, o ningún flujo con tipo de medio
+// Cree los decodificadores con CoCreateInstance(CLSID_FFmpegVideoDecoderFilter, ...) y
+// CoCreateInstance(CLSID_FFmpegAudioDecoderFilter, ...), añádalos al grafo y
+// conecte a ellos los pines "Video" y "Audio".
+```
+
 ## Interfaces Relacionadas
 - **IFileSourceFilter** - Interfaz DirectShow estándar para cargar archivos/URLs
 - **IAMStreamSelect** - Seleccionar entre múltiples streams de audio/video

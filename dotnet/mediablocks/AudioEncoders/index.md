@@ -447,10 +447,10 @@ Output | audio/mpeg | 1
 
 ```csharp
 // Constructor with settings and optional parser flag
-public MP3EncoderBlock(MP3EncoderSettings settings, bool addParser = false)
+public MP3EncoderBlock(MP3EncoderSettings settings, bool addParser = true)
 ```
 
-The `addParser` parameter is used to add a parser to the output stream, which is required for certain streaming applications like RTMP (YouTube/Facebook) streaming.
+The `addParser` parameter (on by default) adds a parser to the output stream. MPEG-TS outputs and RTMP (YouTube/Facebook) streaming require it: with `addParser: false`, an MPEG-TS sink refuses the stream.
 
 ### The sample pipeline
 
@@ -485,7 +485,7 @@ var pipeline = new MediaBlocksPipeline();
 var filename = "test.mp3";
 var fileSource = new UniversalSourceBlock(await UniversalSourceSettings.CreateAsync(filename));
 
-// Add parser is set to true for RTMP streaming
+// RTMP streaming needs the parser (on by default)
 var mp3EncoderBlock = new MP3EncoderBlock(new MP3EncoderSettings() { Bitrate = 192 }, addParser: true);
 pipeline.Connect(fileSource.AudioOutput, mp3EncoderBlock.Input);
 

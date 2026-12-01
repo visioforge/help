@@ -19,9 +19,9 @@ primary_api_classes:
   - ExtractFrameWithMediaPlayerCore
 
 video:
-  id: u0rO3xSzO5w
-  upload_date: 2026-11-24T06:45:00Z
-  duration: PT58S
+  id: 2GXm1FzzOxA
+  upload_date: 2026-12-01T11:10:43Z
+  duration: PT9M18S
 ---
 
 # Extraer frames de video de archivos de video en .NET
@@ -179,11 +179,71 @@ VisioForgeX.DestroySDK();
 
 El proyecto completo es [extract-frames-short-console](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/extract-frames-short-console), una aplicación de consola para Windows x64 que referencia los paquetes nativos del SDK para esa plataforma, `VisioForge.CrossPlatform.Core.Windows.x64` y `VisioForge.CrossPlatform.Libav.Windows.x64`. Los nombres de archivo son relativos al directorio de trabajo, así que coloque `movie.mp4` en la carpeta desde la que inicia la aplicación.
 
-El video de un minuto escribe y ejecuta esta aplicación.
+El tutorial en video crea una aplicación WPF con la misma llamada: reparte los fotogramas por el archivo, los muestra como miniaturas y los guarda como PNG.
 
 <div class="video-wrapper">
-  <iframe src="https://www.youtube.com/embed/u0rO3xSzO5w?controls=1" frameborder="0" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/2GXm1FzzOxA?controls=1" title="Extraer fotogramas de un video en C# WPF - tutorial de YouTube" frameborder="0" allowfullscreen></iframe>
 </div>
+
+[Código fuente en GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/extract-frames-csharp-wpf)
+
+??? note "Transcripción del video"
+
+    **Qué vamos a construir**
+
+    Vamos a extraer fotogramas y miniaturas de un archivo de video en una aplicación C# WPF, con el VisioForge Media Player SDK. Esto es lo que vamos a construir. Elija un archivo de video y cuántos fotogramas quiere. La aplicación los reparte de forma uniforme por el archivo, extrae cada uno y los muestra como miniaturas con su tiempo. Haga clic en una para verla a tamaño completo, y guarde un fotograma o todos como archivos PNG. Esta es la aplicación terminada, con ocho fotogramas de Big Buck Bunny, de la Blender Foundation, bajo una licencia Creative Commons Attribution.
+
+    **Requisitos previos**
+
+    Necesita Windows 10 u 11, y Visual Studio 2026 con la carga de trabajo de desarrollo de escritorio de .NET. El proyecto es una aplicación WPF en .NET 10. Y un archivo de video cuyo contenedor indique su duración, como hacen la mayoría de los archivos. La API de fotogramas es MediaInfoReaderX, y las mismas llamadas funcionan en macOS, Linux, Android e iOS.
+
+    **Crear un proyecto WPF**
+
+    En Visual Studio, cree un proyecto nuevo. Busque WPF y elija WPF Application para C#. Llame al proyecto ExtractFramesWpf. Elija .NET 10 y haga clic en Create. Visual Studio abre MainWindow.xaml, con el diseñador arriba y el XAML abajo.
+
+    **Añadir los paquetes NuGet**
+
+    Ahora añada tres paquetes NuGet. El propio Media Player SDK. CrossPlatform Core, el runtime de GStreamer sobre el que se construye el SDK. Y CrossPlatform Libav, con los códecs FFmpeg que decodifican la mayoría de los archivos de video. O use el NuGet Package Manager: haga clic derecho en el proyecto, Manage NuGet Packages, e instale VisioForge.DotNet.MediaPlayer desde la pestaña Browse. Después instale los paquetes Core y Libav para Windows x64. La pestaña Installed muestra los tres. Estos son los paquetes x64, así que establezca PlatformTarget en x64 en el archivo del proyecto.
+
+    **Construir la ventana en XAML**
+
+    La ventana se escribe en XAML: la barra de herramientas arriba, las miniaturas a la izquierda y la vista previa a la derecha, y el diseñador la dibuja de inmediato. La ventana nombra sus controladores Loaded y Closing. El grid tiene tres filas, la barra de herramientas, los fotogramas y una línea de estado, y dos columnas: las miniaturas, y la vista previa al doble de su ancho. La barra de herramientas contiene un cuadro de texto para el archivo con un botón de examinar, un control deslizante que elige de cuatro a dieciséis fotogramas con su valor al lado, y los botones Extract y Save all. Ambos botones empiezan desactivados: Extract hasta que el SDK se haya cargado, y Save all hasta que haya fotogramas. Las miniaturas son un ListBox. Su panel de elementos es un WrapPanel, así que llenan filas. Cada elemento es una imagen de 160 píxeles de ancho con su tiempo debajo, enlazada a un objeto Frame que escribimos a continuación. La vista previa es un solo Image a la derecha. Debajo de los fotogramas van la línea de estado y el botón Save frame.
+
+    **El código subyacente**
+
+    MainWindow.xaml.cs empieza con estos usings: los espacios de nombres de WPF, Microsoft.Win32 para los cuadros de diálogo, SkiaSharp para el mapa de bits del fotograma, y los espacios de nombres de VisioForge. Cada fotograma extraído es una clase pequeña: su posición en el archivo, el tiempo que mostrar, con milisegundos, el fotograma como bytes PNG, y la miniatura a la que se enlaza la lista. La ventana guarda una colección observable de fotogramas, que es el origen de elementos de la lista, y una sola fuente de tokens de cancelación, para un cierre durante una extracción.
+
+    **Inicializar el SDK**
+
+    Cuando se carga la ventana, ejecute await VisioForgeX.InitSDKAsync una vez y luego active Extract. Si la ventana se cerró entretanto, se cierra ahora que el SDK está listo.
+
+    **Repartir los fotogramas por el archivo**
+
+    El botón de examinar muestra un OpenFileDialog filtrado a archivos de video. Extract desactiva los botones, borra los fotogramas antiguos y espera a ExtractAsync con el archivo, el número del control deslizante y el token. Después vuelven los botones. ExtractAsync primero necesita la duración del archivo, y MediaInfoReaderX la lee. OpenAsync devuelve false cuando no puede leer el archivo, y el primer flujo de video lleva la duración. Un archivo sin flujo de video se detiene aquí con un mensaje, y también uno que no indique su duración. Luego un bucle, una pasada por fotograma. Divide el video en partes iguales y toma el centro de cada una, así que ningún fotograma cae en el primer o en el último momento del archivo. La línea de estado va contando.
+
+    **Extraer un fotograma**
+
+    Esta es toda la extracción: una llamada. GetFileSnapshotSKBitmap abre el archivo, salta a la posición, decodifica un fotograma y lo devuelve como un mapa de bits de SkiaSharp, o null cuando no hay fotograma ahí. Se bloquea mientras decodifica, así que se ejecuta en Task.Run, fuera del hilo de la interfaz. El mapa de bits se codifica a bytes PNG de inmediato y se libera. Cada fotograma que vuelve se une a la lista, con una miniatura decodificada a 320 píxeles de ancho: el doble de los 160 en pantalla, para que siga nítida en una pantalla de alta densidad. Por último, la línea de estado dice cuántos fotogramas salieron. LoadImage convierte los bytes PNG en una imagen de WPF. DecodePixelWidth la decodifica más pequeña para una miniatura, y cero mantiene el fotograma completo. Freeze la hace de solo lectura, lo que también la hace más barata de dibujar.
+
+    **Previsualizar y guardar**
+
+    Seleccionar una miniatura decodifica su fotograma completo en la vista previa y activa Save frame. Un archivo guardado se nombra con el tiempo del fotograma, con milisegundos, así que dos fotogramas cercanos nunca comparten nombre. Save frame muestra un SaveFileDialog con ese nombre, y escribe los bytes PNG tal como están, sin una segunda codificación. Un error de escritura va a la línea de estado. Save all pide una carpeta con OpenFolderDialog, nuevo en .NET 8, y escribe cada fotograma allí con su propio nombre.
+
+    **Cerrar la ventana**
+
+    Extract está desactivado mientras se carga el SDK y mientras se extraen fotogramas. Un cierre en ese momento cancela el token y espera: la llamada de instantánea vuelve sin fotograma, el bucle se detiene y la ventana se cierra sola. En caso contrario, DestroySDK libera el SDK.
+
+    **Ejecutarla**
+
+    Ejecute la aplicación desde Visual Studio. Una vez cargado el SDK, Extract está activado. Haga clic en el botón de examinar y elija el video. Haga clic en Extract. Los fotogramas llegan uno a uno, cada uno con su tiempo. Haga clic en una miniatura para ver el fotograma a tamaño completo. Save frame sugiere un nombre de archivo hecho del tiempo del fotograma. Guárdelo. Arrastre el control deslizante a dieciséis y extraiga de nuevo: el doble de fotogramas, más juntos. Save all pide una carpeta y escribe los dieciséis fotogramas allí, y la línea de estado dice dónde. Luego cierre la ventana.
+
+    **Errores frecuentes**
+
+    Algunos errores comunes. Llamar a GetFileSnapshotSKBitmap en el hilo de la interfaz: se bloquea mientras decodifica, y la ventana se congela. No comprobar si es null: más allá del final del archivo no hay fotograma. Un archivo en el que no se puede buscar: el fotograma viene entonces del principio, y el tiempo que lleva es el que pidió, no el que obtuvo. Algunos formatos dan el fotograma decodificable más cercano en vez del exacto. Y omitir el paquete Libav: la mayoría de los archivos de video entonces no se decodifican.
+
+    **Próximos pasos**
+
+    También hay guías para los mismos fotogramas como Bitmap o como bytes RGB sin procesar, para un reproductor de video completo con línea de tiempo, para encontrar un momento en un video describiéndolo en texto, y para desplegar los redists con su aplicación. El código fuente completo está en GitHub, y la documentación en visioforge.com/help. Gracias por ver el video.
 
 #### Trabajar con datos RGB sin procesar
 

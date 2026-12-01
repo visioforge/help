@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-11-30 14:54:35 UTC (b0eef39d730)
+**Generated:** 2026-12-01 16:27:44 UTC (c7e78332030)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 153 of 511 pages
+**Content:** 152 of 510 pages
 **Order:** Google Search clicks 2026-07..2026-10 (MARKETING/seo-reports-2026-11-05/gsc-page-monthly-baseline.csv); AI-answer citations (1 tracker run, newest MARKETING/archive/ai-answers/monthly/2026-11/answers-20261110T112715Z.csv.gz)
 
 ---
@@ -519,8 +519,8 @@ Add platform-specific native dependencies:
 
 ```
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
 
 <!-- macOS -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
@@ -867,8 +867,8 @@ Add platform-specific native dependencies:
 
 ```
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
 
 <!-- macOS -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
@@ -982,6 +982,31 @@ await player.PlayAsync();
 `isLive: true` (the constructor default) tells the source the stream is live: it has no duration and `Position_SetAsync` cannot seek. Open a fixed-length recording with `isLive: false` to get the duration and seeking.
 
 The HTTP source relies on GStreamer's `souphttpsrc`: it comes with the Windows and macOS redistributables, and on Linux from the distribution's GStreamer packages. On Android and iOS, open the URL through `UniversalSourceSettings` instead.
+
+A live stream behind a bearer token, from a WPF window's `Loaded` handler (`_player` is a `MediaPlayerCoreX` field, `VideoView1` the window's `VideoView`):
+
+```
+// In the window's Loaded handler, once per application
+await VisioForgeX.InitSDKAsync();
+
+// Answers 401 Unauthorized without the token
+var http = new HTTPSourceSettings(new Uri("http://localhost:8080/live.ts"));
+http.ExtraHeaders["Authorization"] = "Bearer demo-token";
+
+_player = new MediaPlayerCoreX(VideoView1);
+_player.OnError += (_, e) => Dispatcher.InvokeAsync(() => MessageBox.Show(e.Message));
+
+if (await _player.OpenAsync(http))
+    await _player.PlayAsync();
+```
+
+The complete WPF project: [HTTP source with a bearer token on GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/http-source-auth-short-wpf).
+
+A server that refuses the login or the token answers 401 Unauthorized. With a live stream like this one, the player reports it through `OnError` and keeps the stream open, with no `OnStop`. Call `StopAsync` to release it: `OnStop` then fires on a worker thread, so reset the UI through `Dispatcher.InvokeAsync`, as with `OnError`.
+
+The video builds this player in Visual Studio: a WPF window that opens a file behind a login and a live stream behind a bearer token, and shows the 401 when either is missing.
+
+Source code of the player from the video: [HTTP source with headers and login on GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/http-source-auth-csharp-wpf).
 
 ### Audio-Only Playback
 
@@ -7812,7 +7837,7 @@ dotnet restore
 
 ```
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.11.30]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.1]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.11.17]"/>
 
   <!-- Optional: MongoDB integration -->
@@ -10684,6 +10709,10 @@ For detailed specifications and a comprehensive list of all supported video/audi
 
 ## Version History
 
+### 2026.12 Release
+
+- Removed the SSF muxer filter (`VisioForge_SSF_Muxer.ax`, Microsoft IIS Smooth Streaming output); Microsoft no longer maintains IIS Media Services
+
 ### 11.4 Release
 
 - Updated filter components to match current .NET SDK implementations
@@ -11561,14 +11590,6 @@ Build video pipelines from blocks in C# — camera, codec, effect, output — re
 
 From €500/year · Lifetime from €1,800 [Bundles from €700/year](https://www.visioforge.com/media-blocks-sdk-net#bundles)
 
-Create powerful multimedia applications easily and flexibly with Media Blocks SDK .NET — a modular toolkit that lets you build complex video workflows like a visual constructor (camera → codec → output).
-
-It supports recording to MP4, MKV, and AVI, as well as streaming via HLS, RTMP, and RTSP, offering a rich set of effects including color correction, deinterlacing, watermarks, screen capture, and audio processing.
-
-With built-in computer vision, QR-code recognition, face tracking, and full support for Blackmagic and ONVIF devices, it brings professional-grade features to any project.
-
-The SDK works seamlessly with Unity, WinForms, WPF, MAUI, Uno Platform, and Avalonia, making it easy to integrate advanced media capabilities into desktop, mobile, and game-engine apps.
-
 Want a ready-made component instead of a pipeline you assemble yourself? [Video Capture SDK .NET](/video-capture-sdk-net) · [Media Player SDK .NET](/media-player-sdk-net) · [Video Edit SDK .NET](/video-edit-sdk-net)
 
 ## Key Benefits
@@ -11590,6 +11611,14 @@ Media Blocks SDK .NET is the pipeline layer of the VisioForge .NET stack: instea
 The 200+ blocks cover file and webcam sources, RTSP and ONVIF IP cameras with PTZ, Blackmagic DeckLink, Basler and FLIR industrial cameras, colour correction, deinterlacing, chroma key, overlays and audio processing, AI inference, recording to MP4, MKV, MOV, WebM, MPEG-TS and MXF, and streaming over HLS, RTMP, RTSP, SRT and NDI.
 
 A single pipeline can record, stream and preview at the same time by splitting the flow through a TeeBlock. The SDK installs from the VisioForge.DotNet.MediaBlocks NuGet package and runs on Windows, macOS, Linux, Android and iOS with WinForms, WPF, MAUI, Uno Platform, Avalonia and Unity.
+
+Create powerful multimedia applications easily and flexibly with Media Blocks SDK .NET — a modular toolkit that lets you build complex video workflows like a visual constructor (camera → codec → output).
+
+It supports recording to MP4, MKV, and AVI, as well as streaming via HLS, RTMP, and RTSP, offering a rich set of effects including color correction, deinterlacing, watermarks, screen capture, and audio processing.
+
+With built-in computer vision, QR-code recognition, face tracking, and full support for Blackmagic and ONVIF devices, it brings professional-grade features to any project.
+
+The SDK works seamlessly with Unity, WinForms, WPF, MAUI, Uno Platform, and Avalonia, making it easy to integrate advanced media capabilities into desktop, mobile, and game-engine apps.
 
 ## Built on GStreamer
 
@@ -12412,10 +12441,10 @@ The Avalonia template uses central package management, so NuGet writes the versi
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="2026.11.30" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="2026.12.1" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.11.26" />
@@ -22648,10 +22677,10 @@ The Uno template uses central package management, so NuGet writes the versions t
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.11.30" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.1" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.11.26" />
 </ItemGroup>
@@ -23337,7 +23366,7 @@ The native engines go into the project file instead, each under the condition of
 
 ```
 <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
   <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]" />
@@ -29582,9 +29611,9 @@ This guide walks you through building a full-featured video player application i
 ## Required NuGet Packages
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
 ```
 
 ## Complete VB.NET Video Player Example
@@ -31206,7 +31235,67 @@ VisioForgeX.DestroySDK();
 
 The full project is [extract-frames-short-console](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/extract-frames-short-console), a Windows x64 console app that references the SDK's native packages for that platform, `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Libav.Windows.x64`. File names are relative to the working directory, so put `movie.mp4` in the folder you start the app from.
 
-The one-minute video writes and runs this app.
+The video tutorial builds a WPF app on the same call: it spreads frames over the file, shows them as thumbnails and saves them as PNG.
+
+[Source code on GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/extract-frames-csharp-wpf)
+
+ Video transcript
+
+**What we build**
+
+Let's extract frames and thumbnails from a video file in a C# WPF app, with the VisioForge Media Player SDK. Here's what we build. Pick a video file and how many frames you want. The app spreads them evenly over the file, extracts each one, and shows them as thumbnails with their time. Click one to see it full size, and save one frame or all of them as PNG files. This is the finished app, with eight frames from Big Buck Bunny, by the Blender Foundation, under a Creative Commons Attribution license.
+
+**Prerequisites**
+
+You need Windows 10 or 11, and Visual Studio 2026 with the .NET desktop development workload. The project is a WPF app on .NET 10. And a video file whose container states its length, as most files do. The frame API is MediaInfoReaderX, and the same calls run on macOS, Linux, Android and iOS.
+
+**Create a WPF project**
+
+In Visual Studio, create a new project. Search for WPF, and pick WPF Application for C#. Name the project ExtractFramesWpf. Choose .NET 10 and click Create. Visual Studio opens MainWindow.xaml, with the designer above and the XAML below.
+
+**Add the NuGet packages**
+
+Now add three NuGet packages. The Media Player SDK itself. CrossPlatform Core, the GStreamer runtime the SDK is built on. And CrossPlatform Libav, with the FFmpeg codecs that decode most video files. Or use the NuGet Package Manager: right-click the project, Manage NuGet Packages, and install VisioForge.DotNet.MediaPlayer from the Browse tab. Then install the Core and Libav packages for Windows x64. The Installed tab lists all three. These are the x64 packages, so set PlatformTarget to x64 in the project file.
+
+**Build the window in XAML**
+
+The window is written in XAML: the toolbar on top, the thumbnails on the left and the preview on the right, and the designer draws it right away. The window names its Loaded and Closing handlers. The grid has three rows, the toolbar, the frames and a status line, and two columns: the thumbnails, and the preview at twice their width. The toolbar holds a text box for the file with a browse button, a slider that picks from four to sixteen frames with its value next to it, and the Extract and Save all buttons. Both buttons start disabled: Extract until the SDK has loaded, and Save all until there are frames. The thumbnails are a ListBox. Its items panel is a WrapPanel, so they fill rows. Each item is an image 160 pixels wide with its time under it, bound to a Frame object we write next. The preview is one Image on the right. Under the frames go the status line and the Save frame button.
+
+**The code-behind**
+
+MainWindow.xaml.cs starts with these usings: the WPF namespaces, Microsoft.Win32 for the dialogs, SkiaSharp for the frame bitmap, and the VisioForge namespaces. Each extracted frame is a small class: its position in the file, the time to show, with milliseconds, the frame as PNG bytes, and the thumbnail the list binds to. The window keeps an observable collection of frames, which is the list's items source, and one cancellation token source, for a close during an extraction.
+
+**Initialize the SDK**
+
+When the window loads, await VisioForgeX.InitSDKAsync once, then enable Extract. If the window was closed in the meantime, it closes now that the SDK is up.
+
+**Spread the frames over the file**
+
+The browse button shows an OpenFileDialog filtered to video files. Extract disables the buttons, clears the old frames, and awaits ExtractAsync with the file, the number from the slider and the token. Then the buttons come back. ExtractAsync first needs the length of the file, and MediaInfoReaderX reads it. OpenAsync returns false when it cannot read the file, and the first video stream carries the duration. A file with no video stream stops here with a message, and so does one that does not state its length. Then a loop, one pass per frame. It splits the video into equal parts and takes the middle of each, so no frame falls on the very first or the very last moment of the file. The status line counts along.
+
+**Extract a frame**
+
+This is the whole extraction: one call. GetFileSnapshotSKBitmap opens the file, seeks to the position, decodes one frame and returns it as a SkiaSharp bitmap, or null when there is no frame there. It blocks while it decodes, so it runs in Task.Run, off the UI thread. The bitmap is encoded to PNG bytes at once, and disposed. Each frame that came back joins the list, with a thumbnail decoded 320 pixels wide: twice the 160 on screen, so it stays sharp on a high-DPI display. Last, the status line says how many frames came out. LoadImage turns the PNG bytes into a WPF image. DecodePixelWidth decodes it smaller for a thumbnail, and zero keeps the full frame. Freeze makes it read-only, which also makes it cheaper to draw.
+
+**Preview and save**
+
+Selecting a thumbnail decodes its full frame into the preview and enables Save frame. A saved file is named after the frame's time, with milliseconds, so two frames close together never share a name. Save frame shows a SaveFileDialog with that name, and writes the PNG bytes as they are, with no second encode. A write error goes to the status line. Save all asks for a folder with OpenFolderDialog, new in .NET 8, and writes every frame there under its own name.
+
+**Close the window**
+
+Extract is disabled while the SDK loads and while frames are extracted. A close at that moment cancels the token and waits: the snapshot call returns without a frame, the loop stops, and the window closes by itself. Otherwise, DestroySDK releases the SDK.
+
+**Run it**
+
+Run the app from Visual Studio. Once the SDK has loaded, Extract is enabled. Click the browse button and pick the video. Click Extract. The frames come in one by one, each with its time. Click a thumbnail to see the frame at full size. Save frame suggests a file name made of the frame's time. Save it. Drag the slider to sixteen and extract again: twice as many frames, closer together. Save all asks for a folder and writes all sixteen frames there, and the status line says where. Then close the window.
+
+**Common mistakes**
+
+A few common mistakes. Calling GetFileSnapshotSKBitmap on the UI thread: it blocks while it decodes, and the window freezes. Not checking for null: past the end of the file there is no frame. A file that cannot seek: the frame then comes from the start, and the time on it is the one you asked for, not the one you got. Some formats give the nearest decodable frame rather than the exact one. And leaving out the Libav package: most video files then do not decode.
+
+**Next steps**
+
+There are also guides for the same frames as a Bitmap or as raw RGB bytes, for a full video player with a timeline, for finding a moment in a video by describing it in text, and for deploying the redists with your app. The full source is on GitHub, and the docs are at visioforge.com/help. Thanks for watching.
 
 #### Working with Raw RGB Data
 
@@ -32312,7 +32401,6 @@ The SDK supports multiple underlying engines for processing network streams, pro
 
 - `Auto_VLC` - Uses the VLC engine, offering broad protocol support and compatibility
 - `Auto_FFMPEG` - Uses the FFMPEG engine, providing extensive format support and customization (the default)
-- `Auto_LAV` - Obsolete: opens the stream through the FFMPEG engine, as `Auto_FFMPEG` does
 
 ### Customizing FFMPEG Settings for Advanced Users
 
@@ -32623,9 +32711,9 @@ Its code: [video-player-short-wpf on GitHub](https://github.com/visioforge/.Net-
 - [VisioForge.CrossPlatform.Libav.Windows.x64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64/) — the FFmpeg (libav) codecs that many formats decode through
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
 ```
 
 These are the x64 packages, so the project sets `<PlatformTarget>x64</PlatformTarget>`; a 32-bit app takes the `.x86` packages instead. See [Windows deployment](../../../deployment-x/Windows/) for the full list.
@@ -33615,7 +33703,7 @@ Video Capture SDK .NET relies on native libraries to access webcam devices and p
 Main SDK package:
 
 ```
-<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.1]"/>
 ```
 
 ### Platform-Specific Redist Packages
@@ -33623,8 +33711,8 @@ Main SDK package:
 Windows x64:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
 ```
 
 For other platforms:
@@ -34840,8 +34928,8 @@ The main project, `SimplePlayerMVVM.csproj`, targets multiple platforms. Key pac
   <PackageReference Include="Avalonia.Android" Version="12.1.6" />
  </ItemGroup>
  <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.11.30]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.11.30]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.1]"/>
  </ItemGroup>
 </Project>
 ```
@@ -34863,8 +34951,8 @@ Each platform head project (`SimplePlayerMVVM.Android.csproj`, `SimplePlayerMVVM
     <OutputType>WinExe</OutputType>
   </PropertyGroup>
   <ItemGroup Condition="$([MSBuild]::IsOsPlatform('Windows'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.11.30]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
   </ItemGroup>
   <PropertyGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">
     <TargetFramework>net10.0-macos</TargetFramework>
@@ -35818,8 +35906,8 @@ To abstract platform-specific functionality, interfaces are defined in the core 
   ```
   ```xml
   <ItemGroup Condition="$([MSBuild]::IsOsPlatform('Windows'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.11.30]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
   </ItemGroup>
   <ItemGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">
     <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
@@ -37279,14 +37367,14 @@ For complete working examples, see the [RTSP demos on GitHub](https://github.com
 Add the Media Blocks SDK NuGet package to your project:
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.1]"/>
 ```
 
 You also need the platform-specific runtime packages. For Windows:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
 ```
 
 For other platforms (macOS, Linux, Android, iOS), see the [Deployment Guide](../../../deployment-x/).
@@ -39546,12 +39634,12 @@ Platform-specific native runtimes — add the ones you target:
 
 ```
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
 
 <!-- Windows x86 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.1]"/>
 
 <!-- macOS / macCatalyst -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
@@ -39716,21 +39804,21 @@ All cross-platform targets use a GStreamer-backed decoding pipeline with hardwar
 Main SDK package (always required):
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.1]"/>
 ```
 
 Windows x64 native runtime:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
 ```
 
 Windows x86 native runtime:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.1]"/>
 ```
 
 macOS (native) and MacCatalyst (MAUI macOS):
@@ -39757,8 +39845,8 @@ Android and iOS:
 Optional UI framework packages — add whichever you target:
 
 ```
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.1]"/>
 ```
 
 Full per-IDE install walkthrough: [install/index.md](../../install/).
@@ -39916,7 +40004,7 @@ Claude Code: `claude mcp add --transport http visioforge-sdk https://mcp.visiofo
 One package ships both engines — `VideoEditCoreX` and the legacy `VideoEditCore` live side by side in it, so the engine is a code-level choice, not a packaging one:
 
 ```
-<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.1]"/>
 ```
 
 It pulls in `VisioForge.DotNet.Core` as a dependency; you do not need to reference `Core` separately.
@@ -40077,22 +40165,22 @@ Claude Code: `claude mcp add --transport http visioforge-sdk https://mcp.visiofo
 Main SDK package (all platforms):
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.1]"/>
 ```
 
 Windows x64 runtime (pick x86 for 32-bit apps):
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
 <!-- Optional: extra decoders/encoders via Libav -->
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
 ```
 
 Windows x86:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86.UPX" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86.UPX" Version="[2026.12.1]"/>
 ```
 
 macOS (native and MAUI / macCatalyst):
@@ -40119,8 +40207,8 @@ Android and iOS:
 UI integration packages (optional, per framework):
 
 ```
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.1]"/>
 ```
 
 Full install walkthrough: [install/index.md](../../install/).
@@ -44976,10 +45064,10 @@ The control builds and manages this pipeline for you through `HlsStreamManager`.
 
 <ItemGroup>
   <Reference Include="System.Web" />
-  <PackageReference Include="VisioForge.DotNet.Core.UI.WebForms" Version="[2026.11.30]"/>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.11.30]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.11.30]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.11.30]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.WebForms" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
 </ItemGroup>
 ```
 
@@ -45281,470 +45369,6 @@ Ensure all required files are properly deployed and registered before launching 
 ---
 
 Please contact [our support team](https://helpdesk.visioforge.com/helpdesk/my-tickets/new) if you encounter any issues with this deployment process. Visit our [GitHub repository](https://github.com/visioforge/) for additional code samples and implementation examples.
-
----END OF PAGE---
-
-
-
-## DirectShow SDK Redistributable Files for Deployment
-**URL:** https://www.visioforge.com/help/docs/directshow/deployment/redistributable-files/
-**Description:** Complete list of redistributable files for VisioForge DirectShow SDKs with dependencies, architecture files, and deployment requirements.
-**Tags:** DirectShow, C++, Windows, Streaming, Encoding, Decoding, Mixing, Screen Capture, WebM, H.264, MP3
-
-# DirectShow SDKs - Redistributable Files Reference
-
-## Overview
-
-This document provides a complete list of files required to redistribute each DirectShow SDK with your application. All files must be included in your installer or deployment package.
-
----
-
-## FFMPEG Source Filter
-
-### Core Files
-
-The same `.ax` file also contains the FFMPEG Video Decoder filter (CLSID `{934BBFAE-DE28-46C9-A2EC-85C84A1992BA}`): registering the file registers both filters, and the decoder needs no files beyond the ones listed below.
-
-#### x86 (32-bit)
-
-**Filter**: - `VisioForge_FFMPEG_Source.ax` - Main DirectShow filter **FFmpeg Libraries** (required): - `avcodec-63.dll` - Video/audio codec library - `avformat-63.dll` - Container format handling - `avutil-61.dll` - Utility functions - `swresample-7.dll` - Audio resampling - `swscale-10.dll` - Video scaling and color conversion - `cacert.pem` - Root certificates; required for https://, rtmps:// and tls:// sources - `dav1d-license.txt` - dav1d license notice, shipped with the FFmpeg libraries **Visual C++ runtime** (next to the filter, see Dependencies): - `msvcp140.dll` - `vcruntime140.dll` **Total Size**: ~33 MB
-
-#### x64 (64-bit)
-
-**Filter**: - `VisioForge_FFMPEG_Source_x64.ax` - Main DirectShow filter (64-bit) **FFmpeg Libraries** (required): - `avcodec-63.dll` - 64-bit version - `avformat-63.dll` - 64-bit version - `avutil-61.dll` - 64-bit version - `swresample-7.dll` - 64-bit version - `swscale-10.dll` - 64-bit version - `cacert.pem` - Root certificates; required for https://, rtmps:// and tls:// sources - `dav1d-license.txt` - dav1d license notice, shipped with the FFmpeg libraries **Visual C++ runtime** (next to the filter, see Dependencies): - `msvcp140.dll` - `vcruntime140.dll` - `vcruntime140_1.dll` **Total Size**: ~45 MB
-
-### Installation Directory Structure
-
-```
-YourApp\
-├── x86\
-│   ├── VisioForge_FFMPEG_Source.ax
-│   ├── avcodec-63.dll
-│   ├── avformat-63.dll
-│   ├── avutil-61.dll
-│   ├── swresample-7.dll
-│   ├── swscale-10.dll
-│   ├── cacert.pem
-│   ├── dav1d-license.txt
-│   ├── msvcp140.dll
-│   └── vcruntime140.dll
-└── x64\
-    ├── VisioForge_FFMPEG_Source_x64.ax
-    ├── avcodec-63.dll
-    ├── avformat-63.dll
-    ├── avutil-61.dll
-    ├── swresample-7.dll
-    ├── swscale-10.dll
-    ├── cacert.pem
-    ├── dav1d-license.txt
-    ├── msvcp140.dll
-    ├── vcruntime140.dll
-    └── vcruntime140_1.dll
-```
-
-The x86 and x64 FFmpeg DLLs have the same names, so each architecture needs its own folder next to its own filter.
-
-### License Files
-
-- `license.rtf` - SDK license agreement (include in installer)
-
-### Dependencies
-
-- **Visual C++ 2015-2022 runtime**: ship `msvcp140.dll` and `vcruntime140*.dll` next to the filter, as the FFMPEG Source setup does, or install the Visual C++ Redistributable 2015-2022 of the filter's architecture
-- Download: https://aka.ms/vs/17/release/vc\_redist.x64.exe (x64), https://aka.ms/vs/17/release/vc\_redist.x86.exe (x86)
-
----
-
-## VLC Source Filter
-
-### Core Files
-
-#### x86, x64 and ARM64
-
-**Filter** (one per architecture): - `VisioForge_VLC_Source.ax` - Main DirectShow filter (x86) - `VisioForge_VLC_Source_x64.ax` - Main DirectShow filter (x64) - `VisioForge_VLC_Source_arm64.ax` - Main DirectShow filter (ARM64, from the `VisioForge.DotNet.Core.Redist.VLC.arm64` NuGet package; the installer ships x86 and x64)
-
-**VLC Libraries** (required): - `libvlc.dll` - VLC core library - `libvlccore.dll` - VLC core functionality
-
-**VLC Plugins Directory** (required): - `plugins\` - Complete VLC plugins folder (~100+ plugin DLLs) - `plugins\access\` - Input protocols - `plugins\audio_filter\` - Audio processing - `plugins\audio_mixer\` - Audio mixing - `plugins\audio_output\` - Audio output - `plugins\codec\` - Codecs - `plugins\control\` - Control interfaces - `plugins\demux\` - Demultiplexers - `plugins\misc\` - Miscellaneous - `plugins\packetizer\` - Packetizers - `plugins\services_discovery\` - Service discovery - `plugins\stream_filter\` - Stream filters - `plugins\stream_out\` - Stream output - `plugins\text_renderer\` - Text rendering - `plugins\video_chroma\` - Color conversion - `plugins\video_filter\` - Video filters - `plugins\video_output\` - Video output - `plugins\visualization\` - Visualizations
-
-**VLC Data Directories**: - `locale\` - Localization files (optional, ~50+ language folders) - `lua\` - Lua scripts for playlists and extensions - `hrtfs\` - HRTF audio files - `dodeca_and_7channel_3DSL_HRTF.sofa`
-
-**Total Size**: ~150-200 MB (with all plugins and locales)
-
-### Installation Directory Structure
-
-```
-YourApp\
-├── VisioForge_VLC_Source.ax          (x86; _x64.ax or _arm64.ax for x64 / ARM64)
-├── libvlc.dll
-├── libvlccore.dll
-├── plugins\
-│   ├── access\
-│   ├── audio_filter\
-│   ├── codec\
-│   └── ... (all plugin directories)
-├── locale\           (optional)
-├── lua\
-└── hrtfs\
-```
-
-### License Files
-
-- `license.rtf` - SDK license agreement
-
-### Dependencies
-
-- **Visual C++ Redistributable 2015-2022** (same architecture as the filter)
-
-### Important Notes
-
-- **All VLC plugins must be included** - Missing plugins will cause playback failures for certain formats
-- **Maintain directory structure** - VLC expects plugins in `plugins\` subdirectory
-- **One architecture per folder** - Each build ships its own `libvlc.dll`, `libvlccore.dll` and `plugins\`; deploy the set that matches the filter and never mix them in one folder. An AnyCPU app keeps each set in its own subfolder (for example `x86\` and `x64\`)
-
----
-
-## Processing Filters Pack
-
-### Core Filters
-
-#### x86 (32-bit)
-
-**Video Processing**: - `VisioForge_Video_Effects_Pro.ax` - Video effects filter (35+ effects) - `VisioForge_Video_Mixer.ax` - Multi-source video mixer - `VisioForge_Screen_Capture_DD.ax` - DirectDraw screen capture **Audio Processing**: - `VisioForge_Audio_Enhancer.ax` - Audio enhancement filter - `VisioForge_Audio_Effects_4.ax` - Audio effects (optional) - `VisioForge_Audio_Mixer.ax` - Audio mixer **Base Filters** (required): - `VisioForge_BaseFilters.ax` - Core base filter library - `VisioForge_AsyncEx.ax` - Async file reader (optional) **Helper Libraries**: - `VisioForge_MFP.dll` - Media Foundation helper - `VisioForge_MFPX.dll` - Extended MF functions
-
-#### x64 (64-bit)
-
-**Video Processing**: - `VisioForge_Video_Effects_Pro_x64.ax` - `VisioForge_Video_Mixer_x64.ax` - `VisioForge_Screen_Capture_DD_x64.ax` **Audio Processing**: - `VisioForge_Audio_Enhancer_x64.ax` - `VisioForge_Audio_Mixer_x64.ax` **Base Filters** (required): - `VisioForge_BaseFilters_x64.ax` - `VisioForge_AsyncEx_x64.ax` (optional) **Helper Libraries**: - `VisioForge_MFP64.dll` - `VisioForge_MFPX64.dll`
-
-### LAV Filters (Optional but Recommended)
-
-LAV Filters provide additional codec support and are included with Processing Filters Pack.
-
-#### x86
-
-**LAV Filters**: - `LAVSplitter.ax` - Source splitter - `LAVVideo.ax` - Video decoder - `LAVAudio.ax` - Audio decoder **FFmpeg Libraries for LAV**: - `avcodec-lav-58.dll` - `avformat-lav-58.dll` - `avfilter-lav-7.dll` - `avresample-lav-4.dll` - `avutil-lav-56.dll` - `swscale-lav-5.dll` **Additional Libraries**: - `libbluray.dll` - Blu-ray support - `IntelQuickSyncDecoder.dll` - Intel QuickSync hardware decoding **Manifest**: - `LAVFilters.Dependencies.manifest` **License**: - `COPYING` - LAV Filters license (LGPL)
-
-#### x64
-
-Same files as x86 but 64-bit versions.
-
-### Installation Directory Structure
-
-```
-YourApp\
-├── Filters\
-│   ├── VisioForge_Video_Effects_Pro.ax
-│   ├── VisioForge_Video_Effects_Pro_x64.ax
-│   ├── VisioForge_Video_Mixer.ax
-│   ├── VisioForge_Video_Mixer_x64.ax
-│   ├── VisioForge_Audio_Enhancer.ax
-│   ├── VisioForge_Audio_Enhancer_x64.ax
-│   ├── VisioForge_BaseFilters.ax
-│   ├── VisioForge_BaseFilters_x64.ax
-│   ├── VisioForge_MFP.dll
-│   ├── VisioForge_MFP64.dll
-│   ├── VisioForge_MFPX.dll
-│   └── VisioForge_MFPX64.dll
-└── LAV\
-    ├── x86\
-    │   ├── LAVSplitter.ax
-    │   ├── LAVVideo.ax
-    │   ├── LAVAudio.ax
-    │   ├── avcodec-lav-58.dll
-    │   └── ... (other LAV files)
-    └── x64\
-        ├── LAVSplitter.ax
-        ├── LAVVideo.ax
-        └── ... (other LAV files)
-```
-
-### License Files
-
-- `license.rtf` - VisioForge SDK license
-- `VisioForge_AsyncEx_license.htm` - Async filter license
-- `VisioForge_Audio_Effects_4_note.txt` - Audio effects notes
-- `COPYING` - LAV Filters license (in LAV directory)
-
-### Total Size
-
-- **Without LAV Filters**: ~20-30 MB
-- **With LAV Filters**: ~80-100 MB
-
----
-
-## Encoding Filters Pack
-
-### Core Filters
-
-#### x86 (32-bit)
-
-**Video Encoders**: - `VisioForge_NVENC.ax` - NVIDIA hardware encoder - `VisioForge_H264_Encoder.ax` - H.264 software encoder - `VisioForge_H264_Encoder_v9.ax` - H.264 encoder v9 - `VisioForge_H264_Decoder.ax` - H.264 decoder - `VisioForge_WebM_VP8_Encoder.ax` - VP8 encoder - `VisioForge_WebM_VP9_Encoder.ax` - VP9 encoder (in x64) - `VisioForge_WebM_VP8_Decoder.ax` - VP8 decoder - `VisioForge_WebM_VP9_Decoder.ax` - VP9 decoder
-
-**Audio Encoders**: - `VisioForge_AAC_Encoder.ax` - AAC encoder - `VisioForge_AAC_Encoder_v10.ax` - AAC encoder v10 - `VisioForge_LAME.ax` - MP3 encoder (LAME) - `VisioForge_WebM_Vorbis_Encoder.ax` - Vorbis encoder - `VisioForge_WebM_Vorbis_Decoder.ax` - Vorbis decoder
-
-**Muxers/Demuxers**: - `VisioForge_MP4_Muxer.ax` - MP4 container muxer - `VisioForge_MP4_Muxer_v10.ax` - MP4 muxer v10 - `VisioForge_MF_Mux.ax` - Media Foundation muxer - `VisioForge_WebM_Mux.ax` - WebM muxer - `VisioForge_WebM_Split.ax` - WebM splitter - `VisioForge_WebM_Source.ax` - WebM source - `VisioForge_WebM_Ogg_Source.ax` - Ogg source - `VisioForge_SSF_Muxer.ax` - SSF muxer
-
-**Network**: - `VisioForge_RTSP_Sink.ax` - RTSP sink - `VisioForge_RTSP_Source_Live555.ax` - RTSP source
-
-**Base Filters** (required): - `VisioForge_BaseFilters.ax`
-
-**Helper Libraries** (required): - `VisioForge_MFP.dll` - Media Foundation helper - `VisioForge_MFP64.dll` - 64-bit MF helper - `VisioForge_MFPX.dll` - Extended MF functions - `VisioForge_MFPX64.dll` - 64-bit extended MF - `VisioForge_MFT.dll` - Media Foundation Transform
-
-**Intel QuickSync** (optional): - `libmfxsw32.dll` - QuickSync software library - `libmfxxp32.dll` - QuickSync XP library
-
-#### x64 (64-bit)
-
-**Video Encoders**: - `VisioForge_NVENC_x64.ax` - `VisioForge_H264_Encoder_x64.ax` - `VisioForge_H264_Encoder_v9_x64.ax` - `VisioForge_H264_Decoder_x64.ax` - `VisioForge_WebM_VP8_Encoder_x64.ax` - `VisioForge_WebM_VP9_Encoder_x64.ax` - `VisioForge_WebM_VP8_Decoder_x64.ax` - `VisioForge_WebM_VP9_Decoder_x64.ax`
-
-**Audio Encoders**: - `VisioForge_AAC_Encoder_x64.ax` - `VisioForge_AAC_Encoder_v10_x64.ax` - `VisioForge_LAME_x64.ax` - `VisioForge_WebM_Vorbis_Encoder_x64.ax` - `VisioForge_WebM_Vorbis_Decoder_x64.ax`
-
-**Muxers/Demuxers**: - `VisioForge_MP4_Muxer_x64.ax` - `VisioForge_MP4_Muxer_v10_x64.ax` - `VisioForge_MF_Mux_x64.ax` - `VisioForge_WebM_Mux_x64.ax` - `VisioForge_WebM_Split_x64.ax` - `VisioForge_WebM_Source_x64.ax` - `VisioForge_WebM_Ogg_Source_x64.ax` - `VisioForge_SSF_Muxer_x64.ax`
-
-**Network**: - `VisioForge_RTSP_Sink_x64.ax` - `VisioForge_RTSP_Source_Live555_x64.ax`
-
-**Base Filters** (required): - `VisioForge_BaseFilters_x64.ax`
-
-**Helper Libraries** (same as x86): - `VisioForge_MFP64.dll` - `VisioForge_MFPX64.dll` - `VisioForge_MFT64.dll`
-
-**Intel QuickSync** (optional): - `libmfxsw64.dll` - `libmfxxp64.dll`
-
-### FFMPEG Encoder
-
-The FFMPEG Encoder has its own set of FFmpeg libraries:
-
-#### x86
-
-**Filter**: - `VisioForge_FFMPEG_Encoder.ax`
-
-**FFmpeg Libraries**: - `avcodec-63.dll` - `avdevice-63.dll` - `avfilter-12.dll` - `avformat-63.dll` - `avutil-61.dll` - `swresample-7.dll` - `swscale-10.dll` - `cacert.pem` - Root certificates; required to publish to rtmps:// and tls:// outputs
-
-**Info**: - `vfffmpeg_info.txt` - FFmpeg build information
-
-#### x64
-
-Same files as x86 but 64-bit versions.
-
-### Installation Directory Structure
-
-```
-YourApp\
-├── Filters\
-│   ├── VisioForge_NVENC.ax
-│   ├── VisioForge_NVENC_x64.ax
-│   ├── VisioForge_H264_Encoder.ax
-│   ├── VisioForge_H264_Encoder_x64.ax
-│   ├── VisioForge_AAC_Encoder.ax
-│   ├── VisioForge_AAC_Encoder_x64.ax
-│   ├── VisioForge_MP4_Muxer.ax
-│   ├── VisioForge_MP4_Muxer_x64.ax
-│   ├── VisioForge_BaseFilters.ax
-│   ├── VisioForge_BaseFilters_x64.ax
-│   ├── VisioForge_MFP.dll
-│   ├── VisioForge_MFP64.dll
-│   ├── VisioForge_MFPX.dll
-│   ├── VisioForge_MFPX64.dll
-│   ├── VisioForge_MFT.dll
-│   ├── VisioForge_MFT64.dll
-│   ├── libmfxsw32.dll        (QuickSync)
-│   ├── libmfxsw64.dll        (QuickSync)
-│   └── ... (other filters)
-└── FFMPEG\
-    ├── x86\
-    │   ├── VisioForge_FFMPEG_Encoder.ax
-    │   ├── avcodec-63.dll
-    │   ├── avformat-63.dll
-    │   └── ... (other FFmpeg DLLs)
-    └── x64\
-        ├── VisioForge_FFMPEG_Encoder_x64.ax
-        └── ... (FFmpeg DLLs)
-```
-
-### License Files
-
-- `license.rtf` - SDK license
-
-### Total Size
-
-- **Core Filters Only**: ~40-60 MB
-- **With FFMPEG Encoder**: ~120-150 MB
-- **Complete Pack**: ~150-180 MB
-
-### Hardware Requirements
-
-- **NVENC**: Requires NVIDIA GPU (GeForce GTX 600+ or Quadro K+) and drivers
-- **QuickSync**: Requires Intel CPU with integrated graphics (4th gen+)
-
----
-
-## Virtual Camera SDK
-
-### Core Files
-
-#### x86 (32-bit)
-
-**Virtual Camera Filters**: - `VisioForge_Virtual_Camera.ax` - Virtual camera DirectShow source filter - `VisioForge_Virtual_Audio_Card.ax` - Virtual audio card DirectShow source filter **Source Filters**: - `VisioForge_Push_Video_Source.ax` - Push source for streaming to virtual camera - `VisioForge_Screen_Capture_DD.ax` - DirectDraw screen capture **Processing** (included): - `VisioForge_Video_Effects_Pro.ax` - Video effects **Base Filters** (required): - `VisioForge_BaseFilters.ax` **Helper Libraries** (required): - `VisioForge_MFP.dll` - `VisioForge_MFPX.dll`
-
-#### x64 (64-bit)
-
-**Virtual Camera Filters**: - `VisioForge_Virtual_Camera_x64.ax` - `VisioForge_Virtual_Audio_Card_x64.ax` **Source Filters**: - `VisioForge_Push_Video_Source_x64.ax` - `VisioForge_Screen_Capture_DD_x64.ax` **Processing**: - `VisioForge_Video_Effects_Pro_x64.ax` **Base Filters** (required): - `VisioForge_BaseFilters_x64.ax` **Helper Libraries** (required): - `VisioForge_MFP64.dll` - `VisioForge_MFPX64.dll` **Runtime** (required): - `vcomp140.dll` - Visual C++ OpenMP runtime, loaded by `VisioForge_MFPX64.dll`
-
-#### ARM64
-
-**Virtual Camera Filters**: - `VisioForge_Virtual_Camera_arm64.ax` - `VisioForge_Virtual_Audio_Card_arm64.ax` **Helper Libraries** (required): - `VisioForge_MFP_ARM64.dll` - `VisioForge_MFPX_ARM64.dll`
-
-### Installation Directory Structure
-
-```
-YourApp\
-├── VisioForge_Virtual_Camera.ax
-├── VisioForge_Virtual_Camera_x64.ax
-├── VisioForge_Virtual_Audio_Card.ax
-├── VisioForge_Virtual_Audio_Card_x64.ax
-├── VisioForge_Push_Video_Source.ax
-├── VisioForge_Push_Video_Source_x64.ax
-├── VisioForge_Screen_Capture_DD.ax
-├── VisioForge_Screen_Capture_DD_x64.ax
-├── VisioForge_Video_Effects_Pro.ax
-├── VisioForge_Video_Effects_Pro_x64.ax
-├── VisioForge_BaseFilters.ax
-├── VisioForge_BaseFilters_x64.ax
-├── VisioForge_MFP.dll
-├── VisioForge_MFP64.dll
-├── VisioForge_MFPX.dll
-├── VisioForge_MFPX64.dll
-├── VisioForge_Virtual_Camera_arm64.ax
-├── VisioForge_Virtual_Audio_Card_arm64.ax
-├── VisioForge_MFP_ARM64.dll
-├── VisioForge_MFPX_ARM64.dll
-└── vcomp140.dll
-```
-
-### License Files
-
-- `license.rtf` - SDK license
-
-### Total Size
-
-~15-20 MB
-
-### Important Notes
-
-- Virtual camera devices appear as webcams in Zoom, OBS Studio, browsers and other video applications
-- Supports up to 4 virtual camera instances
-- Unlike the other SDKs, needs no Visual C++ Redistributable (the [Common Dependencies](#common-dependencies) note does not apply): the filters link the C runtime statically, and `vcomp140.dll` (x64 only) is in the list above
-- The filters are registered with `regsvr32` (the installer does it)
-
----
-
-## Common Dependencies
-
-### Visual C++ Redistributables
-
-All SDKs except Virtual Camera SDK require the Visual C++ 2015-2022 runtime, from the Visual C++ Redistributable 2015-2022. FFMPEG Source can ship the runtime DLLs next to the filter instead (see its section).
-
-**Download Links**: - x86: https://aka.ms/vs/17/release/vc\_redist.x86.exe - x64: https://aka.ms/vs/17/release/vc\_redist.x64.exe
-
-**Installation Check** (programmatic):
-
-```
-// Check if VC++ Redistributable is installed
-bool IsVCRedistInstalled()
-{
-    HKEY hKey;
-    LONG result = RegOpenKeyEx(HKEY_LOCAL_MACHINE,
-        L"SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64",
-        0, KEY_READ, &hKey);
-
-    if (result == ERROR_SUCCESS)
-    {
-        RegCloseKey(hKey);
-        return true;
-    }
-    return false;
-}
-```
-
-### Registration Utility
-
-All SDKs include: - `reg_special.exe` - Custom registration utility
-
-This tool can be used instead of `regsvr32` for filter registration.
-
----
-
-## Deployment Checklist
-
-### Minimum Required Files
-
-For each SDK, you must include: 1. ✅ **Filter Files** - All .ax files for your architecture (x86/x64) 2. ✅ **Base Filters** - VisioForge\_BaseFilters.ax (if required by SDK) 3. ✅ **Helper DLLs** - VisioForge\_MFP*.dll, VisioForge\_MFPX*.dll 4. ✅ **Dependencies** - FFmpeg DLLs, VLC libraries, etc. 5. ✅ **License File** - license.rtf (display in installer) 6. ✅ **VC++ Redistributable** - Bundle or download in installer
-
-### Optional Files
-
-- 📄 **LAV Filters** - Enhanced codec support (Processing Filters Pack)
-- 📄 **QuickSync DLLs** - Intel hardware encoding (Encoding Filters Pack)
-- 📄 **VLC Locale** - Multi-language support (VLC Source)
-- 📄 **Registration Utility** - reg\_special.exe (alternative to regsvr32)
-
-### Architecture Considerations
-
-**32-bit Application**: - Include only x86 (.ax) files - No need for x64 versions **64-bit Application**: - Include only x64 (\_x64.ax) files - No need for x86 versions **AnyCPU/.NET Application**: - Include both x86 and x64 versions - Register both during installation - Application will use appropriate architecture at runtime
-
----
-
-## File Size Summary
-
-| SDK | Minimum Size | With All Options |
-| --- | --- | --- |
-| **FFMPEG Source** | ~33 MB (x86) | ~78 MB (both arch) |
-| **VLC Source** | ~150 MB | ~200 MB (with locales) |
-| **Processing Filters** | ~20 MB | ~180 MB (with LAV) |
-| **Encoding Filters** | ~40 MB | ~300 MB (complete) |
-| **Virtual Camera** | ~15 MB | ~35 MB (both arch) |
-
----
-
-## Testing Deployment Package
-
-Before releasing, verify all files are included. Put the script in the package folder and run it on a clean test machine: it unregisters the filter when it finishes.
-
-```
-@echo off
-setlocal
-echo Testing Filter Registration...
-
-REM Check for Administrator privileges
-net session >nul 2>&1
-if %errorLevel% neq 0 (
-    echo ERROR: This script must be run as Administrator!
-    exit /b 1
-)
-
-REM Test each filter
-regsvr32 /s "%~dp0VisioForge_FFMPEG_Source_x64.ax"
-if %errorLevel% neq 0 (
-    echo ERROR: FFMPEG Source failed to register
-    echo Check that the .ax file and all FFmpeg DLLs are in the script folder
-    exit /b 1
-)
-REM Test filter creation
-"%~dp0YourTestApp.exe"
-set TEST_RESULT=%errorLevel%
-REM Remove the test registration
-regsvr32 /s /u "%~dp0VisioForge_FFMPEG_Source_x64.ax"
-if %TEST_RESULT% neq 0 (
-    echo ERROR: YourTestApp.exe could not create the filter
-    exit /b 1
-)
-echo FFMPEG Source test passed!
-```
-
----
-
-## See Also
-
-- [Filter Registration](../filter-registration/) - How to register filters
-- [Installer Integration](../installer-integration/) - Creating installers
-- [Deployment Overview](../) - Main deployment guide
 
 ---END OF PAGE---
 

@@ -207,6 +207,14 @@ redistributable package matching the **process architecture**, the native librar
 deployment guide. A `BadImageFormatException` can indicate a native library built for a different
 architecture. If the redist is present, check its dependencies, including the Visual C++ runtime.
 
+The native libraries need the Visual C++ runtime 14.40 or later. The SDK loads the runtime it
+deploys before GStreamer needs it. If an older `msvcp140.dll` or `vcruntime140.dll` is already loaded
+in the process, or is the one Windows would use - an app-local copy, or an old Visual C++
+Redistributable in System32 - SDK initialization throws
+`InvalidOperationException` naming the file and its version. Install the current Microsoft Visual C++
+Redistributable for the process architecture (x64, x86 or ARM64), or remove the old copy from the
+application's folder.
+
 `HelpLinks.DeploymentX` in `VisioForge.Core.UI` returns the deployment guide for the SDK's target platform.
 Visual Studio can still stop at the original exception before the SDK catches it when breaking on
 thrown exceptions is enabled; the exception delivered to your application contains the SDK guidance.

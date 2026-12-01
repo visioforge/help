@@ -19,9 +19,9 @@ primary_api_classes:
   - ExtractFrameWithMediaPlayerCore
 
 video:
-  id: u0rO3xSzO5w
-  upload_date: 2026-11-24T06:45:00Z
-  duration: PT58S
+  id: 2GXm1FzzOxA
+  upload_date: 2026-12-01T11:10:43Z
+  duration: PT9M18S
 ---
 
 # Extracting Video Frames from Video Files in .NET
@@ -179,11 +179,71 @@ VisioForgeX.DestroySDK();
 
 The full project is [extract-frames-short-console](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/extract-frames-short-console), a Windows x64 console app that references the SDK's native packages for that platform, `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Libav.Windows.x64`. File names are relative to the working directory, so put `movie.mp4` in the folder you start the app from.
 
-The one-minute video writes and runs this app.
+The video tutorial builds a WPF app on the same call: it spreads frames over the file, shows them as thumbnails and saves them as PNG.
 
 <div class="video-wrapper">
-  <iframe src="https://www.youtube.com/embed/u0rO3xSzO5w?controls=1" frameborder="0" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/2GXm1FzzOxA?controls=1" title="Extract Frames From a Video in C# WPF - YouTube tutorial" frameborder="0" allowfullscreen></iframe>
 </div>
+
+[Source code on GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/_VideoTutorials/extract-frames-csharp-wpf)
+
+??? note "Video transcript"
+
+    **What we build**
+
+    Let's extract frames and thumbnails from a video file in a C# WPF app, with the VisioForge Media Player SDK. Here's what we build. Pick a video file and how many frames you want. The app spreads them evenly over the file, extracts each one, and shows them as thumbnails with their time. Click one to see it full size, and save one frame or all of them as PNG files. This is the finished app, with eight frames from Big Buck Bunny, by the Blender Foundation, under a Creative Commons Attribution license.
+
+    **Prerequisites**
+
+    You need Windows 10 or 11, and Visual Studio 2026 with the .NET desktop development workload. The project is a WPF app on .NET 10. And a video file whose container states its length, as most files do. The frame API is MediaInfoReaderX, and the same calls run on macOS, Linux, Android and iOS.
+
+    **Create a WPF project**
+
+    In Visual Studio, create a new project. Search for WPF, and pick WPF Application for C#. Name the project ExtractFramesWpf. Choose .NET 10 and click Create. Visual Studio opens MainWindow.xaml, with the designer above and the XAML below.
+
+    **Add the NuGet packages**
+
+    Now add three NuGet packages. The Media Player SDK itself. CrossPlatform Core, the GStreamer runtime the SDK is built on. And CrossPlatform Libav, with the FFmpeg codecs that decode most video files. Or use the NuGet Package Manager: right-click the project, Manage NuGet Packages, and install VisioForge.DotNet.MediaPlayer from the Browse tab. Then install the Core and Libav packages for Windows x64. The Installed tab lists all three. These are the x64 packages, so set PlatformTarget to x64 in the project file.
+
+    **Build the window in XAML**
+
+    The window is written in XAML: the toolbar on top, the thumbnails on the left and the preview on the right, and the designer draws it right away. The window names its Loaded and Closing handlers. The grid has three rows, the toolbar, the frames and a status line, and two columns: the thumbnails, and the preview at twice their width. The toolbar holds a text box for the file with a browse button, a slider that picks from four to sixteen frames with its value next to it, and the Extract and Save all buttons. Both buttons start disabled: Extract until the SDK has loaded, and Save all until there are frames. The thumbnails are a ListBox. Its items panel is a WrapPanel, so they fill rows. Each item is an image 160 pixels wide with its time under it, bound to a Frame object we write next. The preview is one Image on the right. Under the frames go the status line and the Save frame button.
+
+    **The code-behind**
+
+    MainWindow.xaml.cs starts with these usings: the WPF namespaces, Microsoft.Win32 for the dialogs, SkiaSharp for the frame bitmap, and the VisioForge namespaces. Each extracted frame is a small class: its position in the file, the time to show, with milliseconds, the frame as PNG bytes, and the thumbnail the list binds to. The window keeps an observable collection of frames, which is the list's items source, and one cancellation token source, for a close during an extraction.
+
+    **Initialize the SDK**
+
+    When the window loads, await VisioForgeX.InitSDKAsync once, then enable Extract. If the window was closed in the meantime, it closes now that the SDK is up.
+
+    **Spread the frames over the file**
+
+    The browse button shows an OpenFileDialog filtered to video files. Extract disables the buttons, clears the old frames, and awaits ExtractAsync with the file, the number from the slider and the token. Then the buttons come back. ExtractAsync first needs the length of the file, and MediaInfoReaderX reads it. OpenAsync returns false when it cannot read the file, and the first video stream carries the duration. A file with no video stream stops here with a message, and so does one that does not state its length. Then a loop, one pass per frame. It splits the video into equal parts and takes the middle of each, so no frame falls on the very first or the very last moment of the file. The status line counts along.
+
+    **Extract a frame**
+
+    This is the whole extraction: one call. GetFileSnapshotSKBitmap opens the file, seeks to the position, decodes one frame and returns it as a SkiaSharp bitmap, or null when there is no frame there. It blocks while it decodes, so it runs in Task.Run, off the UI thread. The bitmap is encoded to PNG bytes at once, and disposed. Each frame that came back joins the list, with a thumbnail decoded 320 pixels wide: twice the 160 on screen, so it stays sharp on a high-DPI display. Last, the status line says how many frames came out. LoadImage turns the PNG bytes into a WPF image. DecodePixelWidth decodes it smaller for a thumbnail, and zero keeps the full frame. Freeze makes it read-only, which also makes it cheaper to draw.
+
+    **Preview and save**
+
+    Selecting a thumbnail decodes its full frame into the preview and enables Save frame. A saved file is named after the frame's time, with milliseconds, so two frames close together never share a name. Save frame shows a SaveFileDialog with that name, and writes the PNG bytes as they are, with no second encode. A write error goes to the status line. Save all asks for a folder with OpenFolderDialog, new in .NET 8, and writes every frame there under its own name.
+
+    **Close the window**
+
+    Extract is disabled while the SDK loads and while frames are extracted. A close at that moment cancels the token and waits: the snapshot call returns without a frame, the loop stops, and the window closes by itself. Otherwise, DestroySDK releases the SDK.
+
+    **Run it**
+
+    Run the app from Visual Studio. Once the SDK has loaded, Extract is enabled. Click the browse button and pick the video. Click Extract. The frames come in one by one, each with its time. Click a thumbnail to see the frame at full size. Save frame suggests a file name made of the frame's time. Save it. Drag the slider to sixteen and extract again: twice as many frames, closer together. Save all asks for a folder and writes all sixteen frames there, and the status line says where. Then close the window.
+
+    **Common mistakes**
+
+    A few common mistakes. Calling GetFileSnapshotSKBitmap on the UI thread: it blocks while it decodes, and the window freezes. Not checking for null: past the end of the file there is no frame. A file that cannot seek: the frame then comes from the start, and the time on it is the one you asked for, not the one you got. Some formats give the nearest decodable frame rather than the exact one. And leaving out the Libav package: most video files then do not decode.
+
+    **Next steps**
+
+    There are also guides for the same frames as a Bitmap or as raw RGB bytes, for a full video player with a timeline, for finding a moment in a video by describing it in text, and for deploying the redists with your app. The full source is on GitHub, and the docs are at visioforge.com/help. Thanks for watching.
 
 #### Working with Raw RGB Data
 

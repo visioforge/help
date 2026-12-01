@@ -42,7 +42,6 @@ VisioForge SDKs support a wide range of streaming protocols, each with unique ad
 
 - **[HLS (HTTP Live Streaming)](hls-streaming.md)**: Apple-developed protocol that breaks streams into downloadable segments, offering excellent compatibility with browsers and mobile devices
 - **[HTTP MJPEG Streaming](http-mjpeg.md)**: Simple implementation for streaming motion JPEG over HTTP connections
-- **[IIS Smooth Streaming](iis-smooth-streaming.md)**: Microsoft's adaptive streaming technology for delivering media through IIS servers
 
 ### Platform-Specific Solutions
 
