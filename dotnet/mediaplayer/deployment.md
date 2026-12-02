@@ -97,7 +97,7 @@ NuGet packages provide the simplest deployment method, automatically handling th
   * [x86 Version](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x86/)
   * [x64 Version](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x64/)
 
-> **LAV Filters:** `MediaPlayerCore` no longer uses LAV Filters and needs no LAV package. The `LAV` and `GPU` source modes were removed: use `FFMPEG`, and set `Source_FFMPEG_HWDecoder` to pick a hardware decoder. LAV Filters that you install yourself can still be named with `Custom_Splitter` and `Custom_Video_Decoder`.
+> **LAV Filters:** `MediaPlayerCore` no longer uses LAV Filters and needs no LAV package. The `LAV` and `GPU` source modes were removed: use `FFMPEG`, and set `Source_FFMPEG_HWDecoder` to pick a hardware decoder. LAV Filters that you install yourself can still be named with `Custom_Splitter` and `Custom_Video_Decoder`. In `File_DS`, when no installed DirectShow splitter can take the file - stock Windows has no MP4 or MKV splitter - the SDK plays it through the FFMPEG Source, so the FFMPEG package is needed for such files too. Multiple video stream mappings (`Multiple_Video_Streams_Mappings_Add`) still need a system splitter.
 
 ## Automatic Silent Installers
 

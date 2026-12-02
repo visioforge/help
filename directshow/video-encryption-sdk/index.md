@@ -213,7 +213,7 @@ For complete examples including filter graph setup, see the [Examples Page](exam
 
 ## Encrypt and play a file in C\#
 
-The [C# demos](https://github.com/visioforge/directshow-samples/tree/main/Video%20Encryption%20SDK/dotnet) build two DirectShow graphs: the Encryption Demo writes an encrypted file, and the Player Demo plays it back. Both are WinForms apps on .NET 8 for x64, and they reach DirectShow through the [VisioForge.DirectShowAPI](https://www.nuget.org/packages/VisioForge.DirectShowAPI) NuGet package. They read MP4 files through LAV Filters, which the Video Encryption SDK installer includes. The code below is based on the demos.
+The [C# demos](https://github.com/visioforge/directshow-samples/tree/main/Video%20Encryption%20SDK/dotnet) build two DirectShow graphs: the Encryption Demo writes an encrypted file, and the Player Demo plays it back. Both are WinForms apps on .NET 8 for x64, and they reach DirectShow through the [VisioForge.DirectShowAPI](https://www.nuget.org/packages/VisioForge.DirectShowAPI) NuGet package. They read MP4 files through the FFMPEG Source and decode playback with its FFMPEG Video and Audio Decoders, which the Video Encryption SDK installer includes (trial mode without an FFMPEG Source license key). The code below is based on the demos.
 
 ### Add the filters
 
@@ -267,12 +267,12 @@ cryptoConfig.ApplyString(password);
 
 ### Connect the graph
 
-LAV Splitter Source splits the MP4 into its video and audio streams. The video is decoded into the RGB2YUV filter first, and only then do the encoders join the graph. A file without an audio stream is encrypted video-only.
+The FFMPEG Source opens the MP4 and outputs its video and audio decoded. The FFMPEG Source is installed with the Video Encryption SDK but licensed separately: without your own FFMPEG Source license key it runs in trial mode and draws a watermark on the video, so the encrypted file carries it too. The video goes into the RGB2YUV filter first, and only then do the encoders join the graph. A file without an audio stream is encrypted video-only.
 
 ```csharp
-// LAV Splitter Source splits the file into video and audio streams
-Guid CLSID_LAVSplitterSource = new Guid("B98D13E7-55DB-4385-A33D-09FD1BA26338");
-sourceVideoFilter = FilterGraphTools.AddFilterFromClsid(filterGraphSource, CLSID_LAVSplitterSource, "LAV Splitter Source");
+// The FFMPEG Source opens the file and outputs decoded video and audio streams
+Guid CLSID_FFMPEGSource = new Guid("C5255DE3-50A7-4714-B763-D99E96E4CD52");
+sourceVideoFilter = FilterGraphTools.AddFilterFromClsid(filterGraphSource, CLSID_FFMPEGSource, "FFMPEG Source");
 hr = ((IFileSourceFilter)sourceVideoFilter).Load(edSourceFile.Text, null);
 DsError.ThrowExceptionForHR(hr);
 
@@ -310,7 +310,7 @@ DsError.ThrowExceptionForHR(hr);
 
 ### Play the file back
 
-A plain File Source reads the encrypted file, and the decryptor filter decrypts it with the same key. The decryptor must match the file: version 9 for AES-256, version 8 for AES-128. With a wrong key, the graph cannot connect the decryptor's output.
+A plain File Source reads the encrypted file, and the decryptor filter decrypts it with the same key. The decryptor must match the file: version 9 for AES-256, version 8 for AES-128. With a wrong key, the graph cannot connect the decryptor's output. The FFMPEG Video and Audio Decoders decode what the decryptor outputs; without an FFMPEG Source license key they draw a watermark on the video.
 
 ```csharp
 var CLSID_FileSourceAsync = new Guid("E436EBB5-524F-11CE-9F53-0020AF0BA770");
@@ -355,7 +355,11 @@ vmrWindowlessControl.SetVideoClippingWindow(pnScreen.Handle);
 hr = captureGraph.RenderStream(null, null, source, null, decryptor);
 DsError.ThrowExceptionForHR(hr);
 
-hr = captureGraph.RenderStream(null, MediaType.Video, decryptor, null, videoRenderer);
+// The FFMPEG Video and Audio Decoders are never picked automatically, so the demo places them itself
+var CLSID_FFMPEGVideoDecoder = new Guid("934BBFAE-DE28-46C9-A2EC-85C84A1992BA");
+var videoDecoder = FilterGraphTools.AddFilterFromClsid(filterGraph, CLSID_FFMPEGVideoDecoder, "FFMPEG Video Decoder");
+
+hr = captureGraph.RenderStream(null, MediaType.Video, decryptor, videoDecoder, videoRenderer);
 DsError.ThrowExceptionForHR(hr);
 
 // Audio goes to the default sound device; a file without audio plays video-only
@@ -363,7 +367,9 @@ IPin audioPin = FilterHelper.GetFreePinWithMediaType(decryptor, PinDirection.Out
 if (audioPin != null)
 {
     Marshal.ReleaseComObject(audioPin);
-    hr = captureGraph.RenderStream(null, MediaType.Audio, decryptor, null, null);
+    var CLSID_FFMPEGAudioDecoder = new Guid("628842F2-F2E5-4D3F-8FA8-88C8B7C3CBAE");
+    var audioDecoder = FilterGraphTools.AddFilterFromClsid(filterGraph, CLSID_FFMPEGAudioDecoder, "FFMPEG Audio Decoder");
+    hr = captureGraph.RenderStream(null, MediaType.Audio, decryptor, audioDecoder, null);
     if (hr < 0)
     {
         MessageBox.Show(this, $"Unable to play the audio (0x{hr:X8}), playing video only.");
@@ -463,7 +469,7 @@ Let's encrypt video files with a password on Windows. First with the ready-made 
 
 ### How it works
 
-How does it work? The video is encoded to H.264 and the audio to AAC. The encryptor filter encrypts both and writes them into one file. Only the decryptor filter, with the same key, can read that file back. Version 9 files use AES-256, version 8 files use AES-128. The key is a string, and version 9 also takes a file or binary data as the key. All of these are DirectShow filters, so they work in any DirectShow graph. You need Windows 10 or 11. For the app part, install Video Encryptor. For the code, install the Video Encryption SDK: it registers the filters, and it includes LAV Filters, which the demo uses to read MP4 files. Then Visual Studio 2022 or 2026 with the .NET desktop development workload, and the demos from the directshow-samples repository on GitHub. Both installers are on visioforge.com.
+How does it work? The video is encoded to H.264 and the audio to AAC. The encryptor filter encrypts both and writes them into one file. Only the decryptor filter, with the same key, can read that file back. Version 9 files use AES-256, version 8 files use AES-128. The key is a string, and version 9 also takes a file or binary data as the key. All of these are DirectShow filters, so they work in any DirectShow graph. You need Windows 10 or 11. For the app part, install Video Encryptor. For the code, install the Video Encryption SDK: it registers the filters, and it includes the FFMPEG Source, which the demo uses to read MP4 files. Without its own license key the FFMPEG Source runs in trial mode and draws a watermark on the video. Then Visual Studio 2022 or 2026 with the .NET desktop development workload, and the demos from the directshow-samples repository on GitHub. Both installers are on visioforge.com.
 
 ### Video Encryptor: Simple view
 
@@ -487,7 +493,7 @@ ApplyEncryptorSettings configures the encryptor. With a license key, IVFRegister
 
 ### Encrypt: the graph
 
-SourceInitFile opens the source with LAV Splitter Source, which splits an MP4 into its video and audio streams. When LAV Filters are missing, the demo says so and stops. The video is decoded into the RGB2YUV filter first, and only then do the encoders join the graph. Then RenderStream connects RGB2YUV through the H.264 encoder to the encryptor. If the file has an audio stream, it goes through the AAC encoder to the encryptor too. A file without audio is encrypted video-only. Last, the encryptor connects to the File Writer.
+SourceInitFile opens the source with the FFMPEG Source, which reads an MP4 and outputs its video and audio decoded. When the FFMPEG Source is missing, the demo says so and stops. The video goes into the RGB2YUV filter first, and only then do the encoders join the graph. Then RenderStream connects RGB2YUV through the H.264 encoder to the encryptor. If the file has an audio stream, it goes through the AAC encoder to the encryptor too. A file without audio is encrypted video-only. Last, the encryptor connects to the File Writer.
 
 ### Encrypt a file
 
@@ -495,7 +501,7 @@ Run the Encryption Demo. Set the source file, the output file, and the password.
 
 ### Play it back
 
-Now the Player Demo. A plain File Source reads the encrypted file: it's just bytes until the decryptor sees them. The decryptor filter matches the encryptor: version 9 for AES-256. It takes the key through the same IVFCryptoConfig interface. The source connects to the decryptor. The decryptor's video goes to the VMR-9 renderer, and its audio, if the file has any, to the default sound device. Set Player Demo as the startup project and run it. Pick the encrypted file and type the same password. Start, and it plays. The same player opens the file Video Encryptor made. That one is a version 8 file, so choose AES-128. In the trial, this one shows a small Unregistered mark in its corner.
+Now the Player Demo. A plain File Source reads the encrypted file: it's just bytes until the decryptor sees them. The decryptor filter matches the encryptor: version 9 for AES-256. It takes the key through the same IVFCryptoConfig interface. The source connects to the decryptor. The decryptor's video goes through the FFMPEG Video Decoder to the VMR-9 renderer, and its audio, if the file has any, through the FFMPEG Audio Decoder to the default sound device. Set Player Demo as the startup project and run it. Pick the encrypted file and type the same password. Start, and it plays. The same player opens the file Video Encryptor made. That one is a version 8 file, so choose AES-128. In the trial, this one shows a small Unregistered mark in its corner.
 
 ### Good to know
 

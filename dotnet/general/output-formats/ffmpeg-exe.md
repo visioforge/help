@@ -274,7 +274,7 @@ A native ARM64 app (`win-arm64`) runs the ARM64 build of the FFmpeg executable, 
 Install-Package VisioForge.DotNet.Core.Redist.FFMPEG.arm64
 ```
 
-Without that package an ARM64 app runs the x64 `vfffmpeg64.exe` from `Redist.FFMPEG.x64` under emulation. The ARM64 build has no NVENC, Intel QSV or AMF encoders. The other ARM64 packages an app needs are listed in [Windows ARM64](../guides/windows-arm64.md).
+Without that package an ARM64 app runs the x64 `vfffmpeg64.exe` from `Redist.FFMPEG.x64` under emulation. With neither package in the app, on a PC where the SDK setup is installed it runs the setup's `vfffmpeg_arm64.exe` from PATH. The ARM64 build has no NVENC, Intel QSV or AMF encoders. The other ARM64 packages an app needs are listed in [Windows ARM64](../guides/windows-arm64.md).
 
 ## Troubleshooting and Optimization
 

@@ -213,7 +213,7 @@ Para ejemplos completos incluyendo configuración de grafo de filtros, vea la [P
 
 ## Cifrar y reproducir un archivo en C\#
 
-Las [demos C#](https://github.com/visioforge/directshow-samples/tree/main/Video%20Encryption%20SDK/dotnet) construyen dos grafos DirectShow: Encryption Demo escribe un archivo cifrado y Player Demo lo reproduce. Ambas son aplicaciones WinForms en .NET 8 para x64 y acceden a DirectShow mediante el paquete NuGet [VisioForge.DirectShowAPI](https://www.nuget.org/packages/VisioForge.DirectShowAPI). Leen archivos MP4 mediante LAV Filters, que incluye el instalador de Video Encryption SDK. El código siguiente se basa en las demos.
+Las [demos C#](https://github.com/visioforge/directshow-samples/tree/main/Video%20Encryption%20SDK/dotnet) construyen dos grafos DirectShow: Encryption Demo escribe un archivo cifrado y Player Demo lo reproduce. Ambas son aplicaciones WinForms en .NET 8 para x64 y acceden a DirectShow mediante el paquete NuGet [VisioForge.DirectShowAPI](https://www.nuget.org/packages/VisioForge.DirectShowAPI). Leen archivos MP4 mediante el FFMPEG Source y decodifican la reproducción con sus FFMPEG Video Decoder y FFMPEG Audio Decoder, que incluye el instalador de Video Encryption SDK (modo de prueba sin una clave de licencia del FFMPEG Source). El código siguiente se basa en las demos.
 
 ### Añadir los filtros
 
@@ -267,12 +267,12 @@ cryptoConfig.ApplyString(password);
 
 ### Conectar el grafo
 
-LAV Splitter Source divide el MP4 en sus flujos de video y audio. El video se decodifica primero en el filtro RGB2YUV, y solo después se añaden los codificadores al grafo. Un archivo sin flujo de audio se cifra solo con video.
+El FFMPEG Source abre el MP4 y entrega su video y audio decodificados. El FFMPEG Source se instala con Video Encryption SDK, pero se licencia aparte: sin su propia clave de licencia del FFMPEG Source funciona en modo de prueba y dibuja una marca de agua en el video, así que el archivo cifrado también la lleva. El video pasa primero al filtro RGB2YUV, y solo después se añaden los codificadores al grafo. Un archivo sin flujo de audio se cifra solo con video.
 
 ```csharp
-// LAV Splitter Source splits the file into video and audio streams
-Guid CLSID_LAVSplitterSource = new Guid("B98D13E7-55DB-4385-A33D-09FD1BA26338");
-sourceVideoFilter = FilterGraphTools.AddFilterFromClsid(filterGraphSource, CLSID_LAVSplitterSource, "LAV Splitter Source");
+// The FFMPEG Source opens the file and outputs decoded video and audio streams
+Guid CLSID_FFMPEGSource = new Guid("C5255DE3-50A7-4714-B763-D99E96E4CD52");
+sourceVideoFilter = FilterGraphTools.AddFilterFromClsid(filterGraphSource, CLSID_FFMPEGSource, "FFMPEG Source");
 hr = ((IFileSourceFilter)sourceVideoFilter).Load(edSourceFile.Text, null);
 DsError.ThrowExceptionForHR(hr);
 
@@ -310,7 +310,7 @@ DsError.ThrowExceptionForHR(hr);
 
 ### Reproducir el archivo
 
-Un File Source normal lee el archivo cifrado, y el filtro de descifrado lo descifra con la misma clave. El descifrador debe corresponder al archivo: versión 9 para AES-256, versión 8 para AES-128. Con una clave incorrecta, el grafo no puede conectar la salida del descifrador.
+Un File Source normal lee el archivo cifrado, y el filtro de descifrado lo descifra con la misma clave. El descifrador debe corresponder al archivo: versión 9 para AES-256, versión 8 para AES-128. Con una clave incorrecta, el grafo no puede conectar la salida del descifrador. Los decodificadores FFMPEG Video Decoder y FFMPEG Audio Decoder decodifican lo que entrega el descifrador; sin una clave de licencia del FFMPEG Source dibujan una marca de agua en el video.
 
 ```csharp
 var CLSID_FileSourceAsync = new Guid("E436EBB5-524F-11CE-9F53-0020AF0BA770");
@@ -355,7 +355,11 @@ vmrWindowlessControl.SetVideoClippingWindow(pnScreen.Handle);
 hr = captureGraph.RenderStream(null, null, source, null, decryptor);
 DsError.ThrowExceptionForHR(hr);
 
-hr = captureGraph.RenderStream(null, MediaType.Video, decryptor, null, videoRenderer);
+// The FFMPEG Video and Audio Decoders are never picked automatically, so the demo places them itself
+var CLSID_FFMPEGVideoDecoder = new Guid("934BBFAE-DE28-46C9-A2EC-85C84A1992BA");
+var videoDecoder = FilterGraphTools.AddFilterFromClsid(filterGraph, CLSID_FFMPEGVideoDecoder, "FFMPEG Video Decoder");
+
+hr = captureGraph.RenderStream(null, MediaType.Video, decryptor, videoDecoder, videoRenderer);
 DsError.ThrowExceptionForHR(hr);
 
 // Audio goes to the default sound device; a file without audio plays video-only
@@ -363,7 +367,9 @@ IPin audioPin = FilterHelper.GetFreePinWithMediaType(decryptor, PinDirection.Out
 if (audioPin != null)
 {
     Marshal.ReleaseComObject(audioPin);
-    hr = captureGraph.RenderStream(null, MediaType.Audio, decryptor, null, null);
+    var CLSID_FFMPEGAudioDecoder = new Guid("628842F2-F2E5-4D3F-8FA8-88C8B7C3CBAE");
+    var audioDecoder = FilterGraphTools.AddFilterFromClsid(filterGraph, CLSID_FFMPEGAudioDecoder, "FFMPEG Audio Decoder");
+    hr = captureGraph.RenderStream(null, MediaType.Audio, decryptor, audioDecoder, null);
     if (hr < 0)
     {
         MessageBox.Show(this, $"Unable to play the audio (0x{hr:X8}), playing video only.");
@@ -463,7 +469,7 @@ Vamos a cifrar archivos de video con una contraseña en Windows. Primero con la 
 
 ### Cómo funciona
 
-¿Cómo funciona? El video se codifica en H.264 y el audio en AAC. El filtro de cifrado cifra ambos y los escribe en un único archivo. Solo el filtro de descifrado, con la misma clave, puede volver a leer ese archivo. Los archivos de la versión 9 usan AES-256, los de la versión 8 usan AES-128. La clave es una cadena de texto, y la versión 9 también acepta un archivo o datos binarios como clave. Todos ellos son filtros DirectShow, así que funcionan en cualquier grafo DirectShow. Necesita Windows 10 u 11. Para la parte de la aplicación, instale Video Encryptor. Para el código, instale Video Encryption SDK: registra los filtros e incluye LAV Filters, que la demo usa para leer archivos MP4. Después, Visual Studio 2022 o 2026 con la carga de trabajo de desarrollo de escritorio de .NET, y las demos del repositorio directshow-samples en GitHub. Ambos instaladores están en visioforge.com.
+¿Cómo funciona? El video se codifica en H.264 y el audio en AAC. El filtro de cifrado cifra ambos y los escribe en un único archivo. Solo el filtro de descifrado, con la misma clave, puede volver a leer ese archivo. Los archivos de la versión 9 usan AES-256, los de la versión 8 usan AES-128. La clave es una cadena de texto, y la versión 9 también acepta un archivo o datos binarios como clave. Todos ellos son filtros DirectShow, así que funcionan en cualquier grafo DirectShow. Necesita Windows 10 u 11. Para la parte de la aplicación, instale Video Encryptor. Para el código, instale Video Encryption SDK: registra los filtros e incluye el FFMPEG Source, que la demo usa para leer archivos MP4. Sin su propia clave de licencia, el FFMPEG Source funciona en modo de prueba y dibuja una marca de agua en el video. Después, Visual Studio 2022 o 2026 con la carga de trabajo de desarrollo de escritorio de .NET, y las demos del repositorio directshow-samples en GitHub. Ambos instaladores están en visioforge.com.
 
 ### Video Encryptor: vista simple
 
@@ -487,7 +493,7 @@ ApplyEncryptorSettings configura el cifrador. Con una clave de licencia, IVFRegi
 
 ### Cifrar: el grafo
 
-SourceInitFile abre el original con LAV Splitter Source, que separa un MP4 en sus pistas de video y de audio. Si faltan los LAV Filters, la demo lo indica y se detiene. Primero el video se decodifica hacia el filtro RGB2YUV, y solo entonces los codificadores entran en el grafo. Después RenderStream conecta RGB2YUV, a través del codificador H.264, con el cifrador. Si el archivo tiene una pista de audio, también va al cifrador a través del codificador AAC. Un archivo sin audio se cifra solo con video. Por último, el cifrador se conecta con el File Writer.
+SourceInitFile abre el original con el FFMPEG Source, que lee un MP4 y entrega su video y su audio decodificados. Si falta el FFMPEG Source, la demo lo indica y se detiene. Primero el video pasa al filtro RGB2YUV, y solo entonces los codificadores entran en el grafo. Después RenderStream conecta RGB2YUV, a través del codificador H.264, con el cifrador. Si el archivo tiene una pista de audio, también va al cifrador a través del codificador AAC. Un archivo sin audio se cifra solo con video. Por último, el cifrador se conecta con el File Writer.
 
 ### Cifrar un archivo
 
@@ -495,7 +501,7 @@ Ejecute la Encryption Demo. Indique el archivo original, el archivo de salida y 
 
 ### Reproducirlo
 
-Ahora la Player Demo. Un File Source normal lee el archivo cifrado: para él son solo bytes hasta que los ve el descifrador. El filtro de descifrado corresponde al de cifrado: la versión 9 para AES-256. Recibe la clave mediante la misma interfaz IVFCryptoConfig. El origen se conecta con el descifrador. El video del descifrador va al renderizador VMR-9, y su audio, si el archivo lo tiene, al dispositivo de sonido predeterminado. Establezca Player Demo como proyecto de inicio y ejecútela. Elija el archivo cifrado y escriba la misma contraseña. Start, y se reproduce. El mismo reproductor abre el archivo que creó Video Encryptor. Ese es un archivo de la versión 8, así que elija AES-128. En la versión de prueba, este muestra una pequeña marca Unregistered en una esquina.
+Ahora la Player Demo. Un File Source normal lee el archivo cifrado: para él son solo bytes hasta que los ve el descifrador. El filtro de descifrado corresponde al de cifrado: la versión 9 para AES-256. Recibe la clave mediante la misma interfaz IVFCryptoConfig. El origen se conecta con el descifrador. El video del descifrador va al renderizador VMR-9 a través del FFMPEG Video Decoder, y su audio, si el archivo lo tiene, al dispositivo de sonido predeterminado a través del FFMPEG Audio Decoder. Establezca Player Demo como proyecto de inicio y ejecútela. Elija el archivo cifrado y escriba la misma contraseña. Start, y se reproduce. El mismo reproductor abre el archivo que creó Video Encryptor. Ese es un archivo de la versión 8, así que elija AES-128. En la versión de prueba, este muestra una pequeña marca Unregistered en una esquina.
 
 ### Conviene saber
 

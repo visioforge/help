@@ -7,7 +7,7 @@ description: Integrate VisioForge Video Capture SDK X (cross-platform edition) i
 
 This skill helps you add **VisioForge Video Capture SDK X** — the cross-platform "X" edition of the capture SDK — to a Windows Forms application. The X SDK shares its runtime with Media Blocks (GStreamer-backed under the hood) and exposes a high-level capture-and-record god-object (`VideoCaptureCoreX`) that mirrors the legacy `VideoCaptureCore` API but runs on the cross-platform engine. Same C# code targets Windows / macOS / Linux / iOS / Android — the only thing that changes between platforms is the UI host (WinForms here, MAUI / Avalonia / Uno / native elsewhere) and the per-OS native redist NuGet package.
 
-Pinned NuGet versions: wrapper **`2026.12.1`**, native redists at the versions shown in the csproj below (matches the [official Computer Vision sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Video%20Capture%20SDK%20X/WinForms/CSharp/Computer%20Vision) — the only WinForms sample shipped for Video Capture SDK X today). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
+Pinned NuGet versions: wrapper **`2026.12.2`**, native redists at the versions shown in the csproj below (matches the [official Computer Vision sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Video%20Capture%20SDK%20X/WinForms/CSharp/Computer%20Vision) — the only WinForms sample shipped for Video Capture SDK X today). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
 
 ## When to use this skill
 
@@ -37,18 +37,18 @@ Three packages are required for a Windows WinForms capture-and-record scenario �
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.2]"/>
   <!-- Required by the bundled reference sample (face / pedestrian detection,
        car counter). Remove it if you drop those processors. -->
-  <PackageReference Include="VisioForge.DotNet.Core.CV" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.CV" Version="[2026.12.2]"/>
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 </ItemGroup>
 ```
 
-`VisioForge.DotNet.VideoCapture` is the **same wrapper package** the legacy SDK uses — both `VideoCaptureCore` (legacy) and `VideoCaptureCoreX` (cross-platform) ship in it. What switches you to the X engine is the redist pair (`VisioForge.CrossPlatform.Core.Windows.x64` + a libav redist) plus the mandatory `VisioForgeX.InitSDKAsync()` boot below. The bundled `references/Sample.csproj` uses `VisioForge.CrossPlatform.Libav.Windows.x64.UPX` — a UPX-compressed variant (smaller download, slightly slower first-load); the non-UPX `VisioForge.CrossPlatform.Libav.Windows.x64` is interchangeable. Either works; pick one and stay consistent within the project.
+`VisioForge.DotNet.VideoCapture` is the **same wrapper package** the legacy SDK uses — both `VideoCaptureCore` (legacy) and `VideoCaptureCoreX` (cross-platform) ship in it. What switches you to the X engine is the redist pair (`VisioForge.CrossPlatform.Core.Windows.x64` + a libav redist) plus the mandatory `VisioForgeX.InitSDKAsync()` boot below. The bundled `references/Sample.csproj` uses `VisioForge.CrossPlatform.Libav.Windows.x64`; the `.UPX` package id forwards to it from 2026.12.2.
 
 `VisioForge.DotNet.Core.CV` carries the computer-vision processors (face detection, pedestrian detection, car counter) and always tracks the wrapper version. For 32-bit deployment, swap `.x64` for `.x86` on both redists. To support both architectures with a single AnyCPU build, reference both `.x64` and `.x86` of every redist and drop `<PlatformTarget>` from the csproj.
 
@@ -225,7 +225,7 @@ These are the four most common production issues — flag any of them on first r
 
 ### 3. `OnError` fires with "Codec not found" / "Element 'X' not found"
 
-**Cause**: the output format depends on a GStreamer plugin not present in the referenced redist. The default `VisioForge.CrossPlatform.Libav.Windows.x64(.UPX)` covers MP4 (libav h264), AAC, MPEG-TS, MOV, AVI, and WebM out of the box. Less common codecs (HAP, DNxHD, ProRes via plugin variants) may need a different redist family.
+**Cause**: the output format depends on a GStreamer plugin not present in the referenced redist. The default `VisioForge.CrossPlatform.Libav.Windows.x64` covers MP4 (libav h264), AAC, MPEG-TS, MOV, AVI, and WebM out of the box. Less common codecs (HAP, DNxHD, ProRes via plugin variants) may need a different redist family.
 
 **Fix**: check the error string against the upstream sample's csproj for the format you need; if it references an additional redist (e.g. for VP9 hardware encode), add it with the same version pin as the others.
 

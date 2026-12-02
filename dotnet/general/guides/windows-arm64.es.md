@@ -68,7 +68,11 @@ modos LAV y GPU y a `Auto_LAV` ya eliminados, reproducen mediante la fuente FFMP
 cualquier otra función de la lista se compila para x64 y se ejecuta en emulación en Windows en Arm.
 
 Una aplicación ARM64 nativa toma las bibliotecas nativas del SDK de los paquetes NuGet; no hay
-instalador redistribuible para ARM64.
+instalador redistribuible para ARM64. En un equipo con el instalador del SDK instalado, este añade su carpeta de FFmpeg ARM64
+al PATH, así que `FFMPEGEXEOutput` en una aplicación ARM64 nativa sin `Redist.FFMPEG.arm64` ni `Redist.FFMPEG.x64` ejecuta el
+`vfffmpeg_arm64.exe` instalado (reinicie Visual Studio o el terminal después de instalar el SDK para que la aplicación
+reciba el nuevo PATH); una aplicación que incluye `Redist.FFMPEG.x64` sigue ejecutando su propia versión x64 bajo emulación. Los equipos
+donde usted despliega la aplicación no tienen el instalador del SDK: distribuya `Redist.FFMPEG.arm64` con la aplicación.
 
 ## Aplicaciones .NET Framework
 

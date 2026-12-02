@@ -76,10 +76,10 @@ These packages provide comprehensive codec support for a wide range of media for
 - [VisioForge.CrossPlatform.Libav.Windows.x64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64) - 64-bit FFMPEG support
 - [VisioForge.CrossPlatform.Libav.Windows.arm64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.arm64) - ARM64 FFMPEG support. No Core package carries the FFmpeg (libav) elements, and `Core.Windows.arm64` also has no mpg123 MP3 decoder, so on Windows on Arm MP3 playback needs this package too
 
-For applications with size constraints, compressed versions of these packages utilizing UPX compression are available:
+From version 2026.12.2, the UPX-compressed package ids below forward to the current plain packages above, so existing projects keep building (rebuild clean after the update - delete `bin` and `obj` - or the output folder keeps the old compressed copies, which have the same file dates); new projects reference the plain packages:
 
-- [VisioForge.CrossPlatform.Libav.Windows.x86.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x86.UPX) - Compressed 32-bit FFMPEG support
-- [VisioForge.CrossPlatform.Libav.Windows.x64.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64.UPX) - Compressed 64-bit FFMPEG support
+- [VisioForge.CrossPlatform.Libav.Windows.x86.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x86.UPX) - Forwards to VisioForge.CrossPlatform.Libav.Windows.x86
+- [VisioForge.CrossPlatform.Libav.Windows.x64.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64.UPX) - Forwards to VisioForge.CrossPlatform.Libav.Windows.x64
 
 ### Cloud Integration - Amazon Web Services
 
@@ -147,13 +147,18 @@ When deploying VisioForge-based applications for Windows, consider these recomme
 1. Choose the appropriate architecture packages (x86 or x64) based on your target platform
 2. Include the FFMPEG packages for comprehensive media format support
 3. Only include specialized hardware packages when needed to minimize deployment size
-4. For security-sensitive applications, consider using the UPX compressed versions to obfuscate native libraries
+4. Reference the plain FFMPEG packages: their libraries load faster and use less memory than the former UPX-compressed builds
 5. Always test your deployment on a clean system to ensure all dependencies are properly resolved
 
 ## The shared native plugin cache
 
-At start-up the SDK does not load its GStreamer libraries from your application's output folder directly.
-It mirrors that folder's `x64`, `x86` or `arm64` subfolder into a shared location and loads from there:
+At start-up the SDK loads its GStreamer libraries from your application's output folder - its `x64`, `x86` or
+`arm64` subfolder - when the plugin registry that `VisioForge.CrossPlatform.Core.Windows` ships fits that folder,
+which it does for a folder path of up to 200 bytes (200 characters of plain Latin letters, fewer with other scripts). The registry is then kept in the user's profile, under
+`%LocalAppData%\VisioForge\GStreamer`, since an application installed under `Program Files` cannot write its own
+folder. Otherwise - a longer folder path, or a native folder that also holds a library of the VLC, LAV, XIPH,
+WebM, MP4 or Shared redists, or a stale `gstaravis.dll` - the SDK mirrors that subfolder into a shared location and
+loads from there:
 
 ```text
 %PUBLIC%\.gstreamer\<sdk-version>-<native-set>\<arch>
@@ -182,7 +187,10 @@ and no others; otherwise it loads them in place. The libraries also load in plac
 into the SDK before `InitSDK` and GStreamer was already loaded from the application's folder, for example through
 `PATH`; call `VisioForgeX.InitSDK()` first to use the shared cache.
 
-Clearing `%PUBLIC%\.gstreamer` is safe at any time; the next start rebuilds it.
+Clearing `%PUBLIC%\.gstreamer` is safe at any time; the next start rebuilds it. The same holds for
+`%LocalAppData%\VisioForge\GStreamer`, which holds the registries of libraries loaded in place by an application
+without package identity; a registry no start has used for 30 days is removed at the next start that keeps its registry there. Libraries loaded in place stay open in your application's folder while it runs, so
+an update that replaces them has to wait until the application exits.
 
 To take the shared cache out of the picture and load exactly what your application deployed, point
 `VisioForgeX.CacheFolder` at your own native folder **before** calling `InitSDK`:
@@ -193,8 +201,8 @@ VisioForgeX.InitSDK();
 ```
 
 This is the right setting for verifying that a redistributable is complete, and for an application that
-must not write outside its own directory. The cost is that the application no longer shares the
-machine-wide registry and scans the plugin set itself on every first start.
+must not write outside its own directory: the registry is kept beside the libraries. If that folder cannot be
+written, GStreamer cannot save the registry and scans the plugin set on every start.
 
 MAUI, WinUI 3 and Unity applications always load in place and never use the shared cache.
 

@@ -47,6 +47,9 @@ El primer paso implica crear una instancia de la clase `MediaInfoReader`:
 using VisioForge.Core.MediaInfo; // Espacio de nombres para MediaInfoReader
 using VisioForge.Core.Helpers;  // Espacio de nombres para TagLibHelper (opcional)
 
+// Localizar los archivos redistribuibles del SDK en la carpeta de la aplicación (una vez, al iniciar, si despliega con los paquetes NuGet)
+MediaInfoReader.ConfigureLocalRedist();
+
 // Crear una instancia de MediaInfoReader
 var infoReader = new MediaInfoReader();
 ```

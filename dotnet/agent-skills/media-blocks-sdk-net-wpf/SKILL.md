@@ -7,7 +7,7 @@ description: Integrate VisioForge Media Blocks SDK .NET into a Windows WPF appli
 
 This skill helps you add **VisioForge Media Blocks SDK .NET** to a Windows WPF application. Media Blocks is a graph-based pipeline SDK (think GStreamer-style filter chains) — you compose a pipeline by instantiating individual blocks (`SystemVideoSourceBlock`, `H264EncoderBlock`, `MP4SinkBlock`, `VideoRendererBlock`, `TeeBlock`, …), wiring their pads with `pipeline.Connect(output, input)`, then calling `await pipeline.StartAsync()`. Compared to the higher-level Video Capture SDK (a single `VideoCaptureCore` god-object), Media Blocks gives you full control over the topology — splitting streams with tees, mixing sources, transcoding without preview, swapping sinks at runtime — at the cost of having to wire every edge yourself.
 
-Pinned NuGet version: **`2026.12.1`** (matches the [official Simple Capture Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/Simple%20Capture%20Demo)). Moving to a newer 2026.x.x release means moving the wrapper to it and re-checking each redist against it.
+Pinned NuGet version: **`2026.12.2`** (matches the [official Simple Capture Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/Simple%20Capture%20Demo)). Moving to a newer 2026.x.x release means moving the wrapper to it and re-checking each redist against it.
 
 ## When to use this skill
 
@@ -35,11 +35,11 @@ Three packages are required for a Windows WPF capture-and-record pipeline — th
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.2]"/>
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 </ItemGroup>
 ```
 
@@ -222,7 +222,7 @@ These are the four most common production issues — flag any of them on first r
 
 ### 1. `DllNotFoundException` / "Unable to load DLL 'VisioForge_*' " or "libgstreamer-*.dll not found"
 
-**Cause**: missing redist NuGet (`VisioForge.CrossPlatform.Core.Windows.x64`, `VisioForge.CrossPlatform.Libav.Windows.x64.UPX`), or `<PlatformTarget>` doesn't match the redist's architecture (e.g. `<PlatformTarget>x86</PlatformTarget>` with the `.x64` redist), or the wrapper and redist versions drifted apart enough that the native ABI changed.
+**Cause**: missing redist NuGet (`VisioForge.CrossPlatform.Core.Windows.x64`, `VisioForge.CrossPlatform.Libav.Windows.x64`), or `<PlatformTarget>` doesn't match the redist's architecture (e.g. `<PlatformTarget>x86</PlatformTarget>` with the `.x64` redist), or the wrapper and redist versions drifted apart enough that the native ABI changed.
 
 **Fix**: reference both redist packages from the "NuGet packages" section, set `<PlatformTarget>x64</PlatformTarget>` to match, and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper. For 32-bit deployment swap `.x64` for `.x86` in both redist names and set `<PlatformTarget>x86</PlatformTarget>`.
 
@@ -236,7 +236,7 @@ These are the four most common production issues — flag any of them on first r
 
 **Cause**: an encoder/muxer/sink block in the graph requires native plugins from a redist that isn't referenced. For example, `WebMSinkBlock` + `VPXEncoderBlock` + `VorbisEncoderBlock` need both core and libav redists; some H.264 hardware paths also need the libav redist.
 
-**Fix**: ensure both `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Libav.Windows.x64.UPX` are referenced (the libav package is what most "missing element" errors trace back to). For specialised sinks (NDI, Decklink, WHIP) check the matching upstream sample's csproj for additional redist packages.
+**Fix**: ensure both `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Libav.Windows.x64` are referenced (the libav package is what most "missing element" errors trace back to). For specialised sinks (NDI, Decklink, WHIP) check the matching upstream sample's csproj for additional redist packages.
 
 ### 4. `await _pipeline.StartAsync()` deadlocks / preview is black on first frame
 

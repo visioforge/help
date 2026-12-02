@@ -34,6 +34,58 @@ Avant d'utiliser les exemples de code et d'intégrer les filtres dans votre appl
 
 ---
 
+## Licences
+
+L'installeur enregistre les filtres sur le système ; il ne les active pas. Un filtre qui accepte une clé de licence la reçoit via `IVFRegister` : récupérez l'interface du filtre et appelez `SetLicenseKey` avant de le configurer ou d'exécuter le graphe. La déclaration de l'interface pour C++, C# et Delphi se trouve dans le [guide d'enregistrement du SDK](../how-to-register.md).
+
+Sans clé, l'encodeur H.264 (v10), le multiplexeur MP4 (v10), MF Mux et l'encodeur FFMPEG affichent une fois une boîte de dialogue modale **Unregistered version** — au premier appel qui les configure, le nom du fichier de sortie ou les paramètres de l'encodeur — puis continuent de fonctionner. Les filtres RTSP Sink acceptent la clé et n'affichent aucune boîte de dialogue.
+
+`SetLicenseKey` renvoie `S_OK` que la clé soit valide ou non : une clé incorrecte ou expirée se manifeste par cette boîte de dialogue à l'exécution, pas par un appel en échec.
+
+### Clés de licence par filtre
+
+| Filtre | Binaire | IVFRegister |
+|---|---|---|
+| Encodeur H.264 (v10) | `VisioForge_H264_Encoder.ax` | Oui |
+| Multiplexeur MP4 (v10) | `VisioForge_MP4_Muxer_v10.ax` | Oui |
+| MF Mux | `VisioForge_MF_Mux.ax` | Oui |
+| Encodeur FFMPEG | `VisioForge_FFMPEG_Encoder.ax` | Oui |
+| RTSP Sink | `VisioForge_RTSP_Sink.ax` | Oui |
+| RTSP Sink X | `VisioForge_RTSP_Sink_X_x64.ax` | Oui |
+| NVENC | `VisioForge_NVENC.ax` | Non |
+| Encodeur H.264 v9 | `VisioForge_H264_Encoder_v9.ax` | Non |
+| Décodeur H.264 | `VisioForge_H264_Decoder.ax` | Non |
+| Multiplexeur MP4 v9 | `VisioForge_MP4_Muxer.ax` | Non |
+| Encodeur AAC (v9, v10) | `VisioForge_AAC_Encoder.ax`, `VisioForge_AAC_Encoder_v10.ax` | Non |
+| Encodeur MP3 (LAME) | `VisioForge_LAME.ax` | Non |
+| Filtres WebM | `VisioForge_WebM_*.ax` | Non |
+| RTSP Source | `VisioForge_RTSP_Source_Live555.ax` | Non |
+| Filtres de base | `VisioForge_BaseFilters.ax` | Non |
+
+Les filtres marqués Non n'implémentent pas `IVFRegister` : `QueryInterface` renvoie `E_NOINTERFACE` et aucune clé n'est nécessaire.
+
+### C++
+
+```cpp
+// Juste après la création du filtre, avant sa configuration ou l'exécution du graphe
+IVFRegister* pRegister = nullptr;
+if (SUCCEEDED(pFilter->QueryInterface(IID_IVFRegister, reinterpret_cast<void**>(&pRegister))))
+{
+    WCHAR licenseKey[] = L"YOUR-LICENSE-KEY";
+    pRegister->SetLicenseKey(licenseKey);
+    pRegister->Release();
+}
+```
+
+### C\#
+
+```cs
+var registration = filter as IVFRegister;
+registration?.SetLicenseKey(licenseKey);
+```
+
+---
+
 ## Fonctionnalités clés
 
 ### Prise en charge d'encodage multiformat

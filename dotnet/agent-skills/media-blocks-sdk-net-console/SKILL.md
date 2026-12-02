@@ -9,7 +9,7 @@ This skill helps you add **VisioForge Media Blocks SDK .NET** to a .NET console 
 
 In a console host the trade-off is simpler than on WPF/WinForms: there is no `VideoView` and therefore no `VideoRendererBlock`. Every running pipeline must terminate on a non-renderer sink (file sink, network sink, app-sink with custom delivery). The host process drives the pipeline directly and must keep the entry thread blocked until the pipeline reports stopped, or the muxer trailer never gets written.
 
-Pinned NuGet version: **`2026.12.1`** (matches the [official FileConvert sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/FileConvert)). Moving to a newer 2026.x.x release means moving the wrapper to it and re-checking each redist against it.
+Pinned NuGet version: **`2026.12.2`** (matches the [official FileConvert sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/FileConvert)). Moving to a newer 2026.x.x release means moving the wrapper to it and re-checking each redist against it.
 
 ## When to use this skill
 
@@ -36,11 +36,11 @@ Three packages are required for a Windows console pipeline — the .NET wrapper 
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.2]"/>
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 </ItemGroup>
 ```
 
@@ -191,7 +191,7 @@ These are the most common production issues — flag any of them on first run.
 
 ### 1. `DllNotFoundException` / "Unable to load DLL 'VisioForge_*' " or "libgstreamer-*.dll not found"
 
-**Cause**: missing redist NuGet (`VisioForge.CrossPlatform.Core.Windows.x64`, `VisioForge.CrossPlatform.Libav.Windows.x64.UPX`), or `<PlatformTarget>` doesn't match the redist's architecture (e.g. `<PlatformTarget>x86</PlatformTarget>` with the `.x64` redist), or the wrapper and redist versions drifted apart enough that the native ABI changed, or the TFM is bare `net10.0` instead of `net10.0-windows` so the `runtimes/win-*/native/` folder is never picked up.
+**Cause**: missing redist NuGet (`VisioForge.CrossPlatform.Core.Windows.x64`, `VisioForge.CrossPlatform.Libav.Windows.x64`), or `<PlatformTarget>` doesn't match the redist's architecture (e.g. `<PlatformTarget>x86</PlatformTarget>` with the `.x64` redist), or the wrapper and redist versions drifted apart enough that the native ABI changed, or the TFM is bare `net10.0` instead of `net10.0-windows` so the `runtimes/win-*/native/` folder is never picked up.
 
 **Fix**: reference both redist packages from the "NuGet packages" section, set `<PlatformTarget>x64</PlatformTarget>` to match, use a `-windows`-suffixed TFM, and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper. For 32-bit deployment swap `.x64` for `.x86` in both redist names and set `<PlatformTarget>x86</PlatformTarget>`.
 
@@ -205,7 +205,7 @@ These are the most common production issues — flag any of them on first run.
 
 **Cause**: an encoder/muxer/sink block in the graph requires native plugins from a redist that isn't referenced. For example, `WebMSinkBlock` + `VPXEncoderBlock` + `VorbisEncoderBlock` need both core and libav redists; some H.264 hardware paths also need the libav redist; AAC encoders pull from libav.
 
-**Fix**: ensure both `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Libav.Windows.x64.UPX` are referenced (the libav package is what most "missing element" errors trace back to). For specialised sinks (NDI, Decklink, WHIP) check the matching upstream sample's csproj for additional redist packages.
+**Fix**: ensure both `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Libav.Windows.x64` are referenced (the libav package is what most "missing element" errors trace back to). For specialised sinks (NDI, Decklink, WHIP) check the matching upstream sample's csproj for additional redist packages.
 
 ### 4. Adding a `VideoRendererBlock` in a console app — `ArgumentNullException` on construction or silent no-op
 

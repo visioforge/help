@@ -7,7 +7,7 @@ description: Integrate VisioForge Media Blocks SDK .NET into a Windows Forms app
 
 This skill helps you add **VisioForge Media Blocks SDK .NET** to a Windows Forms application. Unlike Video Capture SDK's high-level "set device + click record" API, Media Blocks is a **graph-based pipeline SDK**: you instantiate `MediaBlocksPipeline`, then construct source / transform / sink blocks (`SystemVideoSourceBlock`, `H264EncoderBlock`, `MP4SinkBlock`, …) and wire their pads together with `pipeline.Connect(outPad, inPad)`. This is the right tool when you need a custom topology — multi-source mixing, branched recording-plus-streaming via `TeeBlock`, on-the-fly transcoding, sample-grabber callbacks, etc. For a plain "show webcam, hit record" scenario, prefer `video-capture-sdk-net-winforms`.
 
-Pinned NuGet version: **`2026.12.1`** (matches the [official Simple Video Capture demo for Media Blocks WinForms](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WinForms/CSharp/Simple%20Video%20Capture%20Demo)). Moving to a newer 2026.x.x release means moving the wrapper to it and re-checking each redist against it: pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
+Pinned NuGet version: **`2026.12.2`** (matches the [official Simple Video Capture demo for Media Blocks WinForms](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WinForms/CSharp/Simple%20Video%20Capture%20Demo)). Moving to a newer 2026.x.x release means moving the wrapper to it and re-checking each redist against it: pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
 
 ## When to use this skill
 
@@ -35,13 +35,13 @@ The SDK ships as a single .NET meta-package plus two native runtime packages (th
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 </ItemGroup>
 ```
 
-`VisioForge.CrossPlatform.Core.Windows.x64` is the GStreamer core + VisioForge plugins. `VisioForge.CrossPlatform.Libav.Windows.x64.UPX` is the FFmpeg/libav redist (needed for H.264/AAC encode and most decode paths). Pin the runtime packages per the rule above - newest version published for each package at or before the wrapper's release. A redist behind the wrapper is normal and expected; a redist ahead of it is undefined behaviour.
+`VisioForge.CrossPlatform.Core.Windows.x64` is the GStreamer core + VisioForge plugins. `VisioForge.CrossPlatform.Libav.Windows.x64` is the FFmpeg/libav redist (needed for H.264/AAC encode and most decode paths). Pin the runtime packages per the rule above - newest version published for each package at or before the wrapper's release. A redist behind the wrapper is normal and expected; a redist ahead of it is undefined behaviour.
 
 For 32-bit deployment swap `.x64` for `.x86`. To support both architectures with a single AnyCPU build, reference both `.x64` and `.x86` of every redist.
 
@@ -205,7 +205,7 @@ These are the four most common production issues — flag any of them on first r
 
 **Cause**: the native runtime NuGet (`VisioForge.CrossPlatform.Core.Windows.x64`) was not referenced, or `<PlatformTarget>` is set to a value (`x86`, `arm64`) that doesn't match the runtime package architecture.
 
-**Fix**: reference both `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Libav.Windows.x64.UPX` explicitly (the .NET wrapper does NOT bring them in transitively for the cross-platform line). Keep `<Platforms>AnyCPU</Platforms>` or align `<PlatformTarget>` with the redist RID.
+**Fix**: reference both `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Libav.Windows.x64` explicitly (the .NET wrapper does NOT bring them in transitively for the cross-platform line). Keep `<Platforms>AnyCPU</Platforms>` or align `<PlatformTarget>` with the redist RID.
 
 ### 2. Trial-mode message / pipeline aborts with "SDK TRIAL period (30 days) is over"
 
@@ -215,9 +215,9 @@ These are the four most common production issues — flag any of them on first r
 
 ### 3. `OnError` fires with "no element ..." / "could not link" / "missing plugin"
 
-**Cause**: a block's underlying GStreamer element is in a redist not referenced by the project. The most common case is encoder blocks (`H264EncoderBlock`, `AACEncoderBlock`) without `VisioForge.CrossPlatform.Libav.Windows.x64.UPX`, or `WebMSinkBlock` without a WebM-aware redist.
+**Cause**: a block's underlying GStreamer element is in a redist not referenced by the project. The most common case is encoder blocks (`H264EncoderBlock`, `AACEncoderBlock`) without `VisioForge.CrossPlatform.Libav.Windows.x64`, or `WebMSinkBlock` without a WebM-aware redist.
 
-**Fix**: reference `VisioForge.CrossPlatform.Libav.Windows.x64.UPX` for any encode/decode work. For exotic codecs (some VPx, AV1) reference the matching cross-platform codec redist.
+**Fix**: reference `VisioForge.CrossPlatform.Libav.Windows.x64` for any encode/decode work. For exotic codecs (some VPx, AV1) reference the matching cross-platform codec redist.
 
 ### 4. Black / frozen preview, no `OnError`
 

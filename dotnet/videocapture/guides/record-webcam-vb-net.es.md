@@ -44,9 +44,9 @@ Grabar video de webcam en aplicaciones VB.NET es un requisito común para proyec
 Agregue los siguientes paquetes a su proyecto VB.NET:
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.1]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 ```
 
 ## Ejemplo completo de grabación de webcam en VB.NET

@@ -47,8 +47,8 @@ Agrega dependencias nativas específicas de plataforma:
 
 ```xml
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 
 <!-- macOS -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
@@ -161,7 +161,7 @@ await player.PlayAsync();
 
 `isLive: true` (el valor predeterminado del constructor) indica que el stream es en vivo: no tiene duración y `Position_SetAsync` no puede posicionarse. Abra una grabación de duración fija con `isLive: false` para obtener la duración y el posicionamiento.
 
-La fuente HTTP utiliza `souphttpsrc` de GStreamer: se incluye en los redistribuibles de Windows y macOS y, en Linux, en los paquetes de GStreamer de la distribución. En Android e iOS, abra la URL mediante `UniversalSourceSettings`.
+La fuente HTTP utiliza `souphttpsrc` de GStreamer, que se incluye en los redistribuibles de Windows y macOS, proviene de los paquetes de GStreamer de la distribución en Linux y está integrado en el GStreamer del SDK en Android e iOS.
 
 Un stream en vivo protegido con un token Bearer, desde el controlador `Loaded` de una ventana WPF (`_player` es un campo `MediaPlayerCoreX`, `VideoView1` el `VideoView` de la ventana):
 

@@ -110,8 +110,8 @@ Add the following packages to your project:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.2]"/>
 </ItemGroup>
 ```
 
@@ -123,8 +123,8 @@ Add platform-specific redistributable packages to your project:
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 </ItemGroup>
 ```
 
@@ -217,14 +217,14 @@ Here is a complete example `.csproj` file for an Uno Platform application with V
   
   <!-- VisioForge Core References -->
   <ItemGroup>
-    <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.1]"/>
-    <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.1]"/>
+    <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.2]"/>
+    <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.2]"/>
   </ItemGroup>
   
   <!-- Windows Platform -->
   <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
   </ItemGroup>
   
   <!-- Android Platform -->

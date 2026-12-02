@@ -69,7 +69,7 @@ Pour les développeurs .NET, l'interface d'enregistrement peut être importée �
         /// Clé de licence.
         /// </param>
         [PreserveSig]
-        void SetLicenseKey([In, MarshalAs(UnmanagedType.LPWStr)] string licenseKey);
+        int SetLicenseKey([In, MarshalAs(UnmanagedType.LPWStr)] string licenseKey);
     }
 ```
 
@@ -92,6 +92,6 @@ type
     /// <param name="licenseKey">
     /// Clé de licence.
     /// </param>
-    procedure SetLicenseKey(licenseKey: PWideChar); stdcall;
+    function SetLicenseKey(licenseKey: PWideChar): HResult; stdcall;
   end;
 ```

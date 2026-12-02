@@ -198,29 +198,25 @@ YourApp\
 **Helper Libraries**:
 - `VisioForge_MFP64.dll`
 - `VisioForge_MFPX64.dll`
-### LAV Filters (Optional but Recommended)
-LAV Filters provide additional codec support and are included with Processing Filters Pack.
+### FFMPEG Source (replaces LAV Filters)
+Since version 2026.12.2 the Processing Filters Pack installs and registers the FFMPEG Source in place of LAV Filters. One `.ax` file holds three filters: FFMPEG Source (opens a file and outputs decoded video and audio), FFMPEG Video Decoder and FFMPEG Audio Decoder.
+The FFMPEG Source is licensed separately from the Processing Filters Pack. Without your own FFMPEG Source license key it runs in trial mode: it draws a watermark on the video it outputs, and in splitter mode its compressed output connects only to the FFMPEG decoders and the VisioForge Encryptor.
 #### x86
-**LAV Filters**:
-- `LAVSplitter.ax` - Source splitter
-- `LAVVideo.ax` - Video decoder
-- `LAVAudio.ax` - Audio decoder
-**FFmpeg Libraries for LAV**:
-- `avcodec-lav-58.dll`
-- `avformat-lav-58.dll`
-- `avfilter-lav-7.dll`
-- `avresample-lav-4.dll`
-- `avutil-lav-56.dll`
-- `swscale-lav-5.dll`
-**Additional Libraries**:
-- `libbluray.dll` - Blu-ray support
-- `IntelQuickSyncDecoder.dll` - Intel QuickSync hardware decoding
-**Manifest**:
-- `LAVFilters.Dependencies.manifest`
+**Filter**:
+- `VisioForge_FFMPEG_Source.ax` - FFMPEG Source, FFMPEG Video Decoder and FFMPEG Audio Decoder
+**FFmpeg Libraries**:
+- `avcodec-63.dll`
+- `avformat-63.dll`
+- `avutil-61.dll`
+- `swresample-7.dll`
+- `swscale-10.dll`
+**Additional Files**:
+- `cacert.pem` - Root certificates for https://, rtmps:// and tls:// sources
+- `msvcp140.dll`, `vcruntime140.dll` - Visual C++ runtime
 **License**:
-- `COPYING` - LAV Filters license (LGPL)
+- `dav1d-license.txt` - dav1d license notice
 #### x64
-Same files as x86 but 64-bit versions.
+Same files as x86 but 64-bit versions: `VisioForge_FFMPEG_Source_x64.ax` in place of `VisioForge_FFMPEG_Source.ax`, and `vcruntime140_1.dll` in addition.
 ### Installation Directory Structure
 ```
 YourApp\
@@ -237,26 +233,24 @@ YourApp\
 │   ├── VisioForge_MFP64.dll
 │   ├── VisioForge_MFPX.dll
 │   └── VisioForge_MFPX64.dll
-└── LAV\
+└── FFMPEG\
     ├── x86\
-    │   ├── LAVSplitter.ax
-    │   ├── LAVVideo.ax
-    │   ├── LAVAudio.ax
-    │   ├── avcodec-lav-58.dll
-    │   └── ... (other LAV files)
+    │   ├── VisioForge_FFMPEG_Source.ax
+    │   ├── avcodec-63.dll
+    │   └── ... (other FFMPEG Source files)
     └── x64\
-        ├── LAVSplitter.ax
-        ├── LAVVideo.ax
-        └── ... (other LAV files)
+        ├── VisioForge_FFMPEG_Source_x64.ax
+        ├── avcodec-63.dll
+        └── ... (other FFMPEG Source files)
 ```
 ### License Files
 - `license.rtf` - VisioForge SDK license
 - `VisioForge_AsyncEx_license.htm` - Async filter license
 - `VisioForge_Audio_Effects_4_note.txt` - Audio effects notes
-- `COPYING` - LAV Filters license (in LAV directory)
+- `dav1d-license.txt` - dav1d license notice (in the FFMPEG directory)
 ### Total Size
-- **Without LAV Filters**: ~20-30 MB
-- **With LAV Filters**: ~80-100 MB
+- **Without the FFMPEG Source**: ~20-30 MB
+- **With the FFMPEG Source**: ~100-110 MB
 ---
 
 ## Encoding Filters Pack
@@ -307,7 +301,6 @@ YourApp\
 
 **Intel QuickSync** (optional):
 - `libmfxsw32.dll` - QuickSync software library
-- `libmfxxp32.dll` - QuickSync XP library
 
 #### x64 (64-bit)
 
@@ -351,7 +344,6 @@ YourApp\
 
 **Intel QuickSync** (optional):
 - `libmfxsw64.dll`
-- `libmfxxp64.dll`
 
 ### FFMPEG Encoder
 
@@ -552,7 +544,7 @@ For each SDK, you must include:
 5. ✅ **License File** - license.rtf (display in installer)
 6. ✅ **VC++ Redistributable** - Bundle or download in installer
 ### Optional Files
-- 📄 **LAV Filters** - Enhanced codec support (Processing Filters Pack)
+- 📄 **FFMPEG Source** - Opens most video formats (Processing Filters Pack; trial mode without its own license key)
 - 📄 **QuickSync DLLs** - Intel hardware encoding (Encoding Filters Pack)
 - 📄 **VLC Locale** - Multi-language support (VLC Source)
 - 📄 **Registration Utility** - reg_special.exe (alternative to regsvr32)
@@ -575,7 +567,7 @@ For each SDK, you must include:
 |-----|--------------|------------------|
 | **FFMPEG Source** | ~33 MB (x86) | ~78 MB (both arch) |
 | **VLC Source** | ~150 MB | ~200 MB (with locales) |
-| **Processing Filters** | ~20 MB | ~180 MB (with LAV) |
+| **Processing Filters** | ~20 MB | ~110 MB (with FFMPEG Source) |
 | **Encoding Filters** | ~40 MB | ~300 MB (complete) |
 | **Virtual Camera** | ~15 MB | ~35 MB (both arch) |
 

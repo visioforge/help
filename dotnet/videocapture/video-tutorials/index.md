@@ -31,6 +31,7 @@ Capture your desktop, application windows, or specific screen regions with pixel
 
 * [**Screen Capture to AVI Format**](screen-capture-avi.md) - Implement full-screen or region capture to industry-standard AVI format with configurable codecs
 * [**Screen Recording to MP4 Files**](screen-capture-mp4.md) - Create efficient MP4 recordings from desktop activity with adjustable quality settings
+* [**Screen and Webcam Picture-in-Picture**](screen-webcam-picture-in-picture.md) - Record the screen with the webcam in a corner and the microphone into one MP4, for webinars and walkthroughs
 * [**Screen Capture with WMV Output**](screen-capture-wmv.md) - Utilize WMV format for optimized file size screen recordings and compatibility
 
 Learn to capture mouse movements, clicks, and keyboard activity alongside your screen recordings for comprehensive demonstrations.

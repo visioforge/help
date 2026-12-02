@@ -7,7 +7,7 @@ description: Integrate VisioForge Media Player SDK .NET (file/stream playback) i
 
 This skill helps you add **VisioForge Media Player SDK .NET** to a Windows WPF application. It covers playback of local video/audio files, network streams (HTTP, RTSP, UDP, RTMP), and DVD/Blu-ray, with seek, pause/resume, audio device selection, volume control, and a bindable timeline. The SDK is Windows-only (DirectShow / Media Foundation under the hood) — for cross-platform playback (macOS, iOS, Android, Linux), use one of the `media-blocks-sdk-net-{maui,avalonia,uno}` skills instead.
 
-Pinned NuGet version: **`2026.12.1`** (matches the [official Simple Player Demo sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK/WPF/CSharp/Simple%20Player%20Demo)). Newer 2026.x.x patch versions are drop-in compatible.
+Pinned NuGet version: **`2026.12.2`** (matches the [official Simple Player Demo sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK/WPF/CSharp/Simple%20Player%20Demo)). Newer 2026.x.x patch versions are drop-in compatible.
 
 ## When to use this skill
 
@@ -36,9 +36,9 @@ Media Player SDK .NET 2026.x supports `net472`, `netcoreapp3.1`, `net5.0-windows
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.12.2]"/>
 </ItemGroup>
 ```
 
@@ -48,7 +48,7 @@ If your inputs need codec-heavy decoding (WebM/VP9, certain HEVC paths, exotic c
 
 ### Full minimal csproj
 
-See `references/Sample.csproj` in the bundled archive. Adapted from the official Simple Player Demo sample (`_DEMOS/Media Player SDK/WPF/CSharp/Simple Player Demo/`). Changes vs upstream: the per-TFM file matrix (`net472`/`net5`/`net6`/`net7`/`net8`/`net9`/`net10`) is collapsed to a single `<TargetFramework>net10.0-windows</TargetFramework>`; `<PlatformTarget>x64</PlatformTarget>` and the sample's redist `<PackageReference>` lines are kept; the analyzer block (`<EnableNETAnalyzers>`, `<AnalysisLevel>`, `<NoWarn>S2325</NoWarn>`) is dropped; the `visioforge_main_icon.ico` reference and `<Content Include="visioforge_main_icon.ico" />` are removed (the bundled `references/` folder ships **no** icon — you supply your own application icon if needed); `<AssemblyName>` is shortened to `WPF Simple Player`. The bundled file builds standalone against the public NuGet packages.
+See `references/Sample.csproj` in the bundled archive. Adapted from the official Simple Player Demo sample (`_DEMOS/Media Player SDK/WPF/CSharp/Simple Player Demo/`). Changes vs upstream: the per-TFM file matrix (`net472`/`net5`/`net6`/`net7`/`net8`/`net9`/`net10`) is collapsed to a single `<TargetFramework>net10.0-windows</TargetFramework>`; `<PlatformTarget>x64</PlatformTarget>` and the sample's redist `<PackageReference>` lines are kept; the analyzer block (`<EnableNETAnalyzers>`, `<AnalysisLevel>`) is dropped; the `visioforge_main_icon.ico` reference and `<Content Include="visioforge_main_icon.ico" />` are removed (the bundled `references/` folder ships **no** icon — you supply your own application icon if needed); `<AssemblyName>` is shortened to `WPF Simple Player`. The bundled file builds standalone against the public NuGet packages.
 
 ### Project platform
 

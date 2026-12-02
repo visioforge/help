@@ -69,7 +69,7 @@ For .NET developers, the registration interface can be imported using the follow
         /// License Key.
         /// </param>
         [PreserveSig]
-        void SetLicenseKey([In, MarshalAs(UnmanagedType.LPWStr)] string licenseKey);
+        int SetLicenseKey([In, MarshalAs(UnmanagedType.LPWStr)] string licenseKey);
     }
 ```
 
@@ -92,6 +92,6 @@ type
     /// <param name="licenseKey">
     /// License Key.
     /// </param>
-    procedure SetLicenseKey(licenseKey: PWideChar); stdcall;
+    function SetLicenseKey(licenseKey: PWideChar): HResult; stdcall;
   end;
 ```

@@ -31,9 +31,9 @@ importe `VisioForge.Core` debe calificar `BaseContext`; un alias con `using` tam
 ## Instalación
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.1]" />
+<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.2]" />
 <!-- The virtual camera and virtual audio card filters -->
-<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.1]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.2]" />
 ```
 
 `Redist.VirtualCamera.x64` contiene los filtros que cargan Zoom, OBS y los navegadores: el filtro lo carga la aplicación
@@ -171,8 +171,8 @@ Para enviarlos a otro lugar, derive de `BaseContext` y sobrescriba `Error` y `Wa
 ## Licencias
 
 Sin clave de licencia, la cámara virtual dibuja una franja TRIAL sobre la imagen. Pase la clave que recibió con la compra
-de Virtual Camera SDK al constructor de `VirtualVideoWriter`; la clave en
-`HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK\License` también funciona.
+de Virtual Camera SDK al constructor de `VirtualVideoWriter`; un valor de cadena (REG_SZ) llamado `License` bajo la clave
+`HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK`, en la vista de registro de 64-bits, también funciona.
 
 ## Demo
 

@@ -31,6 +31,7 @@ Capturez votre bureau, vos fenêtres d'applications ou des régions d'écran sp�
 
 * [**Capture d'écran au format AVI**](screen-capture-avi.md) — Implémentez la capture plein écran ou par région au format AVI standard de l'industrie avec des codecs configurables
 * [**Enregistrement d'écran en fichiers MP4**](screen-capture-mp4.md) — Créez des enregistrements MP4 efficaces de l'activité du bureau avec des paramètres de qualité ajustables
+* [**Écran et webcam en incrustation**](screen-webcam-picture-in-picture.md) — Enregistrez l'écran avec la webcam dans un coin et le microphone dans un seul MP4, pour les webinaires et les démonstrations
 * [**Capture d'écran avec sortie WMV**](screen-capture-wmv.md) — Utilisez le format WMV pour des enregistrements d'écran à taille de fichier optimisée et une compatibilité
 
 Apprenez à capturer les mouvements de la souris, les clics et l'activité du clavier en complément de vos enregistrements d'écran pour des démonstrations exhaustives.

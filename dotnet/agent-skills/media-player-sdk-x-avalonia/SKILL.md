@@ -7,7 +7,7 @@ description: Integrate VisioForge Media Player SDK X (cross-platform edition) in
 
 This skill helps you add **VisioForge Media Player SDK X** — the cross-platform "X" edition of the player SDK — to an Avalonia UI application that targets **Windows, Linux, and macOS** from a single codebase. Media Player SDK X exposes a high-level playback god-object (`MediaPlayerCoreX`) — local files, HTTP(S), HLS, RTSP, RTMP, MMS, image sequences — with seek, pause/resume, rate control, volume, audio-device selection, frame-stepping, tag reading, and `MediaInfoReaderX` stream introspection. Same C# code targets all three desktop OSes — only the UI host (Avalonia here) and the per-OS native redist NuGet package change between platforms.
 
-Pinned NuGet versions: wrapper **`2026.12.1`**, Windows, macOS and Linux native redists at the versions shown in the csproj below (matches the [official Simple Media Player Avalonia sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/Avalonia)). Pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
+Pinned NuGet versions: wrapper **`2026.12.2`**, Windows, macOS and Linux native redists at the versions shown in the csproj below (matches the [official Simple Media Player Avalonia sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/Avalonia)). Pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
 
 ## When to use this skill
 
@@ -34,7 +34,7 @@ Media Player SDK X for Avalonia is **not** a single meta-package. You add the SD
 | `VisioForge.DotNet.MediaBlocks` | Managed SDK (engine + `MediaPlayerCoreX` lives here, despite the package name) | Always |
 | `VisioForge.DotNet.Core.UI.Avalonia` | Avalonia `VideoView` control | Always |
 | `VisioForge.CrossPlatform.Core.Windows.x64` | Native runtime on Windows | `-windows` |
-| `VisioForge.CrossPlatform.Libav.Windows.x64.UPX` | FFmpeg/libav runtime on Windows (UPX-compressed; non-UPX `VisioForge.CrossPlatform.Libav.Windows.x64` is interchangeable) | `-windows` |
+| `VisioForge.CrossPlatform.Libav.Windows.x64` | FFmpeg/libav runtime on Windows (the `.UPX` package id forwards to this one from 2026.12.2) | `-windows` |
 | `VisioForge.CrossPlatform.Core.macOS` | Native runtime on macOS | `-macos` |
 | `VisioForge.CrossPlatform.Core.Linux.x64` / `VisioForge.CrossPlatform.Core.Linux.arm64` | The SDK's own native libraries on Linux (color conversion behind snapshots, frame-to-bitmap conversion and overlays; 3D LUT; Data Matrix) — no GStreamer inside | Linux, one per architecture |
 
@@ -70,8 +70,8 @@ The full minimal csproj is in `references/Sample.csproj`. Adapted from the offic
   <OutputType>WinExe</OutputType>
 </PropertyGroup>
 <ItemGroup Condition="$([MSBuild]::IsOsPlatform('Windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 </ItemGroup>
 
 <PropertyGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">

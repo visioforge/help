@@ -31,9 +31,9 @@ imports `VisioForge.Core.VirtualCamera.Push` qualifies `VirtualVideoWriter` and 
 ## Install
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.1]" />
+<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.2]" />
 <!-- The virtual camera and virtual audio card filters -->
-<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.1]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.2]" />
 ```
 
 `Redist.VirtualCamera.x64` carries the filters Zoom, OBS and browsers load: the consumer application loads the filter,
@@ -164,8 +164,8 @@ route them elsewhere, derive from `BaseContext` and override `Error` and `Warnin
 ## Licensing
 
 Without a license key the virtual camera draws a TRIAL strip across the picture. Pass the key you received with your
-Virtual Camera SDK purchase to the `VirtualVideoWriter` constructor; the key in
-`HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK\License` works as well.
+Virtual Camera SDK purchase to the `VirtualVideoWriter` constructor; a string (REG_SZ) value named `License` under the
+`HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK` key, in the 64-bit registry view, works as well.
 
 ## Demo
 

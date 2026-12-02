@@ -214,6 +214,8 @@ captureX.Video_Source = videoMixer;
 
 #### Ajout de plusieurs sources
 
+`ScreenCaptureD3D11SourceSettings` est une entrée du mixeur depuis la version 2026.12.2 du SDK ; avec les versions antérieures, utilisez ici `ScreenCaptureDX9SourceSettings`, obsolète.
+
 Vous pouvez ajouter diverses sources vidéo au mélangeur, en positionnant chacune exactement là où c'est nécessaire :
 
 ```cs
@@ -230,13 +232,16 @@ var cameraSource = new VideoCaptureDeviceSourceSettings();
 videoMixer.Add(cameraSource, new Rect(0, 0, 1920, 1080));
 
 // Ajouter une source de capture d'écran dans le coin supérieur droit, région 640×480.
-var screenSource = new ScreenCaptureDX9SourceSettings();
+var screenSource = new ScreenCaptureD3D11SourceSettings();
 screenSource.CaptureCursor = true;
 screenSource.FrameRate = VideoFrameRate.FPS_30;
 
 // left = 1280, top = 0, right = 1280+640 = 1920, bottom = 0+480 = 480.
 videoMixer.Add(screenSource, new Rect(1280, 0, 1920, 480));
 ```
+
+Le [tutoriel écran et webcam en incrustation](../video-tutorials/screen-webcam-picture-in-picture.md) construit une application WPF complète avec la disposition contraire : l'écran en arrière-plan et la caméra dans un coin.
+
 
 #### Reconfiguration des sources avant Start
 
@@ -290,7 +295,7 @@ Consultez la page principale [Déploiement](../deployment.md) pour les dernière
 Les capacités de mixage vidéo permettent de nombreux scénarios d'application :
 
 - Surveillance de sécurité multi-caméras
-- Visioconférence avec partage d'écran
+- Visioconférence avec partage d'écran, ou l'enregistrement d'un webinaire avec la webcam par-dessus l'écran ([tutoriel](../video-tutorials/screen-webcam-picture-in-picture.md))
 - Diffusion avec superposition de commentateur
 - Présentations éducatives avec plusieurs entrées
 - Flux de jeux vidéo avec caméra du joueur

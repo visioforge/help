@@ -9,7 +9,7 @@ This skill helps you add **VisioForge Media Blocks SDK .NET** — the graph-base
 
 The same C# pipeline code runs unchanged on every Uno target; what differs is the per-OS native redist NuGet, the permission paperwork, and the `Uno.Sdk` MSBuild SDK plus the `VisioForge.DotNet.Core.UI.Uno` `VideoView` control. Under the hood the engine is GStreamer-based and shared with `VideoCaptureCoreX`.
 
-Pinned NuGet versions (match the bundled `references/Sample.csproj` and the upstream Uno `VideoCaptureUnoX` sample): wrapper **`2026.12.1`**, Uno UI **`2026.12.1`**, per-OS native redists at the versions shown in the csproj below. Moving to a newer 2026.x.x release means moving the wrapper to it and re-checking each redist against it — keep the wrapper and `VisioForge.DotNet.Core.UI.Uno` on the same version, and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper. A redist ahead of the wrapper is undefined behaviour and surfaces as `DllNotFoundException` or `Element 'X' not found` errors at pipeline start.
+Pinned NuGet versions (match the bundled `references/Sample.csproj` and the upstream Uno `VideoCaptureUnoX` sample): wrapper **`2026.12.2`**, Uno UI **`2026.12.2`**, per-OS native redists at the versions shown in the csproj below. Moving to a newer 2026.x.x release means moving the wrapper to it and re-checking each redist against it — keep the wrapper and `VisioForge.DotNet.Core.UI.Uno` on the same version, and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper. A redist ahead of the wrapper is undefined behaviour and surfaces as `DllNotFoundException` or `Element 'X' not found` errors at pipeline start.
 
 ## When to use this skill
 
@@ -40,7 +40,7 @@ Two managed packages always, plus per-OS native redists conditionally. The condi
 | `VisioForge.CrossPlatform.Core.iOS` | Native runtime on iOS | `-ios` |
 | `VisioForge.CrossPlatform.Core.macOS` | Native runtime on macOS (the desktop head, built on a Mac) | `-desktop` on a macOS host |
 
-Unlike the WPF Media Blocks layout (where `VisioForge.CrossPlatform.Libav.Windows.x64.UPX` ships compressed binaries), the Uno sample uses the un-UPX'd `VisioForge.CrossPlatform.Libav.Windows.x64`. UPX-compressed natives interact badly with some MSIX packaging flows on the WinAppSDK head — keep the non-UPX variant for Uno.
+The Uno sample uses `VisioForge.CrossPlatform.Libav.Windows.x64`, like the other Windows samples; the `.UPX` package id forwards to it from 2026.12.2.
 
 The Android target additionally needs a `<ProjectReference>` to `VisioForge.Core.Android.X10.csproj` (a small companion project that ships in the samples repo under `AndroidDependency/`) — that's how the `.aar` is bound. Copy that folder into your repo and reference it as shown in the bundled csproj. There's no NuGet equivalent today.
 

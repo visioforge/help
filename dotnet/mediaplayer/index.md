@@ -47,8 +47,8 @@ Add platform-specific native dependencies:
 
 ```xml
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 
 <!-- macOS -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
@@ -161,7 +161,7 @@ await player.PlayAsync();
 
 `isLive: true` (the constructor default) tells the source the stream is live: it has no duration and `Position_SetAsync` cannot seek. Open a fixed-length recording with `isLive: false` to get the duration and seeking.
 
-The HTTP source relies on GStreamer's `souphttpsrc`: it comes with the Windows and macOS redistributables, and on Linux from the distribution's GStreamer packages. On Android and iOS, open the URL through `UniversalSourceSettings` instead.
+The HTTP source relies on GStreamer's `souphttpsrc`, which ships with the Windows and macOS redistributables, comes from the distribution's GStreamer packages on Linux, and is built into the SDK's GStreamer on Android and iOS.
 
 A live stream behind a bearer token, from a WPF window's `Loaded` handler (`_player` is a `MediaPlayerCoreX` field, `VideoView1` the window's `VideoView`):
 

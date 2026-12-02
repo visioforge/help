@@ -214,6 +214,8 @@ captureX.Video_Source = mezcladorVideo;
 
 #### Añadir múltiples fuentes
 
+`ScreenCaptureD3D11SourceSettings` es una entrada del mezclador desde la versión 2026.12.2 del SDK; en las versiones anteriores use aquí la obsoleta `ScreenCaptureDX9SourceSettings`.
+
 Puede añadir varias fuentes de video al mezclador, posicionando cada una exactamente donde se necesite:
 
 ```cs
@@ -230,13 +232,16 @@ var fuenteCamara = new VideoCaptureDeviceSourceSettings();
 mezcladorVideo.Add(fuenteCamara, new Rect(0, 0, 1920, 1080));
 
 // Añadir una fuente de captura de pantalla en la esquina superior derecha, región 640×480.
-var fuentePantalla = new ScreenCaptureDX9SourceSettings();
+var fuentePantalla = new ScreenCaptureD3D11SourceSettings();
 fuentePantalla.CaptureCursor = true;
 fuentePantalla.FrameRate = VideoFrameRate.FPS_30;
 
 // left = 1280, top = 0, right = 1280+640 = 1920, bottom = 0+480 = 480.
 mezcladorVideo.Add(fuentePantalla, new Rect(1280, 0, 1920, 480));
 ```
+
+El [tutorial de pantalla y webcam en imagen dentro de imagen](../video-tutorials/screen-webcam-picture-in-picture.md) construye una aplicación WPF completa con la disposición contraria: la pantalla de fondo y la cámara en una esquina.
+
 
 #### Reconfigurar fuentes antes de Start
 
@@ -290,7 +295,7 @@ Consulte la página principal de [Despliegue](../deployment.md) para las depende
 Las capacidades de mezcla de video habilitan numerosos escenarios de aplicación:
 
 - Monitoreo de seguridad multi-cámara
-- Videoconferencia con compartir pantalla
+- Videoconferencia con compartir pantalla, o la grabación de un webinar con la webcam sobre la pantalla ([tutorial](../video-tutorials/screen-webcam-picture-in-picture.md))
 - Broadcasting con superposición de comentarista
 - Presentaciones educativas con múltiples entradas
 - Streams de gaming con cámara de jugador

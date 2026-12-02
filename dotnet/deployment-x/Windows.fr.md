@@ -76,10 +76,10 @@ Ces paquets fournissent une prise en charge complète des codecs pour une large 
 - [VisioForge.CrossPlatform.Libav.Windows.x64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64) — prise en charge FFMPEG 64 bits
 - [VisioForge.CrossPlatform.Libav.Windows.arm64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.arm64) — prise en charge FFMPEG ARM64. Aucun paquet Core ne contient les éléments FFmpeg (libav), et `Core.Windows.arm64` n'a pas non plus le décodeur MP3 mpg123 : sous Windows on Arm, la lecture MP3 nécessite donc aussi ce paquet
 
-Pour les applications avec des contraintes de taille, des versions compressées de ces paquets utilisant la compression UPX sont disponibles :
+Depuis la version 2026.12.2, les identifiants de paquet compressés avec UPX ci-dessous renvoient aux paquets standard actuels ci-dessus : les projets existants continuent de compiler (après la mise à jour, recompilez entièrement - supprimez `bin` et `obj` -, sinon le dossier de sortie garde les anciennes copies compressées, qui ont les mêmes dates de fichier), et les nouveaux projets référencent les paquets standard :
 
-- [VisioForge.CrossPlatform.Libav.Windows.x86.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x86.UPX) — prise en charge FFMPEG 32 bits compressée
-- [VisioForge.CrossPlatform.Libav.Windows.x64.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64.UPX) — prise en charge FFMPEG 64 bits compressée
+- [VisioForge.CrossPlatform.Libav.Windows.x86.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x86.UPX) — renvoie à VisioForge.CrossPlatform.Libav.Windows.x86
+- [VisioForge.CrossPlatform.Libav.Windows.x64.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64.UPX) — renvoie à VisioForge.CrossPlatform.Libav.Windows.x64
 
 ### Intégration cloud — Amazon Web Services
 
@@ -147,13 +147,18 @@ Lors du déploiement d'applications basées sur VisioForge pour Windows, prenez 
 1. Choisissez les paquets d'architecture appropriés (x86 ou x64) en fonction de votre plateforme cible
 2. Incluez les paquets FFMPEG pour une prise en charge complète des formats multimédias
 3. N'incluez les paquets de matériel spécialisé que lorsque cela est nécessaire afin de minimiser la taille de déploiement
-4. Pour les applications sensibles à la sécurité, envisagez d'utiliser les versions compressées UPX pour obfusquer les bibliothèques natives
+4. Référencez les paquets FFMPEG standard : leurs bibliothèques se chargent plus vite et utilisent moins de mémoire que les anciennes versions compressées avec UPX
 5. Testez toujours votre déploiement sur un système propre pour vous assurer que toutes les dépendances sont correctement résolues
 
 ## Le cache partagé des plugins natifs
 
-Au démarrage, le SDK ne charge pas ses bibliothèques GStreamer directement depuis le dossier de sortie de
-votre application. Il recopie le sous-dossier `x64`, `x86` ou `arm64` de ce dossier vers un emplacement
+Au démarrage, le SDK charge ses bibliothèques GStreamer depuis le dossier de sortie de votre application - son
+sous-dossier `x64`, `x86` ou `arm64` - lorsque le registre de plugins livré par
+`VisioForge.CrossPlatform.Core.Windows` correspond à ce dossier, ce qui est le cas pour un chemin de 200
+octets au plus (200 caractères latins sans accents, moins avec d'autres alphabets). Le registre est alors conservé dans le profil de l'utilisateur, sous
+`%LocalAppData%\VisioForge\GStreamer`, car une application installée sous `Program Files` ne peut pas écrire dans
+son propre dossier. Sinon - un chemin plus long, ou un dossier natif qui contient aussi une bibliothèque des
+redistribuables VLC, LAV, XIPH, WebM, MP4 ou Shared, ou un `gstaravis.dll` périmé - le SDK recopie ce sous-dossier vers un emplacement
 partagé et charge depuis celui-ci :
 
 ```text
@@ -184,7 +189,12 @@ chargent aussi sur place lorsque votre application a appelé le SDK avant `InitS
 chargé depuis le dossier de l'application, par exemple via `PATH` ; appelez d'abord `VisioForgeX.InitSDK()` pour
 utiliser le cache partagé.
 
-Supprimer `%PUBLIC%\.gstreamer` est sans danger à tout moment ; le démarrage suivant le reconstruit.
+Supprimer `%PUBLIC%\.gstreamer` est sans danger à tout moment ; le démarrage suivant le reconstruit. Il en va de
+même pour `%LocalAppData%\VisioForge\GStreamer`, qui contient les registres des bibliothèques chargées sur place par une
+application sans identité de package ; un registre qu'aucun démarrage n'a utilisé depuis 30 jours est supprimé au
+prochain démarrage qui y conserve son registre. Les bibliothèques chargées sur place restent
+ouvertes dans le dossier de votre application tant qu'elle s'exécute : une mise à jour qui les remplace doit attendre
+que l'application se ferme.
 
 Pour écarter le cache partagé et charger exactement ce que votre application a déployé, faites pointer
 `VisioForgeX.CacheFolder` vers votre propre dossier natif **avant** d'appeler `InitSDK` :
@@ -195,8 +205,9 @@ VisioForgeX.InitSDK();
 ```
 
 C'est le réglage à retenir pour vérifier qu'un redistribuable est complet, et pour une application qui ne
-doit rien écrire en dehors de son propre répertoire. Le coût est que l'application ne partage plus le
-registre de la machine et analyse elle-même l'ensemble des plugins à chaque premier démarrage.
+doit rien écrire en dehors de son propre répertoire : le registre est conservé à côté des bibliothèques. Si ce
+dossier n'est pas accessible en écriture, GStreamer ne peut pas enregistrer le registre et analyse l'ensemble des
+plugins à chaque démarrage.
 
 Les applications MAUI, WinUI 3 et Unity chargent toujours sur place et n'utilisent jamais le cache partagé.
 

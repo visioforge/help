@@ -81,10 +81,10 @@ The Avalonia template uses central package management, so NuGet writes the versi
 
 ```xml
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.1" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.1" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.1" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.2" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.11.26" />
@@ -93,7 +93,7 @@ The Avalonia template uses central package management, so NuGet writes the versi
 </ItemGroup>
 ```
 
-Take the latest versions from [nuget.org](https://www.nuget.org/profiles/visioforge). The macOS, Android, iOS and Linux redists are released on their own schedule, so their versions differ from the SDK's. Windows takes two redists, the native engine and the Libav codecs (`.UPX` is the size-optimized build); macOS, Android and iOS take one each, and Linux takes the core package for its architecture, which has no GStreamer inside. The video was recorded before the Linux core package lines were added here and in the Desktop head, so it does not show them.
+Take the latest versions from [nuget.org](https://www.nuget.org/profiles/visioforge). The macOS, Android, iOS and Linux redists are released on their own schedule, so their versions differ from the SDK's. Windows takes two redists, the native engine and the Libav codecs (`.UPX` forwards to the plain package from 2026.12.2); macOS, Android and iOS take one each, and Linux takes the core package for its architecture, which has no GStreamer inside. The video was recorded before the Linux core package lines were added here and in the Desktop head, so it does not show them; it also shows the former `.UPX` Libav id, which now forwards to the plain package.
 
 ## The Desktop head
 
@@ -110,7 +110,7 @@ Each head takes its redist in its own project file. Right-click `VisioForgeAvalo
 </PropertyGroup>
 <ItemGroup Condition="$([MSBuild]::IsOsPlatform('Windows'))">
   <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" />
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" />
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" />
 </ItemGroup>
 <ItemGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">
   <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" />

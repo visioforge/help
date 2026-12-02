@@ -255,9 +255,10 @@ int SetCustomOption([MarshalAs(UnmanagedType.LPStr)] string name,
 **Remarques d'utilisation** :
 
 - Doit être appelée **avant** de charger la source
-- Permet de transmettre n'importe quelle option AVFormatContext ou AVCodecContext de FFmpeg
+- Accepte les options de format, de démultiplexeur et de protocole de FFmpeg (AVFormatContext, celles du démultiplexeur et celles du protocole) sous leur nom exact, sensible à la casse ; les options du décodeur (AVCodecContext), comme `threads` ou `flags`, n'en font pas partie
 - Les options sont transmises directement aux bibliothèques FFmpeg
-- Les options invalides sont ignorées avec un avertissement
+- **Une option que l'entrée ouverte n'accepte pas fait échouer `Load`** avec `0x80040A07` (`FFMPEG_SOURCE_E_OPTION`) ; les informations d'erreur COM (`GetErrorInfo`) nomment chacune de ces options. Une option d'un autre protocole compte aussi : `rtsp_transport` fait échouer une source `http://`. Jusqu'à la version de décembre 2026, ces options étaient ignorées sans avertissement
+- Un nom qui ne diffère que par la casse d'une autre option définie, ou d'une option que le filtre définit lui-même (`timeout` sur une source `rtsp://`), fait échouer `Load` de la même façon, avant toute ouverture ; les informations d'erreur nomment les deux graphies
 
 **Options courantes** :
 
@@ -265,11 +266,10 @@ int SetCustomOption([MarshalAs(UnmanagedType.LPStr)] string name,
 |--------|-------|-------------|
 | `rtsp_transport` | `tcp` ou `udp` | Force le protocole de transport RTSP |
 | `timeout` | Microsecondes | Délai réseau pour les protocoles |
-| `buffer_size` | Octets | Taille du tampon d'entrée |
+| `buffer_size` | Octets | Taille du tampon du socket (RTSP, UDP) |
 | `analyzeduration` | Microsecondes | Durée d'analyse du flux |
 | `probesize` | Octets | Taille des données à sonder |
 | `fflags` | `nobuffer` | Désactiver la mise en tampon |
-| `threads` | Nombre | Nombre de threads de décodeur |
 
 **Exemple (C++)** :
 
@@ -289,7 +289,6 @@ pSettings->SetCustomOption("probesize", "10000000"); // 10 Mo
 ```csharp
 // Configuration faible latence
 settings.SetCustomOption("fflags", "nobuffer");
-settings.SetCustomOption("flags", "low_delay");
 settings.SetCustomOption("probesize", "32");
 ```
 
@@ -488,7 +487,7 @@ Les fichiers de définition liés plus haut ne contiennent pas encore ces décla
 - Les broches de paquets transportent les flux vidéo et audio par défaut du fichier (avec `CLSID_FFmpegSourceAllAudio`, tous les flux audio). Un fichier avec sous-titres obtient en plus la broche `Subtitle` décodée habituelle. Le changement de flux n'est pas disponible : `IAMStreamSelect::Enable` renvoie `E_NOTIMPL` en mode séparateur.
 - H.264 issu de conteneurs qui stockent `avcC` (MP4, MOV, Matroska, FLV) est `AVC1` dans un `MPEG2VIDEOINFO`, comme LAV Splitter le type : unités NAL préfixées par leur longueur, la taille de ce préfixe dans `dwFlags` et les jeux de paramètres dans l'en-tête de séquence. HEVC issu de conteneurs qui stockent `hvcC` conserve ses unités NAL préfixées par leur longueur et ces extradata dans un `VIDEOINFOHEADER2`, que d'autres décodeurs peuvent refuser. Utilisez les décodeurs VisioForge FFMPEG.
 - Les décodeurs VisioForge FFMPEG sont enregistrés avec `MERIT_DO_NOT_USE` : `IGraphBuilder::Render` et `Connect` ne les ajoutent pas au graphe. Créez-les avec `CoCreateInstance` et ajoutez-les avec `AddFilter` ; ensuite `IGraphBuilder::Connect`, `ConnectDirect` ou `IPin::Connect` y connectent les broches.
-- Sans licence, les broches ne se connectent qu'aux décodeurs VisioForge FFMPEG. `IPin::Connect` ou `IFilterGraph::ConnectDirect` vers un autre filtre qui accepte le type de média échoue avec `FFMPEG_SOURCE_E_SPLITTER_TRIAL` ; `IGraphBuilder::Connect` et `Render` renvoient leur propre erreur.
+- Sans licence, les broches ne se connectent qu'aux décodeurs VisioForge FFMPEG et à VisioForge Encryptor v8 et v9. `IPin::Connect` ou `IFilterGraph::ConnectDirect` vers un autre filtre qui accepte le type de média échoue avec `FFMPEG_SOURCE_E_SPLITTER_TRIAL` ; `IGraphBuilder::Connect` et `Render` renvoient leur propre erreur.
 
 **Exemple (C++)** :
 

@@ -69,13 +69,18 @@ Le diagramme ci-dessous illustre l'implémentation standard du graphe DirectShow
 
 Vous pouvez enregistrer le filtre avec votre clé de licence valide via le système de registre Windows.
 
-Configurez la licence avec la clé de registre suivante :
+Le filtre de caméra virtuelle vidéo lit une valeur chaîne (REG_SZ) nommée `License` sous la clé `HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK`, dans la vue 64 bits du registre. Une valeur écrite par un outil 32 bits dans `WOW6432Node` n'est pas lue.
+
+Ajoutez la valeur avec l'Éditeur du Registre, ou enregistrez et importez un fichier `.reg` comme celui-ci :
 
 ```reg
-HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK\License
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK]
+"License"="YOUR-LICENSE-KEY"
 ```
 
-Définissez votre clé de licence achetée comme valeur chaîne à cet emplacement du registre.
+La valeur licencie la caméra virtuelle vidéo et supprime la bande TRIAL.
 
 ### Lignes directrices de déploiement
 
@@ -91,25 +96,13 @@ Les filtres bridge vidéo (`VisioForge_Bridge_Video*.ax`) nécessitent les même
 
 Vous pouvez configurer une application pour qu'elle s'exécute automatiquement lorsque la caméra virtuelle n'est connectée à aucune source vidéo.
 
-Configurez l'application sans signal via cette clé de registre :
-
-```reg
-HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK\StartupEXE
-```
-
-Définissez le nom du fichier exécutable comme valeur chaîne.
+Configurez l'application sans signal avec une valeur chaîne (REG_SZ) nommée `StartupEXE` sous la clé `HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK`, dans la vue 64 bits du registre. Définissez-la sur le nom du fichier exécutable.
 
 ### Configuration de l'image sans signal
 
 Au lieu d'afficher un écran noir lorsqu'aucune source vidéo n'est disponible, vous pouvez configurer une image personnalisée à afficher.
 
-Configurez l'image sans signal via cette clé de registre :
-
-```reg
-HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK\BackgroundImage
-```
-
-Définissez le chemin du fichier image comme valeur chaîne.
+Configurez l'image sans signal avec une valeur chaîne (REG_SZ) nommée `BackgroundImage` sous la clé `HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK`, dans la vue 64 bits du registre. Définissez-la sur le chemin du fichier image.
 
 ## Référence des interfaces
 

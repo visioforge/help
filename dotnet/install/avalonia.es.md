@@ -81,10 +81,10 @@ La plantilla de Avalonia usa la administración central de paquetes, así que Nu
 
 ```xml
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.1" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.1" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.1" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.2" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.11.26" />
@@ -93,7 +93,7 @@ La plantilla de Avalonia usa la administración central de paquetes, así que Nu
 </ItemGroup>
 ```
 
-Tome las últimas versiones de [nuget.org](https://www.nuget.org/profiles/visioforge). Los redists de macOS, Android, iOS y Linux se publican con su propio calendario, por eso sus versiones difieren de las del SDK. Windows lleva dos redists, el motor nativo y los códecs Libav (`.UPX` es la compilación de tamaño reducido); macOS, Android e iOS llevan uno cada uno, y Linux lleva el paquete core de su arquitectura, que no contiene GStreamer. El video se grabó antes de añadir las líneas del paquete core de Linux, aquí y en el destino Desktop, por eso no aparecen en él.
+Tome las últimas versiones de [nuget.org](https://www.nuget.org/profiles/visioforge). Los redists de macOS, Android, iOS y Linux se publican con su propio calendario, por eso sus versiones difieren de las del SDK. Windows lleva dos redists, el motor nativo y los códecs Libav (`.UPX` redirige al paquete normal desde 2026.12.2); macOS, Android e iOS llevan uno cada uno, y Linux lleva el paquete core de su arquitectura, que no contiene GStreamer. El video se grabó antes de añadir las líneas del paquete core de Linux, aquí y en el destino Desktop, por eso no aparecen en él; además muestra el antiguo identificador Libav `.UPX`, que ahora redirige al paquete normal.
 
 ## El destino Desktop
 
@@ -110,7 +110,7 @@ Cada destino lleva su redist en su propio archivo de proyecto. Haga clic derecho
 </PropertyGroup>
 <ItemGroup Condition="$([MSBuild]::IsOsPlatform('Windows'))">
   <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" />
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" />
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" />
 </ItemGroup>
 <ItemGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">
   <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" />

@@ -76,10 +76,10 @@ Estos paquetes proporcionan soporte completo de codecs para una amplia gama de f
 - [VisioForge.CrossPlatform.Libav.Windows.x64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64) - Soporte FFMPEG de 64 bits
 - [VisioForge.CrossPlatform.Libav.Windows.arm64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.arm64) - Soporte FFMPEG para ARM64. Ningún paquete Core incluye los elementos FFmpeg (libav), y `Core.Windows.arm64` tampoco incluye el decodificador MP3 mpg123, por lo que en Windows on Arm la reproducción de MP3 también requiere este paquete
 
-Para aplicaciones con restricciones de tamaño, versiones comprimidas de estos paquetes utilizando compresión UPX están disponibles:
+Desde la versión 2026.12.2, los identificadores de paquete comprimidos con UPX que siguen redirigen a los paquetes normales actuales de arriba, así que los proyectos existentes siguen compilando (después de actualizar, recompile desde cero - borre `bin` y `obj` -, o la carpeta de salida conserva las antiguas copias comprimidas, que tienen las mismas fechas de archivo); los proyectos nuevos referencian los paquetes normales:
 
-- [VisioForge.CrossPlatform.Libav.Windows.x86.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x86.UPX) - Soporte FFMPEG de 32 bits comprimido
-- [VisioForge.CrossPlatform.Libav.Windows.x64.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64.UPX) - Soporte FFMPEG de 64 bits comprimido
+- [VisioForge.CrossPlatform.Libav.Windows.x86.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x86.UPX) - Redirige a VisioForge.CrossPlatform.Libav.Windows.x86
+- [VisioForge.CrossPlatform.Libav.Windows.x64.UPX](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64.UPX) - Redirige a VisioForge.CrossPlatform.Libav.Windows.x64
 
 ### Integración en la nube: Amazon Web Services
 
@@ -147,13 +147,18 @@ Al desplegar aplicaciones basadas en VisioForge para Windows, considere estas re
 1. Elija los paquetes de arquitectura apropiados (x86 o x64) basándose en su plataforma objetivo
 2. Incluya los paquetes FFMPEG para soporte completo de formatos de medios
 3. Solo incluya paquetes de hardware especializado cuando sea necesario para minimizar el tamaño de despliegue
-4. Para aplicaciones sensibles a la seguridad, considere usar las versiones comprimidas UPX para ofuscar bibliotecas nativas
+4. Referencie los paquetes FFMPEG normales: sus bibliotecas cargan más rápido y usan menos memoria que las antiguas compilaciones comprimidas con UPX
 5. Siempre pruebe su despliegue en un sistema limpio para asegurar que todas las dependencias se resuelvan correctamente
 
 ## La caché compartida de plugins nativos
 
-Al iniciarse, el SDK no carga sus bibliotecas de GStreamer directamente desde la carpeta de salida de su
-aplicación. Copia la subcarpeta `x64`, `x86` o `arm64` de esa carpeta a una ubicación compartida y carga
+Al iniciarse, el SDK carga sus bibliotecas de GStreamer desde la carpeta de salida de su aplicación - su
+subcarpeta `x64`, `x86` o `arm64` - cuando el registro de plugins que distribuye
+`VisioForge.CrossPlatform.Core.Windows` encaja con esa carpeta, lo que ocurre con una ruta de hasta 200
+bytes (200 caracteres latinos sin acentos, menos con otros alfabetos). El registro se guarda entonces en el perfil del usuario, en `%LocalAppData%\VisioForge\GStreamer`,
+porque una aplicación instalada en `Program Files` no puede escribir en su propia carpeta. En otro caso - una
+ruta más larga, o una carpeta nativa que también contiene una biblioteca de los redistribuibles VLC, LAV,
+XIPH, WebM, MP4 o Shared, o un `gstaravis.dll` obsoleto - el SDK copia esa subcarpeta a una ubicación compartida y carga
 desde allí:
 
 ```text
@@ -186,7 +191,12 @@ cargan en su sitio cuando su aplicación llamó al SDK antes de `InitSDK` y GStr
 carpeta de la aplicación, por ejemplo a través de `PATH`; llame primero a `VisioForgeX.InitSDK()` para usar la caché
 compartida.
 
-Borrar `%PUBLIC%\.gstreamer` es seguro en cualquier momento; el siguiente inicio la reconstruye.
+Borrar `%PUBLIC%\.gstreamer` es seguro en cualquier momento; el siguiente inicio la reconstruye. Lo mismo vale
+para `%LocalAppData%\VisioForge\GStreamer`, que contiene los registros de las bibliotecas cargadas en su sitio por una
+aplicación sin identidad de paquete; un registro que ningún inicio ha usado en 30 días se elimina en el siguiente
+inicio que guarde allí su registro. Las bibliotecas cargadas en su sitio permanecen abiertas
+en la carpeta de su aplicación mientras se ejecuta, así que una actualización que las sustituya debe esperar a que
+la aplicación se cierre.
 
 Para dejar la caché compartida fuera de juego y cargar exactamente lo que su aplicación distribuye, apunte
 `VisioForgeX.CacheFolder` a su propia carpeta nativa **antes** de llamar a `InitSDK`:
@@ -197,8 +207,9 @@ VisioForgeX.InitSDK();
 ```
 
 Esta es la configuración adecuada para verificar que un redistribuible está completo, y para una aplicación
-que no debe escribir fuera de su propio directorio. El coste es que la aplicación ya no comparte el registro
-de toda la máquina y escanea el conjunto de plugins por su cuenta en cada primer inicio.
+que no debe escribir fuera de su propio directorio: el registro se guarda junto a las bibliotecas. Si esa
+carpeta no admite escritura, GStreamer no puede guardar el registro y escanea el conjunto de plugins en cada
+inicio.
 
 Las aplicaciones MAUI, WinUI 3 y Unity siempre cargan en su sitio y nunca usan la caché compartida.
 

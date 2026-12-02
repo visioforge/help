@@ -35,6 +35,12 @@ Before using the code samples and integrating the filters into your application,
 
 ---
 
+## Licensing
+
+The filters in this pack do not implement `IVFRegister` and ask for no license key at run time. Of the two DirectShow filter packs, only the [DirectShow Encoding Filters Pack](../filters-enc/index.md) contains filters that accept a key.
+
+---
+
 ## Key Capabilities and Benefits
 
 ### Video Processing Capabilities

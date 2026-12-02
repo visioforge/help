@@ -7,7 +7,7 @@ description: Integrate VisioForge Media Player SDK X (cross-platform edition) in
 
 This skill helps you add **VisioForge Media Player SDK X** — the cross-platform "X" edition of the player SDK — to a Windows WPF application. The X SDK shares its runtime with Media Blocks and Video Capture X (GStreamer-backed under the hood) and exposes a high-level playback god-object (`MediaPlayerCoreX`) that mirrors the legacy `MediaPlayerCore` API but runs on the cross-platform engine. Same C# code targets Windows / macOS / Linux / iOS / Android — the only thing that changes between platforms is the UI host (WPF here, MAUI / Avalonia / Uno / native elsewhere) and the per-OS native redist NuGet package.
 
-Pinned NuGet versions: wrapper **`2026.12.1`**, native redists at the versions shown in the csproj below (matches the [official Simple Player Demo X sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/WPF)). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
+Pinned NuGet versions: wrapper **`2026.12.2`**, native redists at the versions shown in the csproj below (matches the [official Simple Player Demo X sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/WPF)). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
 
 ## When to use this skill
 
@@ -36,15 +36,15 @@ Three packages are required for a Windows WPF playback scenario — the .NET wra
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.2]"/>
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 </ItemGroup>
 ```
 
-`VisioForge.DotNet.MediaPlayer` is the wrapper package for this SKU. On the Windows side a single wrapper assembly covers the whole X family, so `MediaPlayerCoreX` is reachable from any of the four wrapper packages — the older Simple Player Demo X csproj still references `VisioForge.DotNet.VideoCapture` for that reason, and it compiles. Reference the package for the SDK you licensed anyway: it is what every recent Player X WPF demo does (Player Object Detection X, Player OCR X, Player PII Redaction X, Blazor Hybrid Video Player and the rest), and a Video Capture reference in a player project misstates which product the app is built on. What switches you to playback is which god-object you instantiate (`MediaPlayerCoreX` here) plus the redist pair (`VisioForge.CrossPlatform.Core.Windows.x64` + `VisioForge.CrossPlatform.Libav.Windows.x64.UPX`) and the mandatory `VisioForgeX.InitSDKAsync()` boot below. The `.UPX` suffix on the libav redist is a UPX-compressed variant (smaller download, slightly slower first-load); the non-UPX `VisioForge.CrossPlatform.Libav.Windows.x64` works equally well — pick one and stay consistent within the project.
+`VisioForge.DotNet.MediaPlayer` is the wrapper package for this SKU. On the Windows side a single wrapper assembly covers the whole X family, so `MediaPlayerCoreX` is reachable from any of the four wrapper packages — the older Simple Player Demo X csproj still references `VisioForge.DotNet.VideoCapture` for that reason, and it compiles. Reference the package for the SDK you licensed anyway: it is what every recent Player X WPF demo does (Player Object Detection X, Player OCR X, Player PII Redaction X, Blazor Hybrid Video Player and the rest), and a Video Capture reference in a player project misstates which product the app is built on. What switches you to playback is which god-object you instantiate (`MediaPlayerCoreX` here) plus the redist pair (`VisioForge.CrossPlatform.Core.Windows.x64` + `VisioForge.CrossPlatform.Libav.Windows.x64`) and the mandatory `VisioForgeX.InitSDKAsync()` boot below. From 2026.12.2 the `.UPX` libav package id forwards to `VisioForge.CrossPlatform.Libav.Windows.x64`; reference the plain id.
 
 For 32-bit deployment, swap `.x64` for `.x86` on both redists. To support both architectures with a single AnyCPU build, reference both `.x64` and `.x86` of every redist and drop `<PlatformTarget>` from the csproj.
 
@@ -190,7 +190,7 @@ These are the four most common production issues — flag any of them on first r
 
 ### 3. `OnError` fires with "Codec not found" / "Element 'X' not found" when opening a file
 
-**Cause**: the input file uses a codec / container not present in the referenced redist. The default `VisioForge.CrossPlatform.Libav.Windows.x64` (or `.UPX`) covers the common set out of the box: H.264, H.265/HEVC, AAC, MP3, FLAC, Opus, Vorbis, VP8/VP9, AV1, MPEG-TS, MP4, MKV, MOV, AVI, WebM, FLV, OGG, WAV. Less common codecs (HAP, DNxHD, ProRes via plugin variants, professional audio codecs) may need a different redist family.
+**Cause**: the input file uses a codec / container not present in the referenced redist. The default `VisioForge.CrossPlatform.Libav.Windows.x64` covers the common set out of the box: H.264, H.265/HEVC, AAC, MP3, FLAC, Opus, Vorbis, VP8/VP9, AV1, MPEG-TS, MP4, MKV, MOV, AVI, WebM, FLV, OGG, WAV. Less common codecs (HAP, DNxHD, ProRes via plugin variants, professional audio codecs) may need a different redist family.
 
 **Fix**: check the error string against the upstream sample's csproj for the format you need; if it references an additional redist, add it with the same version pin as the others. For protected streams (DRM-encrypted HLS / MSS / DASH) the X engine does not include a CDM — those streams are out of scope.
 

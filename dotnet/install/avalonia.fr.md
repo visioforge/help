@@ -81,10 +81,10 @@ Le modèle Avalonia utilise la gestion centralisée des paquets : NuGet écrit d
 
 ```xml
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.1" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.1" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.1" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="2026.12.1" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.2" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.30" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.11.26" />
@@ -93,7 +93,7 @@ Le modèle Avalonia utilise la gestion centralisée des paquets : NuGet écrit d
 </ItemGroup>
 ```
 
-Prenez les dernières versions sur [nuget.org](https://www.nuget.org/profiles/visioforge). Les redists macOS, Android, iOS et Linux sont publiés à leur propre rythme : leurs versions diffèrent donc de celles du SDK. Windows prend deux redists, le moteur natif et les codecs Libav (`.UPX` est la version de taille réduite) ; macOS, Android et iOS en prennent un chacun, et Linux prend le paquet core de son architecture, qui ne contient pas GStreamer. La vidéo a été enregistrée avant l'ajout des lignes du paquet core Linux, ici et dans la cible Desktop : elle ne les montre donc pas.
+Prenez les dernières versions sur [nuget.org](https://www.nuget.org/profiles/visioforge). Les redists macOS, Android, iOS et Linux sont publiés à leur propre rythme : leurs versions diffèrent donc de celles du SDK. Windows prend deux redists, le moteur natif et les codecs Libav (`.UPX` renvoie au paquet standard depuis la version 2026.12.2) ; macOS, Android et iOS en prennent un chacun, et Linux prend le paquet core de son architecture, qui ne contient pas GStreamer. La vidéo a été enregistrée avant l'ajout des lignes du paquet core Linux, ici et dans la cible Desktop : elle ne les montre donc pas, et elle montre encore l'ancien identifiant Libav `.UPX`, qui renvoie désormais au paquet standard.
 
 ## La cible Desktop
 
@@ -110,7 +110,7 @@ Chaque cible prend son redist dans son propre fichier de projet. Faites un clic 
 </PropertyGroup>
 <ItemGroup Condition="$([MSBuild]::IsOsPlatform('Windows'))">
   <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" />
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" />
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" />
 </ItemGroup>
 <ItemGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">
   <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" />

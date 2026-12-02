@@ -35,6 +35,12 @@ Avant d'utiliser les exemples de code et d'intégrer les filtres dans votre appl
 
 ---
 
+## Licences
+
+Les filtres de ce pack n'implémentent pas `IVFRegister` et ne demandent aucune clé de licence à l'exécution. Des deux packs de filtres DirectShow, seul le [DirectShow Encoding Filters Pack](../filters-enc/index.md) contient des filtres qui acceptent une clé.
+
+---
+
 ## Capacités et avantages clés
 
 ### Capacités de traitement vidéo

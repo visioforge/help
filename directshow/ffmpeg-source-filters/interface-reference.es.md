@@ -255,9 +255,10 @@ int SetCustomOption([MarshalAs(UnmanagedType.LPStr)] string name,
 **Notas de Uso**:
 
 - Debe llamarse **antes** de cargar la fuente
-- Permite pasar cualquier opción AVFormatContext o AVCodecContext de FFmpeg
+- Acepta opciones de formato, demultiplexor y protocolo de FFmpeg (AVFormatContext, las del demultiplexor y las del protocolo) por su nombre exacto, que distingue mayúsculas y minúsculas; las opciones del decodificador (AVCodecContext), como `threads` o `flags`, no están entre ellas
 - Las opciones se pasan directamente a las bibliotecas FFmpeg
-- Las opciones inválidas se ignoran con una advertencia
+- **Una opción que la entrada abierta no acepta hace fallar `Load`** con `0x80040A07` (`FFMPEG_SOURCE_E_OPTION`); la información de error COM (`GetErrorInfo`) nombra cada una de esas opciones. También cuenta una opción de otro protocolo: `rtsp_transport` hace fallar una fuente `http://`. Hasta la versión de diciembre de 2026 esas opciones se ignoraban sin aviso
+- Un nombre que solo difiere en mayúsculas y minúsculas de otra opción establecida, o de una que el propio filtro establece (`timeout` en una fuente `rtsp://`), hace fallar `Load` de la misma manera, antes de abrir nada; la información de error nombra ambas grafías
 
 **Opciones Comunes**:
 
@@ -265,11 +266,10 @@ int SetCustomOption([MarshalAs(UnmanagedType.LPStr)] string name,
 |--------|-------|-------------|
 | `rtsp_transport` | `tcp` o `udp` | Forzar protocolo de transporte RTSP |
 | `timeout` | Microsegundos | Timeout de red para protocolos |
-| `buffer_size` | Bytes | Tamaño de buffer de entrada |
+| `buffer_size` | Bytes | Tamaño del búfer del socket (RTSP, UDP) |
 | `analyzeduration` | Microsegundos | Duración para analizar stream |
 | `probesize` | Bytes | Tamaño de datos a sondear |
 | `fflags` | `nobuffer` | Deshabilitar buffering |
-| `threads` | Número | Cantidad de hilos del decodificador |
 
 **Ejemplo (C++)**:
 
@@ -289,7 +289,6 @@ pSettings->SetCustomOption("probesize", "10000000"); // 10MB
 ```csharp
 // Configuración de baja latencia
 settings.SetCustomOption("fflags", "nobuffer");
-settings.SetCustomOption("flags", "low_delay");
 settings.SetCustomOption("probesize", "32");
 ```
 
@@ -477,7 +476,7 @@ Los archivos de definición enlazados arriba aún no contienen estas declaracion
 - Los pines de paquetes entregan los flujos de vídeo y audio predeterminados del archivo (con `CLSID_FFmpegSourceAllAudio`, todos los flujos de audio). Un archivo con subtítulos recibe además el pin `Subtitle` decodificado habitual. No es posible cambiar de flujo: `IAMStreamSelect::Enable` devuelve `E_NOTIMPL` en modo divisor.
 - H.264 de contenedores que guardan `avcC` (MP4, MOV, Matroska, FLV) es `AVC1` en un `MPEG2VIDEOINFO`, como lo tipa LAV Splitter: unidades NAL con prefijo de longitud, el tamaño de ese prefijo en `dwFlags` y los conjuntos de parámetros en el encabezado de secuencia. HEVC de contenedores que guardan `hvcC` conserva sus unidades NAL con prefijo de longitud y esos extradata en un `VIDEOINFOHEADER2`, que otros decodificadores pueden no aceptar. Use los decodificadores VisioForge FFMPEG.
 - Los decodificadores VisioForge FFMPEG están registrados con `MERIT_DO_NOT_USE`: `IGraphBuilder::Render` y `Connect` no los añaden al grafo. Créelos con `CoCreateInstance` y añádalos con `AddFilter`; después `IGraphBuilder::Connect`, `ConnectDirect` o `IPin::Connect` conectan los pines a ellos.
-- Sin licencia, los pines solo se conectan a los decodificadores VisioForge FFMPEG. `IPin::Connect` o `IFilterGraph::ConnectDirect` a otro filtro que acepta el tipo de medio falla con `FFMPEG_SOURCE_E_SPLITTER_TRIAL`; `IGraphBuilder::Connect` y `Render` devuelven su propio error.
+- Sin licencia, los pines solo se conectan a los decodificadores VisioForge FFMPEG y a VisioForge Encryptor v8 y v9. `IPin::Connect` o `IFilterGraph::ConnectDirect` a otro filtro que acepta el tipo de medio falla con `FFMPEG_SOURCE_E_SPLITTER_TRIAL`; `IGraphBuilder::Connect` y `Render` devuelven su propio error.
 
 **Ejemplo (C++)**:
 

@@ -67,7 +67,11 @@ removed LAV and GPU modes and `Auto_LAV`, play through the FFMPEG Source, so the
 in the list builds as x64 and runs under emulation on Windows on Arm.
 
 A native ARM64 app takes the SDK's native libraries from the NuGet packages; there is no ARM64
-redistributable installer.
+redistributable installer. On a PC where the SDK setup is installed, the setup puts its ARM64 FFmpeg folder on PATH,
+so `FFMPEGEXEOutput` in a native ARM64 app with neither `Redist.FFMPEG.arm64` nor `Redist.FFMPEG.x64` runs the installed
+`vfffmpeg_arm64.exe` (restart Visual Studio or the terminal after installing the setup, so the app gets the new PATH);
+an app that ships `Redist.FFMPEG.x64` keeps running its own x64 build under emulation. The PCs you deploy the app to have no SDK setup: ship
+`Redist.FFMPEG.arm64` with the app.
 
 ## .NET Framework Apps
 

@@ -423,8 +423,8 @@ public void PlayRTSPStream(string rtspUrl, IntPtr videoWindowHandle)
         // Definir le mode de mise en tampon pour les flux reseau
         settings.SetBufferingMode(FFMPEG_SOURCE_BUFFERING_MODE.FFMPEG_SOURCE_BUFFERING_MODE_ON);
 
-        // Definir le delai d'attente de connexion (en secondes)
-        settings.SetLoadTimeOut(30);
+        // Definir le delai d'attente de connexion (en millisecondes)
+        settings.SetLoadTimeOut(30000);
 
         // Activer le decodage materiel pour les performances
         settings.SetHWAccelerationEnabled(true);
@@ -476,7 +476,7 @@ public void PlayHLSStream(string hlsUrl, IntPtr videoWindowHandle)
         settings.SetBufferingMode(FFMPEG_SOURCE_BUFFERING_MODE.FFMPEG_SOURCE_BUFFERING_MODE_ON);
 
         // Delai plus long pour le chargement de la playlist HLS
-        settings.SetLoadTimeOut(60);
+        settings.SetLoadTimeOut(60000);
 
         // Acceleration materielle
         settings.SetHWAccelerationEnabled(true);
@@ -510,7 +510,7 @@ public void PlayHLSStream(string hlsUrl, IntPtr videoWindowHandle)
 Transmettre des options de démultiplexeur/décodeur FFmpeg personnalisées.
 ### C# avec options personnalisées
 ```csharp
-public void PlayWithCustomOptions(string filename, IntPtr videoWindowHandle)
+public void PlayWithCustomOptions(string url, IntPtr videoWindowHandle)
 {
     filterGraph = (IFilterGraph2)new FilterGraph();
     sourceFilter = FilterGraphTools.AddFilterFromClsid(
@@ -535,9 +535,9 @@ public void PlayWithCustomOptions(string filename, IntPtr videoWindowHandle)
         // Exemple 6 : definir le delai (microsecondes)
         settings.SetCustomOption("timeout", "5000000");
     }
-    // Charger le fichier
+    // Charger le flux RTSP : les options ci-dessus sont des options RTSP et réseau
     var fileSource = sourceFilter as IFileSourceFilter;
-    fileSource.Load(filename, null);
+    fileSource.Load(url, null);
     // Construire le graphe...
     ICaptureGraphBuilder2 captureGraph = (ICaptureGraphBuilder2)new CaptureGraphBuilder2();
     captureGraph.SetFiltergraph(filterGraph);
@@ -550,20 +550,17 @@ public void PlayWithCustomOptions(string filename, IntPtr videoWindowHandle)
 ```
 ### Options FFmpeg courantes
 ```csharp
-// Options de streaming reseau
+// Ne définissez que les options que prend le protocole de la source : toute autre fait échouer Load (0x80040A07)
+// Toute source : sondage et mise en tampon
+settings.SetCustomOption("analyzeduration", "2000000");   // Analyse de 2 secondes
+settings.SetCustomOption("probesize", "10000000");        // Sondage de 10 Mo
+settings.SetCustomOption("fflags", "nobuffer");           // Desactiver la mise en tampon
+// Sources RTSP uniquement
 settings.SetCustomOption("rtsp_transport", "tcp");        // Utiliser TCP pour RTSP
 settings.SetCustomOption("rtsp_flags", "prefer_tcp");     // Preferer TCP a UDP
 settings.SetCustomOption("timeout", "10000000");          // Delai de 10 secondes
-settings.SetCustomOption("stimeout", "5000000");          // Delai socket de 5 secondes
-// Options de tampon et de sondage
 settings.SetCustomOption("buffer_size", "2097152");       // Tampon de 2 Mo
-settings.SetCustomOption("analyzeduration", "2000000");   // Analyse de 2 secondes
-settings.SetCustomOption("probesize", "10000000");        // Sondage de 10 Mo
-// Options de faible latence
-settings.SetCustomOption("fflags", "nobuffer");           // Desactiver la mise en tampon
-settings.SetCustomOption("flags", "low_delay");           // Indicateur de faible latence
-settings.SetCustomOption("framedrop", "1");               // Autoriser la perte d'images
-// Options HTTP
+// Sources HTTP et HTTPS uniquement
 settings.SetCustomOption("user_agent", "MyApp/1.0");     // User agent personnalise
 settings.SetCustomOption("headers", "Authorization: Bearer token");
 // Effacer toutes les options personnalisees
@@ -609,7 +606,7 @@ public void PlayWithBuffering(string source, BufferingScenario scenario, IntPtr 
                 // Activer la mise en tampon pour une lecture fluide
                 settings.SetBufferingMode(
                     FFMPEG_SOURCE_BUFFERING_MODE.FFMPEG_SOURCE_BUFFERING_MODE_ON);
-                settings.SetLoadTimeOut(30);  // Delai de 30 secondes
+                settings.SetLoadTimeOut(30000);  // Delai de 30 secondes
                 break;
 
             case BufferingScenario.LowLatency:
@@ -617,7 +614,6 @@ public void PlayWithBuffering(string source, BufferingScenario scenario, IntPtr 
                 settings.SetBufferingMode(
                     FFMPEG_SOURCE_BUFFERING_MODE.FFMPEG_SOURCE_BUFFERING_MODE_OFF);
                 settings.SetCustomOption("fflags", "nobuffer");
-                settings.SetCustomOption("flags", "low_delay");
                 break;
         }
     }
@@ -857,15 +853,11 @@ public void PlayWithLicense(string filename, string licenseKey, IntPtr videoWind
         Consts.CLSID_VFFFMPEGSource,
         "FFMPEG Source");
 
-    // Activer la licence
+    // Activer la licence. Une clé refusée n'est pas signalée : le filtre reste en version d'essai.
     var registration = sourceFilter as IVFRegister;
     if (registration != null)
     {
-        int hr = registration.SetLicenseKey(licenseKey);
-        if (hr != 0)
-        {
-            throw new Exception("License activation failed");
-        }
+        registration.SetLicenseKey(licenseKey);
     }
 
     // Configurer et lire...
@@ -960,7 +952,7 @@ public class FFMPEGMediaPlayer : IDisposable
                 settings.SetBufferingMode(
                     FFMPEG_SOURCE_BUFFERING_MODE.FFMPEG_SOURCE_BUFFERING_MODE_AUTO);
             }
-            settings.SetLoadTimeOut(30);
+            settings.SetLoadTimeOut(30000);
         }
         // Charger le fichier
         var fileSource = sourceFilter as IFileSourceFilter;
@@ -1134,7 +1126,8 @@ Console.WriteLine($"HW Acceleration: {isEnabled}");
 **Solution** : augmentez le délai et utilisez des options personnalisées :
 
 ```csharp
-settings.SetLoadTimeOut(60);
+settings.SetLoadTimeOut(60000);  // 60 secondes
+// Pour une source rtsp:// : les autres protocoles font échouer Load (0x80040A07) avec ces options
 settings.SetCustomOption("timeout", "30000000");  // 30 secondes
 settings.SetCustomOption("rtsp_transport", "tcp");
 ```

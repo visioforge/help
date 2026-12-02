@@ -7,7 +7,7 @@ description: Integrate VisioForge Media Player SDK X (cross-platform edition) in
 
 This skill helps you add **VisioForge Media Player SDK X** — the cross-platform "X" edition of the playback SDK — to a Windows Forms application. The X SDK shares its runtime with Media Blocks and Video Capture X (GStreamer-backed under the hood) and exposes a high-level player god-object (`MediaPlayerCoreX`) that mirrors the legacy `MediaPlayerCore` API but runs on the cross-platform engine. Same C# code targets Windows / macOS / Linux / iOS / Android — the only thing that changes between platforms is the UI host (WinForms here, MAUI / Avalonia / Uno / native elsewhere) and the per-OS native redist NuGet package.
 
-Pinned NuGet versions: wrapper **`2026.12.1`**, native redists at the versions shown in the csproj below (matches the upstream "Main Demo" sample at `_SETUP/GitHub/Media Player SDK X/WinForms/Main Demo/`). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
+Pinned NuGet versions: wrapper **`2026.12.2`**, native redists at the versions shown in the csproj below (matches the upstream "Main Demo" sample at `_SETUP/GitHub/Media Player SDK X/WinForms/Main Demo/`). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
 
 ## When to use this skill
 
@@ -38,15 +38,15 @@ Three packages are required for a Windows WinForms playback scenario — the .NE
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.2]"/>
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 </ItemGroup>
 ```
 
-`VisioForge.DotNet.MediaPlayer` is the **same wrapper package** the legacy SDK uses — both `MediaPlayerCore` (legacy) and `MediaPlayerCoreX` (cross-platform) ship in it. What switches you to the X engine is the redist pair (`VisioForge.CrossPlatform.Core.Windows.x64` + a libav redist) plus the mandatory `VisioForgeX.InitSDKAsync()` boot below. The bundled `references/Sample.csproj` uses `VisioForge.CrossPlatform.Libav.Windows.x64.UPX` — a UPX-compressed variant (smaller download, slightly slower first-load); the non-UPX `VisioForge.CrossPlatform.Libav.Windows.x64` (which the upstream Main Demo uses) is interchangeable. Either works; pick one and stay consistent within the project.
+`VisioForge.DotNet.MediaPlayer` is the **same wrapper package** the legacy SDK uses — both `MediaPlayerCore` (legacy) and `MediaPlayerCoreX` (cross-platform) ship in it. What switches you to the X engine is the redist pair (`VisioForge.CrossPlatform.Core.Windows.x64` + a libav redist) plus the mandatory `VisioForgeX.InitSDKAsync()` boot below. The bundled `references/Sample.csproj` uses `VisioForge.CrossPlatform.Libav.Windows.x64`; the `.UPX` package id forwards to it from 2026.12.2.
 
 For 32-bit deployment, swap `.x64` for `.x86` on both redists. To support both architectures with a single AnyCPU build, reference both `.x64` and `.x86` of every redist and drop `<PlatformTarget>` from the csproj.
 
@@ -144,7 +144,7 @@ These are the four most common production issues — flag any of them on first r
 
 ### 3. `OnError` fires with "Codec not found" / "Element 'X' not found" / "no decoder for ..."
 
-**Cause**: the input format depends on a GStreamer plugin not present in the referenced redist. The default `VisioForge.CrossPlatform.Libav.Windows.x64(.UPX)` covers H.264, H.265 (HEVC), AAC, MP3, AC-3, FLAC, Vorbis, Opus, and the standard MP4/MOV/MKV/WebM/MPEG-TS/AVI demuxers out of the box. Less common codecs (HAP, DNxHD, ProRes via plugin variants) may need a different redist family.
+**Cause**: the input format depends on a GStreamer plugin not present in the referenced redist. The default `VisioForge.CrossPlatform.Libav.Windows.x64` covers H.264, H.265 (HEVC), AAC, MP3, AC-3, FLAC, Vorbis, Opus, and the standard MP4/MOV/MKV/WebM/MPEG-TS/AVI demuxers out of the box. Less common codecs (HAP, DNxHD, ProRes via plugin variants) may need a different redist family.
 
 **Fix**: check the error string against the upstream sample's csproj for the format you need; if it references an additional redist, add it with the same version pin as the others.
 

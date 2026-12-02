@@ -7,7 +7,7 @@ description: Integrate VisioForge Video Edit SDK X (cross-platform editor editio
 
 This skill helps you add **VisioForge Video Edit SDK X** — the cross-platform "X" edition of the editor SDK — to a Windows Forms application. The X SDK shares its runtime with Media Blocks (GStreamer-backed under the hood) and exposes a high-level non-linear-editor god-object (`VideoEditCoreX`) that mirrors the legacy `VideoEditCore` API but runs on the cross-platform engine. Same C# code targets Windows / macOS / Linux / iOS / Android — the only thing that changes between platforms is the UI host (WinForms here, Avalonia / Console / WPF / MAUI elsewhere) and the per-OS native redist NuGet package.
 
-Pinned NuGet versions: wrapper **`2026.12.1`**, native redists at the versions shown in the csproj below (matches the upstream Main Demo X sample at `_DEMOS/Video Edit SDK X/WinForms/CSharp/Main Demo X/`). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
+Pinned NuGet versions: wrapper **`2026.12.2`**, native redists at the versions shown in the csproj below (matches the upstream Main Demo X sample at `_DEMOS/Video Edit SDK X/WinForms/CSharp/Main Demo X/`). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
 
 ## When to use this skill
 
@@ -38,15 +38,15 @@ Three packages are required for a Windows WinForms edit-and-transcode scenario �
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.2]"/>
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64.UPX" Version="[2026.12.1]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 </ItemGroup>
 ```
 
-`VisioForge.DotNet.VideoEdit` is the **same wrapper package** the legacy SDK uses — both `VideoEditCore` (legacy) and `VideoEditCoreX` (cross-platform) ship in it. What switches you to the X engine is the redist pair (`VisioForge.CrossPlatform.Core.Windows.x64` + `VisioForge.CrossPlatform.Libav.Windows.x64[.UPX]`) plus the mandatory `VisioForgeX.InitSDKAsync()` boot below. The bundled csproj uses the `.UPX` (UPX-compressed) variant for a smaller download at the cost of a slightly slower first-load; the non-UPX `VisioForge.CrossPlatform.Libav.Windows.x64` is interchangeable. Pick one and stay consistent within the project.
+`VisioForge.DotNet.VideoEdit` is the **same wrapper package** the legacy SDK uses — both `VideoEditCore` (legacy) and `VideoEditCoreX` (cross-platform) ship in it. What switches you to the X engine is the redist pair (`VisioForge.CrossPlatform.Core.Windows.x64` + `VisioForge.CrossPlatform.Libav.Windows.x64`) plus the mandatory `VisioForgeX.InitSDKAsync()` boot below. The bundled csproj uses `VisioForge.CrossPlatform.Libav.Windows.x64`; the `.UPX` package id forwards to it from 2026.12.2.
 
 For 32-bit deployment, swap `.x64` for `.x86` on both redists. To support both architectures with a single AnyCPU build, reference both `.x64` and `.x86` of every redist and drop `<PlatformTarget>` from the csproj.
 
@@ -236,7 +236,7 @@ These are the four most common production issues — flag any of them on first r
 
 ### 3. `OnError` fires with "Codec not found" / "Element 'X' not found"
 
-**Cause**: the output format depends on a GStreamer plugin not present in the referenced redist. The default `VisioForge.CrossPlatform.Libav.Windows.x64[.UPX]` covers MP4 (libav h264), AAC, MPEG-TS, MOV, AVI, WebM, MP3, M4A, OGG Vorbis, and FLAC out of the box. Less common codecs (Speex, WMA/WMV via plugin variants, HAP, DNxHD, ProRes) may need a different redist family.
+**Cause**: the output format depends on a GStreamer plugin not present in the referenced redist. The default `VisioForge.CrossPlatform.Libav.Windows.x64` covers MP4 (libav h264), AAC, MPEG-TS, MOV, AVI, WebM, MP3, M4A, OGG Vorbis, and FLAC out of the box. Less common codecs (Speex, WMA/WMV via plugin variants, HAP, DNxHD, ProRes) may need a different redist family.
 
 **Fix**: check the error string against the upstream sample's csproj for the format you need; if it references an additional redist, add it with the same version pin as the others. The bundled `references/Form1.cs` exposes WMV / WMA / Speex options in the output combo — those work on Windows but require the matching codec plugins to be present on the build's RID.
 

@@ -31,6 +31,7 @@ Capture su escritorio, ventanas de aplicaciones o regiones específicas de panta
 
 * [**Captura de Pantalla a Formato AVI**](screen-capture-avi.md) - Implemente captura de pantalla completa o de región al formato AVI estándar de la industria con codecs configurables
 * [**Grabación de Pantalla a Archivos MP4**](screen-capture-mp4.md) - Cree grabaciones MP4 eficientes de la actividad del escritorio con configuraciones de calidad ajustables
+* [**Pantalla y webcam en imagen dentro de imagen**](screen-webcam-picture-in-picture.md) - Grabe la pantalla con la webcam en una esquina y el micrófono en un solo MP4, para webinars y demostraciones
 * [**Captura de Pantalla con Salida WMV**](screen-capture-wmv.md) - Utilice el formato WMV para grabaciones de pantalla con tamaño de archivo optimizado y compatibilidad
 
 Aprenda a capturar movimientos del mouse, clics y actividad del teclado junto con sus grabaciones de pantalla para demostraciones completas.

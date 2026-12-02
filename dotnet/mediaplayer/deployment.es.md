@@ -97,7 +97,7 @@ Los paquetes NuGet proporcionan el método de despliegue más simple, manejando 
   * [Versión x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x86/)
   * [Versión x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x64/)
 
-> **Filtros LAV:** `MediaPlayerCore` ya no usa los filtros LAV y no necesita ningún paquete LAV. Los modos de fuente `LAV` y `GPU` se eliminaron: use `FFMPEG` y establezca `Source_FFMPEG_HWDecoder` para elegir un decodificador por hardware. Los filtros LAV que instale usted mismo aún pueden indicarse con `Custom_Splitter` y `Custom_Video_Decoder`.
+> **Filtros LAV:** `MediaPlayerCore` ya no usa los filtros LAV y no necesita ningún paquete LAV. Los modos de fuente `LAV` y `GPU` se eliminaron: use `FFMPEG` y establezca `Source_FFMPEG_HWDecoder` para elegir un decodificador por hardware. Los filtros LAV que instale usted mismo aún pueden indicarse con `Custom_Splitter` y `Custom_Video_Decoder`. En `File_DS`, cuando ningún divisor (splitter) de DirectShow instalado puede abrir el archivo —Windows de fábrica no incluye divisor para MP4 ni MKV—, el SDK lo reproduce con la fuente FFMPEG, así que el paquete FFMPEG también es necesario para esos archivos. Las asignaciones de varios flujos de vídeo (`Multiple_Video_Streams_Mappings_Add`) siguen necesitando un divisor del sistema.
 
 ## Instaladores Silenciosos Automáticos
 

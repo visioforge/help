@@ -274,7 +274,7 @@ Una aplicación ARM64 nativa (`win-arm64`) ejecuta la versión ARM64 del ejecuta
 Install-Package VisioForge.DotNet.Core.Redist.FFMPEG.arm64
 ```
 
-Sin ese paquete, una aplicación ARM64 ejecuta el `vfffmpeg64.exe` x64 de `Redist.FFMPEG.x64` bajo emulación. La versión ARM64 no incluye los codificadores NVENC, Intel QSV ni AMF. Los demás paquetes ARM64 que necesita una aplicación se indican en [Windows ARM64](../guides/windows-arm64.md).
+Sin ese paquete, una aplicación ARM64 ejecuta el `vfffmpeg64.exe` x64 de `Redist.FFMPEG.x64` bajo emulación. Si la aplicación no incluye ninguno de los dos paquetes, en un equipo con el instalador del SDK instalado ejecuta el `vfffmpeg_arm64.exe` de ese instalador desde el PATH. La versión ARM64 no incluye los codificadores NVENC, Intel QSV ni AMF. Los demás paquetes ARM64 que necesita una aplicación se indican en [Windows ARM64](../guides/windows-arm64.md).
 
 ## Solución de problemas y optimización
 

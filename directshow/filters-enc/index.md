@@ -34,6 +34,58 @@ Before using the code samples and integrating the filters into your application,
 
 ---
 
+## Licensing
+
+The installer registers the filters on the system; it does not activate them. A filter that accepts a license key takes it through `IVFRegister`: query the interface on the filter instance and call `SetLicenseKey` before you configure the filter or run the graph. The interface declaration for C++, C# and Delphi is in the [SDK Registration Guide](../how-to-register.md).
+
+Without a key, the H.264 encoder (v10), the MP4 muxer (v10), MF Mux and the FFMPEG Encoder open a modal **Unregistered version** dialog once — at the first call that configures them, setting the output file name or the encoder parameters — and keep running. The RTSP Sink filters take the key and show no dialog either way.
+
+`SetLicenseKey` returns `S_OK` whether the key is valid or not: a wrong or expired key shows up as that dialog at run time, not as a failed call.
+
+### License keys by filter
+
+| Filter | Binary | IVFRegister |
+|---|---|---|
+| H.264 encoder (v10) | `VisioForge_H264_Encoder.ax` | Yes |
+| MP4 muxer (v10) | `VisioForge_MP4_Muxer_v10.ax` | Yes |
+| MF Mux | `VisioForge_MF_Mux.ax` | Yes |
+| FFMPEG Encoder | `VisioForge_FFMPEG_Encoder.ax` | Yes |
+| RTSP Sink | `VisioForge_RTSP_Sink.ax` | Yes |
+| RTSP Sink X | `VisioForge_RTSP_Sink_X_x64.ax` | Yes |
+| NVENC | `VisioForge_NVENC.ax` | No |
+| H.264 encoder v9 | `VisioForge_H264_Encoder_v9.ax` | No |
+| H.264 decoder | `VisioForge_H264_Decoder.ax` | No |
+| MP4 muxer v9 | `VisioForge_MP4_Muxer.ax` | No |
+| AAC encoder (v9, v10) | `VisioForge_AAC_Encoder.ax`, `VisioForge_AAC_Encoder_v10.ax` | No |
+| MP3 encoder (LAME) | `VisioForge_LAME.ax` | No |
+| WebM filters | `VisioForge_WebM_*.ax` | No |
+| RTSP Source | `VisioForge_RTSP_Source_Live555.ax` | No |
+| Base filters | `VisioForge_BaseFilters.ax` | No |
+
+The filters marked No do not implement `IVFRegister`: `QueryInterface` returns `E_NOINTERFACE` and they need no key.
+
+### C++
+
+```cpp
+// Right after the filter is created, before it is configured or the graph runs
+IVFRegister* pRegister = nullptr;
+if (SUCCEEDED(pFilter->QueryInterface(IID_IVFRegister, reinterpret_cast<void**>(&pRegister))))
+{
+    WCHAR licenseKey[] = L"YOUR-LICENSE-KEY";
+    pRegister->SetLicenseKey(licenseKey);
+    pRegister->Release();
+}
+```
+
+### C\#
+
+```cs
+var registration = filter as IVFRegister;
+registration?.SetLicenseKey(licenseKey);
+```
+
+---
+
 ## Key Features
 
 ### Multi-Format Encoding Support

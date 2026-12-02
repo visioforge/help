@@ -122,7 +122,7 @@ Para control completo sobre el proceso de despliegue o en entornos con requisito
 
 **Salida MP4/M4A:**
 
-- Versión Legacy: VisioForge_AAC_Encoder.ax, VisioForge_H264_Encoder_XP.ax, VisioForge_MP4_Muxer.ax con librerías de soporte
+- Versión Legacy (captura H.264 directa desde dispositivos Sensoray): VisioForge_MP4_Muxer.ax, VisioForge_AAC_Encoder_v10.ax con librerías de soporte
 - Versión 10: VisioForge_AAC_Encoder_v10.ax, VisioForge_H264_Encoder.ax, VisioForge_MP4_Muxer_v10.ax con librerías de soporte
 - Versión 11/Codificación HW: VisioForge_MFT.dll, VisioForge_MF_Mux.ax (con variantes x64); en Windows ARM64, VisioForge_MFT_ARM64.dll y VisioForge_MF_Mux_ARM64.ax en la carpeta `arm64` de la aplicación, sin los codificadores Intel Quick Sync y NVIDIA
 

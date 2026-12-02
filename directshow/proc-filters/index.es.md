@@ -35,6 +35,12 @@ Antes de usar los ejemplos de código e integrar los filtros en su aplicación, 
 
 ---
 
+## Licencias
+
+Los filtros de este paquete no implementan `IVFRegister` y no piden ninguna clave de licencia en tiempo de ejecución. De los dos paquetes de filtros DirectShow, solo el [DirectShow Encoding Filters Pack](../filters-enc/index.md) contiene filtros que aceptan una clave.
+
+---
+
 ## Capacidades y Beneficios Principales
 
 ### Capacidades de Procesamiento de Video

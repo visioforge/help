@@ -255,9 +255,10 @@ int SetCustomOption([MarshalAs(UnmanagedType.LPStr)] string name,
 **Usage Notes**:
 
 - Must be called **before** loading the source
-- Allows passing any FFmpeg AVFormatContext or AVCodecContext option
+- Takes FFmpeg format, demuxer and protocol options (AVFormatContext, the demuxer's and the protocol's own), by their exact, case-sensitive names; decoder (AVCodecContext) options such as `threads` or `flags` are not among them
 - Options are passed directly to FFmpeg libraries
-- Invalid options are ignored with a warning
+- **An option the opened input does not take fails `Load`** with `0x80040A07` (`FFMPEG_SOURCE_E_OPTION`); the COM error info (`GetErrorInfo`) names each such option. An option for another protocol counts too: `rtsp_transport` fails an `http://` source. Until the December 2026 release such options were ignored silently
+- A name that differs only in case from another option set, or from one the filter sets itself (`timeout` on an `rtsp://` source), fails `Load` the same way, before anything is opened; the error info names both spellings
 
 **Common Options**:
 
@@ -265,11 +266,10 @@ int SetCustomOption([MarshalAs(UnmanagedType.LPStr)] string name,
 |--------|-------|-------------|
 | `rtsp_transport` | `tcp` or `udp` | Force RTSP transport protocol |
 | `timeout` | Microseconds | Network timeout for protocols |
-| `buffer_size` | Bytes | Input buffer size |
+| `buffer_size` | Bytes | Socket buffer size (RTSP, UDP) |
 | `analyzeduration` | Microseconds | Duration to analyze stream |
 | `probesize` | Bytes | Size of data to probe |
 | `fflags` | `nobuffer` | Disable buffering |
-| `threads` | Number | Decoder thread count |
 
 **Example (C++)**:
 
@@ -289,7 +289,6 @@ pSettings->SetCustomOption("probesize", "10000000"); // 10MB
 ```csharp
 // Low-latency configuration
 settings.SetCustomOption("fflags", "nobuffer");
-settings.SetCustomOption("flags", "low_delay");
 settings.SetCustomOption("probesize", "32");
 ```
 
@@ -488,7 +487,7 @@ The definition files linked above do not contain these declarations yet; copy th
 - The packet pins carry the file's default video and audio streams (with `CLSID_FFmpegSourceAllAudio`, every audio stream). A file with subtitles also gets the usual decoded `Subtitle` pin. Switching streams is not available: `IAMStreamSelect::Enable` returns `E_NOTIMPL` in splitter mode.
 - H.264 from containers that store `avcC` (MP4, MOV, Matroska, FLV) is `AVC1` in an `MPEG2VIDEOINFO`, as LAV Splitter types it: length-prefixed NAL units, the NAL length size in `dwFlags` and the parameter sets in the sequence header. HEVC from containers that store `hvcC` keeps its length-prefixed NAL units and that extradata in a `VIDEOINFOHEADER2`, which other decoders may not accept. Use the VisioForge FFMPEG decoders.
 - The VisioForge FFMPEG decoders are registered with `MERIT_DO_NOT_USE`: `IGraphBuilder::Render` and `Connect` do not add them to the graph. Create them with `CoCreateInstance` and add them with `AddFilter`; then `IGraphBuilder::Connect`, `ConnectDirect` or `IPin::Connect` connect the pins to them.
-- Without a license, the pins connect only to the VisioForge FFMPEG decoders. `IPin::Connect` or `IFilterGraph::ConnectDirect` to another filter that accepts the media type fails with `FFMPEG_SOURCE_E_SPLITTER_TRIAL`; `IGraphBuilder::Connect` and `Render` report their own error.
+- Without a license, the pins connect only to the VisioForge FFMPEG decoders and the VisioForge Encryptor v8 and v9. `IPin::Connect` or `IFilterGraph::ConnectDirect` to another filter that accepts the media type fails with `FFMPEG_SOURCE_E_SPLITTER_TRIAL`; `IGraphBuilder::Connect` and `Render` report their own error.
 
 **Example (C++)**:
 

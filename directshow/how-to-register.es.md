@@ -69,7 +69,7 @@ Para desarrolladores .NET, la interfaz de registro puede importarse usando el si
         /// Clave de Licencia.
         /// </param>
         [PreserveSig]
-        void SetLicenseKey([In, MarshalAs(UnmanagedType.LPWStr)] string licenseKey);
+        int SetLicenseKey([In, MarshalAs(UnmanagedType.LPWStr)] string licenseKey);
     }
 ```
 
@@ -92,6 +92,6 @@ type
     /// <param name="licenseKey">
     /// Clave de Licencia.
     /// </param>
-    procedure SetLicenseKey(licenseKey: PWideChar); stdcall;
+    function SetLicenseKey(licenseKey: PWideChar): HResult; stdcall;
   end;
 ```

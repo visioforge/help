@@ -47,8 +47,8 @@ Ajoutez les dépendances natives spécifiques à la plateforme :
 
 ```xml
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.1]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.1]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 
 <!-- macOS -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
@@ -161,7 +161,7 @@ await player.PlayAsync();
 
 `isLive: true` (la valeur par défaut du constructeur) indique que le flux est en direct : il n'a pas de durée et `Position_SetAsync` ne peut pas s'y positionner. Ouvrez un enregistrement de durée fixe avec `isLive: false` pour disposer de la durée et du positionnement.
 
-La source HTTP s'appuie sur `souphttpsrc` de GStreamer : il est fourni dans les redistribuables Windows et macOS et, sous Linux, par les paquets GStreamer de la distribution. Sur Android et iOS, ouvrez l'URL via `UniversalSourceSettings`.
+La source HTTP s'appuie sur `souphttpsrc` de GStreamer, fourni avec les redistribuables Windows et macOS, issu des paquets GStreamer de la distribution sous Linux et intégré au GStreamer du SDK sur Android et iOS.
 
 Un flux en direct protégé par un jeton Bearer, depuis le gestionnaire `Loaded` d'une fenêtre WPF (`_player` est un champ `MediaPlayerCoreX`, `VideoView1` le `VideoView` de la fenêtre) :
 

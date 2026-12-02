@@ -103,7 +103,7 @@ Notre SDK propose une approche universelle pour la prise en charge de la plupart
     Le SDK permet un contrôle précis des paramètres FFMPEG lorsque vous utilisez le moteur FFMPEG. Cela fournit aux utilisateurs avancés de nombreuses options de personnalisation :
     
     ```cs
-    // Configurer des paramètres FFMPEG personnalisés
+    // Options FFmpeg personnalisées pour une caméra rtsp:// : avec une URL d'un autre protocole, le démarrage échoue
     VideoCapture1.IP_Camera_Source.FFMPEG_CustomOptions.Add("rtsp_transport", "tcp"); // Forcer le transport TCP
     VideoCapture1.IP_Camera_Source.FFMPEG_CustomOptions.Add("timeout", "3000000"); // Définir le timeout en microsecondes
     VideoCapture1.IP_Camera_Source.FFMPEG_CustomOptions.Add("buffer_size", "1000000"); // Ajuster la taille du tampon
@@ -111,6 +111,8 @@ Notre SDK propose une approche universelle pour la prise en charge de la plupart
     ```
     
     Ces paramètres sont passés directement à la fonction avformat_open_input de FFMPEG, offrant des options de personnalisation poussées pour les performances de streaming réseau.
+    
+    Les noms des options sont ceux de FFmpeg et sont sensibles à la casse (`rtsp_transport`, et non `RTSP_Transport`). Une option que FFmpeg n'accepte pas pour l'URL de la caméra fait échouer le démarrage, et `OnError` la nomme ; jusqu'à la version de décembre 2026, ces options étaient ignorées sans avertissement.
     
 
 === "VideoCaptureCoreX"

@@ -126,7 +126,7 @@ For complete control over the deployment process or in environments with specifi
 
 **MP4/M4A Output:**
 
-- Legacy Version: VisioForge_AAC_Encoder.ax, VisioForge_H264_Encoder_XP.ax, VisioForge_MP4_Muxer.ax with supporting libraries
+- Legacy Version (direct H.264 capture from Sensoray devices): VisioForge_MP4_Muxer.ax, VisioForge_AAC_Encoder_v10.ax with supporting libraries
 - Version 10: VisioForge_AAC_Encoder_v10.ax, VisioForge_H264_Encoder.ax, VisioForge_MP4_Muxer_v10.ax with supporting libraries
 - Version 11/HW Encoding: VisioForge_MFT.dll, VisioForge_MF_Mux.ax (with x64 variants); on Windows ARM64, VisioForge_MFT_ARM64.dll and VisioForge_MF_Mux_ARM64.ax in the `arm64` folder of the application, without the Intel Quick Sync and NVIDIA encoders
 

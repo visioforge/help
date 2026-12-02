@@ -69,13 +69,18 @@ The diagram below illustrates the standard DirectShow graph implementation when 
 
 You can register the filter with your valid license key using the Windows registry system.
 
-Configure licensing using the following registry key:
+The video virtual camera filter reads a string (REG_SZ) value named `License` under the `HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK` key, in the 64-bit registry view. A value written by a 32-bit tool into `WOW6432Node` is not read.
+
+Add the value with Registry Editor, or save and import a `.reg` file like this one:
 
 ```reg
-HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK\License
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK]
+"License"="YOUR-LICENSE-KEY"
 ```
 
-Set your purchased license key as a string value in this registry location.
+The value licenses the video virtual camera and removes the TRIAL strip.
 
 ### Deployment Guidelines
 
@@ -91,25 +96,13 @@ The video bridge filters (`VisioForge_Bridge_Video*.ax`) need the same `VisioFor
 
 You can configure an application to run automatically when the virtual camera is not connected to any video source.
 
-Configure the no-signal application using this registry key:
-
-```reg
-HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK\StartupEXE
-```
-
-Set the executable file name as a string value.
+Configure the no-signal application with a string (REG_SZ) value named `StartupEXE` under the `HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK` key, in the 64-bit registry view. Set it to the executable file name.
 
 ### No-Signal Image Configuration
 
 Instead of displaying a black screen when no video source is available, you can configure a custom image to be shown.
 
-Configure the no-signal image using this registry key:
-
-```reg
-HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK\BackgroundImage
-```
-
-Set the image file path as a string value.
+Configure the no-signal image with a string (REG_SZ) value named `BackgroundImage` under the `HKEY_LOCAL_MACHINE\SOFTWARE\VisioForge\Virtual Camera SDK` key, in the 64-bit registry view. Set it to the image file path.
 
 ## Interface Reference
 
