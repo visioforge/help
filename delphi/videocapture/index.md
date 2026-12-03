@@ -106,6 +106,36 @@ end;
 
 You can change the output file on the fly without stopping the graph by calling `OutputFilename_ChangeOnTheFly`.
 
+### MPEG-1, MPEG-2, VCD, SVCD, DVD and FLV (`Format_FFMPEG`)
+
+`Format_FFMPEG` writes through the VisioForge FFMPEG Encoder in 32-bit and 64-bit applications. `FFMPEG_OutputFormat` picks the container and codecs:
+
+| `FFMPEG_OutputFormat` | Container | Video / audio | Defaults for `FFMPEG_*` values left at 0 |
+|---|---|---|---|
+| `FFMPEGOutputFormat_FLV` | FLV | H.264 / AAC | 2000 kbps |
+| `FFMPEGOutputFormat_MPEG1` | MPEG-1 program stream | MPEG-1 / MP2 | 2000 kbps |
+| `FFMPEGOutputFormat_MPEG1VCD` | MPEG-1 program stream | MPEG-1 / MP2 | 352x288 (PAL) or 352x240 (NTSC), constant 1150 kbps, 224 kbps, 44.1 kHz |
+| `FFMPEGOutputFormat_MPEG2` | MPEG-2 program stream | MPEG-2 / MP2 | 2000 kbps |
+| `FFMPEGOutputFormat_MPEG2TS` | MPEG-2 transport stream | MPEG-2 / MP2 | 2000 kbps |
+| `FFMPEGOutputFormat_MPEG2SVCD` | MPEG-2 program stream | MPEG-2 / MP2 | 480x576 or 480x480, 2040 kbps (at most 2516), 224 kbps, 44.1 kHz |
+| `FFMPEGOutputFormat_MPEG2DVD` | MPEG-2 program stream (VOB) | MPEG-2 / MP2 | 720x576 or 720x480, 6000 kbps (at most 9000), 224 kbps, 48 kHz |
+
+- `FFMPEG_TVSystem` only picks the default height (576 lines for PAL and `FFMPEGTVSystem_None`, 480 for NTSC and Film); the frame rate stays the source's.
+- VCD, SVCD and DVD also take the disc's video buffer and a GOP of 15 (PAL) or 18 (NTSC) frames; another `FFMPEG_VideoBitrate` drops their rate limits. The other formats use a GOP of 24. The files are MPEG streams with the disc's size and rates: burning a disc still needs an authoring tool.
+- MPEG-1 and VCD need a standard frame rate (23.976, 24, 25, 29.97, 30, 50, 59.94 or 60 fps); another rate fails the start. MPEG-2 also takes other rates.
+- `FFMPEG_VideoMinBitrate`, `FFMPEG_VideoMaxBitrate` and `FFMPEG_VideoBufferSize` are in bits (per second); with a maximum rate and a buffer size of 0 the buffer holds one second.
+- `FFMPEG_AspectRatioW` and `FFMPEG_AspectRatioH` set the display aspect ratio (4:3, 16:9).
+- MP2 audio is mono or stereo, at 32, 44.1 or 48 kHz with 32 to 384 kbps or at 16, 22.05 or 24 kHz with 8 to 160 kbps, the steps of the MPEG audio table (for example 128, 192 or 224 kbps). With `FFMPEG_AudioSampleRate` and `FFMPEG_AudioChannels` at 0 (VCD, SVCD and DVD set 44.1 or 48 kHz, kept while the bit rate fits it) the encoder picks the rate and channels from the source and the bit rate (a bit rate only the low-rate steps have, such as 40 or 144 kbps, gives 16 to 24 kHz). A sample rate or channel count MP2 cannot take is reported through `OnError` and left to that choice; a bit rate outside the table is reported through `OnError` and the start is refused.
+
+```pascal
+VideoCapture1.Output_Format := Format_FFMPEG;
+VideoCapture1.FFMPEG_OutputFormat := FFMPEGOutputFormat_MPEG2DVD;
+VideoCapture1.FFMPEG_TVSystem := FFMPEGTVSystem_PAL;
+VideoCapture1.FFMPEG_AspectRatioW := 16;
+VideoCapture1.FFMPEG_AspectRatioH := 9;
+VideoCapture1.Output_Filename := 'C:\Videos\capture.vob';
+```
+
 ## Snapshots
 
 Save the current preview frame to disk in any of the supported `TVFImageFormat` values (`IM_BMP`, `IM_JPEG`, `IM_PNG`, `IM_GIF`, `IM_TIFF`). The third parameter is the JPEG quality (ignored for other formats).

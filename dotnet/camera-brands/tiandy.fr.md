@@ -26,6 +26,35 @@ tags:
 
 [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net){ .md-button .md-button--primary target="_blank" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net){ .md-button .md-button--primary target="_blank" }
 
+!!! example "Enregistrez votre caméra Tiandy en MP4 en C# : code prêt à l'emploi"
+    Collez-le dans une application console .NET 8+, indiquez l'IP et le mot de passe de votre caméra, puis lancez-le. L'aperçu en direct, les caméras H.265, la détection de mouvement et les mosaïques multicaméras utilisent le même pipeline.
+
+    ```csharp
+    // NuGet: VisioForge.DotNet.MediaBlocks + VisioForge.CrossPlatform.Core.Windows.x64 + VisioForge.CrossPlatform.Libav.Windows.x64
+    using VisioForge.Core.MediaBlocks;
+    using VisioForge.Core.MediaBlocks.Sinks;
+    using VisioForge.Core.MediaBlocks.Sources;
+    using VisioForge.Core.Types.X.Sources;
+
+    await using var pipeline = new MediaBlocksPipeline();
+    pipeline.OnError += (s, e) => Console.WriteLine(e.Message);
+    var settings = await RTSPSourceSettings.CreateAsync(
+        new Uri("rtsp://192.168.1.90:554/cam/realmonitor?channel=1&subtype=0"), "admin", "YourPassword", audioEnabled: true);
+    var camera = new RTSPSourceBlock(settings);
+    var mp4 = new MP4OutputBlock("tiandy.mp4");
+    pipeline.Connect(camera.VideoOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Video));
+    if (camera.AudioOutput != null)
+        pipeline.Connect(camera.AudioOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Audio));
+    if (!await pipeline.StartAsync())
+        return;
+    Console.ReadLine();   // enregistre jusqu'à l'appui sur Entrée
+    await pipeline.StopAsync();
+    ```
+
+    Les anciens firmwares Tiandy utilisent `rtsp://IP:554/live/ch0` à la place.
+
+    [Téléchargez l'essai gratuit](https://www.visioforge.com/media-blocks-sdk-net?from=camera-tiandy#download){ .md-button .md-button--primary target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-tiandy:trial'});" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net?from=camera-tiandy){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-tiandy:product'});" } [Démo complète sur GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-tiandy:demo'});" }
+
 ## Présentation de la marque
 
 **Tiandy Technologies** (Tiandy Technologies Co., Ltd.) est un fabricant chinois de vidéosurveillance dont le siège est à Tianjin, en Chine. Fondée en 1994, Tiandy est l'un des plus grands fabricants chinois d'équipements de sécurité et s'étend rapidement sur les marchés internationaux en Asie, au Moyen-Orient, en Afrique et en Amérique latine. Tiandy est spécialisée dans les caméras IP propulsées par l'IA, les NVR et les solutions intégrées de gestion vidéo.

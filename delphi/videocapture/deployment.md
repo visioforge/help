@@ -40,6 +40,7 @@ These pre-configured installers handle dependencies automatically and can be int
 
 - **FFMPEG Package** (required for file or IP camera sources)
   - [x86 Architecture](https://files.visioforge.com/redists_delphi/redist_video_capture_ffmpeg.exe)
+  - Registers the FFMPEG Source for both 32-bit and 64-bit applications; the `IP_Auto_FFMPEG` camera type uses it too. LAV Filters are no longer installed.
 
 - **MP4 Output Support**
   - [x86 Architecture](https://files.visioforge.com/redists_delphi/redist_video_capture_mp4.exe)
@@ -83,9 +84,9 @@ Using [regsvr32.exe](https://learn.microsoft.com/en-us/windows-server/administra
 
 ### FFMPEG Integration
 
-1. Copy all files from `Redist\FFMPEG` folder to your deployment
-2. Add the FFMPEG folder to the Windows system PATH variable
-3. Register all .ax files from the FFMPEG folder
+1. Copy `Redist\FFMPEGv7\x86` for a 32-bit application, or `Redist\FFMPEGv7\x64` for a 64-bit one, to your deployment
+2. Register its .ax files with `regsvr32.exe` as administrator: the FFMPEG Source plays `IP_Auto_FFMPEG` cameras, the FFMPEG Encoder writes `Format_FFMPEG` and `Format_FFMPEGX`
+3. Ship `Redist\FFMPEG\LICENSE.TXT` (the LGPL license of FFmpeg) with them; the folder holds nothing else since the old FFMPEG Wrapper was removed
 
 ### VLC Integration
 
@@ -105,8 +106,6 @@ Using [regsvr32.exe](https://learn.microsoft.com/en-us/windows-server/administra
 
 ### MP4 Output Configuration
 
-#### Modern Encoder Setup
-
 1. Copy appropriate library files:
    - `libmfxsw32.dll` (for 32-bit deployments)
    - `libmfxsw64.dll` (for 64-bit deployments)
@@ -114,17 +113,6 @@ Using [regsvr32.exe](https://learn.microsoft.com/en-us/windows-server/administra
    - `VisioForge_H264_Encoder.ax`
    - `VisioForge_MP4_Muxer.ax`
    - `VisioForge_AAC_Encoder.ax`
-   - `VisioForge_Video_Resize.ax`
-
-#### Legacy Encoder Setup (for older systems)
-
-1. Copy appropriate library files:
-   - `libmfxxp32.dll` (for 32-bit deployments)
-   - `libmfxxp64.dll` (for 64-bit deployments)
-2. Register required components:
-   - `VisioForge_H264_Encoder_XP.ax`
-   - `VisioForge_MP4_Muxer_XP.ax`
-   - `VisioForge_AAC_Encoder_XP.ax`
    - `VisioForge_Video_Resize.ax`
 
 ## Bulk Registration Utility

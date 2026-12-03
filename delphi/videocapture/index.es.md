@@ -106,6 +106,36 @@ end;
 
 Puede cambiar el fichero de salida al vuelo, sin detener el grafo, llamando a `OutputFilename_ChangeOnTheFly`.
 
+### MPEG-1, MPEG-2, VCD, SVCD, DVD y FLV (`Format_FFMPEG`)
+
+`Format_FFMPEG` escribe a través de VisioForge FFMPEG Encoder en aplicaciones de 32 y 64 bits. `FFMPEG_OutputFormat` elige el contenedor y los códecs:
+
+| `FFMPEG_OutputFormat` | Contenedor | Video / audio | Valores por defecto para los `FFMPEG_*` que quedan en 0 |
+|---|---|---|---|
+| `FFMPEGOutputFormat_FLV` | FLV | H.264 / AAC | 2000 kbps |
+| `FFMPEGOutputFormat_MPEG1` | Program stream MPEG-1 | MPEG-1 / MP2 | 2000 kbps |
+| `FFMPEGOutputFormat_MPEG1VCD` | Program stream MPEG-1 | MPEG-1 / MP2 | 352x288 (PAL) o 352x240 (NTSC), 1150 kbps constantes, 224 kbps, 44,1 kHz |
+| `FFMPEGOutputFormat_MPEG2` | Program stream MPEG-2 | MPEG-2 / MP2 | 2000 kbps |
+| `FFMPEGOutputFormat_MPEG2TS` | Transport stream MPEG-2 | MPEG-2 / MP2 | 2000 kbps |
+| `FFMPEGOutputFormat_MPEG2SVCD` | Program stream MPEG-2 | MPEG-2 / MP2 | 480x576 o 480x480, 2040 kbps (como máximo 2516), 224 kbps, 44,1 kHz |
+| `FFMPEGOutputFormat_MPEG2DVD` | Program stream MPEG-2 (VOB) | MPEG-2 / MP2 | 720x576 o 720x480, 6000 kbps (como máximo 9000), 224 kbps, 48 kHz |
+
+- `FFMPEG_TVSystem` solo elige la altura por defecto (576 líneas para PAL y `FFMPEGTVSystem_None`, 480 para NTSC y Film); la velocidad de fotogramas sigue siendo la de la fuente.
+- VCD, SVCD y DVD toman también el búfer de vídeo del disco y un GOP de 15 (PAL) o 18 (NTSC) fotogramas; otro `FFMPEG_VideoBitrate` elimina sus límites de tasa. Los demás formatos usan un GOP de 24. Los archivos son flujos MPEG con el tamaño y las tasas del disco: para grabar un disco sigue haciendo falta una herramienta de authoring.
+- MPEG-1 y VCD necesitan una velocidad de fotogramas estándar (23,976, 24, 25, 29,97, 30, 50, 59,94 o 60 fps); con otra, el inicio falla. MPEG-2 admite también otras velocidades.
+- `FFMPEG_VideoMinBitrate`, `FFMPEG_VideoMaxBitrate` y `FFMPEG_VideoBufferSize` se expresan en bits (por segundo); con una velocidad máxima y un tamaño de búfer 0, el búfer contiene un segundo.
+- `FFMPEG_AspectRatioW` y `FFMPEG_AspectRatioH` fijan la relación de aspecto de visualización (4:3, 16:9).
+- El audio MP2 es mono o estéreo, a 32, 44,1 o 48 kHz con 32 a 384 kbps o a 16, 22,05 o 24 kHz con 8 a 160 kbps, en los pasos de la tabla de audio MPEG (por ejemplo 128, 192 o 224 kbps). Con `FFMPEG_AudioSampleRate` y `FFMPEG_AudioChannels` en 0 (VCD, SVCD y DVD fijan 44,1 o 48 kHz, que se mantiene mientras la tasa de bits encaje), el codificador elige la frecuencia y los canales según la fuente y la tasa de bits (una tasa que solo tienen los pasos bajos, como 40 o 144 kbps, da 16 a 24 kHz). Una frecuencia de muestreo o un número de canales que MP2 no admite se notifica mediante `OnError` y se deja a esa elección; una tasa de bits fuera de la tabla se notifica mediante `OnError` y el inicio se rechaza.
+
+```pascal
+VideoCapture1.Output_Format := Format_FFMPEG;
+VideoCapture1.FFMPEG_OutputFormat := FFMPEGOutputFormat_MPEG2DVD;
+VideoCapture1.FFMPEG_TVSystem := FFMPEGTVSystem_PAL;
+VideoCapture1.FFMPEG_AspectRatioW := 16;
+VideoCapture1.FFMPEG_AspectRatioH := 9;
+VideoCapture1.Output_Filename := 'C:\Videos\capture.vob';
+```
+
 ## Capturas de fotograma
 
 Guarde el fotograma actual de la previsualización en disco en cualquiera de los valores `TVFImageFormat` admitidos (`IM_BMP`, `IM_JPEG`, `IM_PNG`, `IM_GIF`, `IM_TIFF`). El tercer parámetro es la calidad JPEG (se ignora para los demás formatos).

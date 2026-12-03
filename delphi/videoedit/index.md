@@ -76,6 +76,10 @@ Deploy your video editing solutions across different Windows environments with c
 
 TVFVideoEdit supports royalty-free distribution, making it a cost-effective solution for commercial software development.
 
+## Start Errors and OnStop
+
+An error found before the conversion runs (no input files, an output file that cannot be created or an MP2 bit rate outside the MPEG audio table) raises `OnError` and then `OnStop`, and the component is free for the next `Start`. A failed license check shows its message and raises `OnStop` with no `OnError`. When the error is found inside `Start`, both events fire before `Start` returns, so an `OnStop` handler must not call `Start` directly: queue the next conversion and start it after the handler returns (for example from a timer or a posted message).
+
 ## Resources for Developers
 
 Accelerate your development with these valuable resources:

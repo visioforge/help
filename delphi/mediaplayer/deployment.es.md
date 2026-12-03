@@ -56,7 +56,7 @@ Si su aplicación necesita reproducir archivos locales o transmitir desde cámar
 
 * **FFMPEG:**
   * [Instalador x86](https://files.visioforge.com/redists_delphi/redist_media_player_ffmpeg.exe)
-  * *Nota: Un enlace de instalador FFMPEG x64 no fue proporcionado explícitamente en la fuente original; asuma que x86 cubre la mayoría de necesidades o consulte la documentación de VisioForge para especificaciones x64 si es requerido.*
+  * El instalador registra FFMPEG Source para aplicaciones de 32 y 64 bits (las carpetas `FFMPEGv7\x86` y `FFMPEGv7\x64`). El modo de fuente `SM_File_FFMPEG` y los archivos cifrados también se reproducen con él; LAV Filters ya no se instala.
 
 #### Paquete VLC Source (opcional - para fuentes de archivo/cámara IP)
 
@@ -123,8 +123,9 @@ Siga estos pasos para instalar manualmente los componentes de la biblioteca base
 
 #### Despliegue de FFMPEG
 
-1. **Copiar archivos:** Copie todo el contenido de la carpeta `Redist\FFMPEG` de su instalación de TVFMediaPlayer a un directorio de despliegue en la máquina de destino (ej., una subcarpeta dentro del directorio de instalación de su aplicación).
-2. **Actualizar PATH del sistema:** Agregue la ruta completa a la carpeta donde copió los archivos FFMPEG a la variable de entorno `PATH` del sistema Windows. Esto es crucial para que la biblioteca encuentre y cargue los componentes FFMPEG.
+1. **Copiar archivos:** Copie la carpeta `Redist\FFMPEGv7\x86` para una aplicación de 32 bits, o `Redist\FFMPEGv7\x64` para una de 64 bits, de su instalación de TVFMediaPlayer a un directorio de despliegue en la máquina de destino (ej., una subcarpeta dentro del directorio de instalación de su aplicación).
+2. **Registrar:** Registre sus archivos `.ax` con `regsvr32.exe` como administrador. FFMPEG Source reproduce archivos, `SM_File_FFMPEG` y cámaras IP.
+3. **Licencia:** Distribuya con ellos `Redist\FFMPEG\LICENSE.TXT` (la licencia LGPL de FFmpeg); la carpeta ya no contiene nada más desde que se eliminaron las DLL de FFmpeg 2.x.
 
 #### Despliegue de VLC (ejemplo: x86)
 

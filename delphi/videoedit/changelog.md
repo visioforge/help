@@ -16,7 +16,21 @@ primary_api_classes:
 
 # TVFVideoEdit Library: Complete Version History
 
-## Version 10.0 - Latest Release
+## Release 2026.12.2 - FFMPEG Source Replaces LAV Filters
+
+- **An output filter that cannot be created stops the conversion**: when a filter the selected format needs — such as the MP4 muxer or H.264 encoder, the Encryptor, the AVI, DV or WebM muxer, or the File Writer — cannot be created, `Start` reports that filter's own error through `OnError` and stops at once, firing `OnStop` as with its other start errors. Before, the conversion continued and failed later with «Unable to connect …», or produced no file. An audio encoder that cannot be created is optional in the AVI and MKV, MP4, DV and custom outputs: its error goes through `OnError` and the conversion continues without audio, as before.
+- **LAV Filters removed**: the setups no longer install or register LAV Filters, and `IP_Auto_LAV` is removed: code that sets it no longer compiles. Use `IP_Auto_FFMPEG`, which plays through the VisioForge FFMPEG Source.
+- **FFMPEG IP cameras in 32-bit and 64-bit applications**: the FFMPEG IP camera types play through the current VisioForge FFMPEG Source; the old FFMPEG engine is removed.
+- **FFMPEG redist for both architectures**: `redist_video_edit_ffmpeg` installs the FFMPEG Source with its video and audio decoders and the FFMPEG encoder for 32-bit and 64-bit applications; it covered 32-bit applications only before.
+- **`Format_FFMPEG` on the FFMPEG encoder, 32-bit and 64-bit**: `Format_FFMPEG` no longer uses the old FFMPEG Wrapper (FFmpeg 2.x, 32-bit only); every `FFMPEG_OutputFormat` writes through the current FFMPEG encoder. `FFMPEGOutputFormat_FLV` now carries H.264 and AAC; the MPEG-1, VCD, MPEG-2, MPEG-2 TS, SVCD and DVD formats write MPEG-1 or MPEG-2 video with MP2 audio, and VCD, SVCD and DVD take their standard size, bit rates, video buffer and GOP for the `FFMPEG_*` values left at 0; the other formats encode at 2 Mbps when `FFMPEG_VideoBitrate` is 0. `FFMPEG_AspectRatioW` and `FFMPEG_AspectRatioH` apply at any output size. With MP2 audio, an `FFMPEG_AudioBitrate` outside the MPEG audio table is reported through `OnError` and the start is refused. `FFMPEG_TVSystem` picks 576 (PAL) or 480 (NTSC, Film) lines; the frame rate stays the source's, and MPEG-1 and VCD need a standard one (23.976 to 60 fps). `FFMPEG_VideoMinBitrate`, `FFMPEG_VideoMaxBitrate` and `FFMPEG_VideoBufferSize` are in bits (per second). The Wrapper, `VFFFMPEG.dll` and the FFmpeg 2.x DLLs are no longer installed; `Redist\FFMPEG` keeps only the license text. With MP2 audio, a sample rate or channel count MP2 cannot take is reported through `OnError` and the encoder picks one.
+- **XP H.264 encoder no longer installed**: the SDK setups no longer install `VisioForge_H264_Encoder_XP.ax`, `VisioForge_H264_Encoder_XP_x64.ax` or the Intel Media SDK XP runtime `libmfxxp32.dll` / `libmfxxp64.dll`.
+- **MP4 with several audio tracks**: every audio track from 2 to 8 is now written; before, the second track's slot stayed empty or the start failed, and the last track was dropped.
+- **MP4 AAC bit rate applied**: `MP4_Audio_AAC_Bitrate` had no effect since Windows 8 and the AAC encoder used its default; the value set now reaches the encoder (0 keeps the default), so check it if your code sets one. The encoder takes 12, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 140, 160, 192 or 224 kbps; another value is reported through `OnError` and 224 kbps is used. At low sample rates the encoder caps the rate at 6 bits per sample per channel (for example 192 kbps for 16 kHz stereo), with no `OnError`.
+- **MP4 output below Windows 8**: `Format_MP4` used legacy MP4 filters there that no setup installs, so the start failed; it now always uses the current H.264 and AAC encoders and MP4 muxer.
+- **Start errors end the conversion**: an error found before the conversion runs (no input files, an output file that cannot be created, a refused MP2 bit rate, the license check) now fires `OnStop` and leaves the component free, so the next `Start` begins at once; before, the component stayed busy and `OnStop` never came. When the error is found inside `Start`, `OnStop` fires before `Start` returns: an `OnStop` handler must not call `Start` directly.
+- **Stability**: fixed a crash with heap corruption while the graph was built.
+
+## Version 10.0
 
 ### Core Improvements
 

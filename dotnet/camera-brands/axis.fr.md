@@ -27,6 +27,35 @@ tags:
 
 [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net){ .md-button .md-button--primary target="_blank" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net){ .md-button .md-button--primary target="_blank" }
 
+!!! example "Enregistrez votre caméra Axis en MP4 en C# : code prêt à l'emploi"
+    Collez-le dans une application console .NET 8+, indiquez l'IP et le mot de passe de votre caméra, puis lancez-le. L'aperçu en direct, les caméras H.265, la détection de mouvement et les mosaïques multicaméras utilisent le même pipeline.
+
+    ```csharp
+    // NuGet: VisioForge.DotNet.MediaBlocks + VisioForge.CrossPlatform.Core.Windows.x64 + VisioForge.CrossPlatform.Libav.Windows.x64
+    using VisioForge.Core.MediaBlocks;
+    using VisioForge.Core.MediaBlocks.Sinks;
+    using VisioForge.Core.MediaBlocks.Sources;
+    using VisioForge.Core.Types.X.Sources;
+
+    await using var pipeline = new MediaBlocksPipeline();
+    pipeline.OnError += (s, e) => Console.WriteLine(e.Message);
+    var settings = await RTSPSourceSettings.CreateAsync(
+        new Uri("rtsp://192.168.1.50:554/axis-media/media.amp"), "root", "YourPassword", audioEnabled: true);
+    var camera = new RTSPSourceBlock(settings);
+    var mp4 = new MP4OutputBlock("axis.mp4");
+    pipeline.Connect(camera.VideoOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Video));
+    if (camera.AudioOutput != null)
+        pipeline.Connect(camera.AudioOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Audio));
+    if (!await pipeline.StartAsync())
+        return;
+    Console.ReadLine();   // enregistre jusqu'à l'appui sur Entrée
+    await pipeline.StopAsync();
+    ```
+
+    Le nom d'utilisateur par défaut d'Axis est `root`, et non `admin`. Sur les modèles Artpec-7 et plus récents, ajoutez `?videocodec=h265` à l'URL pour le H.265.
+
+    [Téléchargez l'essai gratuit](https://www.visioforge.com/media-blocks-sdk-net?from=camera-axis#download){ .md-button .md-button--primary target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-axis:trial'});" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net?from=camera-axis){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-axis:product'});" } [Démo complète sur GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-axis:demo'});" }
+
 ## Présentation de la marque
 
 **Axis Communications** est un fabricant suédois largement considéré comme le pionnier des caméras réseau, ayant créé la première caméra IP au monde en 1996. Dont le siège est à Lund, en Suède et désormais filiale de Canon, Axis produit des caméras IP haut de gamme, des encodeurs et des produits audio réseau principalement pour le marché de la vidéosurveillance professionnel et entreprise.

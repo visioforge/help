@@ -44,6 +44,7 @@ For streamlined deployment, we offer silent installer packages that handle all n
 
 * **FFMPEG package** (required for file and IP camera support (only for FFMPEG source engine)):
   * [x86 architecture](https://files.visioforge.com/redists_delphi/redist_video_edit_ffmpeg.exe)
+  * Registers the FFMPEG Source for both 32-bit and 64-bit applications.
 
 * **MP4 output package** (for MP4 video creation):
   * [x86 architecture](https://files.visioforge.com/redists_delphi/redist_video_edit_mp4.exe)
@@ -84,9 +85,9 @@ For situations where you need precise control over component deployment, follow 
 
 To enable advanced media format support:
 
-* Copy all files from the `Redist\FFMPEG` folder
-* Add this folder to the Windows system `PATH` variable
-* Register all .ax files from the `Redist\FFMPEG` folder
+* Copy `Redist\FFMPEGv7\x86` for a 32-bit application, or `Redist\FFMPEGv7\x64` for a 64-bit one
+* Register its .ax files with `regsvr32.exe` as administrator: the FFMPEG Source reads the input files, the FFMPEG Encoder writes `Format_FFMPEG`
+* Ship `Redist\FFMPEG\LICENSE.TXT` (the LGPL license of FFmpeg) with them; the folder holds nothing else since the old FFMPEG Wrapper was removed
 
 ### VLC Support
 
@@ -116,7 +117,7 @@ For MKV format compatibility:
 
 * Install [Haali Matroska Splitter](https://haali.net/mkv/) for proper encoding and decoding
 
-### MP4 H264/AAC Output - Modern Encoder
+### MP4 H264/AAC Output
 
 For high-quality MP4 creation with modern codecs:
 
@@ -125,17 +126,6 @@ For high-quality MP4 creation with modern codecs:
   * `VisioForge_H264_Encoder.ax`
   * `VisioForge_MP4_Muxer.ax`
   * `VisioForge_AAC_Encoder.ax`
-  * `VisioForge_Video_Resize.ax`
-
-### MP4 H264/AAC Output - Legacy Encoder
-
-For compatibility with older systems:
-
-* Copy `libmfxxp32.dll` / `libmfxxp64.dll` files
-* Register these DirectShow filters:
-  * `VisioForge_H264_Encoder_XP.ax`
-  * `VisioForge_MP4_Muxer_XP.ax`
-  * `VisioForge_AAC_Encoder_XP.ax`
   * `VisioForge_Video_Resize.ax`
 
 ## Bulk Registration Utility

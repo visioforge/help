@@ -26,6 +26,36 @@ tags:
 
 [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net){ .md-button .md-button--primary target="_blank" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net){ .md-button .md-button--primary target="_blank" }
 
+!!! example "Record your Honeywell camera to MP4 in C# — ready code"
+    Paste into a .NET 8+ console app, put your camera's IP and password in, run. Live preview, H.265 cameras, motion detection and multi-camera grids use the same pipeline.
+
+    <!-- vf-compile -->
+    ```csharp
+    // NuGet: VisioForge.DotNet.MediaBlocks + VisioForge.CrossPlatform.Core.Windows.x64 + VisioForge.CrossPlatform.Libav.Windows.x64
+    using VisioForge.Core.MediaBlocks;
+    using VisioForge.Core.MediaBlocks.Sinks;
+    using VisioForge.Core.MediaBlocks.Sources;
+    using VisioForge.Core.Types.X.Sources;
+
+    await using var pipeline = new MediaBlocksPipeline();
+    pipeline.OnError += (s, e) => Console.WriteLine(e.Message);
+    var settings = await RTSPSourceSettings.CreateAsync(
+        new Uri("rtsp://192.168.1.75:554/h264"), "admin", "YourPassword", audioEnabled: true);
+    var camera = new RTSPSourceBlock(settings);
+    var mp4 = new MP4OutputBlock("honeywell.mp4");
+    pipeline.Connect(camera.VideoOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Video));
+    if (camera.AudioOutput != null)
+        pipeline.Connect(camera.AudioOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Audio));
+    if (!await pipeline.StartAsync())
+        return;
+    Console.ReadLine();   // recording until Enter
+    await pipeline.StopAsync();
+    ```
+
+    If `/h264` does not answer, try `/cam1/h264` or `/PSIA/Streaming/channels/1`.
+
+    [Download the free trial](https://www.visioforge.com/media-blocks-sdk-net?from=camera-honeywell#download){ .md-button .md-button--primary target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-honeywell:trial'});" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net?from=camera-honeywell){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-honeywell:product'});" } [Full demo on GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-honeywell:demo'});" }
+
 ## Brand Overview
 
 **Honeywell Commercial Security** (part of Honeywell Building Technologies) is a major manufacturer of enterprise video surveillance equipment. Honeywell cameras are widely deployed in commercial buildings, critical infrastructure, government facilities, and transportation systems worldwide. Honeywell acquired several camera brands over the years including **Samsung Techwin** (briefly) and markets cameras under the **Performance Series**, **30 Series**, and **60 Series** product lines.

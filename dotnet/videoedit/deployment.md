@@ -150,6 +150,7 @@ Manual installation provides the highest level of control over the deployment pr
 - VisioForge_FFMPEG_Source.ax - FFMPEG-based media input
 - VisioForge_FFMPEG_Encoder.ax / VisioForge_FFMPEG_Encoder_x64.ax - file output through [`FFMPEGOutput`](../general/output-formats/ffmpeg.md)
 - Copy all files from Redist\FFMPEG folder and add to Windows PATH
+- The SDK setup installs the x86 and x64 FFMPEG Source `.ax` files once for every VisioForge product, in `Program Files\Common Files\VisioForge\FFMPEG Source\x64` and `Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86` (`Program Files\Common Files\VisioForge\FFMPEG Source\x86` on 32-bit Windows), not in Redist\FFMPEG: copy them from there, or take them from the `VisioForge.DotNet.Core.Redist.FFMPEG.<arch>` NuGet package
 
 **Memory Source**:
 

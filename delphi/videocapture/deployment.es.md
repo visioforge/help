@@ -40,6 +40,7 @@ Estos instaladores preconfigurados manejan dependencias automáticamente y puede
 
 - **Paquete FFMPEG** (requerido para fuentes de archivo o cámara IP)
   - [Arquitectura x86](https://files.visioforge.com/redists_delphi/redist_video_capture_ffmpeg.exe)
+  - Registra FFMPEG Source para aplicaciones de 32 y 64 bits; el tipo de cámara `IP_Auto_FFMPEG` también lo usa. LAV Filters ya no se instala.
 
 - **Soporte de salida MP4**
   - [Arquitectura x86](https://files.visioforge.com/redists_delphi/redist_video_capture_mp4.exe)
@@ -83,9 +84,9 @@ Usando [regsvr32.exe](https://learn.microsoft.com/en-us/windows-server/administr
 
 ### Integración FFMPEG
 
-1. Copie todos los archivos de la carpeta `Redist\FFMPEG` a su despliegue
-2. Agregue la carpeta FFMPEG a la variable PATH del sistema Windows
-3. Registre todos los archivos .ax de la carpeta FFMPEG
+1. Copie `Redist\FFMPEGv7\x86` para una aplicación de 32 bits, o `Redist\FFMPEGv7\x64` para una de 64 bits, a su despliegue
+2. Registre sus archivos .ax con `regsvr32.exe` como administrador: FFMPEG Source reproduce las cámaras `IP_Auto_FFMPEG` y FFMPEG Encoder escribe `Format_FFMPEG` y `Format_FFMPEGX`
+3. Distribuya con ellos `Redist\FFMPEG\LICENSE.TXT` (la licencia LGPL de FFmpeg); la carpeta ya no contiene nada más desde que se eliminó el antiguo FFMPEG Wrapper
 
 ### Integración VLC
 
@@ -105,8 +106,6 @@ Usando [regsvr32.exe](https://learn.microsoft.com/en-us/windows-server/administr
 
 ### Configuración de salida MP4
 
-#### Configuración de codificador moderno
-
 1. Copie los archivos de biblioteca apropiados:
    - `libmfxsw32.dll` (para despliegues de 32 bits)
    - `libmfxsw64.dll` (para despliegues de 64 bits)
@@ -114,17 +113,6 @@ Usando [regsvr32.exe](https://learn.microsoft.com/en-us/windows-server/administr
    - `VisioForge_H264_Encoder.ax`
    - `VisioForge_MP4_Muxer.ax`
    - `VisioForge_AAC_Encoder.ax`
-   - `VisioForge_Video_Resize.ax`
-
-#### Configuración de codificador heredado (para sistemas antiguos)
-
-1. Copie los archivos de biblioteca apropiados:
-   - `libmfxxp32.dll` (para despliegues de 32 bits)
-   - `libmfxxp64.dll` (para despliegues de 64 bits)
-2. Registre los componentes requeridos:
-   - `VisioForge_H264_Encoder_XP.ax`
-   - `VisioForge_MP4_Muxer_XP.ax`
-   - `VisioForge_AAC_Encoder_XP.ax`
    - `VisioForge_Video_Resize.ax`
 
 ## Utilidad de registro masivo

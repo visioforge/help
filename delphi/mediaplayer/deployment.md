@@ -56,7 +56,7 @@ If your application needs to play local files or stream from IP cameras using th
 
 * **FFMPEG:**
   * [x86 Installer](https://files.visioforge.com/redists_delphi/redist_media_player_ffmpeg.exe)
-  * *Note: An x64 FFMPEG installer link was not explicitly provided in the original source; assume x86 covers most needs or consult VisioForge documentation for x64 specifics if required.*
+  * The installer registers the FFMPEG Source for both 32-bit and 64-bit applications (the `FFMPEGv7\x86` and `FFMPEGv7\x64` folders). The `SM_File_FFMPEG` source mode and encrypted files play through it as well; LAV Filters are no longer installed.
 
 #### VLC Source Package (Optional - For File/IP Camera Sources)
 
@@ -123,8 +123,9 @@ Follow these steps to manually install the base library components:
 
 #### FFMPEG Deployment
 
-1. **Copy Files:** Copy the entire contents of the `Redist\FFMPEG` folder from your TVFMediaPlayer installation to a deployment directory on the target machine (e.g., a subfolder within your application's installation directory).
-2. **Update System PATH:** Add the full path to the folder where you copied the FFMPEG files to the Windows system `PATH` environment variable. This is crucial for the library to find and load the FFMPEG components.
+1. **Copy Files:** Copy the `Redist\FFMPEGv7\x86` folder for a 32-bit application, or `Redist\FFMPEGv7\x64` for a 64-bit one, from your TVFMediaPlayer installation to a deployment directory on the target machine (e.g., a subfolder within your application's installation directory).
+2. **Register:** Register the `.ax` files in it with `regsvr32.exe` as administrator. The FFMPEG Source plays files, `SM_File_FFMPEG` and IP cameras.
+3. **License:** Ship `Redist\FFMPEG\LICENSE.TXT` (the LGPL license of FFmpeg) with them; the folder holds nothing else since the FFmpeg 2.x DLLs were removed.
 
 #### VLC Deployment (Example: x86)
 

@@ -76,6 +76,10 @@ Déployez vos solutions d'édition vidéo dans différents environnements Window
 
 TVFVideoEdit prend en charge la distribution sans redevance, ce qui en fait une solution rentable pour le développement de logiciels commerciaux.
 
+## Erreurs de démarrage et OnStop
+
+Une erreur détectée avant que la conversion ne s'exécute (aucun fichier d'entrée, un fichier de sortie impossible à créer ou un débit MP2 hors de la table audio MPEG) déclenche `OnError` puis `OnStop`, et le composant est libre pour le `Start` suivant. Une vérification de licence échouée affiche son message et déclenche `OnStop` sans `OnError`. Quand l'erreur est détectée dans `Start`, les deux événements se déclenchent avant le retour de `Start` : un gestionnaire `OnStop` ne doit donc pas appeler `Start` directement ; mettez la conversion suivante en file d'attente et lancez-la une fois le gestionnaire terminé (par exemple depuis un minuteur ou un message posté).
+
 ## Ressources pour les développeurs
 
 Accélérez votre développement avec ces ressources précieuses :

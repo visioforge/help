@@ -1,12 +1,15 @@
 ---
 title: Two-Way WebRTC Video Call with a Browser in C# .NET
-description: Build a 1:1 video call between a C# app and a web browser over WebRTC, with echo cancellation, mute and camera off, and no media server.
+description: Build a 1:1 video call between a C# .NET MAUI or WPF app and a web browser over WebRTC, with echo cancellation, mute and camera off, no media server.
 sidebar_label: Video Call with a Browser (WebRTC)
 tags:
   - Media Blocks SDK
   - .NET
   - MediaBlocksPipeline
   - Windows
+  - macOS
+  - iOS
+  - MAUI
   - Streaming
   - Webcam
   - WebRTC
@@ -22,11 +25,6 @@ primary_api_classes:
   - WebRTCSinkSettings
   - EchoCancellationBlock
   - MediaBlocksPipeline
-video:
-  id: V2YsobwtSX4
-  upload_date: 2026-11-27T10:57:20Z
-  duration: PT4M49S
-
 ---
 
 # Two-Way WebRTC Video Call Between a C# App and a Browser
@@ -34,21 +32,15 @@ video:
 [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net){ .md-button .md-button--primary target="_blank" }
 
 !!! info "Demo Sample"
-    This guide follows the [WebRTC Video Call Demo (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/WebRTC%20Video%20Call%20Demo): a camera and a microphone with echo cancellation, mute and camera off, the caller's video and voice, and a call page served by the application.
+    This guide follows the [WebRTC Video Call demo (MAUI)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/MAUI/WebRTC%20Video%20Call) for Windows, macOS and iOS, and its desktop twin, the [WebRTC Video Call Demo (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/WebRTC%20Video%20Call%20Demo): a camera and a microphone with echo cancellation, mute and camera off, the caller's video and voice, and a call page served by the application.
 
     The block reference is in [Source blocks → WebRTC Source](../Sources/index.md#webrtc-source-block), [Sink blocks → WebRTC](../Sinks/index.md#webrtc) and [Audio processing → Echo Cancellation](../AudioProcessing/index.md#echo-cancellation).
 
-## Video Tutorial: WebRTC Video Call in C# WPF
-
-The tutorial walks through the WPF demo above: `WebRTCSinkBlock` sends the camera and the microphone and serves the call page, `WebRTCSourceBlock` takes the browser's video and voice, and `EchoCancellationBlock` keeps the caller from hearing their own voice. The run shows a call with a browser, then mute and camera off.
-
-<div class="video-wrapper">
-  <iframe src="https://www.youtube.com/embed/V2YsobwtSX4?controls=1" frameborder="0" allowfullscreen></iframe>
-</div>
-
 ## What You Will Build
 
-A video call between a .NET desktop application and a person in a web browser — a help desk agent and a customer, a kiosk and an operator, a lab instrument and a remote expert. Both sides see and hear each other with sub-second latency, and nothing runs between them: no media server, no cloud service, no browser plug-in.
+A video call between a .NET application and a person in a web browser — a help desk agent and a customer, a kiosk and an operator, a lab instrument or a field technician's phone and a remote expert. Both sides see and hear each other with sub-second latency, and nothing runs between them: no media server, no cloud service, no browser plug-in. The same code runs in a .NET MAUI app on Windows, macOS and iOS, and in a WPF app.
+
+![The MAUI demo on Windows in a call: the caller's browser video fills the window, the app's own camera is in the corner](webrtc-video-call-windows.webp)
 
 ```mermaid
 graph LR;
@@ -79,11 +71,18 @@ For one stream to many viewers use `WebRTCSinkBlock` alone ([Screen and Camera t
 
 ## Prerequisites
 
-- Windows x64 (the platform the demo and the tests run on), .NET 10.
-- Media Blocks SDK .NET 2026.11.26 or later, with the `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Core.Windows.Adds.x64` packages. The `.Adds` package carries the WebRTC and echo cancellation plugins.
+- .NET 10 and Media Blocks SDK .NET 2026.11.26 or later.
+- The redist packages of your platform, which carry the WebRTC and echo cancellation plugins:
+
+| Platform | Packages |
+| --- | --- |
+| Windows x64 (WPF, WinForms, MAUI) | `VisioForge.CrossPlatform.Core.Windows.x64` and `VisioForge.CrossPlatform.Core.Windows.Adds.x64` |
+| macOS (Mac Catalyst, Avalonia, console) | `VisioForge.CrossPlatform.Core.macOS` 2026.11.30 or later and `VisioForge.CrossPlatform.Core.macOS.Adds` 2026.11.29 or later |
+| iOS | `VisioForge.CrossPlatform.Core.iOS` |
+
 - A camera and a microphone, and Chrome, Edge, Firefox or Safari for the caller.
 
-Check `WebRTCSinkBlock.IsAvailable()`, `WebRTCSourceBlock.IsAvailable()` and `EchoCancellationBlock.IsAvailable()` before you build the pipeline: each returns `false` when the `.Adds` package is missing.
+Check `WebRTCSinkBlock.IsAvailable()`, `WebRTCSourceBlock.IsAvailable()` and `EchoCancellationBlock.IsAvailable()` before you build the pipeline: each returns `false` when the `.Adds` package is missing. The Android redist does not include the WebRTC plugins yet, so on Android the three return `false`.
 
 ## How the Two Sides Find Each Other
 
@@ -106,7 +105,7 @@ var sink = new WebRTCSinkBlock(new WebRTCSinkSettings
     SignallingServerHost = "127.0.0.1",
     SignallingServerPort = 8443,
     WebServerDirectory = Path.Combine(AppContext.BaseDirectory, "wwwroot"),
-    WebServerAddress = "http://127.0.0.1:8080/",
+    WebServerAddress = "http://127.0.0.1:8090/",
 });
 
 var camera = new SystemVideoSourceBlock(new VideoCaptureDeviceSourceSettings(videoDevice));
@@ -138,7 +137,50 @@ pipeline.SyncBlockStateLive(source);
 
 Why the source is added after `StartAsync`: its signalling client connects as soon as the source starts, and the sink's server is listening only once the pipeline runs. `OnDemandConnect = true` keeps the source's outputs open for `ConnectLive`.
 
+The web server's port is your choice: the MAUI demo uses 8090, because 8080 is often reserved on Windows (IIS, HTTP.sys), and a port the server cannot listen on fails the start with an error that names it.
+
 `WebRTCSinkBlock.ConsumerAdded` and `ConsumerRemoved` tell you when the caller joins and leaves. When the caller hangs up and calls again, the same `WebRTCSourceBlock` takes the new call through the same outputs; nothing needs to be rebuilt.
+
+## The Pipeline in a .NET MAUI App
+
+The pipeline is the same; two things differ in MAUI. The renderers take the `IVideoView` of a `VisioForge.Core.UI.MAUI.VideoView` (`remoteView.GetVideoView()`), and the call page ships as an app asset (`Resources/Raw/wwwroot/index.html`), which is not a folder on disk on every platform. Copy it to the cache folder before you start the sink:
+
+```csharp
+var webRoot = Path.Combine(FileSystem.CacheDirectory, "wwwroot");
+Directory.CreateDirectory(webRoot);
+using (var asset = await FileSystem.OpenAppPackageFileAsync("wwwroot/index.html"))
+using (var file = File.Create(Path.Combine(webRoot, "index.html")))
+{
+    await asset.CopyToAsync(file);
+}
+
+// WebServerDirectory = webRoot in WebRTCSinkSettings.
+```
+
+On Windows and macOS the browser runs on the same computer and opens `http://127.0.0.1:8090/?signalling=8443`.
+
+![The MAUI demo on macOS in a call with Chrome on the same Mac](webrtc-video-call-macos.webp)
+
+## Calling an iPhone or iPad
+
+On iOS the caller's browser runs on another computer, so the app listens on every interface and shows the device's address:
+
+```csharp
+var sink = new WebRTCSinkBlock(new WebRTCSinkSettings
+{
+    SignallingServerHost = "0.0.0.0",
+    SignallingServerPort = 8443,
+    WebServerDirectory = webRoot,
+    WebServerAddress = "http://0.0.0.0:8090/",
+});
+```
+
+The caller opens `http://<device address>:8090/?signalling=8443`. The app's `WebRTCSourceBlock` still connects to `ws://127.0.0.1:8443`, on the device itself. Two things to know:
+
+- The app needs `NSCameraUsageDescription`, `NSMicrophoneUsageDescription` and `NSLocalNetworkUsageDescription` in `Info.plist`; iOS asks the user for each.
+- The browser gives the page its camera only on `https://` or `localhost`. For a test on your network start Chrome with `--unsafely-treat-insecure-origin-as-secure=http://<device address>:8090`; for real callers host the page on `https://` (see [Limits](#limits)).
+
+![The MAUI demo on an iPhone in a call with a browser on another computer](webrtc-video-call-ios.webp)
 
 ## The Call Page
 
@@ -172,7 +214,7 @@ Both take effect while the call runs. In the browser, `track.enabled = false` do
 - **TURN across the internet.** On one local network the two sides connect directly. Behind NAT or a firewall, run a TURN server (for example coturn) and set it in `WebRTCSinkSettings.TurnServers` and `WebRTCSourceSettings.TurnServers` (`turn://user:password@host:3478`) and in the page's `iceServers` (`{ urls: 'turn:host:3478', username, credential }`). STUN alone (`StunServer`, Google's server by default) is not enough for symmetric NAT.
 - **One caller at a time.** `WebRTCSourceBlock` takes one call at a time: a 1:1 call, not a conference. A second caller who calls during a call receives your picture but is not shown, even after the first caller hangs up.
 - **Echo cancellation needs both paths.** With `PlaybackInput` left unconnected the canceller has nothing to compare against and removes nothing. Both paths run at 48 kHz; the canceller resamples.
-- **Windows is the tested platform.** The same plugins ship in `VisioForge.CrossPlatform.Core.macOS.Adds`; on other platforms check `IsAvailable()`.
+- **Platforms.** Windows, macOS and iOS; on Android the redist has no WebRTC plugins yet. Check `IsAvailable()` at start.
 
 ## Frequently Asked Questions
 
@@ -187,6 +229,10 @@ The call page registers on the application's signalling server as a producer and
 ### Why does the caller hear an echo, and how is it removed?
 
 The caller's voice comes out of your speakers and goes back into your microphone. `EchoCancellationBlock` listens to what the speakers play (its playback path) and subtracts it from the microphone (its main path). Connect both paths; headphones avoid the echo altogether.
+
+### Can a .NET MAUI app make a WebRTC video call with a browser?
+
+Yes. The MAUI demo runs the same `WebRTCSinkBlock`, `WebRTCSourceBlock` and `EchoCancellationBlock` pipeline on Windows, macOS (Mac Catalyst) and iOS; only the call page is copied out of the app package first. Android is not supported yet: its redist does not include the WebRTC plugins.
 
 ### Which codecs are used?
 

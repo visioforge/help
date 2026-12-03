@@ -24,6 +24,35 @@ tags:
 
 [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net){ .md-button .md-button--primary target="_blank" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net){ .md-button .md-button--primary target="_blank" }
 
+!!! example "Grabe su cámara CP Plus en MP4 con C#: código listo"
+    Péguelo en una aplicación de consola .NET 8+, ponga la IP y la contraseña de su cámara y ejecútelo. La vista previa en vivo, las cámaras H.265, la detección de movimiento y las cuadrículas multicámara usan el mismo pipeline.
+
+    ```csharp
+    // NuGet: VisioForge.DotNet.MediaBlocks + VisioForge.CrossPlatform.Core.Windows.x64 + VisioForge.CrossPlatform.Libav.Windows.x64
+    using VisioForge.Core.MediaBlocks;
+    using VisioForge.Core.MediaBlocks.Sinks;
+    using VisioForge.Core.MediaBlocks.Sources;
+    using VisioForge.Core.Types.X.Sources;
+
+    await using var pipeline = new MediaBlocksPipeline();
+    pipeline.OnError += (s, e) => Console.WriteLine(e.Message);
+    var settings = await RTSPSourceSettings.CreateAsync(
+        new Uri("rtsp://192.168.1.108:554/cam/realmonitor?channel=1&subtype=0"), "admin", "YourPassword", audioEnabled: true);
+    var camera = new RTSPSourceBlock(settings);
+    var mp4 = new MP4OutputBlock("cp-plus.mp4");
+    pipeline.Connect(camera.VideoOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Video));
+    if (camera.AudioOutput != null)
+        pipeline.Connect(camera.AudioOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Audio));
+    if (!await pipeline.StartAsync())
+        return;
+    Console.ReadLine();   // graba hasta que se pulse Enter
+    await pipeline.StopAsync();
+    ```
+
+    Use subtype=1 para el flujo secundario si el ancho de banda es limitado.
+
+    [Descargue la prueba gratuita](https://www.visioforge.com/media-blocks-sdk-net?from=camera-cp-plus#download){ .md-button .md-button--primary target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-cp-plus:trial'});" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net?from=camera-cp-plus){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-cp-plus:product'});" } [Demo completa en GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-cp-plus:demo'});" }
+
 ## Descripción de la Marca
 
 **CP Plus** (Aditya Infotech Ltd.) es la marca #1 de cámaras de seguridad de India y uno de los mayores fabricantes de vigilancia del mundo, con sede en Delhi, India. Las cámaras CP Plus son principalmente productos **OEM de Dahua**, lo que significa que la mayoría de modelos ejecutan firmware Dahua y comparten patrones de URL RTSP idénticos. Algunos modelos usan chipsets alternativos con diferentes formatos de URL. CP Plus domina los mercados de India, Medio Oriente y el Sudeste Asiático con una gama completa de cámaras IP, NVRs y sistemas analógicos.
@@ -57,35 +86,6 @@ rtsp://[USERNAME]:[PASSWORD]@[IP]:554/cam/realmonitor?channel=1&subtype=1
 | `channel` | 1, 2, 3... | Canal de cámara (1 para cámaras independientes) |
 | `subtype` | 0 | Flujo principal (resolución más alta) |
 | `subtype` | 1 | Subflujo (resolución más baja, menos ancho de banda) |
-
-!!! example "Grabe su cámara CP Plus en MP4 con C#: código listo"
-    Péguelo en una aplicación de consola .NET 8+, ponga la IP y la contraseña de su cámara y ejecútelo. La vista previa en vivo, las cámaras H.265, la detección de movimiento y las cuadrículas multicámara usan el mismo pipeline.
-
-    ```csharp
-    // NuGet: VisioForge.DotNet.MediaBlocks + VisioForge.CrossPlatform.Core.Windows.x64 + VisioForge.CrossPlatform.Libav.Windows.x64
-    using VisioForge.Core.MediaBlocks;
-    using VisioForge.Core.MediaBlocks.Sinks;
-    using VisioForge.Core.MediaBlocks.Sources;
-    using VisioForge.Core.Types.X.Sources;
-
-    await using var pipeline = new MediaBlocksPipeline();
-    pipeline.OnError += (s, e) => Console.WriteLine(e.Message);
-    var settings = await RTSPSourceSettings.CreateAsync(
-        new Uri("rtsp://192.168.1.108:554/cam/realmonitor?channel=1&subtype=0"), "admin", "YourPassword", audioEnabled: true);
-    var camera = new RTSPSourceBlock(settings);
-    var mp4 = new MP4OutputBlock("cp-plus.mp4");
-    pipeline.Connect(camera.VideoOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Video));
-    if (camera.AudioOutput != null)
-        pipeline.Connect(camera.AudioOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Audio));
-    if (!await pipeline.StartAsync())
-        return;
-    Console.ReadLine();   // graba hasta que se pulse Enter
-    await pipeline.StopAsync();
-    ```
-
-    Use subtype=1 para el flujo secundario si el ancho de banda es limitado.
-
-    [Descargue la prueba gratuita](https://www.visioforge.com/media-blocks-sdk-net?from=camera-cp-plus#download){ .md-button .md-button--primary target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-cp-plus:trial'});" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net?from=camera-cp-plus){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-cp-plus:product'});" } [Demo completa en GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-cp-plus:demo'});" }
 
 ### Modelos de Cámaras
 

@@ -44,6 +44,7 @@ Pour un déploiement simplifié, nous proposons des paquets d'installation silen
 
 * **Paquet FFMPEG** (requis pour la prise en charge des fichiers et des caméras IP (uniquement pour le moteur source FFMPEG)) :
   * [Architecture x86](https://files.visioforge.com/redists_delphi/redist_video_edit_ffmpeg.exe)
+  * Enregistre FFMPEG Source pour les applications 32 bits et 64 bits.
 
 * **Paquet de sortie MP4** (pour la création de vidéo MP4) :
   * [Architecture x86](https://files.visioforge.com/redists_delphi/redist_video_edit_mp4.exe)
@@ -84,9 +85,9 @@ Dans les situations où vous avez besoin d'un contrôle précis sur le déploiem
 
 Pour activer la prise en charge avancée des formats multimédias :
 
-* Copiez tous les fichiers du dossier `Redist\FFMPEG`
-* Ajoutez ce dossier à la variable `PATH` du système Windows
-* Enregistrez tous les fichiers .ax du dossier `Redist\FFMPEG`
+* Copiez `Redist\FFMPEGv7\x86` pour une application 32 bits, ou `Redist\FFMPEGv7\x64` pour une application 64 bits
+* Enregistrez ses fichiers .ax avec `regsvr32.exe` en tant qu'administrateur : FFMPEG Source lit les fichiers d'entrée, FFMPEG Encoder écrit `Format_FFMPEG`
+* Livrez avec eux `Redist\FFMPEG\LICENSE.TXT` (la licence LGPL de FFmpeg) ; le dossier ne contient plus rien d'autre depuis la suppression de l'ancien FFMPEG Wrapper
 
 ### Prise en charge VLC
 
@@ -116,7 +117,7 @@ Pour la compatibilité avec le format MKV :
 
 * Installez [Haali Matroska Splitter](https://haali.net/mkv/) pour un encodage et un décodage corrects
 
-### Sortie MP4 H264/AAC — encodeur moderne
+### Sortie MP4 H264/AAC
 
 Pour la création de MP4 de haute qualité avec des codecs modernes :
 
@@ -125,17 +126,6 @@ Pour la création de MP4 de haute qualité avec des codecs modernes :
   * `VisioForge_H264_Encoder.ax`
   * `VisioForge_MP4_Muxer.ax`
   * `VisioForge_AAC_Encoder.ax`
-  * `VisioForge_Video_Resize.ax`
-
-### Sortie MP4 H264/AAC — encodeur hérité
-
-Pour la compatibilité avec les systèmes plus anciens :
-
-* Copiez les fichiers `libmfxxp32.dll` / `libmfxxp64.dll`
-* Enregistrez ces filtres DirectShow :
-  * `VisioForge_H264_Encoder_XP.ax`
-  * `VisioForge_MP4_Muxer_XP.ax`
-  * `VisioForge_AAC_Encoder_XP.ax`
   * `VisioForge_Video_Resize.ax`
 
 ## Utilitaire d'enregistrement en lot

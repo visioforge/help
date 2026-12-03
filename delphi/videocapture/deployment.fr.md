@@ -40,6 +40,7 @@ Ces programmes d'installation préconfigurés gèrent automatiquement les dépen
 
 - **Paquet FFMPEG** (requis pour les sources de fichiers ou de caméras IP)
   - [Architecture x86](https://files.visioforge.com/redists_delphi/redist_video_capture_ffmpeg.exe)
+  - Enregistre FFMPEG Source pour les applications 32 bits et 64 bits ; le type de caméra `IP_Auto_FFMPEG` l'utilise aussi. LAV Filters n'est plus installé.
 
 - **Prise en charge de la sortie MP4**
   - [Architecture x86](https://files.visioforge.com/redists_delphi/redist_video_capture_mp4.exe)
@@ -83,9 +84,9 @@ Pour un meilleur contrôle du processus de déploiement, suivez ces étapes dét
 
 ### Intégration FFMPEG
 
-1. Copiez tous les fichiers du dossier `Redist\FFMPEG` vers votre déploiement
-2. Ajoutez le dossier FFMPEG à la variable PATH du système Windows
-3. Enregistrez tous les fichiers .ax du dossier FFMPEG
+1. Copiez `Redist\FFMPEGv7\x86` pour une application 32 bits, ou `Redist\FFMPEGv7\x64` pour une application 64 bits, vers votre déploiement
+2. Enregistrez ses fichiers .ax avec `regsvr32.exe` en tant qu'administrateur : FFMPEG Source lit les caméras `IP_Auto_FFMPEG`, FFMPEG Encoder écrit `Format_FFMPEG` et `Format_FFMPEGX`
+3. Livrez avec eux `Redist\FFMPEG\LICENSE.TXT` (la licence LGPL de FFmpeg) ; le dossier ne contient plus rien d'autre depuis la suppression de l'ancien FFMPEG Wrapper
 
 ### Intégration VLC
 
@@ -105,8 +106,6 @@ Pour un meilleur contrôle du processus de déploiement, suivez ces étapes dét
 
 ### Configuration de la sortie MP4
 
-#### Configuration de l'encodeur moderne
-
 1. Copiez les fichiers de bibliothèque appropriés :
    - `libmfxsw32.dll` (pour les déploiements 32 bits)
    - `libmfxsw64.dll` (pour les déploiements 64 bits)
@@ -114,17 +113,6 @@ Pour un meilleur contrôle du processus de déploiement, suivez ces étapes dét
    - `VisioForge_H264_Encoder.ax`
    - `VisioForge_MP4_Muxer.ax`
    - `VisioForge_AAC_Encoder.ax`
-   - `VisioForge_Video_Resize.ax`
-
-#### Configuration de l'encodeur hérité (pour les systèmes plus anciens)
-
-1. Copiez les fichiers de bibliothèque appropriés :
-   - `libmfxxp32.dll` (pour les déploiements 32 bits)
-   - `libmfxxp64.dll` (pour les déploiements 64 bits)
-2. Enregistrez les composants requis :
-   - `VisioForge_H264_Encoder_XP.ax`
-   - `VisioForge_MP4_Muxer_XP.ax`
-   - `VisioForge_AAC_Encoder_XP.ax`
    - `VisioForge_Video_Resize.ax`
 
 ## Utilitaire d'enregistrement en masse

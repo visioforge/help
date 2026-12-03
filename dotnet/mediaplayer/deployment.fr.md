@@ -189,6 +189,7 @@ Le SDK utilise divers filtres DirectShow pour des fonctionnalités spécifiques.
 
 * VisioForge_FFMPEG_Source.ax (x86), VisioForge_FFMPEG_Source_x64.ax (x64) ou VisioForge_FFMPEG_Source_ARM64.ax (ARM64)
 * Dossier complet Redist\FFMPEG de cette architecture (Redist\FFMPEG\arm64 pour ARM64), ajouté à la variable PATH de Windows
+* Le setup du SDK installe les fichiers `.ax` x86 et x64 de FFMPEG Source une seule fois pour tous les produits VisioForge, dans `Program Files\Common Files\VisioForge\FFMPEG Source\x64` et `Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86` (`Program Files\Common Files\VisioForge\FFMPEG Source\x86` sous Windows 32 bits), et non dans Redist\FFMPEG (celui d'ARM64 reste dans Redist\FFMPEG\arm64) : copiez-les depuis ces dossiers ou prenez-les dans le paquet NuGet `VisioForge.DotNet.Core.Redist.FFMPEG.<arch>`
 
 #### Source mémoire
 

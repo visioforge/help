@@ -56,7 +56,7 @@ Si votre application doit lire des fichiers locaux ou recevoir des flux de camé
 
 * **FFMPEG :**
   * [Programme d'installation x86](https://files.visioforge.com/redists_delphi/redist_media_player_ffmpeg.exe)
-  * *Remarque : un lien vers un programme d'installation FFMPEG x64 n'était pas explicitement fourni dans la source d'origine ; supposez que la version x86 couvre la plupart des besoins, ou consultez la documentation VisioForge pour les spécificités x64 si nécessaire.*
+  * Le programme d'installation enregistre FFMPEG Source pour les applications 32 bits et 64 bits (les dossiers `FFMPEGv7\x86` et `FFMPEGv7\x64`). Le mode source `SM_File_FFMPEG` et les fichiers chiffrés sont aussi lus par celui-ci ; LAV Filters n'est plus installé.
 
 #### Paquet source VLC (facultatif — pour les sources fichier/caméra IP)
 
@@ -123,8 +123,9 @@ Suivez ces étapes pour installer manuellement les composants de la bibliothèqu
 
 #### Déploiement de FFMPEG
 
-1. **Copiez les fichiers :** copiez tout le contenu du dossier `Redist\FFMPEG` de votre installation TVFMediaPlayer vers un répertoire de déploiement sur la machine cible (par exemple, un sous-dossier du répertoire d'installation de votre application).
-2. **Mettez à jour le PATH système :** ajoutez le chemin complet du dossier où vous avez copié les fichiers FFMPEG à la variable d'environnement système `PATH` de Windows. C'est crucial pour que la bibliothèque puisse trouver et charger les composants FFMPEG.
+1. **Copiez les fichiers :** copiez le dossier `Redist\FFMPEGv7\x86` pour une application 32 bits, ou `Redist\FFMPEGv7\x64` pour une application 64 bits, de votre installation TVFMediaPlayer vers un répertoire de déploiement sur la machine cible (par exemple, un sous-dossier du répertoire d'installation de votre application).
+2. **Enregistrez :** enregistrez ses fichiers `.ax` avec `regsvr32.exe` en tant qu'administrateur. FFMPEG Source lit les fichiers, `SM_File_FFMPEG` et les caméras IP.
+3. **Licence :** livrez avec eux `Redist\FFMPEG\LICENSE.TXT` (la licence LGPL de FFmpeg) ; le dossier ne contient plus rien d'autre depuis la suppression des DLL FFmpeg 2.x.
 
 #### Déploiement de VLC (exemple : x86)
 

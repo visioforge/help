@@ -44,6 +44,7 @@ Para un despliegue optimizado, ofrecemos paquetes de instaladores silenciosos qu
 
 * **Paquete FFMPEG** (requerido para soporte de archivos y cámaras IP (solo para motor de fuente FFMPEG)):
   * [Arquitectura x86](https://files.visioforge.com/redists_delphi/redist_video_edit_ffmpeg.exe)
+  * Registra FFMPEG Source para aplicaciones de 32 y 64 bits.
 
 * **Paquete de salida MP4** (para creación de video MP4):
   * [Arquitectura x86](https://files.visioforge.com/redists_delphi/redist_video_edit_mp4.exe)
@@ -84,9 +85,9 @@ Para situaciones donde necesita control preciso sobre el despliegue de component
 
 Para habilitar soporte avanzado de formatos de medios:
 
-* Copie todos los archivos de la carpeta `Redist\FFMPEG`
-* Agregue esta carpeta a la variable `PATH` del sistema Windows
-* Registre todos los archivos .ax de la carpeta `Redist\FFMPEG`
+* Copie `Redist\FFMPEGv7\x86` para una aplicación de 32 bits, o `Redist\FFMPEGv7\x64` para una de 64 bits
+* Registre sus archivos .ax con `regsvr32.exe` como administrador: FFMPEG Source lee los archivos de entrada y FFMPEG Encoder escribe `Format_FFMPEG`
+* Distribuya con ellos `Redist\FFMPEG\LICENSE.TXT` (la licencia LGPL de FFmpeg); la carpeta ya no contiene nada más desde que se eliminó el antiguo FFMPEG Wrapper
 
 ### Soporte VLC
 
@@ -116,7 +117,7 @@ Para compatibilidad con formato MKV:
 
 * Instale [Haali Matroska Splitter](https://haali.net/mkv/) para codificación y decodificación apropiada
 
-### Salida MP4 H264/AAC - Codificador moderno
+### Salida MP4 H264/AAC
 
 Para creación de MP4 de alta calidad con códecs modernos:
 
@@ -125,17 +126,6 @@ Para creación de MP4 de alta calidad con códecs modernos:
   * `VisioForge_H264_Encoder.ax`
   * `VisioForge_MP4_Muxer.ax`
   * `VisioForge_AAC_Encoder.ax`
-  * `VisioForge_Video_Resize.ax`
-
-### Salida MP4 H264/AAC - Codificador legacy
-
-Para compatibilidad con sistemas más antiguos:
-
-* Copie los archivos `libmfxxp32.dll` / `libmfxxp64.dll`
-* Registre estos filtros DirectShow:
-  * `VisioForge_H264_Encoder_XP.ax`
-  * `VisioForge_MP4_Muxer_XP.ax`
-  * `VisioForge_AAC_Encoder_XP.ax`
   * `VisioForge_Video_Resize.ax`
 
 ## Utilidad de registro masivo

@@ -23,6 +23,35 @@ tags:
 
 [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net){ .md-button .md-button--primary target="_blank" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net){ .md-button .md-button--primary target="_blank" }
 
+!!! example "Grabe su cámara Eufy en MP4 con C#: código listo"
+    Péguelo en una aplicación de consola .NET 8+, ponga la IP, el usuario y la contraseña de su cámara y ejecútelo. La vista previa en vivo, las cámaras H.265, la detección de movimiento y las cuadrículas multicámara usan el mismo pipeline.
+
+    ```csharp
+    // NuGet: VisioForge.DotNet.MediaBlocks + VisioForge.CrossPlatform.Core.Windows.x64 + VisioForge.CrossPlatform.Libav.Windows.x64
+    using VisioForge.Core.MediaBlocks;
+    using VisioForge.Core.MediaBlocks.Sinks;
+    using VisioForge.Core.MediaBlocks.Sources;
+    using VisioForge.Core.Types.X.Sources;
+
+    await using var pipeline = new MediaBlocksPipeline();
+    pipeline.OnError += (s, e) => Console.WriteLine(e.Message);
+    var settings = await RTSPSourceSettings.CreateAsync(
+        new Uri("rtsp://192.168.1.90:554/live0"), "rtsp_user", "rtsp_pass", audioEnabled: true);
+    var camera = new RTSPSourceBlock(settings);
+    var mp4 = new MP4OutputBlock("eufy.mp4");
+    pipeline.Connect(camera.VideoOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Video));
+    if (camera.AudioOutput != null)
+        pipeline.Connect(camera.AudioOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Audio));
+    if (!await pipeline.StartAsync())
+        return;
+    Console.ReadLine();   // graba hasta que se pulse Enter
+    await pipeline.StopAsync();
+    ```
+
+    Primero habilite RTSP en la aplicación Eufy Security y use el usuario y la contraseña que configuró allí. Los modelos eufyCam transmiten desde la IP de la HomeBase, con la ruta de cada cámara que muestra la aplicación en lugar de `/live0`; los timbres Eufy no tienen RTSP.
+
+    [Descargue la prueba gratuita](https://www.visioforge.com/media-blocks-sdk-net?from=camera-eufy#download){ .md-button .md-button--primary target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-eufy:trial'});" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net?from=camera-eufy){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-eufy:product'});" } [Demo completa en GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-eufy:demo'});" }
+
 ## Descripción de la Marca
 
 **Eufy Security** es una marca de seguridad para el hogar inteligente propiedad de **Anker Innovations**, con sede en Changsha, China. Eufy es conocida por almacenamiento local (sin suscripción obligatoria a la nube), detección impulsada por IA y una amplia gama de cámaras interiores, exteriores, con batería y timbre. El soporte RTSP varía significativamente según el modelo y la versión de firmware, y las páginas de soporte de Eufy descartan ONVIF en sus SoloCam, sus cámaras de foco y todos los timbres Video Doorbell.

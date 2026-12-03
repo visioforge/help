@@ -70,10 +70,10 @@ regsvr32 /u "C:\Path\To\Filter.ax"
 **FFMPEG Source Filter**:
 ```batch
 REM x86
-regsvr32 "C:\Program Files (x86)\VisioForge\FFMPEG Source DirectShow filter\Redist\x86\VisioForge_FFMPEG_Source.ax"
+regsvr32 "C:\Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86\VisioForge_FFMPEG_Source.ax"
 
 REM x64
-regsvr32 "C:\Program Files (x86)\VisioForge\FFMPEG Source DirectShow filter\Redist\x64\VisioForge_FFMPEG_Source_x64.ax"
+regsvr32 "C:\Program Files\Common Files\VisioForge\FFMPEG Source\x64\VisioForge_FFMPEG_Source_x64.ax"
 ```
 
 **VLC Source Filter**:
@@ -191,7 +191,7 @@ HRESULT UnregisterFilter(const wchar_t* filterPath)
 // Usage
 int main()
 {
-    const wchar_t* filterPath = L"C:\\Program Files (x86)\\VisioForge\\FFMPEG Source DirectShow filter\\Redist\\x64\\VisioForge_FFMPEG_Source_x64.ax";
+    const wchar_t* filterPath = L"C:\\Program Files\\Common Files\\VisioForge\\FFMPEG Source\\x64\\VisioForge_FFMPEG_Source_x64.ax";
     HRESULT hr = RegisterFilter(filterPath);
     if (SUCCEEDED(hr))
     {
@@ -360,7 +360,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        string filterPath = @"C:\Program Files (x86)\VisioForge\FFMPEG Source DirectShow filter\Redist\x64\VisioForge_FFMPEG_Source_x64.ax";
+        string filterPath = @"C:\Program Files\Common Files\VisioForge\FFMPEG Source\x64\VisioForge_FFMPEG_Source_x64.ax";
 
         try
         {
@@ -638,22 +638,26 @@ if %errorLevel% neq 0 (
     exit /b 1
 )
 
-REM Folder where the FFMPEG Source setup installs both filters
-set INSTALL_PATH=C:\Program Files (x86)\VisioForge\FFMPEG Source DirectShow filter\Redist
+REM Folders where the VisioForge setups install the shared FFMPEG Source filter (x64, x86 and ARM64)
+set INSTALL_PATH_X64=%CommonProgramW6432%\VisioForge\FFMPEG Source\x64
+set INSTALL_PATH_ARM64=%CommonProgramW6432%\VisioForge\FFMPEG Source\arm64
+set INSTALL_PATH_X86=%CommonProgramFiles(x86)%\VisioForge\FFMPEG Source\x86
+if not defined CommonProgramW6432 set INSTALL_PATH_X86=%CommonProgramFiles%\VisioForge\FFMPEG Source\x86
 set FAILED=
 set FOUND=
 
-REM Register FFMPEG Source (x64 and x86)
+REM Register FFMPEG Source (x64, x86 and ARM64)
 echo Registering FFMPEG Source...
-call :register "%INSTALL_PATH%\x64\VisioForge_FFMPEG_Source_x64.ax"
-call :register "%INSTALL_PATH%\x86\VisioForge_FFMPEG_Source.ax"
+call :register "%INSTALL_PATH_X64%\VisioForge_FFMPEG_Source_x64.ax"
+call :register "%INSTALL_PATH_X86%\VisioForge_FFMPEG_Source.ax"
+call :register "%INSTALL_PATH_ARM64%\VisioForge_FFMPEG_Source_ARM64.ax"
 
 REM Register the other filters your application ships the same way, from their own folders:
 REM call :register "<filter folder>\<filter>.ax"
 
 echo.
 if not defined FOUND (
-    echo No VisioForge filter files found. Check INSTALL_PATH.
+    echo No VisioForge filter files found. Check the INSTALL_PATH_* folders.
     pause
     exit /b 1
 )
@@ -699,20 +703,24 @@ if %errorLevel% neq 0 (
     exit /b 1
 )
 
-set INSTALL_PATH=C:\Program Files (x86)\VisioForge\FFMPEG Source DirectShow filter\Redist
+set INSTALL_PATH_X64=%CommonProgramW6432%\VisioForge\FFMPEG Source\x64
+set INSTALL_PATH_ARM64=%CommonProgramW6432%\VisioForge\FFMPEG Source\arm64
+set INSTALL_PATH_X86=%CommonProgramFiles(x86)%\VisioForge\FFMPEG Source\x86
+if not defined CommonProgramW6432 set INSTALL_PATH_X86=%CommonProgramFiles%\VisioForge\FFMPEG Source\x86
 set FAILED=
 set FOUND=
 
 REM Unregister all filters
-call :unregister "%INSTALL_PATH%\x64\VisioForge_FFMPEG_Source_x64.ax"
-call :unregister "%INSTALL_PATH%\x86\VisioForge_FFMPEG_Source.ax"
+call :unregister "%INSTALL_PATH_X64%\VisioForge_FFMPEG_Source_x64.ax"
+call :unregister "%INSTALL_PATH_X86%\VisioForge_FFMPEG_Source.ax"
+call :unregister "%INSTALL_PATH_ARM64%\VisioForge_FFMPEG_Source_ARM64.ax"
 
 REM Unregister the other filters your application ships the same way:
 REM call :unregister "<filter folder>\<filter>.ax"
 
 echo.
 if not defined FOUND (
-    echo No VisioForge filter files found. Check INSTALL_PATH.
+    echo No VisioForge filter files found. Check the INSTALL_PATH_* folders.
     pause
     exit /b 1
 )

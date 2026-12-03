@@ -26,6 +26,35 @@ tags:
 
 [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net){ .md-button .md-button--primary target="_blank" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net){ .md-button .md-button--primary target="_blank" }
 
+!!! example "Grabe su cámara Imou en MP4 con C#: código listo"
+    Péguelo en una aplicación de consola .NET 8+, ponga la IP y la contraseña de su cámara y ejecútelo. La vista previa en vivo, las cámaras H.265, la detección de movimiento y las cuadrículas multicámara usan el mismo pipeline.
+
+    ```csharp
+    // NuGet: VisioForge.DotNet.MediaBlocks + VisioForge.CrossPlatform.Core.Windows.x64 + VisioForge.CrossPlatform.Libav.Windows.x64
+    using VisioForge.Core.MediaBlocks;
+    using VisioForge.Core.MediaBlocks.Sinks;
+    using VisioForge.Core.MediaBlocks.Sources;
+    using VisioForge.Core.Types.X.Sources;
+
+    await using var pipeline = new MediaBlocksPipeline();
+    pipeline.OnError += (s, e) => Console.WriteLine(e.Message);
+    var settings = await RTSPSourceSettings.CreateAsync(
+        new Uri("rtsp://192.168.1.90:554/cam/realmonitor?channel=1&subtype=0"), "admin", "YourPassword", audioEnabled: true);
+    var camera = new RTSPSourceBlock(settings);
+    var mp4 = new MP4OutputBlock("imou.mp4");
+    pipeline.Connect(camera.VideoOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Video));
+    if (camera.AudioOutput != null)
+        pipeline.Connect(camera.AudioOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Audio));
+    if (!await pipeline.StartAsync())
+        return;
+    Console.ReadLine();   // graba hasta que se pulse Enter
+    await pipeline.StopAsync();
+    ```
+
+    Es posible que primero deba habilitar RTSP en la aplicación Imou Life (Configuración > Configuración avanzada > RTSP).
+
+    [Descargue la prueba gratuita](https://www.visioforge.com/media-blocks-sdk-net?from=camera-imou#download){ .md-button .md-button--primary target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-imou:trial'});" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net?from=camera-imou){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-imou:product'});" } [Demo completa en GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-imou:demo'});" }
+
 ## Descripción de la Marca
 
 **Imou** (pronunciado "ii-mu") es una marca de cámaras de seguridad y hogar inteligente para consumidores propiedad de **Dahua Technology**. Lanzada en 2019, Imou se dirige al mercado de consumidores y pequeñas empresas con cámaras WiFi, cámaras con batería, timbres y kits de seguridad para el hogar. Las cámaras Imou utilizan firmware de Dahua y patrones de URL RTSP de Dahua.
@@ -58,35 +87,6 @@ rtsp://[USERNAME]:[PASSWORD]@[IP]:554/cam/realmonitor?channel=1&subtype=0
 | `channel` | 1 | Canal de cámara (siempre 1 para cámaras independientes) |
 | `subtype` | 0 | Flujo principal (mayor resolución) |
 | `subtype` | 1 | Subflujo (menor resolución, menos ancho de banda) |
-
-!!! example "Grabe su cámara Imou en MP4 con C#: código listo"
-    Péguelo en una aplicación de consola .NET 8+, ponga la IP y la contraseña de su cámara y ejecútelo. La vista previa en vivo, las cámaras H.265, la detección de movimiento y las cuadrículas multicámara usan el mismo pipeline.
-
-    ```csharp
-    // NuGet: VisioForge.DotNet.MediaBlocks + VisioForge.CrossPlatform.Core.Windows.x64 + VisioForge.CrossPlatform.Libav.Windows.x64
-    using VisioForge.Core.MediaBlocks;
-    using VisioForge.Core.MediaBlocks.Sinks;
-    using VisioForge.Core.MediaBlocks.Sources;
-    using VisioForge.Core.Types.X.Sources;
-
-    await using var pipeline = new MediaBlocksPipeline();
-    pipeline.OnError += (s, e) => Console.WriteLine(e.Message);
-    var settings = await RTSPSourceSettings.CreateAsync(
-        new Uri("rtsp://192.168.1.90:554/cam/realmonitor?channel=1&subtype=0"), "admin", "YourPassword", audioEnabled: true);
-    var camera = new RTSPSourceBlock(settings);
-    var mp4 = new MP4OutputBlock("imou.mp4");
-    pipeline.Connect(camera.VideoOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Video));
-    if (camera.AudioOutput != null)
-        pipeline.Connect(camera.AudioOutput, mp4.CreateNewInput(MediaBlockPadMediaType.Audio));
-    if (!await pipeline.StartAsync())
-        return;
-    Console.ReadLine();   // graba hasta que se pulse Enter
-    await pipeline.StopAsync();
-    ```
-
-    Es posible que primero deba habilitar RTSP en la aplicación Imou Life (Configuración > Configuración avanzada > RTSP).
-
-    [Descargue la prueba gratuita](https://www.visioforge.com/media-blocks-sdk-net?from=camera-imou#download){ .md-button .md-button--primary target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-imou:trial'});" } [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net?from=camera-imou){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-imou:product'});" } [Demo completa en GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original){ .md-button target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','try_it_click',{event_category:'engagement',event_label:'camera-imou:demo'});" }
 
 ### Modelos de Cámaras
 

@@ -48,7 +48,7 @@ Définissez `FilenameOrURL` sur le chemin d'entrée (ou l'URL réseau), choisiss
 procedure TForm1.PlayFile(const Filename: WideString);
 begin
   MediaPlayer1.FilenameOrURL := Filename;
-  MediaPlayer1.Source_Mode := SM_File_FFMPEG; // SM_File_DS, SM_File_VLC, SM_File_LAV
+  MediaPlayer1.Source_Mode := SM_File_FFMPEG; // SM_File_DS, SM_File_VLC
   MediaPlayer1.Audio_Play := True;
   MediaPlayer1.Play;
 end;

@@ -19,6 +19,16 @@ primary_api_classes:
 
 This document details the evolution of the TVFMediaPlayer library, chronicling the significant features, enhancements, optimizations, and bug fixes introduced across various versions. It serves as a comprehensive reference for developers tracking the library's progress and understanding the capabilities added over time.
 
+## Release 2026.12.2 - FFMPEG Source Replaces LAV Filters
+
+- **LAV Filters removed**: the setups no longer install or register LAV Filters, and `SM_File_LAV` and `IP_Auto_LAV` are removed. Use `SM_File_FFMPEG` and `IP_Auto_FFMPEG`, which play through the VisioForge FFMPEG Source. A form saved with `Source_Mode = SM_File_LAV` or `IP_Camera_Type = IP_Auto_LAV` no longer loads ("Invalid property value"): select `SM_File_FFMPEG` or `IP_Auto_FFMPEG` in the Object Inspector (or in the .dfm) and save it again. The ActiveX controls play the old values through the FFMPEG Source.
+- **SM_File_FFMPEG in 64-bit applications**: `SM_File_FFMPEG` and the FFMPEG IP camera types play through the current VisioForge FFMPEG Source in 32-bit and 64-bit applications; the old FFMPEG engine is removed, so `SM_File_FFMPEG` no longer fails with "FFMPEG engine not available for x64". In the demo, "File (decode using FFMPEG Source)" uses `SM_File_FFMPEG`.
+- **Encrypted files**: `SM_Encrypted_DS` decodes with the FFMPEG Video and Audio Decoders instead of the LAV decoders. WMA and WMV7/8 streams play through the decoders built into Windows; VP8/9, Opus, FLAC or AV1 in an encrypted file need a DirectShow decoder installed on the PC. A custom `Video_Decoder` now replaces the FFMPEG Video Decoder instead of leaving an unused decoder in the graph on every play.
+- **Encrypted files with several audio tracks**: audio tracks 2 to 8 of an `SM_Encrypted_DS` file with video (audio effects off) are decoded by the FFMPEG Audio Decoder, as the first track is; before, the graph took whatever decoder the PC had for them (on a PC without LAV Filters a Windows decoder, or none for a codec Windows does not decode). When the FFMPEG Audio Decoder cannot connect to the first track, the track now plays through a decoder the graph finds, instead of playing without sound after "Unable to connect the audio decoder".
+- **FFMPEG Source open errors**: when the FFMPEG Source cannot open a file in `SM_File_FFMPEG`, `OnError` names the file and the error code, for example `FFMPEG Source cannot open C:\video.mp4 (0x80004005).`; before, only "Unable to perform first rendering" was reported.
+- **FFMPEG redist for both architectures**: `redist_media_player_ffmpeg` installs the FFMPEG Source with its video and audio decoders for 32-bit and 64-bit applications; it covered 32-bit applications only before.
+- **Stability**: fixed a crash with heap corruption while the graph was built, seen in 64-bit applications when a file's streams could not be read before playback.
+
 ## Version 10.0: Enhanced Media Handling and Customization
 
 Version 10.0 represents a significant step forward, focusing on improved media introspection, logging, customization, and compatibility.

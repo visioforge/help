@@ -76,6 +76,10 @@ Despliegue sus soluciones de edición de video en diferentes entornos Windows co
 
 TVFVideoEdit soporta distribución libre de regalías, convirtiéndolo en una solución rentable para el desarrollo de software comercial.
 
+## Errores de inicio y OnStop
+
+Un error detectado antes de que la conversión se ejecute (sin archivos de entrada, un archivo de salida que no se puede crear o una tasa de bits MP2 fuera de la tabla de audio MPEG) dispara `OnError` y después `OnStop`, y el componente queda libre para el siguiente `Start`. Una comprobación de licencia fallida muestra su mensaje y dispara `OnStop` sin `OnError`. Cuando el error se detecta dentro de `Start`, ambos eventos se disparan antes de que `Start` regrese, por lo que un manejador de `OnStop` no debe llamar a `Start` directamente: ponga en cola la siguiente conversión e iníciela cuando el manejador haya terminado (por ejemplo, desde un temporizador o un mensaje publicado).
+
 ## Recursos para Desarrolladores
 
 Acelere su desarrollo con estos valiosos recursos:

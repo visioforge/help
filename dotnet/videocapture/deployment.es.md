@@ -154,6 +154,7 @@ Para control completo sobre el proceso de despliegue o en entornos con requisito
 - VisioForge_FFMPEG_Source.ax / VisioForge_FFMPEG_Source_x64.ax; en Windows ARM64, VisioForge_FFMPEG_Source_ARM64.ax en la carpeta `arm64` de la aplicación
 - VisioForge_FFMPEG_Encoder.ax / VisioForge_FFMPEG_Encoder_x64.ax para la salida a archivo con [`FFMPEGOutput`](../general/output-formats/ffmpeg.md)
 - Requiere todos los archivos de la carpeta Redist\FFMPEG (Redist\FFMPEG\arm64 para ARM64) y actualizaciones de la variable PATH
+- El setup del SDK instala los archivos `.ax` x86 y x64 de FFMPEG Source una sola vez para todos los productos de VisioForge, en `Program Files\Common Files\VisioForge\FFMPEG Source\x64` y `Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86` (`Program Files\Common Files\VisioForge\FFMPEG Source\x86` en Windows de 32 bits), no en Redist\FFMPEG (el de ARM64 sigue en Redist\FFMPEG\arm64): cópielos desde esas carpetas o tómelos del paquete NuGet `VisioForge.DotNet.Core.Redist.FFMPEG.<arch>`
 
 #### Componentes Especializados
 
