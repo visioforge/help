@@ -343,13 +343,13 @@ The `DecklinkVideoSourceSettings` class includes properties like:
 - `PersistentID`: The device's persistent ID, taken from the device info. When set, the block opens that physical device whatever order the driver enumerates its cards in; leave it at -1 to select by `DeviceNumber`.
 - `Mode`: Specifies the expected input resolution and frame rate (e.g., `DecklinkMode.HD1080i60`). Default `Unknown`.
 - `Connection`: Defines which physical input to use, using `DecklinkConnection` enum (e.g., `DecklinkConnection.HDMI`, `DecklinkConnection.SDI`). Default `Auto`.
-- `VideoFormat`: Specifies the video format type for input, using `DecklinkVideoFormat` enum. Default `Auto` (especially when `Mode` is `Auto`).
+- `VideoFormat`: Specifies the video format type for input, using `DecklinkVideoFormat` enum. Default `Auto`. With format detection (`Mode` `Unknown`) the card captures in the detected format and the frames are converted to an explicit `VideoFormat` right after the source, as a fixed `Mode` would capture them.
 - `Profile`: Specifies the DeckLink profile using `DecklinkProfileID`. Default `Default`.
 - `DropNoSignalFrames`: If `true`, drops frames marked as having no input signal. Default `false`. With `Mode = DecklinkMode.Unknown` the frames before the card first locks onto the signal are dropped either way, so a recording starts in the detected format; set it to also drop the frames of a later signal loss.
 - `OutputAFDBar`: If `true`, extracts and outputs AFD/Bar data as Meta. Default `false`.
 - `OutputCC`: If `true`, extracts and outputs Closed Captions as Meta. Default `false`.
 - `TimecodeFormat`: Specifies the timecode format using `DecklinkTimecodeFormat`. Default `RP188Any`.
-- `DisableVideoConversion`: Set to `true` to disable internal video conversion. Default `false`.
+- `DisableVideoConversion`: Set to `true` to disable internal video conversion. The conversion to an explicit `VideoFormat` with format detection still runs. Default `false`.
 - `EnableAutoDeinterlacing`: Deinterlaces the input in an interlaced `Mode` (`HD1080i50`, `NTSC`, `PAL`, …) and in `Unknown`, where the detected signal decides: an interlaced signal is deinterlaced, a progressive one passes through unchanged. The output runs at the field rate, so 1080i50 becomes 1080p50 and NTSC 59.94p. An interlaced 10-bit (v210) signal comes out as I422_10LE, also with `DisableVideoConversion`. Set to `false` to keep the interlaced frames at the frame rate. Default `true`.
 
 ## Working with DeckLink Video + Audio Source Block

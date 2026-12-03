@@ -236,7 +236,7 @@ Video Capture SDK .NET relies on native libraries to access webcam devices and p
 Main SDK package:
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.3]"/>
 ```
 
 ### Platform-Specific Redist Packages

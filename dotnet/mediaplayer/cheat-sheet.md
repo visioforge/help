@@ -62,7 +62,7 @@ All cross-platform targets use a GStreamer-backed decoding pipeline with hardwar
 Main SDK package (always required):
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.3]"/>
 ```
 
 Windows x64 native runtime:
@@ -103,8 +103,8 @@ Android and iOS:
 Optional UI framework packages — add whichever you target:
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.3]"/>
 ```
 
 Full per-IDE install walkthrough: [install/index.md](../install/index.md).

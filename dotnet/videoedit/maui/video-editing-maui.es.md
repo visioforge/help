@@ -53,8 +53,8 @@ El ejemplo completo está en [GitHub](https://github.com/visioforge/.Net-SDK-s-s
 Dos paquetes: el propio SDK y el control `VideoView` de MAUI.
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.3]"/>
 ```
 
 `VisioForge.DotNet.Core.UI.MAUI` solo proporciona el control `VideoView` — por sí solo no puede

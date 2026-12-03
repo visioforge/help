@@ -55,8 +55,8 @@ primary_api_classes:
 ## Paquets NuGet
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.3]"/>
 
 <!-- Redists de plateforme — incluez uniquement les cibles que vous construisez -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64"

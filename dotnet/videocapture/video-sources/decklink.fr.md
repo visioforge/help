@@ -111,12 +111,12 @@ Après l'énumération des périphériques, l'étape suivante consiste à déter
         // Si aucun format n'existe, ajouter un message
         if (cbDecklinkCaptureVideoFormat.Items.Count == 0)
         {
-            cbDecklinkCaptureVideoFormat.Items.Add("No input connected");
+            cbDecklinkCaptureVideoFormat.Items.Add("No input connected, the card does not detect its input format, or it is in use");
         }
     }
     ```
     
-    Cette approche fournit des informations de diagnostic précieuses. Si aucun format n'est retourné, cela indique typiquement qu'aucune entrée active n'est connectée au périphérique Decklink. L'implémentation de cette vérification aide les utilisateurs à diagnostiquer les problèmes de connexion directement depuis l'interface de votre application.
+    Cette approche fournit des informations de diagnostic précieuses. Si aucun format n'est retourné, aucune entrée active n'est connectée au périphérique Decklink, ou la carte ne sait pas détecter le format de son entrée (une telle carte ne liste aucun format), ou la carte est déjà utilisée, par une autre application ou par une capture en cours sur cette carte. L'implémentation de cette vérification aide les utilisateurs à diagnostiquer les problèmes de connexion directement depuis l'interface de votre application.
     
 
 === "VideoCaptureCoreX"

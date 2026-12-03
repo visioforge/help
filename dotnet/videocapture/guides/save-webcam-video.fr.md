@@ -236,7 +236,7 @@ Video Capture SDK .NET s'appuie sur des bibliothèques natives pour accéder aux
 Paquet principal du SDK :
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.3]"/>
 ```
 
 ### Paquets redistribuables spécifiques aux plateformes

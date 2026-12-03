@@ -111,12 +111,12 @@ After enumerating devices, the next step involves determining available video fo
         // If format does not exist, add a message
         if (cbDecklinkCaptureVideoFormat.Items.Count == 0)
         {
-            cbDecklinkCaptureVideoFormat.Items.Add("No input connected");
+            cbDecklinkCaptureVideoFormat.Items.Add("No input connected, the card does not detect its input format, or it is in use");
         }
     }
     ```
     
-    This approach provides valuable diagnostic information. If no formats are returned, it typically indicates that no active input is connected to the Decklink device. Implementing this check helps users troubleshoot connection issues directly from your application interface.
+    This approach provides valuable diagnostic information. If no formats are returned, no active input is connected to the Decklink device, or the card cannot detect its input format (such a card lists no formats at all), or the card is in use, by another application or by a capture already running on it. Implementing this check helps users troubleshoot connection issues directly from your application interface.
     
 
 === "VideoCaptureCoreX"

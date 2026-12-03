@@ -6,7 +6,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-03 09:37:16 UTC (a0c3fa84aeb)
+**Generated:** 2026-12-03 13:41:44 UTC (2e67522cba2)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 **Content:** 152 of 511 pages
 **Order:** Google Search clicks 2026-07..2026-10 (MARKETING/seo-reports-2026-11-05/gsc-page-monthly-baseline.csv); AI-answer citations (1 tracker run, newest MARKETING/archive/ai-answers/monthly/2026-11/answers-20261110T112715Z.csv.gz)
@@ -7837,7 +7837,7 @@ dotnet restore
 
 ```
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.3]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.11.17]"/>
 
   <!-- Optional: MongoDB integration -->
@@ -12493,8 +12493,8 @@ The Avalonia template uses central package management, so NuGet writes the versi
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.2" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.3" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.3" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.2" />
   <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.2" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.11.30" />
@@ -22764,8 +22764,8 @@ The Uno template uses central package management, so NuGet writes the versions t
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.2" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.2" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.3" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.3" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.2" />
   <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.2" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.30" />
@@ -29852,7 +29852,7 @@ This guide walks you through building a full-featured video player application i
 ## Required NuGet Packages
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.3]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 ```
@@ -32954,7 +32954,7 @@ Its code: [video-player-short-wpf on GitHub](https://github.com/visioforge/.Net-
 - [VisioForge.CrossPlatform.Libav.Windows.x64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64/) — the FFmpeg (libav) codecs that many formats decode through
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.3]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 ```
@@ -33946,7 +33946,7 @@ Video Capture SDK .NET relies on native libraries to access webcam devices and p
 Main SDK package:
 
 ```
-<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.3]"/>
 ```
 
 ### Platform-Specific Redist Packages
@@ -35201,8 +35201,8 @@ The main project, `SimplePlayerMVVM.csproj`, targets multiple platforms. Key pac
   <PackageReference Include="Avalonia.Android" Version="12.1.6" />
  </ItemGroup>
  <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.2]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.3]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.3]"/>
  </ItemGroup>
 </Project>
 ```
@@ -37643,7 +37643,7 @@ For complete working examples, see the [RTSP demos on GitHub](https://github.com
 Add the Media Blocks SDK NuGet package to your project:
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.3]"/>
 ```
 
 You also need the platform-specific runtime packages. For Windows:
@@ -40080,7 +40080,7 @@ All cross-platform targets use a GStreamer-backed decoding pipeline with hardwar
 Main SDK package (always required):
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.3]"/>
 ```
 
 Windows x64 native runtime:
@@ -40121,8 +40121,8 @@ Android and iOS:
 Optional UI framework packages — add whichever you target:
 
 ```
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.3]"/>
 ```
 
 Full per-IDE install walkthrough: [install/index.md](../../install/).
@@ -40280,7 +40280,7 @@ Claude Code: `claude mcp add --transport http visioforge-sdk https://mcp.visiofo
 One package ships both engines — `VideoEditCoreX` and the legacy `VideoEditCore` live side by side in it, so the engine is a code-level choice, not a packaging one:
 
 ```
-<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.3]"/>
 ```
 
 It pulls in `VisioForge.DotNet.Core` as a dependency; you do not need to reference `Core` separately.
@@ -40441,7 +40441,7 @@ Claude Code: `claude mcp add --transport http visioforge-sdk https://mcp.visiofo
 Main SDK package (all platforms):
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.3]"/>
 ```
 
 Windows x64 runtime (pick x86 for 32-bit apps):
@@ -40483,8 +40483,8 @@ Android and iOS:
 UI integration packages (optional, per framework):
 
 ```
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.3]"/>
 ```
 
 Full install walkthrough: [install/index.md](../../install/).
@@ -45338,8 +45338,8 @@ The control builds and manages this pipeline for you through `HlsStreamManager`.
 
 <ItemGroup>
   <Reference Include="System.Web" />
-  <PackageReference Include="VisioForge.DotNet.Core.UI.WebForms" Version="[2026.12.2]"/>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.WebForms" Version="[2026.12.3]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.3]"/>
   <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
   <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
 </ItemGroup>

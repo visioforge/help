@@ -111,12 +111,12 @@ Después de enumerar dispositivos, el siguiente paso involucra determinar los fo
         // Si el formato no existe, añadir un mensaje
         if (cbDecklinkCaptureVideoFormat.Items.Count == 0)
         {
-            cbDecklinkCaptureVideoFormat.Items.Add("No hay entrada conectada");
+            cbDecklinkCaptureVideoFormat.Items.Add("No hay entrada conectada, la tarjeta no detecta el formato de su entrada, o está en uso");
         }
     }
     ```
     
-    Este enfoque proporciona información de diagnóstico valiosa. Si no se retornan formatos, típicamente indica que no hay una entrada activa conectada al dispositivo Decklink. Implementar esta verificación ayuda a los usuarios a solucionar problemas de conexión directamente desde la interfaz de su aplicación.
+    Este enfoque proporciona información de diagnóstico valiosa. Si no se retornan formatos, no hay una entrada activa conectada al dispositivo Decklink, o la tarjeta no puede detectar el formato de su entrada (una tarjeta así no lista ningún formato), o la tarjeta está en uso, por otra aplicación o por una captura que ya se ejecuta en ella. Implementar esta verificación ayuda a los usuarios a solucionar problemas de conexión directamente desde la interfaz de su aplicación.
     
 
 === "VideoCaptureCoreX"

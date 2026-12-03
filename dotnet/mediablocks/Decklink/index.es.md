@@ -342,13 +342,13 @@ La clase `DecklinkVideoSourceSettings` incluye propiedades como:
 - `PersistentID`: El identificador persistente del dispositivo, tomado de la información del dispositivo. Cuando está establecido, el bloque abre ese dispositivo físico sin importar el orden en que el controlador enumera las tarjetas; déjelo en -1 para seleccionar por `DeviceNumber`.
 - `Mode`: Especifica la resolución de entrada esperada y tasa de frames (ej., `DecklinkMode.HD1080i60`). Predeterminado `Unknown`.
 - `Connection`: Define qué entrada física usar, usando enum `DecklinkConnection` (ej., `DecklinkConnection.HDMI`, `DecklinkConnection.SDI`). Predeterminado `Auto`.
-- `VideoFormat`: Especifica el tipo de formato de video para entrada, usando enum `DecklinkVideoFormat`. Predeterminado `Auto` (especialmente cuando `Mode` es `Auto`).
+- `VideoFormat`: Especifica el tipo de formato de video para entrada, usando enum `DecklinkVideoFormat`. Predeterminado `Auto`. Con detección de formato (`Mode` `Unknown`) la tarjeta captura en el formato detectado y los frames se convierten a un `VideoFormat` explícito justo después de la fuente, como los capturaría un `Mode` fijo.
 - `Profile`: Especifica el perfil DeckLink usando `DecklinkProfileID`. Predeterminado `Default`.
 - `DropNoSignalFrames`: Si `true`, descarta frames marcados como sin señal de entrada. Predeterminado `false`. Con `Mode = DecklinkMode.Unknown` los frames anteriores al primer enganche de la tarjeta a la señal se descartan en cualquier caso, así que una grabación empieza en el formato detectado; actívelo para descartar también los frames de una pérdida de señal posterior.
 - `OutputAFDBar`: Si `true`, extrae y emite datos AFD/Bar como Meta. Predeterminado `false`.
 - `OutputCC`: Si `true`, extrae y emite Closed Captions como Meta. Predeterminado `false`.
 - `TimecodeFormat`: Especifica el formato de timecode usando `DecklinkTimecodeFormat`. Predeterminado `RP188Any`.
-- `DisableVideoConversion`: Establezca en `true` para deshabilitar la conversión de video interna. Predeterminado `false`.
+- `DisableVideoConversion`: Establezca en `true` para deshabilitar la conversión de video interna. La conversión a un `VideoFormat` explícito con detección de formato se sigue haciendo. Predeterminado `false`.
 - `EnableAutoDeinterlacing`: Desentrelaza la entrada en un `Mode` entrelazado (`HD1080i50`, `NTSC`, `PAL`, …) y en `Unknown`, donde decide la señal detectada: una señal entrelazada se desentrelaza y una progresiva pasa sin cambios. La salida va a la tasa de campos, así que 1080i50 pasa a 1080p50 y NTSC a 59.94p. Una señal entrelazada de 10 bits (v210) sale como I422_10LE, también con `DisableVideoConversion`. Establezca en `false` para conservar los frames entrelazados a la tasa de frames. Predeterminado `true`.
 
 ## Trabajando con el Bloque DeckLink Video + Audio Source

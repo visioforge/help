@@ -342,13 +342,13 @@ La classe `DecklinkVideoSourceSettings` inclut des propriétés telles que :
 - `PersistentID` : identifiant persistant du périphérique, repris des informations du périphérique. Lorsqu'il est défini, le bloc ouvre ce périphérique physique quel que soit l'ordre dans lequel le pilote énumère les cartes ; laissez-le à -1 pour sélectionner par `DeviceNumber`.
 - `Mode` : spécifie la résolution et la fréquence d'images attendues en entrée (par ex. `DecklinkMode.HD1080i60`). Par défaut `Unknown`.
 - `Connection` : définit l'entrée physique à utiliser via l'énumération `DecklinkConnection` (par ex. `DecklinkConnection.HDMI`, `DecklinkConnection.SDI`). Par défaut `Auto`.
-- `VideoFormat` : spécifie le type de format vidéo en entrée via l'énumération `DecklinkVideoFormat`. Par défaut `Auto` (surtout lorsque `Mode` est `Auto`).
+- `VideoFormat` : spécifie le type de format vidéo en entrée via l'énumération `DecklinkVideoFormat`. Par défaut `Auto`. Avec la détection du format (`Mode` `Unknown`), la carte capture dans le format détecté et les images sont converties vers un `VideoFormat` explicite juste après la source, comme un `Mode` fixe les capturerait.
 - `Profile` : spécifie le profil DeckLink via `DecklinkProfileID`. Par défaut `Default`.
 - `DropNoSignalFrames` : si `true`, abandonne les images marquées comme étant sans signal d'entrée. Par défaut `false`. Avec `Mode = DecklinkMode.Unknown`, les images antérieures au premier verrouillage de la carte sur le signal sont abandonnées dans tous les cas, si bien qu'un enregistrement commence dans le format détecté ; activez-le pour abandonner aussi les images d'une perte de signal ultérieure.
 - `OutputAFDBar` : si `true`, extrait et émet les données AFD/Bar en tant que Meta. Par défaut `false`.
 - `OutputCC` : si `true`, extrait et émet les sous-titres codés en tant que Meta. Par défaut `false`.
 - `TimecodeFormat` : spécifie le format de timecode via `DecklinkTimecodeFormat`. Par défaut `RP188Any`.
-- `DisableVideoConversion` : définir à `true` pour désactiver la conversion vidéo interne. Par défaut `false`.
+- `DisableVideoConversion` : définir à `true` pour désactiver la conversion vidéo interne. La conversion vers un `VideoFormat` explicite avec détection du format a toujours lieu. Par défaut `false`.
 - `EnableAutoDeinterlacing` : désentrelace l'entrée dans un `Mode` entrelacé (`HD1080i50`, `NTSC`, `PAL`, …) et en `Unknown`, où le signal détecté décide : un signal entrelacé est désentrelacé, un signal progressif passe sans modification. La sortie est à la fréquence de trames, donc 1080i50 devient 1080p50 et NTSC 59,94p. Un signal entrelacé 10 bits (v210) sort en I422_10LE, même avec `DisableVideoConversion`. Définir à `false` pour garder les images entrelacées à la fréquence d'images. Par défaut `true`.
 
 ## Utilisation du bloc DeckLink Video + Audio Source
