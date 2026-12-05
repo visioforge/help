@@ -1,6 +1,6 @@
 ---
 title: AAC Encoder DirectShow Filter - COM Interface Reference
-description: Configure AAC encoding in DirectShow with IMonogramAACEncoder and IVFAACEncoder interfaces. Bitrate, profile, sample rate, and channel settings for C++/C#.
+description: The IVFAACEncoder interface of the AAC Encoder v10 for DirectShow — bitrate, profile, sample rate and channels, plus the legacy v9 IMonogramAACEncoder.
 tags:
   - DirectShow
   - C++
@@ -28,13 +28,15 @@ primary_api_classes:
 
 The AAC (Advanced Audio Coding) encoder DirectShow filters provide interfaces for high-quality audio encoding to the AAC format. AAC is the successor to MP3, offering better sound quality at the same bitrate and is the standard audio codec for MP4, M4A, and streaming applications.
 
-Two AAC encoder interfaces are available:
-- **IMonogramAACEncoder**: Simple configuration interface using a single configuration structure
-- **IVFAACEncoder**: Comprehensive interface with individual property methods for fine-grained control
+The AAC encoder v10 filter the Encoding Filters Pack ships implements **IVFAACEncoder**: a comprehensive interface with individual property methods for fine-grained control.
+
+**IMonogramAACEncoder**, a simple interface that configures the filter through a single structure, belongs to the legacy AAC encoder v9 filter. The pack no longer ships that filter (see the pack's version history), so its reference below applies only to an application that deploys the v9 filter itself.
 
 ## IMonogramAACEncoder Interface
 
 ### Overview
+
+> **Legacy filter only.** Implemented by the AAC encoder v9 filter, which the Encoding Filters Pack no longer ships. The pack's current encoder, v10, implements `IVFAACEncoder` alone.
 
 The **IMonogramAACEncoder** interface provides a simple, structure-based configuration approach for AAC encoding. Configuration is performed using the `AACConfig` structure that contains all essential encoding parameters.
 
@@ -568,6 +570,9 @@ type
 | Very low bandwidth | 1-2 | AAC-HEv2 | 24-40 kbps | Basic quality |
 | 5.1 surround | 6 | AAC-LC | 384-512 kbps | Cinema quality |
 ## Usage Examples
+
+The `IMonogramAACEncoder` examples need the legacy v9 filter: against the pack's AAC encoder v10 the cast returns `null`, so use the `IVFAACEncoder` examples instead.
+
 ### C# Example - IMonogramAACEncoder (High Quality Music)
 ```csharp
 using System;

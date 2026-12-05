@@ -125,7 +125,7 @@ Pour la création de MP4 de haute qualité avec des codecs modernes :
 * Enregistrez ces filtres DirectShow :
   * `VisioForge_H264_Encoder.ax`
   * `VisioForge_MP4_Muxer.ax`
-  * `VisioForge_AAC_Encoder.ax`
+  * `VisioForge_AAC_Encoder_v10.ax`
   * `VisioForge_Video_Resize.ax`
 
 ## Utilitaire d'enregistrement en lot

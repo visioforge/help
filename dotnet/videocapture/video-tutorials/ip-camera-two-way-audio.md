@@ -20,6 +20,10 @@ primary_api_classes:
   - AudioRendererSettings
   - DeviceEnumerator
   - VisioForgeX
+video:
+  id: FiIi5t47KeE
+  upload_date: 2026-12-05T13:06:43Z
+  duration: PT5M52S
 
 ---
 
@@ -40,6 +44,14 @@ It suits video doorbells, intercom stations and cameras with a speaker or an aud
 
 !!! note "SDK version"
     `Audio_BackchannelSource` is in the SDK releases after 2026.11.16.
+
+## Video Implementation Tutorial
+
+The following video builds the application step by step:
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/FiIi5t47KeE?controls=1" frameborder="0" allowfullscreen></iframe>
+</div>
 
 ## Source Code Repository
 
@@ -140,11 +152,13 @@ public partial class MainWindow : Window
         // Show SDK errors in the title bar
         videoCapture1.OnError += (_, args) => Dispatcher.InvokeAsync(() => Title = args.Message);
 
-        microphones = await DeviceEnumerator.Shared.AudioSourcesAsync();
+        // The WASAPI2 inputs, without their loopback (speaker) entries
+        microphones = (await DeviceEnumerator.Shared.AudioSourcesAsync(AudioCaptureDeviceAPI.WASAPI2)).Where(device => !device.IsLoopback).ToArray();
         foreach (var device in microphones)
             cbMicrophone.Items.Add(device.DisplayName);
 
-        if (cbMicrophone.Items.Count > 0) cbMicrophone.SelectedIndex = 0;
+        // Preselect WASAPI2's default entry, which follows the system's default microphone
+        if (cbMicrophone.Items.Count > 0) cbMicrophone.SelectedIndex = Math.Max(0, Array.FindIndex(microphones, device => device.IsDefault));
 
         speakers = await DeviceEnumerator.Shared.AudioOutputsAsync(AudioOutputDeviceAPI.WASAPI2);
         foreach (var device in speakers)
@@ -228,7 +242,7 @@ public partial class MainWindow : Window
 
 1. **SDK initialization** - `VisioForgeX.InitSDKAsync` runs once, when the window loads. The first run on a PC takes longer, so Start is enabled only after it returns. `VisioForgeX.DestroySDK` releases it when the window closes
 2. **The camera** - `RTSPSourceSettings.CreateAsync` takes the URL, the login and the password as separate arguments, so the URL does not carry them. With `audioEnabled: true` the camera's own sound is used when its stream has one, and `Audio_Play` plays it on the speakers set in `Audio_OutputDevice`, since `Audio_Source` is left empty. Without `Audio_OutputDevice` it plays on the system default output. The [IP camera brands directory](../../camera-brands/index.md) lists the RTSP paths of many cameras
-3. **The backchannel** - `Audio_BackchannelSource` takes the same audio sources as `Audio_Source`; `CreateSourceSettingsVC` turns the chosen microphone into one. At the start the SDK asks the camera for its ONVIF audio backchannel and sends the microphone to it as G.711 mu-law (PCMU), 8000 Hz, the codec ONVIF requires from every camera with an audio output; a camera whose backchannel offers only G.711 A-law (PCMA) gets A-law. The sound leaves the PC as it is captured, without the RTSP receive buffer added on top
+3. **The backchannel** - `Audio_BackchannelSource` takes the same audio sources as `Audio_Source`; `CreateSourceSettingsVC` turns the chosen microphone into one. The list holds the WASAPI2 inputs without their loopback entries, which capture what the speakers play, so each microphone is listed under its own name once, plus WASAPI2's "Default Audio Capture Device" entry, which stands for the Windows default microphone and follows it when it changes. That entry is preselected, so the default microphone shows twice: under its own name and as that entry. At the start the SDK asks the camera for its ONVIF audio backchannel and sends the microphone to it as G.711 mu-law (PCMU), 8000 Hz, the codec ONVIF requires from every camera with an audio output; a camera whose backchannel offers only G.711 A-law (PCMA) gets A-law. The sound leaves the PC as it is captured, without the RTSP receive buffer added on top
 4. **Starting** - a camera that does not answer takes a while to fail, so the title says "Connecting..." and Start is disabled until `StartAsync` returns. An `OnError` message posted during the start stays in the title
 5. **Stopping and closing** - `StopAsync` closes both directions. Closing the window while it runs cancels the close, awaits `StopAsync`, and closes again; while the SDK is loading, or a start or a stop is under way, the close is cancelled: close the window again once it is done
 
@@ -239,6 +253,52 @@ public partial class MainWindow : Window
 - **The picture comes, but the camera speaker is silent** - the camera offers no backchannel, or neither G.711 mu-law nor A-law at 8000 Hz: the SDK names the codecs the camera offers in the window title. Check that two-way audio is on in the camera's web interface, that no vendor app or NVR holds its talk channel, and raise the speaker volume (see [Speaker Volume over ONVIF](../video-sources/ip-cameras/two-way-audio.md#speaker-volume-over-onvif))
 - **You do not hear yourself through the camera's microphone** - this is expected. Cameras with a speaker cancel it in their microphone, so check the speaker by ear, next to the camera
 - **The person at the camera hears an echo** - the PC plays the camera's sound on its speakers while its microphone sends to the camera, so the PC microphone picks the camera's sound up again and sends it back. Use a headset on the PC, or set `Audio_Play` to `false`
+
+## Video Transcript
+
+### What we build
+
+Let's talk through an IP camera's speaker from a C# WPF app, with the VisioForge Video Capture SDK. Here's what we build: a small intercom. The window shows the camera live, and the camera's own microphone plays on the PC speakers. The PC microphone goes the other way, to the camera's speaker. Start and Stop open and close both directions at once. It suits video doorbells, intercom stations, and any camera with a speaker.
+
+### How it works
+
+How does it work? RTSP brings the picture and the camera's sound, as usual. ONVIF cameras with a speaker also offer an audio backchannel in the same RTSP session. You set Audio_BackchannelSource to a microphone, and at the start the SDK asks the camera for that backchannel. It sends the microphone as G.711 at 8000 hertz: mu-law, which ONVIF requires, or A-law when the camera offers only that.
+
+### Prerequisites
+
+You need Windows 10 or 11, x64, and Visual Studio 2022 or 2026, with WPF on .NET 8 or later. An ONVIF camera with a speaker or an audio output, with two-way audio turned on in its web interface. And a microphone on the PC. The engine is VideoCaptureCoreX, the SDK's cross-platform engine, built on GStreamer.
+
+### The packages
+
+The project uses three NuGet packages. Video Capture SDK itself, with the WPF VideoView. The cross-platform core package: the GStreamer runtime for Windows x64, with the RTSP source and the G.711 encoder. And the Libav package, for cameras that send AAC sound.
+
+### The window
+
+The window has the camera's URL, its login, and its password in a PasswordBox. Then two combo boxes: the microphone that goes to the camera, and the speakers that play the camera. Start stays disabled until the SDK has loaded, and Stop until the camera has started. The VideoView on the right shows the camera.
+
+### Load the SDK
+
+When the window loads, InitSDKAsync loads the SDK. VideoCaptureCoreX is created with the VideoView, and OnError shows any SDK message in the title bar. DeviceEnumerator lists the WASAPI2 microphones without their loopback entries, plus WASAPI2's Default Audio Capture Device entry, which follows the system's default microphone. That entry is preselected. The speakers come from the WASAPI2 outputs, and the default output is preselected too.
+
+### Start talking
+
+On Start, RTSPSourceSettings.CreateAsync takes the URL, the login and the password, with the camera's audio on. Audio_OutputDevice is the chosen speakers, and Audio_Play plays the camera's sound on them. This is the new part. CreateSourceSettingsVC turns the chosen microphone into an audio source, and Audio_BackchannelSource sends it to the camera speaker. Then StartAsync opens both directions.
+
+### Stop and close
+
+Stop calls StopAsync, which closes the picture, the camera's sound, and the backchannel. Closing the window while it talks cancels the close, awaits StopAsync, and closes again. When nothing runs, the engine is disposed, and DestroySDK frees the SDK.
+
+### Run it
+
+Run the app, and type the camera's RTSP address, its login and its password. Pick the microphone that goes to the camera, and the speakers for the camera's sound. Click Start. The camera comes up, and the title says Talking to the camera. Now everything the microphone hears plays on the camera's speaker. Here a virtual audio cable stands in for the microphone, playing a recorded voice line, and the meter shows what goes to the camera. Cameras cancel their own speaker in their microphone, so you check the speaker by ear, next to the camera. Click Stop. Both directions close.
+
+### Troubleshooting
+
+If the picture does not come, the camera may refuse the backchannel request: leave Audio_BackchannelSource empty and start again. If the picture comes but the speaker stays silent, the title names the codecs the camera offers. If the person at the camera hears an echo, the PC microphone picks up the camera's sound from the speakers: use a headset. And check that two-way audio is on in the camera's web interface, and that no vendor app or recorder holds its talk channel.
+
+### Next steps
+
+Next, set the camera speaker's volume over ONVIF. Or build the same intercom with Media Blocks, through the backchannel input of the RTSP source block. Or record an IP camera to an MP4 file. The written guide links to all of them. The full source is on GitHub, and the docs are at visioforge.com/help. Thanks for watching.
 
 ## Related Guides
 

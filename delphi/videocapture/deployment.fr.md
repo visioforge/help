@@ -112,7 +112,7 @@ Pour un meilleur contrôle du processus de déploiement, suivez ces étapes dét
 2. Enregistrez les composants requis :
    - `VisioForge_H264_Encoder.ax`
    - `VisioForge_MP4_Muxer.ax`
-   - `VisioForge_AAC_Encoder.ax`
+   - `VisioForge_AAC_Encoder_v10.ax`
    - `VisioForge_Video_Resize.ax`
 
 ## Utilitaire d'enregistrement en masse

@@ -213,7 +213,7 @@ Para ejemplos completos incluyendo configuración de grafo de filtros, vea la [P
 
 ## Cifrar y reproducir un archivo en C\#
 
-Las [demos C#](https://github.com/visioforge/directshow-samples/tree/main/Video%20Encryption%20SDK/dotnet) construyen dos grafos DirectShow: Encryption Demo escribe un archivo cifrado y Player Demo lo reproduce. Ambas son aplicaciones WinForms en .NET 8 para x64 y acceden a DirectShow mediante el paquete NuGet [VisioForge.DirectShowAPI](https://www.nuget.org/packages/VisioForge.DirectShowAPI). Leen archivos MP4 mediante el FFMPEG Source y decodifican la reproducción con sus FFMPEG Video Decoder y FFMPEG Audio Decoder, que incluye el instalador de Video Encryption SDK (modo de prueba sin una clave de licencia del FFMPEG Source). El código siguiente se basa en las demos.
+Las [demos C#](https://github.com/visioforge/directshow-samples/tree/main/Video%20Encryption%20SDK/dotnet) construyen dos grafos DirectShow: Encryption Demo escribe un archivo cifrado y Player Demo lo reproduce. Ambas son aplicaciones WinForms en .NET 8 para x64 y acceden a DirectShow mediante el paquete NuGet [VisioForge.DirectShowAPI](https://www.nuget.org/packages/VisioForge.DirectShowAPI). Leen archivos MP4 mediante el FFMPEG Source y decodifican la reproducción con sus FFMPEG Video Decoder y FFMPEG Audio Decoder, que incluye el instalador de Video Encryption SDK (modo de prueba sin una clave de licencia del FFMPEG Source). En Windows on Arm las demos, que son x64, no tienen FFMPEG Source: el instalador del SDK no instala allí la copia x64, y el instalador FFMPEG Source Filter (ARM64) sirve a las aplicaciones ARM64 (vea [Registro de filtros](../deployment/filter-registration.md)). El código siguiente se basa en las demos.
 
 ### Añadir los filtros
 
@@ -267,7 +267,7 @@ cryptoConfig.ApplyString(password);
 
 ### Conectar el grafo
 
-El FFMPEG Source abre el MP4 y entrega su video y audio decodificados. El FFMPEG Source se instala con Video Encryption SDK, pero se licencia aparte: sin su propia clave de licencia del FFMPEG Source funciona en modo de prueba y dibuja una marca de agua en el video, así que el archivo cifrado también la lleva. El video pasa primero al filtro RGB2YUV, y solo después se añaden los codificadores al grafo. Un archivo sin flujo de audio se cifra solo con video.
+El FFMPEG Source abre el MP4 y entrega su video y audio decodificados. El FFMPEG Source se instala con Video Encryption SDK, pero se licencia aparte (en Windows on Arm lo instala y registra el instalador FFMPEG Source Filter (ARM64); vea [Registro de filtros](../deployment/filter-registration.md)): sin su propia clave de licencia del FFMPEG Source funciona en modo de prueba y dibuja una marca de agua en el video, así que el archivo cifrado también la lleva. El video pasa primero al filtro RGB2YUV, y solo después se añaden los codificadores al grafo. Un archivo sin flujo de audio se cifra solo con video.
 
 ```csharp
 // The FFMPEG Source opens the file and outputs decoded video and audio streams
@@ -462,6 +462,8 @@ Estos ejemplos incluyen:
 
 
 ## Transcripción del vídeo
+
+**Windows on Arm:** esta transcripción sigue las demos x64, que allí no tienen FFMPEG Source; el instalador FFMPEG Source Filter (ARM64) lo instala para las aplicaciones ARM64 (vea [Registro de filtros](../deployment/filter-registration.md)).
 
 ### Qué veremos
 

@@ -38,6 +38,10 @@ Les cartes Decklink sont reconnues pour leurs spécifications techniques supéri
 
 Pour les développeurs .NET créant des applications vidéo professionnelles, l'intégration Decklink fournit une base fiable pour gérer le traitement de signaux vidéo de qualité diffusion.
 
+## Configuration requise
+
+- **Blackmagic Desktop Video 16.0 ou version ultérieure** installé comme pilote de la carte. Sous Windows, `VideoCaptureCore` capture via la source DeckLink de VisioForge, basée sur l'API Blackmagic DeckLink SDK 16.6 ; avec une version antérieure de Desktop Video, la capture depuis la carte ne démarre pas.
+
 ## Détection programmatique des périphériques
 
 La première étape pour implémenter la fonctionnalité Decklink consiste en une énumération correcte des périphériques. Les exemples de code suivants montrent comment détecter le matériel Decklink disponible dans votre application .NET.
@@ -116,7 +120,7 @@ Après l'énumération des périphériques, l'étape suivante consiste à déter
     }
     ```
     
-    Cette approche fournit des informations de diagnostic précieuses. Si aucun format n'est retourné, aucune entrée active n'est connectée au périphérique Decklink, ou la carte ne sait pas détecter le format de son entrée (une telle carte ne liste aucun format), ou la carte est déjà utilisée, par une autre application ou par une capture en cours sur cette carte. L'implémentation de cette vérification aide les utilisateurs à diagnostiquer les problèmes de connexion directement depuis l'interface de votre application.
+    Cette approche fournit des informations de diagnostic précieuses. Si aucun format n'est retourné, aucune entrée active n'est connectée au périphérique Decklink, ou la carte ne sait pas détecter le format de son entrée (une telle carte ne liste aucun format), ou la carte est déjà utilisée, par une autre application ou par une capture en cours sur cette carte. L'implémentation de cette vérification aide les utilisateurs à diagnostiquer les problèmes de connexion directement depuis l'interface de votre application. Le démarrage de la capture sur une telle carte échoue aussitôt avec une erreur qui nomme la carte.
     
 
 === "VideoCaptureCoreX"

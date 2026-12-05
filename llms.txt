@@ -2,7 +2,7 @@
 
 > VisioForge provides enterprise-grade .NET SDKs for comprehensive video/audio processing, built on proven native libraries (FFmpeg, GStreamer) with managed wrappers. Cross-platform support for Windows, macOS, Linux, iOS, and Android.
 
-**Generated:** 2026-12-03 13:41:44 UTC (2e67522cba2)
+**Generated:** 2026-12-05 14:03:37 UTC (7901f2a2f73)
 
 ## MCP Server (for AI coding agents)
 
@@ -214,7 +214,7 @@ The following products from the old price list are no longer sold:
 
 ## Full text
 
-- [llms-full.txt](https://www.visioforge.com/llms-full.txt): full text of the 152 most important English help and website pages in one file (2.0 MB), most important first
+- [llms-full.txt](https://www.visioforge.com/llms-full.txt): full text of the 153 most important English help and website pages in one file (2.0 MB), most important first
 
 ## Support & Resources
 

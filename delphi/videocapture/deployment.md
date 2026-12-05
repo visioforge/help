@@ -112,7 +112,7 @@ Using [regsvr32.exe](https://learn.microsoft.com/en-us/windows-server/administra
 2. Register required components:
    - `VisioForge_H264_Encoder.ax`
    - `VisioForge_MP4_Muxer.ax`
-   - `VisioForge_AAC_Encoder.ax`
+   - `VisioForge_AAC_Encoder_v10.ax`
    - `VisioForge_Video_Resize.ax`
 
 ## Bulk Registration Utility

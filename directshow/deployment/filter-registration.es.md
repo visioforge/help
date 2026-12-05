@@ -76,6 +76,8 @@ REM x64
 regsvr32 "C:\Program Files\Common Files\VisioForge\FFMPEG Source\x64\VisioForge_FFMPEG_Source_x64.ax"
 ```
 
+**Windows on Arm:** los procesos de 64 bits usan solo el módulo `arm64`. Los instaladores del SDK de .NET, del Processing Filters Pack y del Video Encryption SDK no instalan ni registran la copia x64 en Arm, y un proceso emulado x64 se queda sin FFMPEG Source (compile la aplicación para ARM64); el módulo x86 sigue instalándose y registrándose para procesos de 32 bits. Instale el instalador FFMPEG Source DirectShow Filter (ARM64); registra `arm64\VisioForge_FFMPEG_Source_ARM64.ax`.
+
 **VLC Source DirectShow Filter**:
 ```batch
 REM x86
@@ -111,8 +113,8 @@ regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Red
 regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Redist\Filters\VisioForge_H264_Encoder_x64.ax"
 
 REM Codificador AAC
-regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Redist\Filters\VisioForge_AAC_Encoder.ax"
-regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Redist\Filters\VisioForge_AAC_Encoder_x64.ax"
+regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Redist\Filters\VisioForge_AAC_Encoder_v10.ax"
+regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Redist\Filters\VisioForge_AAC_Encoder_v10_x64.ax"
 
 REM Muxer MP4
 regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Redist\Filters\VisioForge_MP4_Muxer.ax"

@@ -1,6 +1,6 @@
 ---
 title: Filtre DirectShow encodeur AAC — référence d'interface COM
-description: Configurez l'encodage AAC dans DirectShow avec les interfaces IMonogramAACEncoder et IVFAACEncoder — débit, profil, fréquence et canaux pour C++/C#.
+description: Interface IVFAACEncoder de l'encodeur AAC v10 — débit, profil, fréquence et canaux pour C++/C#, et référence IMonogramAACEncoder du filtre legacy v9.
 tags:
   - DirectShow
   - C++
@@ -28,13 +28,15 @@ primary_api_classes:
 
 Les filtres DirectShow encodeur AAC (Advanced Audio Coding) fournissent des interfaces pour un encodage audio de haute qualité au format AAC. AAC est le successeur de MP3, offrant une meilleure qualité sonore à débit binaire égal ; c'est le codec audio standard pour les applications MP4, M4A et de streaming.
 
-Deux interfaces d'encodeur AAC sont disponibles :
-- **IMonogramAACEncoder** : interface de configuration simple utilisant une structure de configuration unique
-- **IVFAACEncoder** : interface complète avec des méthodes de propriété individuelles pour un contrôle fin
+Le filtre encodeur AAC v10 fourni avec l'Encoding Filters Pack implémente **IVFAACEncoder** : une interface complète avec des méthodes de propriété individuelles pour un contrôle fin.
+
+**IMonogramAACEncoder**, une interface simple qui configure le filtre à l'aide d'une structure unique, appartient au filtre encodeur AAC legacy v9. Le pack ne fournit plus ce filtre (voir l'historique des versions du pack) ; la référence ci-dessous ne concerne donc qu'une application qui déploie elle-même le filtre v9.
 
 ## Interface IMonogramAACEncoder
 
 ### Vue d'ensemble
+
+> **Filtre legacy uniquement.** Implémentée par le filtre encodeur AAC v9, que l'Encoding Filters Pack ne fournit plus. L'encodeur actuel du pack, v10, implémente uniquement `IVFAACEncoder`.
 
 L'interface **IMonogramAACEncoder** fournit une approche de configuration simple, basée sur une structure, pour l'encodage AAC. La configuration s'effectue à l'aide de la structure `AACConfig` qui contient tous les paramètres d'encodage essentiels.
 
@@ -566,6 +568,9 @@ type
 | Très bas débit | 1-2 | AAC-HEv2 | 24-40 kbps | Qualité de base |
 | Surround 5.1 | 6 | AAC-LC | 384-512 kbps | Qualité cinéma |
 ## Exemples d'utilisation
+
+Les exemples `IMonogramAACEncoder` nécessitent le filtre legacy v9 ; avec l'encodeur AAC v10 du pack, le transtypage renvoie `null`, utilisez donc les exemples `IVFAACEncoder`.
+
 ### Exemple C# — IMonogramAACEncoder (musique haute qualité)
 ```csharp
 using System;

@@ -56,7 +56,7 @@ Sans clé, l'encodeur H.264 (v10), le multiplexeur MP4 (v10), MF Mux et l'encode
 | Encodeur H.264 v9 | `VisioForge_H264_Encoder_v9.ax` | Non |
 | Décodeur H.264 | `VisioForge_H264_Decoder.ax` | Non |
 | Multiplexeur MP4 v9 | `VisioForge_MP4_Muxer.ax` | Non |
-| Encodeur AAC (v9, v10) | `VisioForge_AAC_Encoder.ax`, `VisioForge_AAC_Encoder_v10.ax` | Non |
+| Encodeur AAC (v10) | `VisioForge_AAC_Encoder_v10.ax` | Non |
 | Encodeur MP3 (LAME) | `VisioForge_LAME.ax` | Non |
 | Filtres WebM | `VisioForge_WebM_*.ax` | Non |
 | RTSP Source | `VisioForge_RTSP_Source_Live555.ax` | Non |
@@ -132,6 +132,7 @@ Pour les spécifications détaillées et une liste complète de tous les encodeu
 ### Version 2026.12
 
 - Suppression du filtre multiplexeur SSF (`VisioForge_SSF_Muxer.ax`, sortie Microsoft IIS Smooth Streaming) ; Microsoft ne maintient plus IIS Media Services
+- Suppression du filtre encodeur AAC legacy v9 (`VisioForge_AAC_Encoder.ax`) ; le pack fournit désormais l'encodeur AAC v10
 
 ### Version 11.4
 

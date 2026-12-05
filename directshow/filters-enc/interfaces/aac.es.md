@@ -1,6 +1,6 @@
 ---
 title: Codificador AAC DirectShow - Interfaces y Configuración
-description: Interfaces DirectShow del codificador AAC — control de tasa de bits, configuración de perfil, frecuencia de muestreo y codificación para audio profesional.
+description: Interfaz IVFAACEncoder del codificador AAC v10 — tasa de bits, perfil, muestreo y canales, más referencia IMonogramAACEncoder del filtro legacy v9.
 tags:
   - DirectShow
   - C++
@@ -28,13 +28,15 @@ primary_api_classes:
 
 Los filtros DirectShow del codificador AAC (Codificación de Audio Avanzada) proporcionan interfaces para la codificación de audio de alta calidad al formato AAC. AAC es el sucesor de MP3, ofreciendo mejor calidad de sonido a la misma tasa de bits y es el códec de audio estándar para MP4, M4A y aplicaciones de transmisión.
 
-Están disponibles dos interfaces de codificador AAC:
-- **IMonogramAACEncoder**: Interfaz de configuración simple que utiliza una única estructura de configuración.
-- **IVFAACEncoder**: Interfaz completa con métodos de propiedad individuales para un control detallado.
+El filtro codificador AAC v10 que incluye el Encoding Filters Pack implementa **IVFAACEncoder**: una interfaz completa con métodos de propiedad individuales para un control detallado.
+
+**IMonogramAACEncoder**, una interfaz simple que configura el filtro mediante una única estructura, pertenece al filtro codificador AAC legacy v9. El paquete ya no incluye ese filtro (vea el historial de versiones del paquete), por lo que su referencia a continuación se aplica únicamente a una aplicación que despliegue el filtro v9 por su cuenta.
 
 ## Interfaz IMonogramAACEncoder
 
 ### Descripción General
+
+> **Solo para el filtro legacy.** La implementa el filtro codificador AAC v9, que el Encoding Filters Pack ya no incluye. El codificador actual del paquete, el v10, implementa únicamente `IVFAACEncoder`.
 
 La interfaz **IMonogramAACEncoder** proporciona un enfoque de configuración simple basado en estructuras para la codificación AAC. La configuración se realiza utilizando la estructura `AACConfig` que contiene todos los parámetros esenciales de codificación.
 
@@ -566,6 +568,9 @@ type
 | Ancho de banda muy bajo | 1-2 | AAC-HEv2 | 24-40 kbps | Calidad básica |
 | Sonido envolvente 5.1 | 6 | AAC-LC | 384-512 kbps | Calidad de cine |
 ## Ejemplos de Uso
+
+Los ejemplos de `IMonogramAACEncoder` requieren el filtro legacy v9: con el codificador AAC v10 del paquete la conversión de tipo devuelve `null`, así que use los ejemplos de `IVFAACEncoder`.
+
 ### Ejemplo en C# - IMonogramAACEncoder (Música de Alta Calidad)
 ```csharp
 using System;

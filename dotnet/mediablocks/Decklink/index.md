@@ -328,7 +328,7 @@ if (deviceInfo != null)
     // Configure video input format and mode
     videoSourceSettings.Mode = DecklinkMode.HD1080i60;
     videoSourceSettings.Connection = DecklinkConnection.SDI; 
-    // videoSourceSettings.VideoFormat = DecklinkVideoFormat.Auto; // Often used with Mode=Auto
+    // videoSourceSettings.VideoFormat = DecklinkVideoFormat.Auto; // Often used with Mode=Unknown (format detection)
 }
 
 // Create the block with configured settings

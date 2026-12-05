@@ -38,6 +38,10 @@ Decklink cards are renowned for their superior technical specifications:
 
 For .NET developers building professional video applications, Decklink integration provides a reliable foundation for handling broadcast-quality video signal processing.
 
+## Requirements
+
+- **Blackmagic Desktop Video 16.0 or later** installed as the card's driver. On Windows, `VideoCaptureCore` captures through the VisioForge DeckLink source, built on the Blackmagic DeckLink SDK 16.6 API; with an older Desktop Video version, capture from the card fails to start.
+
 ## Programmatic Device Detection
 
 The first step in implementing Decklink functionality is proper device enumeration. The following code samples demonstrate how to detect available Decklink hardware in your .NET application.
@@ -116,7 +120,7 @@ After enumerating devices, the next step involves determining available video fo
     }
     ```
     
-    This approach provides valuable diagnostic information. If no formats are returned, no active input is connected to the Decklink device, or the card cannot detect its input format (such a card lists no formats at all), or the card is in use, by another application or by a capture already running on it. Implementing this check helps users troubleshoot connection issues directly from your application interface.
+    This approach provides valuable diagnostic information. If no formats are returned, no active input is connected to the Decklink device, or the card cannot detect its input format (such a card lists no formats at all), or the card is in use, by another application or by a capture already running on it. Implementing this check helps users troubleshoot connection issues directly from your application interface. Starting capture on such a card fails at once with an error that names the card.
     
 
 === "VideoCaptureCoreX"

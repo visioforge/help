@@ -213,7 +213,7 @@ For complete examples including filter graph setup, see the [Examples Page](exam
 
 ## Encrypt and play a file in C\#
 
-The [C# demos](https://github.com/visioforge/directshow-samples/tree/main/Video%20Encryption%20SDK/dotnet) build two DirectShow graphs: the Encryption Demo writes an encrypted file, and the Player Demo plays it back. Both are WinForms apps on .NET 8 for x64, and they reach DirectShow through the [VisioForge.DirectShowAPI](https://www.nuget.org/packages/VisioForge.DirectShowAPI) NuGet package. They read MP4 files through the FFMPEG Source and decode playback with its FFMPEG Video and Audio Decoders, which the Video Encryption SDK installer includes (trial mode without an FFMPEG Source license key). The code below is based on the demos.
+The [C# demos](https://github.com/visioforge/directshow-samples/tree/main/Video%20Encryption%20SDK/dotnet) build two DirectShow graphs: the Encryption Demo writes an encrypted file, and the Player Demo plays it back. Both are WinForms apps on .NET 8 for x64, and they reach DirectShow through the [VisioForge.DirectShowAPI](https://www.nuget.org/packages/VisioForge.DirectShowAPI) NuGet package. They read MP4 files through the FFMPEG Source and decode playback with its FFMPEG Video and Audio Decoders, which the Video Encryption SDK installer includes (trial mode without an FFMPEG Source license key). On Windows on Arm the demos, which are x64, have no FFMPEG Source: the SDK setup does not install the x64 copy there, and the FFMPEG Source Filter (ARM64) setup serves ARM64 apps (see [Filter registration](../deployment/filter-registration.md)). The code below is based on the demos.
 
 ### Add the filters
 
@@ -267,7 +267,7 @@ cryptoConfig.ApplyString(password);
 
 ### Connect the graph
 
-The FFMPEG Source opens the MP4 and outputs its video and audio decoded. The FFMPEG Source is installed with the Video Encryption SDK but licensed separately: without your own FFMPEG Source license key it runs in trial mode and draws a watermark on the video, so the encrypted file carries it too. The video goes into the RGB2YUV filter first, and only then do the encoders join the graph. A file without an audio stream is encrypted video-only.
+The FFMPEG Source opens the MP4 and outputs its video and audio decoded. The FFMPEG Source is installed with the Video Encryption SDK but licensed separately (on Windows on Arm the FFMPEG Source Filter (ARM64) setup installs and registers it; see [Filter registration](../deployment/filter-registration.md)): without your own FFMPEG Source license key it runs in trial mode and draws a watermark on the video, so the encrypted file carries it too. The video goes into the RGB2YUV filter first, and only then do the encoders join the graph. A file without an audio stream is encrypted video-only.
 
 ```csharp
 // The FFMPEG Source opens the file and outputs decoded video and audio streams
@@ -462,6 +462,8 @@ These samples include:
 
 
 ## Video Transcript
+
+**Windows on Arm:** this transcript follows the x64 demos, which have no FFMPEG Source there; the FFMPEG Source Filter (ARM64) setup installs it for ARM64 apps (see [Filter registration](../deployment/filter-registration.md)).
 
 ### What we cover
 

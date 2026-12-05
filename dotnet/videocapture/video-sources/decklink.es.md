@@ -38,6 +38,10 @@ Las tarjetas Decklink son reconocidas por sus especificaciones técnicas superio
 
 Para desarrolladores .NET que construyen aplicaciones de video profesionales, la integración Decklink proporciona una base confiable para manejar procesamiento de señales de video de calidad broadcast.
 
+## Requisitos
+
+- **Blackmagic Desktop Video 16.0 o posterior** instalado como controlador de la tarjeta. En Windows, `VideoCaptureCore` captura mediante la fuente DeckLink de VisioForge, basada en la API de Blackmagic DeckLink SDK 16.6; con una versión anterior de Desktop Video, la captura desde la tarjeta no se inicia.
+
 ## Detección programática de dispositivos
 
 El primer paso en la implementación de funcionalidad Decklink es la enumeración apropiada de dispositivos. Las siguientes muestras de código demuestran cómo detectar hardware Decklink disponible en su aplicación .NET.
@@ -116,7 +120,7 @@ Después de enumerar dispositivos, el siguiente paso involucra determinar los fo
     }
     ```
     
-    Este enfoque proporciona información de diagnóstico valiosa. Si no se retornan formatos, no hay una entrada activa conectada al dispositivo Decklink, o la tarjeta no puede detectar el formato de su entrada (una tarjeta así no lista ningún formato), o la tarjeta está en uso, por otra aplicación o por una captura que ya se ejecuta en ella. Implementar esta verificación ayuda a los usuarios a solucionar problemas de conexión directamente desde la interfaz de su aplicación.
+    Este enfoque proporciona información de diagnóstico valiosa. Si no se retornan formatos, no hay una entrada activa conectada al dispositivo Decklink, o la tarjeta no puede detectar el formato de su entrada (una tarjeta así no lista ningún formato), o la tarjeta está en uso, por otra aplicación o por una captura que ya se ejecuta en ella. Implementar esta verificación ayuda a los usuarios a solucionar problemas de conexión directamente desde la interfaz de su aplicación. Iniciar la captura en una tarjeta así falla de inmediato con un error que nombra la tarjeta.
     
 
 === "VideoCaptureCoreX"

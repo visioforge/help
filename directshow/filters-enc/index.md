@@ -56,7 +56,7 @@ Without a key, the H.264 encoder (v10), the MP4 muxer (v10), MF Mux and the FFMP
 | H.264 encoder v9 | `VisioForge_H264_Encoder_v9.ax` | No |
 | H.264 decoder | `VisioForge_H264_Decoder.ax` | No |
 | MP4 muxer v9 | `VisioForge_MP4_Muxer.ax` | No |
-| AAC encoder (v9, v10) | `VisioForge_AAC_Encoder.ax`, `VisioForge_AAC_Encoder_v10.ax` | No |
+| AAC encoder (v10) | `VisioForge_AAC_Encoder_v10.ax` | No |
 | MP3 encoder (LAME) | `VisioForge_LAME.ax` | No |
 | WebM filters | `VisioForge_WebM_*.ax` | No |
 | RTSP Source | `VisioForge_RTSP_Source_Live555.ax` | No |
@@ -132,6 +132,7 @@ For detailed specifications and a comprehensive list of all supported video/audi
 ### 2026.12 Release
 
 - Removed the SSF muxer filter (`VisioForge_SSF_Muxer.ax`, Microsoft IIS Smooth Streaming output); Microsoft no longer maintains IIS Media Services
+- Removed the legacy AAC encoder v9 filter (`VisioForge_AAC_Encoder.ax`); the pack now ships the AAC encoder v10
 
 ### 11.4 Release
 

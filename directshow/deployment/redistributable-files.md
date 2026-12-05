@@ -200,6 +200,8 @@ YourApp\
 - `VisioForge_MFPX64.dll`
 ### FFMPEG Source (replaces LAV Filters)
 Since version 2026.12.2 the Processing Filters Pack installs and registers the FFMPEG Source in place of LAV Filters. One `.ax` file holds three filters: FFMPEG Source (opens a file and outputs decoded video and audio), FFMPEG Video Decoder and FFMPEG Audio Decoder.
+
+On Windows on Arm, 64-bit processes use only the `arm64` module: the FFMPEG Source Filter (ARM64) setup installs and registers it, and the x64 copy is not installed there. The x86 module still installs and registers for 32-bit processes (see [Filter registration](filter-registration.md)).
 The FFMPEG Source is licensed separately from the Processing Filters Pack. Without your own FFMPEG Source license key it runs in trial mode: it draws a watermark on the video it outputs, and in splitter mode its compressed output connects only to the FFMPEG decoders and the VisioForge Encryptor.
 #### x86
 **Filter**:
@@ -270,7 +272,6 @@ YourApp\
 - `VisioForge_WebM_VP9_Decoder.ax` - VP9 decoder
 
 **Audio Encoders**:
-- `VisioForge_AAC_Encoder.ax` - AAC encoder
 - `VisioForge_AAC_Encoder_v10.ax` - AAC encoder v10
 - `VisioForge_LAME.ax` - MP3 encoder (LAME)
 - `VisioForge_WebM_Vorbis_Encoder.ax` - Vorbis encoder
@@ -315,7 +316,6 @@ YourApp\
 - `VisioForge_WebM_VP9_Decoder_x64.ax`
 
 **Audio Encoders**:
-- `VisioForge_AAC_Encoder_x64.ax`
 - `VisioForge_AAC_Encoder_v10_x64.ax`
 - `VisioForge_LAME_x64.ax`
 - `VisioForge_WebM_Vorbis_Encoder_x64.ax`
@@ -380,8 +380,8 @@ YourApp\
 │   ├── VisioForge_NVENC_x64.ax
 │   ├── VisioForge_H264_Encoder.ax
 │   ├── VisioForge_H264_Encoder_x64.ax
-│   ├── VisioForge_AAC_Encoder.ax
-│   ├── VisioForge_AAC_Encoder_x64.ax
+│   ├── VisioForge_AAC_Encoder_v10.ax
+│   ├── VisioForge_AAC_Encoder_v10_x64.ax
 │   ├── VisioForge_MP4_Muxer.ax
 │   ├── VisioForge_MP4_Muxer_x64.ax
 │   ├── VisioForge_BaseFilters.ax
