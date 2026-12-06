@@ -29,6 +29,8 @@ Ce document détaille l'évolution de la bibliothèque TVFMediaPlayer, en retra�
 - **Redistribuable FFMPEG pour les deux architectures** : `redist_media_player_ffmpeg` installe FFMPEG Source avec ses décodeurs vidéo et audio pour les applications 32 et 64 bits ; il ne couvrait auparavant que les applications 32 bits.
 - **Stabilité** : correction d'un plantage par corruption du tas pendant la construction du graphe, observé dans les applications 64 bits lorsque les flux d'un fichier ne pouvaient pas être lus avant la lecture.
 
+- **`Play` repris depuis la pause renvoie `True`** : `Play` appelé alors que la lecture était en pause reprenait la lecture mais renvoyait `False` ; il renvoie maintenant `True`.
+
 ## Version 10.0 : gestion multimédia améliorée et personnalisation
 
 La version 10.0 représente une avancée significative, axée sur l'amélioration de l'introspection multimédia, la journalisation, la personnalisation et la compatibilité.

@@ -29,6 +29,8 @@ This document details the evolution of the TVFMediaPlayer library, chronicling t
 - **FFMPEG redist for both architectures**: `redist_media_player_ffmpeg` installs the FFMPEG Source with its video and audio decoders for 32-bit and 64-bit applications; it covered 32-bit applications only before.
 - **Stability**: fixed a crash with heap corruption while the graph was built, seen in 64-bit applications when a file's streams could not be read before playback.
 
+- **`Play` resumed from pause returns `True`**: `Play` called while the player was paused resumed playback but returned `False`; it now returns `True`.
+
 ## Version 10.0: Enhanced Media Handling and Customization
 
 Version 10.0 represents a significant step forward, focusing on improved media introspection, logging, customization, and compatibility.

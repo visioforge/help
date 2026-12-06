@@ -650,7 +650,7 @@ Llame a `Rate_SetAsync(double rate)` en el reproductor después de `OpenAsync`. 
 
 ### ¿El SDK soporta renderizado de subtítulos?
 
-Sí. `Subtitles_Enabled` está activado por defecto, así que `OpenAsync` dibuja la pista de subtítulos incrustada de un archivo MKV o MP4. Para cargar un archivo externo SRT, ASS o WebVTT, establezca `Subtitles_ExternalFile` antes de `OpenAsync`; `Subtitles_Settings` define el aspecto de los subtítulos y `Subtitle_Streams` enumera las pistas de subtítulos del archivo.
+Sí. `Subtitles_Enabled` está activado por defecto, así que `OpenAsync` dibuja la pista de subtítulos incrustada de un archivo MKV o MP4. Para cargar un archivo externo SRT, ASS o WebVTT, establezca `Subtitles_ExternalFile` antes de `OpenAsync`; `Subtitles_Settings` define el aspecto de los subtítulos y `Subtitle_Streams` enumera las pistas de subtítulos del archivo. Una pista SSA/ASS incrustada conserva sus propias fuentes, colores y posiciones en Android e iOS, y en Windows y macOS con el paquete `VisioForge.CrossPlatform.Core.Windows.Adds.*` o `VisioForge.CrossPlatform.Core.macOS.Adds`, y en Linux cuando el GStreamer del sistema incluye el plugin assrender (gst-plugins-bad); en ese caso solo `Offset` y `Visible` de `Subtitles_Settings` se aplican a ella.
 
 ### ¿Puedo construir un reproductor de video multiplataforma con este SDK?
 

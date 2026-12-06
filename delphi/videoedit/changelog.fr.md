@@ -30,6 +30,8 @@ primary_api_classes:
 - **Les erreurs de démarrage terminent la conversion** : une erreur détectée avant que la conversion ne s'exécute (aucun fichier d'entrée, un fichier de sortie impossible à créer, un débit MP2 refusé, la vérification de licence) déclenche désormais `OnStop` et laisse le composant libre, si bien que le `Start` suivant démarre aussitôt ; auparavant le composant restait occupé et `OnStop` n'arrivait jamais. Quand l'erreur est détectée dans `Start`, `OnStop` se déclenche avant le retour de `Start` : un gestionnaire `OnStop` ne doit pas appeler `Start` directement.
 - **Stabilité** : correction d'un plantage par corruption du tas pendant la construction du graphe.
 
+- **Une reprise échouée arrête la conversion** : lorsque `Run` échouait dans `Position_Set` ou dans `Resume`, l'échec était seulement signalé via `OnError`, si bien que la conversion continuait avec le graphe en pause et `OnStop` n'était jamais déclenché. Cet échec arrête désormais la conversion comme `Stop` : la conversion se termine, `OnStop` est déclenché et le `Start` suivant démarre immédiatement.
+
 ## Version 10.0
 
 ### Améliorations principales

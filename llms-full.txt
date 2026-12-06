@@ -6,7 +6,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-06 11:45:08 UTC (361d0142a84)
+**Generated:** 2026-12-06 17:10:51 UTC (0857d9bbba5)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 **Content:** 152 of 511 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)
@@ -32957,7 +32957,10 @@ public partial class Form1 : Form
 
     private async void btStart_Click(object sender, EventArgs e)
     {
-        if (!Uri.TryCreate(edURL.Text, UriKind.Absolute, out var url))
+        // RTSP, or http(s) for an MJPEG stream or the camera's ONVIF device service
+        if (!Uri.TryCreate(edURL.Text, UriKind.Absolute, out var url)
+            || url.Host.Length == 0
+            || (url.Scheme != "rtsp" && url.Scheme != "rtsps" && url.Scheme != "http" && url.Scheme != "https"))
         {
             Text = "Enter the camera URL";
             return;
@@ -33716,7 +33719,7 @@ Call `Rate_SetAsync(double rate)` on the player after `OpenAsync`. A rate of 1.0
 
 ### Does the SDK support subtitle rendering?
 
-Yes. `Subtitles_Enabled` is on by default, so `OpenAsync` draws the embedded subtitle track of an MKV or MP4 file. To load an external SRT, ASS or WebVTT file, set `Subtitles_ExternalFile` before `OpenAsync`; `Subtitles_Settings` sets how subtitles look, and `Subtitle_Streams` lists the subtitle tracks the file holds.
+Yes. `Subtitles_Enabled` is on by default, so `OpenAsync` draws the embedded subtitle track of an MKV or MP4 file. To load an external SRT, ASS or WebVTT file, set `Subtitles_ExternalFile` before `OpenAsync`; `Subtitles_Settings` sets how subtitles look, and `Subtitle_Streams` lists the subtitle tracks the file holds. An embedded SSA/ASS track keeps its own fonts, colours and positions on Android and iOS, and on Windows and macOS with the `VisioForge.CrossPlatform.Core.Windows.Adds.*` or `VisioForge.CrossPlatform.Core.macOS.Adds` package, and on Linux when the system GStreamer has the assrender plugin (gst-plugins-bad); only `Offset` and `Visible` of `Subtitles_Settings` apply to it then.
 
 ### Can I build a cross-platform video player with this SDK?
 

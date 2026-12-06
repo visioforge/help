@@ -123,6 +123,8 @@ await pipeline.StartAsync();
 
 Conecte la salida de subtítulos de una fuente a `SubtitleInput` y active `SubtitleEnabled` para dibujar la pista de subtítulos del archivo sobre el video: subtítulos de texto (SRT, SSA/ASS, tx3g) y de imagen (DVD, DVB, PGS). Funciona con cualquier vista de video. Para dibujar un archivo externo en su lugar, establezca `SubtitleExternalFile` y deje `SubtitleInput` sin conectar.
 
+Las pistas SSA/ASS incrustadas se dibujan con su propio estilo (fuentes, incluidas las fuentes adjuntas a un archivo MKV, colores, posiciones y efectos) en Android e iOS, y en Windows y macOS cuando la aplicación referencia el paquete `VisioForge.CrossPlatform.Core.Windows.Adds.*` o `VisioForge.CrossPlatform.Core.macOS.Adds`, y en Linux cuando el GStreamer del sistema incluye el plugin assrender (gst-plugins-bad). En ese caso la fuente de `SubtitleSettings` no las modifica; se aplica a los subtítulos de texto simple, como SRT y tx3g, y a un archivo SSA/ASS establecido en `SubtitleExternalFile`, que se dibuja como texto simple. `SubtitleSettings.Offset` y `Visible` se aplican a todas las pistas de subtítulos.
+
 ```csharp
 var fileSource = new UniversalSourceBlock(
     await UniversalSourceSettings.CreateAsync(filename, renderSubtitle: true));

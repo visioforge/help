@@ -123,6 +123,8 @@ await pipeline.StartAsync();
 
 Connect a source's subtitle output to `SubtitleInput` and set `SubtitleEnabled` to draw the subtitle track of the file over the video - text (SRT, SSA/ASS, tx3g) and bitmap (DVD, DVB, PGS) subtitles. It works with every video view. To draw an external file instead, set `SubtitleExternalFile` and leave `SubtitleInput` unconnected.
 
+Embedded SSA/ASS tracks are drawn with their own styling - fonts (including fonts attached to an MKV file), colours, positions and effects - on Android and iOS, and on Windows and macOS when the application references the `VisioForge.CrossPlatform.Core.Windows.Adds.*` or `VisioForge.CrossPlatform.Core.macOS.Adds` package, and on Linux when the system GStreamer has the assrender plugin (gst-plugins-bad). The font of `SubtitleSettings` then does not change them; it applies to plain-text subtitles such as SRT and tx3g, and to an SSA/ASS file set in `SubtitleExternalFile`, which is drawn as plain text. `SubtitleSettings.Offset` and `Visible` apply to every subtitle track.
+
 ```csharp
 var fileSource = new UniversalSourceBlock(
     await UniversalSourceSettings.CreateAsync(filename, renderSubtitle: true));

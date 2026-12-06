@@ -176,6 +176,7 @@ public partial class MainWindow : Window
     {
         // Une URL http(s) est l'adresse du service de périphérique ONVIF de la caméra, résolue vers son flux RTSP
         if (!Uri.TryCreate(edURL.Text, UriKind.Absolute, out var url)
+            || url.Host.Length == 0
             || (url.Scheme != "rtsp" && url.Scheme != "rtsps" && url.Scheme != "http" && url.Scheme != "https"))
         {
             Title = "Enter the camera URL";

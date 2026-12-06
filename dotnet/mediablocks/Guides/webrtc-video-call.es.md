@@ -25,6 +25,10 @@ primary_api_classes:
   - WebRTCSinkSettings
   - EchoCancellationBlock
   - MediaBlocksPipeline
+video:
+  id: GJtYMQUlOdE
+  upload_date: 2026-12-03T10:25:45Z
+  duration: PT4M49S
 ---
 
 # Videollamada WebRTC bidireccional entre una aplicación C# y un navegador
@@ -60,6 +64,14 @@ Tres bloques hacen el trabajo:
 | `WebRTCSinkBlock` | Envía su cámara y su micrófono al navegador. Ejecuta el servidor de señalización y sirve la página de llamada. |
 | `WebRTCSourceBlock` | Recibe la cámara y el micrófono del navegador, decodificados, para un `VideoRendererBlock` y los altavoces. |
 | `EchoCancellationBlock` | Elimina la voz de quien llama que reproducen sus altavoces y que su micrófono vuelve a captar, para que quien llama no oiga eco. También suprime el ruido y ajusta el nivel del micrófono. |
+
+## Tutorial en video: videollamada WebRTC en C# WPF con un navegador
+
+El tutorial recorre la [WebRTC Video Call Demo (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/WebRTC%20Video%20Call%20Demo): el `WebRTCSinkBlock`, que envía la cámara y el micrófono de la aplicación y sirve la página de llamada; el camino de la cámara por el `VideoBalanceBlock` que usa **Camera off**; el camino del micrófono por el `VolumeBlock` que lo silencia y el `EchoCancellationBlock`; el `WebRTCSourceBlock`, que espera la llamada del navegador; y la página de llamada. Después hace una llamada con Edge en el mismo equipo, apaga la cámara y la vuelve a encender, cuelga y vuelve a llamar.
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/GJtYMQUlOdE?controls=1" title="Videollamada WebRTC en C# WPF con un navegador - tutorial de YouTube" frameborder="0" allowfullscreen></iframe>
+</div>
 
 ## Cuándo usarlo
 

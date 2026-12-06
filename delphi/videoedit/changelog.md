@@ -30,6 +30,8 @@ primary_api_classes:
 - **Start errors end the conversion**: an error found before the conversion runs (no input files, an output file that cannot be created, a refused MP2 bit rate, the license check) now fires `OnStop` and leaves the component free, so the next `Start` begins at once; before, the component stayed busy and `OnStop` never came. When the error is found inside `Start`, `OnStop` fires before `Start` returns: an `OnStop` handler must not call `Start` directly.
 - **Stability**: fixed a crash with heap corruption while the graph was built.
 
+- **A failed resume ends the conversion**: when `Run` failed in `Position_Set` or in `Resume`, the failure was only reported through `OnError`, so the conversion went on with the graph paused and `OnStop` never came. Such a failure now stops the conversion the same way as `Stop` does: the conversion ends, `OnStop` fires and the next `Start` begins at once.
+
 ## Version 10.0
 
 ### Core Improvements

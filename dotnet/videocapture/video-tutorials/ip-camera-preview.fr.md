@@ -130,7 +130,10 @@ public partial class Form1 : Form
 
     private async void btStart_Click(object sender, EventArgs e)
     {
-        if (!Uri.TryCreate(edURL.Text, UriKind.Absolute, out var url))
+        // RTSP, ou http(s) pour un flux MJPEG ou le service de périphérique ONVIF de la caméra
+        if (!Uri.TryCreate(edURL.Text, UriKind.Absolute, out var url)
+            || url.Host.Length == 0
+            || (url.Scheme != "rtsp" && url.Scheme != "rtsps" && url.Scheme != "http" && url.Scheme != "https"))
         {
             Text = "Enter the camera URL";
             return;

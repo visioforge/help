@@ -30,6 +30,8 @@ primary_api_classes:
 - **Los errores de inicio terminan la conversión**: un error detectado antes de que la conversión se ejecute (sin archivos de entrada, un archivo de salida que no se puede crear, una tasa de bits MP2 rechazada, la comprobación de licencia) ahora dispara `OnStop` y deja el componente libre, de modo que el siguiente `Start` empieza enseguida; antes el componente seguía ocupado y `OnStop` nunca llegaba. Cuando el error se detecta dentro de `Start`, `OnStop` se dispara antes de que `Start` regrese: un manejador de `OnStop` no debe llamar a `Start` directamente.
 - **Estabilidad**: se corrige un bloqueo por corrupción del heap al construir el grafo.
 
+- **Una reanudación fallida termina la conversión**: cuando `Run` fallaba en `Position_Set` o en `Resume`, el fallo solo se informaba mediante `OnError`, así que la conversión continuaba con el grafo en pausa y `OnStop` no llegaba nunca. Ese fallo ahora detiene la conversión igual que `Stop`: la conversión termina, `OnStop` se dispara y el siguiente `Start` comienza de inmediato.
+
 ## Versión 10.0
 
 ### Mejoras Principales
