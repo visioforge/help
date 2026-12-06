@@ -19,6 +19,10 @@ primary_api_classes:
   - SubtitleWriter
   - SubtitleRenderer
   - SubtitleStyle
+video:
+  id: jENZtl9fkQM
+  upload_date: 2026-12-06T10:01:50Z
+  duration: PT4M12S
 ---
 
 # Speech-to-Text Reference — SpeechToTextBlock
@@ -36,6 +40,16 @@ using VisioForge.Core.Types.X.AI;
 
 For a step-by-step tutorial — transcribe a file, caption a live source and render subtitles on video — see
 [Live Subtitles and Speech-to-Text in C# .NET (Whisper)](../../mediablocks/Guides/live-subtitles-whisper-csharp.md).
+
+## Video tutorial
+
+The video runs the WPF [Live Subtitles Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/Live%20Subtitles%20Demo) on a speech clip, with the Video/audio file source and the SRT option selected in its tabs: Whisper captions appear on the video and in the transcript while it plays, and the demo writes an SRT file. Then it walks through the code: the source block, the models, `SpeechToTextSettings`, the tee for real-time playback, `SubtitleRenderer` and `OnSpeechRecognized`. The run uses the Tiny model on an ARM laptop; Base, the demo's default, is more accurate and keeps up on a faster CPU. The tee and queue code is in the guide's [real-time playback section](../../mediablocks/Guides/live-subtitles-whisper-csharp.md#real-time-playback-with-live-captions).
+
+The film in the video is [Big Buck Bunny](https://peach.blender.org/) (c) Blender Foundation, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/jENZtl9fkQM?controls=1" frameborder="0" allowfullscreen></iframe>
+</div>
 
 ## Basic block setup
 
@@ -287,10 +301,10 @@ See [Using AI blocks with VideoCaptureCoreX and MediaPlayerCoreX](x-engines.md) 
 VAD and Whisper run **synchronously on the GStreamer streaming thread**: audio is segmented and
 transcribed in place, and the trailing segment is flushed at end-of-stream. Nothing is dropped — the
 whole input is transcribed losslessly, and the pipeline position tracks the transcription frontier
-(useful for a progress bar). Because transcription runs inline, the source is paced to Whisper: if
+(useful for a progress bar; a synced renderer after the block, as in the guide's [real-time tee setup](../../mediablocks/Guides/live-subtitles-whisper-csharp.md#real-time-playback-with-live-captions), keeps it on the playback clock instead). Because transcription runs inline, the source is paced to Whisper: if
 Whisper is slower than real time, the upstream (including a live capture device) is throttled rather
-than losing audio. In practice Whisper Base runs well above real time, so it is not the bottleneck for
-a typical source.
+than losing audio. On a typical desktop CPU Whisper Base runs well above real time, so it is not the bottleneck;
+on a slower or ARM CPU it may not keep up, and Tiny is the model to use there.
 
 `OnSpeechRecognized` is raised on that same streaming thread — never touch UI directly from the
 handler; marshal to the UI dispatcher or main thread.
@@ -349,6 +363,36 @@ For an end-to-end walkthrough, see the [live subtitles tutorial](../../mediabloc
 Start with `Base` (the default) for real-time CPU transcription. Move to `Small`/`Medium`/`LargeV3` (or
 their quantized variants) for higher accuracy if you have a GPU or can tolerate slower-than-real-time
 processing; see the [Whisper model sizes](#whisper-model-sizes) table for the full trade-off.
+
+## Video transcript
+
+### How it works
+
+This C# app writes live subtitles with Whisper. The speech is recognized on this computer, with no cloud service. Here is the pipeline. A source block reads the file. A tee sends the audio to the speakers and to the speech-to-text block. That block runs Whisper with the Silero voice detector. A subtitle renderer draws each caption on the video, and the speech-to-text block can also write an SRT file. The project is the Live Subtitles demo from our samples, with the Media Blocks and Core AI Whisper NuGet packages, plus the Windows runtime packages.
+
+### Source and models
+
+The source is a universal source block. It opens the file and gives us a video output and an audio output, so one block feeds both branches. Whisper needs its model file. The demo downloads the model you pick with the Whisper.net downloader and keeps it on disk, so later runs start at once. Base is more accurate; on a slower CPU, like this ARM laptop, Tiny keeps up in real time, so this run uses Tiny. The Silero voice detector is one more small file the demo downloads.
+
+### Speech to text
+
+Next, the speech-to-text settings. The model path, the language, or auto to detect it, transcribe or translate to English, and voice detection on. `OutputSrtPath` turns on the subtitle writer, which saves every caption to a file. Then we create the block and subscribe to `OnSpeechRecognized`. For real-time playback, a tee splits the audio, with a ten-second queue on each output, which absorbs a Whisper pass, so the sound keeps playing while Whisper catches up. Output zero goes to the speakers, output one goes into Whisper, and after it a null renderer. That renderer stays on the clock, so the pipeline position follows what you hear, and each caption is timed against the sound, not against Whisper.
+
+### Captions on video
+
+The video goes through an overlay manager block to the renderer. The subtitle renderer puts a text element on that overlay, with its position and font size in video pixels. Connect both branches and start the pipeline. Each recognized segment arrives in `OnSpeechRecognized`. Hand it to the subtitle renderer: it is thread-safe and shows each caption at its time, or as soon as it arrives when Whisper is late. The transcript list needs the UI thread, so that part goes through the dispatcher, and a late call after Stop is dropped.
+
+### Run it
+
+Run it. The Source tab has the file, the Models tab the Tiny model and the voice detector, and the Options tab real-time playback and the SRT file. Press Start: each caption shows shortly after its sentence ends, and the transcript fills with each sentence and its start time.
+
+### The SRT file
+
+The subtitle writer saved this file while the demo played: each caption with its number, its start and end time, and its text, ready for a media player or a video editor.
+
+### Next steps
+
+The demo's full source is on GitHub, and the speech-to-text reference is at visioforge.com/help. Thanks for watching.
 
 ## Demos
 

@@ -535,6 +535,8 @@ var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F101112131415161
 var encryptor = new SRTPEncryptorBlock(settings);
 ```
 
+The encryptor cannot use `SRTPCipher.NULL` with an authentication method: `srtpenc` requires a master key sized by the cipher, and a NULL cipher has no key size. That combination is for the decryptor only, for authentication-only streams sent by other applications; the decryptor needs the sender's master key for such a stream.
+
 ### Platforms
 
 Windows, macOS, Linux.
@@ -613,7 +615,7 @@ The `SRTPCipher` enum defines the encryption algorithms available for SRTP. (Sou
 
 ### Enum Values
 
-- `NULL` - No encryption. Provides authentication only.
+- `NULL` - No encryption. The decryptor accepts it with an authentication method (authentication-only streams from other senders); the encryptor cannot start with this pair, so use `AES_128_ICM` or `AES_256_ICM` to encrypt.
 - `AES_128_ICM` - AES-128 in Integer Counter Mode. Most common choice; requires a 16-byte cipher key, so a 30-byte (60 hex chars) master key with the salt.
 - `AES_256_ICM` - AES-256 in Integer Counter Mode. Maximum security; requires a 32-byte cipher key, so a 46-byte (92 hex chars) master key with the salt.
 

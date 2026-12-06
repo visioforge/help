@@ -736,6 +736,7 @@ Nombre: `StreamSourceBlock`.
 El `StreamSourceBlock` se instancia típicamente directamente con un `System.IO.Stream`. La clase `StreamSourceSettings` sirve como contenedor para proporcionar este stream.
 
 - `Stream` (`System.IO.Stream`): El stream de entrada conteniendo los datos de medios. El stream debe ser legible y, si se requiere búsqueda por el pipeline, buscable.
+- `MediaStartOffset` (`long`, por defecto `0`): el byte del stream en el que empiezan los medios, para medios incrustados después de una cabecera. Páselo a `new StreamSourceBlock(stream, offset)` o `new StreamSourceBlockWithDecoder(stream, offset)`, o asigne `StreamSourceSettings.MediaStartOffset`. Con `0` los medios se leen desde el primer byte del stream, sea cual sea su posición actual.
 
 #### El pipeline de muestra
 

@@ -733,6 +733,7 @@ Nom : `StreamSourceBlock`.
 Le `StreamSourceBlock` est typiquement instancié directement avec un `System.IO.Stream`. La classe `StreamSourceSettings` sert d'enveloppe pour fournir ce flux.
 
 - `Stream` (`System.IO.Stream`) : flux d'entrée contenant les données multimédias. Le flux doit être lisible et, si le pipeline requiert la possibilité de se positionner, accessible en seek.
+- `MediaStartOffset` (`long`, `0` par défaut) : octet du flux où commence le média, pour un média intégré après un en-tête. Passez-le à `new StreamSourceBlock(stream, offset)` ou `new StreamSourceBlockWithDecoder(stream, offset)`, ou définissez `StreamSourceSettings.MediaStartOffset`. Avec `0`, le média est lu à partir du premier octet du flux, quelle que soit sa position actuelle.
 
 #### Exemple de pipeline
 

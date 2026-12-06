@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-05 14:03:37 UTC (7901f2a2f73)
+**Generated:** 2026-12-06 11:45:08 UTC (361d0142a84)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 153 of 511 pages
+**Content:** 152 of 511 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)
 
 ---
@@ -5632,7 +5632,7 @@ Modular building blocks for creating:
 
 
 
-## Media Player SDK .NET — Embed Video Playback in C# Apps
+## Media Player SDK & API for .NET — C# Video Player Library
 **URL:** https://www.visioforge.com/media-player-sdk-net
 **Description:** Video player SDK for C# / .NET: H.264, HEVC, AV1, RTSP, HLS, DASH with GPU decoding. MAUI, Avalonia and Unity apps on Windows, macOS, Android and iOS.
 
@@ -17534,6 +17534,83 @@ Use the Media Monitoring Tool as a sample application to find one video fragment
 
 .NET SDK version has a helper for MongoDB usage as fingerprint storage.
 
+## How video fingerprinting works
+
+Video fingerprinting turns a video into a compact signature of its content and compares signatures instead of files. Video Fingerprinting SDK does it in four steps.
+
+1.  ### Frame sampling
+
+    The SDK reads the decoded frames of a file, a recorded broadcast or a live stream and takes 10 samples per second of video, one every 100 milliseconds.
+
+2.  ### Visual features
+
+    Each sample describes what is on screen: the colours of the frame region by region, its scene structure and the motion of objects from one sample to the next.
+
+3.  ### Compact signature
+
+    The samples are packed into a fingerprint of about 1 KB per second of video, and indexing one second takes about 300 milliseconds. The same frames give a byte-identical fingerprint on Windows, macOS and Linux, so a fingerprint made on one platform can be searched on another.
+
+4.  ### Matching and fragment search
+
+    Fingerprints are compared without the original files: two 10-second fingerprints compare in 1–2 milliseconds. Fragment search slides a short fingerprint along a longer one and reports the offset of every place it appears, to the nearest 100 milliseconds, such as each airing of an ad in a day of recorded broadcasts.
+
+### Transformations a match survives in our tests
+
+These results come from the SDK's own test suite. A 10-second fragment of 2560×1440 H.264 footage at 33 Mbit/s was searched in a transformed copy of the clip's first minute, at the Media Monitoring Tool's default threshold. In each case below, the fragment was found at its exact position, to the nearest 100 milliseconds.
+
+-   Resizing to 1080p, 720p and 480p with an H.264 re-encode
+-   An H.264 re-encode at 1080p down to 944 kbit/s, 35 times below the source bitrate
+-   An HEVC re-encode at 1080p and about 1 Mbit/s
+-   A change of container: MP4, MKV and MPEG-TS
+-   Fragments of 5 and 10 seconds after a 720p re-encode at about 1 Mbit/s. Shorter fragments depend on the content: in this clip a 1-second fragment was also found, while 2- and 3-second fragments scored near the threshold.
+-   Horizontal and vertical mirroring and a 180° rotation, recognised by the mirror search, which also reports which flip was applied (measured on generated test frames)
+
+Not matched at the default threshold: a 10% crop on every edge, and an opaque 240×135 logo in the corner of a 1080p frame. In both cases the best alignment was still at the right position. The SDK's settings for ignored areas and cropping were not part of this measurement.
+
+Measured on Windows x64 with software decoding; macOS and Linux were not measured. An unrelated video used as a control was not matched.
+
+## Video fingerprinting vs watermarking vs file hashing
+
+Three ways to recognise a copy of a video, and what each one requires.
+
+| Method | Modifies the source video? | Survives re-encoding, resizing and format changes? | Finds a fragment inside a longer video? | Works on live streams? |
+| --- | --- | --- | --- | --- |
+| Video fingerprinting | No. The signature is computed from the video as it is. | Yes. In our tests a fragment was still found after resizing to 480p, a re-encode at 944 kbit/s or a change of container. | Yes. Fragment search reports every offset where a short clip appears. | Yes. Fingerprints can be made from a live stream as well as from files. |
+| Watermarking | Yes. A mark is embedded in the video before it is distributed. | Depends on the mark: robust watermarks are designed to survive them, fragile ones are not. | Only where the mark is present in the fragment and can still be read. | Yes, if the mark is embedded before the stream goes out. |
+| File hashing (MD5, SHA-256) | No. The hash is computed from the file bytes. | No. Any change to the file bytes gives a different hash. | No. A hash describes one complete file; any cut or change gives a different hash. | No. A hash needs the complete file. |
+
+A watermark has to be added before a video is published, so it identifies only videos that were marked. Fingerprinting also works on videos that were never marked, and a file hash recognises only byte-identical copies of a file.
+
+## How to choose video fingerprinting software
+
+Check these points before you choose an SDK or a service. Our answer for Video Fingerprinting SDK is under each one.
+
+### On-premise or cloud?
+
+On-premise. The SDK runs inside your application or on your own servers, so videos are processed on your machines and never have to be uploaded to a third-party service.
+
+### Live streams?
+
+Yes. Fingerprints can be made from live streams as well as from files and recorded broadcasts; the Media Monitoring Tool Live sample shows a live setup.
+
+### Fragment search?
+
+Yes. The search API finds a short clip inside a longer video and reports every offset where it appears, to the nearest 100 milliseconds. The compare API is tuned for whole-video duplicates.
+
+### Platforms and languages?
+
+.NET on Windows, macOS and Linux; C++ on Windows and Linux. In C++ your application decodes the video, with FFmpeg for example, and passes the frames to the SDK; the .NET version decodes through GStreamer.
+
+### Storage?
+
+About 1 KB per second of video, stored wherever you choose and compared without the original files. Duplicate detection usually needs only 3–5 seconds of each video, and the .NET version includes a MongoDB helper.
+
+### Pricing model?
+
+Not priced per video: annual and Lifetime licenses, both with unlimited usage and royalty-free distribution. For server deployments there is also a runtime license priced per server core.
+
+[See all pricing options](https://www.visioforge.com/video-fingerprinting-sdk#pricing)
+
 ## Use Cases
 
 Some of the ways you can put our Video Fingerprinting SDK to use:
@@ -17593,6 +17670,14 @@ Add the VisioForge MCP server to your agent for contextual help — search the A
 Prefer to feed the entire documentation to your agent? It is also available as plain markdown: [/llms.txt](https://www.visioforge.com/llms.txt) · [/llms-full.txt](https://www.visioforge.com/llms-full.txt)
 
 ## Frequently Asked Questions
+
+### What is the best video fingerprinting software for developers?
+
+It depends on where your videos are and what you need to find. For developers who need fingerprinting inside their own application or servers, Video Fingerprinting SDK is an on-premise option: .NET for Windows, macOS and Linux, C++ for Windows and Linux, fingerprints of about 1 KB per second of video, fragment search in long recordings and live streams, and royalty-free distribution. A 30-day trial and sample applications let you test it on your own videos.
+
+### Is video fingerprinting the same as watermarking?
+
+No. A watermark is a mark embedded in a video before it is published, so it identifies only copies of videos that were marked. A fingerprint is computed from the content itself and changes nothing in the video, so it also works on videos that were never marked, including content already in circulation. File hashing is a third method: it recognises only byte-identical copies of a file.
 
 ### What operating systems are supported?
 
@@ -24502,7 +24587,7 @@ Buy Now
 
 [Media Player SDK .NET](/media-player-sdk-net#pricing)
 
-Embed Video Playback in C# Apps
+C# Video Player Library
 
 StandardDeveloper: €250 yearWorkgroup: €500 yearLifetime·Team: €900 lifetimeProfessionalDeveloper: €350 yearWorkgroup: €700 yearLifetime·Team: €1,200 lifetimePremiumMost PopularDeveloper: €500 yearWorkgroup: €1,000 yearLifetime·Team: €1,800 lifetime
 
@@ -45399,197 +45484,6 @@ If you encounter errors loading native libraries:
 ---
 
 By following this deployment guide, you should be able to successfully create, configure, and deploy VisioForge-powered applications to iOS devices. For specific questions or advanced configuration needs, please contact VisioForge technical support.
-
----END OF PAGE---
-
-
-
-## Video Capture SDK .NET FAQ — IP Cameras, Recording, Devices
-**URL:** https://www.visioforge.com/help/docs/dotnet/videocapture/faq/
-**Description:** Answers to common Video Capture SDK .NET questions — RTSP login and reconnect, recording without stopping preview, snapshots, devices and overlays.
-**Tags:** Video Capture SDK, .NET, DirectShow, VideoCaptureCoreX, Windows, Capture, IP Camera, RTSP, Screen Capture, Webcam, Troubleshooting
-**API:** VideoCaptureCore, VideoCaptureCoreX, IPCameraSourceSettings, RTSPSourceSettings, TextStatusOverlay
-
-# Video Capture SDK .NET FAQ
-
-Answers to the questions developers ask most often about Video Capture SDK .NET. Both engines are covered: `VideoCaptureCore` (Windows, DirectShow) and `VideoCaptureCoreX` (cross-platform). Deployment errors such as `Unable to create filter` are collected in [Troubleshooting](../../general/troubleshooting/).
-
-## IP cameras
-
-### How do I connect to an IP camera that needs a login and password?
-
-Pass the credentials in the source settings. With `VideoCaptureCore`:
-
-```
-VideoCapture1.IP_Camera_Source = new IPCameraSourceSettings
-{
-    URL = new Uri("rtsp://192.168.1.10:554/stream1"),
-    Login = "admin",
-    Password = "password",
-    Type = IPSourceEngine.Auto_FFMPEG
-};
-
-VideoCapture1.Mode = VideoCaptureMode.IPPreview;
-await VideoCapture1.StartAsync();
-```
-
-With `VideoCaptureCoreX` or Media Blocks SDK .NET, `RTSPSourceSettings.CreateAsync(uri, login, password, audioEnabled)` takes them as arguments. Most cameras also accept the `rtsp://login:password@host:port/path` form, but separate properties avoid problems with special characters in the password.
-
-The URL must be the address of the video stream itself, not the address of the camera's web page. The path is different for every vendor: check the camera manual, the [camera brand guides](../../camera-brands/), or discover the stream with [ONVIF](../video-sources/ip-cameras/onvif/). Any camera that supports RTSP, ONVIF or HTTP MJPEG can be used, and it makes no difference whether it is connected by Wi-Fi or cable. A quick test: if VLC opens the URL, the SDK can open it too. With `VideoCaptureCore`, a URL that does not open is reported by a message that starts with `Unable to set URL to network FFMPEG source filter` or `Unable to set URL to network VLC source filter`, depending on the engine.
-
-### How do I reconnect when the camera goes offline or is not online yet?
-
-`VideoCaptureCore` raises `OnNetworkSourceDisconnect` when an established stream is lost, and `OnError` when the first connection fails. In both cases stop the engine and start it again, typically after a delay. To avoid a full connection attempt, test the camera first:
-
-```
-var uri = new Uri("rtsp://192.168.1.10/stream1");
-bool online = VideoCapture1.IP_Camera_CheckAvailable(
-    uri, 554, System.Net.Sockets.ProtocolType.Tcp, TimeSpan.FromSeconds(5));
-```
-
-Pass the real port: when the URL has none, `Uri.Port` returns the scheme default, or -1 for `rtsp://`, which .NET does not know. The default RTSP port is 554. The timeout covers the host name lookup and the TCP connection together. Only TCP is supported: a UDP check returns `false`. The check reports a refused connection through `OnError`, so run it on a background task and not from inside the `OnError` handler. The full set of reconnection options, including the automatic fallback switch of the X engines, is in [RTSP reconnection and fallback](../../general/network-sources/reconnection-and-fallback/).
-
-### The low-latency RTSP engine connects but shows nothing
-
-`IPSourceEngine.RTSP_LowLatency` needs the camera to report its frame rate. When a camera does not, set it yourself:
-
-```
-VideoCapture1.IP_Camera_Source.Type = IPSourceEngine.RTSP_LowLatency;
-VideoCapture1.IP_Camera_Source.ForcedFramerate = VideoFrameRate.FPS_25;
-```
-
-Also try UDP (`RTSP_LowLatency_UseUDP = true`), and check that the MP4 redistributable is deployed — the low-latency source is part of it.
-
-### How do I show "Connecting…" until the first frame arrives?
-
-Overlays and effects are drawn on video frames, so they cannot appear before the first frame. Use the status overlay of the `VideoView` instead; it is drawn while the engine is started but the source is not connected yet:
-
-```
-VideoView1.StatusOverlay = new TextStatusOverlay
-{
-    TextConnecting = "Connecting to the camera..."
-};
-```
-
-`TextStatusOverlay` also has `Font`, `Brush` and alignment properties. `ImageStatusOverlay` and `GIFStatusOverlay` show a picture or an animation instead of text.
-
-### How do I record many IP cameras without high CPU usage?
-
-The CPU goes into decoding, re-encoding and drawing every stream:
-
-- Record the original stream without re-encoding where the format allows it — see [Save the original RTSP stream](../../mediablocks/Guides/rtsp-save-original-stream/).
-- When you have to re-encode, use a GPU encoder (NVENC, Intel Quick Sync, AMD AMF) — see [H.264 encoders](../../general/video-encoders/h264/).
-- Disable rendering for cameras nobody watches: `VideoCapture1.Video_Renderer.VideoRenderer = VideoRendererMode.None;`.
-
-### How do I connect to an RTSPS camera (RTSP over TLS)?
-
-Use `VideoCaptureCore` with the `Auto_FFMPEG` engine. Put the `rtsps://` address in the URL:
-
-```
-VideoCapture1.IP_Camera_Source = new IPCameraSourceSettings
-{
-    URL = new Uri("rtsps://192.168.1.10:322/stream1"),
-    Login = "admin",
-    Password = "password",
-    Type = IPSourceEngine.Auto_FFMPEG
-};
-```
-
-The FFmpeg build in the `VisioForge.DotNet.Core.Redist.FFMPEG` packages includes TLS, so it opens `rtsps://` streams in 32-bit and 64-bit applications. The `RTSP_LowLatency` engine accepts `rtsp://` addresses only.
-
-## Recording
-
-### How do I start and stop recording without stopping the preview?
-
-Use separate capture: set `SeparateCapture_Enabled = true`, choose a capture mode (`VideoCaptureMode.VideoCapture`, `IPCapture`, `ScreenCapture` and so on, not a preview mode) and set `Output_Format`. With `SeparateCapture_AutostartCapture` off (the default), `StartAsync` then runs only the preview, except for device DirectCapture outputs, which record from the start; call `SeparateCapture_StartAsync(filename)` and `SeparateCapture_StopAsync()` as often as you need. The preview keeps running and every recording is a separate file. Details and the X-engine equivalent are in [Separate capture](../video-capture/separate-capture/).
-
-Video effects such as a text overlay are applied before the stream is split, so they are recorded. For an overlay that is only visible in the preview, use the on-screen display (OSD) API.
-
-### Can I play a file while it is still being recorded?
-
-Not an MP4 file: its index is written when the recording stops, so the file cannot be opened until then. Record to MPEG-TS instead (`MPEGTSOutput`, the same H.264 and AAC codecs). An MPEG-TS file can be read while it grows. Another option is to record in segments and play the finished ones.
-
-### How do I record sound from several audio devices into one file?
-
-Select the main device as usual and add the others before you start:
-
-```
-VideoCapture1.Audio_CaptureDevice = new AudioCaptureSource("Microphone (USB Audio)");
-VideoCapture1.Additional_Audio_CaptureDevice_Add("Line In (Realtek Audio)");
-VideoCapture1.Additional_Audio_CaptureDevice_MixChannels = true;
-VideoCapture1.Audio_RecordAudio = true;
-```
-
-With `Additional_Audio_CaptureDevice_MixChannels = true` the main and the first additional device are mixed into one audio track; without it, each device is written as its own audio stream, which not every player shows. With `VideoCaptureCoreX`, mix the sources in a Media Blocks pipeline with an `AudioMixerBlock` — see [Media Blocks audio processing](../../mediablocks/AudioProcessing/). A microphone is not exclusive: the same device can feed several recordings or applications at once.
-
-## Devices
-
-### How do I see a camera that was plugged in after the application started?
-
-The device lists are read when the engine is created. Call `RefreshLists` to read them again, for example from the `OnDeviceAdded` and `OnDeviceRemoved` events:
-
-```
-VideoCapture1.OnDeviceAdded += (s, e) =>
-{
-    VideoCapture1.RefreshLists(true, false, false);
-    var cameras = VideoCapture1.Video_CaptureDevices();
-    var microphones = VideoCapture1.Audio_CaptureDevices();
-};
-```
-
-### "Unable to run filter graph", error 80004005
-
-The DirectShow graph of `VideoCaptureCore` could not start. A common cause is the video renderer: in a virtual machine, over Remote Desktop or with an old display driver, select another one (`VideoRendererMode.EVR`, `VMR9` or `VideoRenderer`) in `Video_Renderer.VideoRenderer`. Check that the device works in the Main Demo, and that another application is not holding it. If it still fails, [send the logs](../../general/sendlogs/).
-
-## Snapshots
-
-### How do I take a snapshot of the live video?
-
-With `VideoCaptureCore`, call `Frame_GetCurrent()` to get a `Bitmap`, or `Frame_SaveAsync(filename, ImageFormat.Jpeg)` to write a file. To process every frame, use the `OnVideoFrameBitmap` or `OnVideoFrameBuffer` event.
-
-With `VideoCaptureCoreX`, enable the snapshot grabber **before** `StartAsync` — it is off by default to save resources:
-
-```
-core.Snapshot_Grabber_Enabled = true;
-await core.StartAsync();
-
-// later
-await core.Snapshot_SaveAsync("snapshot.jpg", SkiaSharp.SKEncodedImageFormat.Jpeg, 90);
-```
-
-## Overlays and screen capture
-
-### How do I show a date and time that is not the system clock?
-
-Generate the text yourself. With the X engines, `OverlayManagerText.TextProvider` is called for every frame with the frame timestamp, so you can return any time you calculate — see [Text that changes on every frame](../../general/video-effects/text-overlay/#text-that-changes-on-every-frame). With `VideoCaptureCore`, keep a `VideoEffectTextLogo`, change its `Text` from a timer and call `Update()`:
-
-```
-textLogo.Text = myClock.ToString("yyyy-MM-dd HH:mm:ss");
-textLogo.Update();
-```
-
-Change only the properties that really change; rebuilding the whole effect on every tick adds delay.
-
-### Screen capture records only part of the screen on a 4K or scaled monitor
-
-This happens when Windows display scaling is above 100% and the application is not DPI aware: Windows then gives the application scaled coordinates, while the capture works in physical pixels. Make the application per-monitor DPI aware (an `app.manifest` setting for WPF, `Application.SetHighDpiMode(HighDpiMode.PerMonitorV2)` for WinForms). Alternatively set `FullScreen = false` and pass the exact rectangle of the screen in physical pixels with `Left`, `Top`, `Right` and `Bottom` of `ScreenCaptureSourceSettings`.
-
-## Output to other applications
-
-### How do I send the captured video to a virtual camera?
-
-Set `VideoCapture1.Virtual_Camera_Output_Enabled = true` before `StartAsync`. Other applications (Zoom, Teams, OBS, browsers) then see the video, with all effects and overlays, as the VisioForge virtual camera. The virtual camera itself comes from [Virtual Camera SDK](../../../directshow/virtual-camera-sdk/), which has to be installed or deployed with its registered filters. A working sample is [virtual-camera-streaming](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Video%20Capture%20SDK/_CodeSnippets/virtual-camera-streaming).
-
-### How do I stream to an RTMP server that needs authentication?
-
-With `VideoCaptureCore`, use the `RTMP_FFMPEG_EXE` streaming format and fill the FFmpeg output with the FLV profile, which RTMP requires:
-
-```
-var ffmpegOutput = new FFMPEGEXEOutput();
-ffmpegOutput.FillDefaults(DefaultsProfile.FLV_H264_AAC, true);
-```
-
-Credentials are part of the URL your streaming server gives you — usually a stream key in the path, or `rtmp://login:password@host/app/stream` for servers with login authentication. More options, including the X engines, are in [RTMP streaming](../../general/network-streaming/rtmp/).
 
 ---END OF PAGE---
 

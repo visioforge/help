@@ -120,7 +120,7 @@ public class RTSPPlayEngine : IAsyncDisposable
     public Task<bool> StartAsync() => _pipeline.StartAsync();
 
     // Reanudar un pipeline que fue precargado
-    public Task ResumeAsync() => _pipeline.ResumeAsync();
+    public Task<bool> ResumeAsync() => _pipeline.ResumeAsync();
 
     public Task<bool> StopAsync() => _pipeline.StopAsync(true);
 
@@ -202,6 +202,7 @@ using System;
 using System.Threading.Tasks;
 using System.Windows;
 using VisioForge.Core;
+using VisioForge.Core.Types;
 using VisioForge.Core.Types.X.Sources;
 
 public partial class MainWindow : Window
@@ -238,11 +239,14 @@ public partial class MainWindow : Window
 
     private async void Window_Loaded(object sender, RoutedEventArgs e)
     {
+        IsEnabled = false;
         await VisioForgeX.InitSDKAsync();
+        EndBusy();
     }
 
     private async void btStart_Click(object sender, RoutedEventArgs e)
     {
+        IsEnabled = false;
         await DestroyAllAsync();
 
         // 1. Construir fuentes y engines en paralelo.
@@ -252,41 +256,46 @@ public partial class MainWindow : Window
             int idx = i;
             createTasks[i] = Task.Run(async () =>
             {
-                var settings = await RTSPSourceSettings.CreateAsync(
-                    new Uri(Urls[idx]), login: "admin", password: "admin123",
-                    audioEnabled: false);
+                try
+                {
+                    var settings = await RTSPSourceSettings.CreateAsync(
+                        new Uri(Urls[idx]), login: "admin", password: "admin123",
+                        audioEnabled: false);
 
-                settings.LowLatencyMode = true;          // minimizar buffer de jitter
-                settings.UseGPUDecoder  = true;          // descargar H.264 a GPU
+                    settings.LowLatencyMode = true;          // minimizar buffer de jitter
+                    settings.UseGPUDecoder  = true;          // descargar H.264 a GPU
 
-                var engine = new RTSPPlayEngine(settings, _views[idx]);
-                engine.OnError += (s, err) =>
-                    Dispatcher.Invoke(() =>
-                        System.Diagnostics.Debug.WriteLine($"cam[{idx}]: {err.Message}"));
-                _engines[idx] = engine;
+                    var engine = new RTSPPlayEngine(settings, _views[idx]);
+                    engine.OnError += (s, err) =>
+                        Dispatcher.Invoke(() =>
+                            System.Diagnostics.Debug.WriteLine($"cam[{idx}]: {err.Message}"));
+                    _engines[idx] = engine;
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"cam[{idx}]: {ex.Message}");
+                }
             });
         }
         await Task.WhenAll(createTasks);
 
-        // 2. Precargar cada pipeline al estado Pausado.
-        await Task.WhenAll(Array.ConvertAll(_engines, en => en.PreloadAsync()));
+        // 2. Precargar cada pipeline. El resultado esperado es true cuando ese pipeline ha llegado a Pausado.
+        var preloaded = await Task.WhenAll(Array.ConvertAll(_engines, en => en != null ? en.PreloadAsync() : Task.FromResult(false)));
 
-        // 3. Esperar hasta que todos los pipelines reporten Pausado.
-        for (int tries = 0; tries < 100; tries++)   // 100 × 50 ms = 5 s max
-        {
-            bool allPaused = true;
-            foreach (var en in _engines)
-                if (!en.IsPaused()) { allPaused = false; break; }
-            if (allPaused) break;
-            await Task.Delay(50);
-        }
+        // 3. Reanudar los pipelines precargados uno tras otro — inicio alineado por frame en 16 celdas.
+        for (int i = 0; i < _engines.Length; i++)
+            if (preloaded[i])
+                await _engines[i].ResumeAsync();
 
-        // 4. Reanudar todos simultáneamente — inicio alineado por frame en 16 celdas.
-        foreach (var en in _engines)
-            await en.ResumeAsync().ConfigureAwait(false);
+        EndBusy();
     }
 
-    private async void btStop_Click(object sender, RoutedEventArgs e) => await DestroyAllAsync();
+    private async void btStop_Click(object sender, RoutedEventArgs e)
+    {
+        IsEnabled = false;
+        await DestroyAllAsync();
+        EndBusy();
+    }
 
     private async Task DestroyAllAsync()
     {
@@ -300,10 +309,33 @@ public partial class MainWindow : Window
         }
     }
 
+    // Un cierre llegado mientras la ventana estaba ocupada; EndBusy lo ejecuta.
+    private bool _closePending;
+
+    private void EndBusy()
+    {
+        IsEnabled = true;
+        if (_closePending)
+            Close();
+    }
+
     private async void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
     {
+        // Mantener la ventana abierta hasta liberar los pipelines y el SDK; después cerrarla de verdad.
+        e.Cancel = true;
+        if (!IsEnabled)
+        {
+            _closePending = true; // hay un inicio, una detención o la liberación en curso
+            return;
+        }
+        IsEnabled = false;
+
         await DestroyAllAsync();
         VisioForgeX.DestroySDK();
+
+        // Diferido: WPF no admite Close() mientras la ventana se está cerrando.
+        Closing -= Window_Closing;
+        _ = Dispatcher.BeginInvoke(new Action(Close));
     }
 }
 ```
@@ -414,6 +446,7 @@ public partial class MainPage : ContentPage
 
     private async void OnStartClicked(object sender, EventArgs e)
     {
+        IsEnabled = false;
         await DestroyAllAsync();
 
         var createTasks = new Task[GridSize * GridSize];
@@ -422,33 +455,39 @@ public partial class MainPage : ContentPage
             int idx = i;
             createTasks[i] = Task.Run(async () =>
             {
-                var settings = await RTSPSourceSettings.CreateAsync(
-                    new Uri(Urls[idx]), "admin", "admin123", audioEnabled: false);
+                try
+                {
+                    var settings = await RTSPSourceSettings.CreateAsync(
+                        new Uri(Urls[idx]), "admin", "admin123", audioEnabled: false);
 
-                settings.LowLatencyMode = true;
-                settings.UseGPUDecoder  = true;
+                    settings.LowLatencyMode = true;
+                    settings.UseGPUDecoder  = true;
 
-                _engines[idx] = new RTSPPlayEngine(settings, _views[idx]);
+                    _engines[idx] = new RTSPPlayEngine(settings, _views[idx]);
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"cam[{idx}]: {ex.Message}");
+                }
             });
         }
         await Task.WhenAll(createTasks);
 
-        await Task.WhenAll(Array.ConvertAll(_engines, en => en.PreloadAsync()));
+        var preloaded = await Task.WhenAll(Array.ConvertAll(_engines, en => en != null ? en.PreloadAsync() : Task.FromResult(false)));
 
-        for (int tries = 0; tries < 100; tries++)
-        {
-            bool allPaused = true;
-            foreach (var en in _engines)
-                if (!en.IsPaused()) { allPaused = false; break; }
-            if (allPaused) break;
-            await Task.Delay(50);
-        }
+        for (int i = 0; i < _engines.Length; i++)
+            if (preloaded[i])
+                await _engines[i].ResumeAsync();
 
-        foreach (var en in _engines)
-            await en.ResumeAsync().ConfigureAwait(false);
+        IsEnabled = true;
     }
 
-    private async void OnStopClicked(object sender, EventArgs e) => await DestroyAllAsync();
+    private async void OnStopClicked(object sender, EventArgs e)
+    {
+        IsEnabled = false;
+        await DestroyAllAsync();
+        IsEnabled = true;
+    }
 
     private async Task DestroyAllAsync()
     {
@@ -490,7 +529,7 @@ Si simplemente llamas a `StartAsync()` en 16 pipelines en un bucle, cada uno emp
 El patrón Preload + Resume lo arregla:
 
 1. `PreloadAsync()` en cada pipeline → cada pipeline entra en **Pausado** en el primer frame.
-2. Polling hasta que `IsPaused()` sea true en las 16.
+2. Espere cada `PreloadAsync()`: un resultado `true` significa que ese pipeline ha llegado a **Pausado**.
 3. `ResumeAsync()` en cada pipeline en rápida sucesión → todas las celdas se descongelan dentro del mismo frame.
 
 No necesita este patrón si las cámaras muestran escenas no relacionadas (16 salas diferentes). Úselo cuando la continuidad visual entre celdas importa (misma sala desde múltiples ángulos, reproducción sincronizada en tiempo, etc).
@@ -559,6 +598,7 @@ Asignar solo `rtspSettings.FallbackSwitch` **no basta** en un pipeline de Media 
 
 ## Proyectos de ejemplo en GitHub
 
+- [RTSP Camera Wall Demo (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/RTSP%20Camera%20Wall%20Demo) — el muro 4×4 de 16 cámaras de esta guía: lista de URL, iniciar/detener todo, inicio sincronizado, estado por celda
 - [RTSP MultiViewSync Demo (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/RTSP%20MultiViewSync%20Demo) — demo de sincronización de 3 cámaras en la que se basa esta guía
 - [RTSP MultiView Demo (WinForms)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WinForms/CSharp/RTSP%20MultiView%20Demo) — equivalente 3×3 en WinForms (sin sincronización)
 

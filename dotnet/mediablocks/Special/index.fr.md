@@ -535,6 +535,8 @@ var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F101112131415161
 var encryptor = new SRTPEncryptorBlock(settings);
 ```
 
+Le chiffreur ne peut pas utiliser `SRTPCipher.NULL` avec une méthode d'authentification : `srtpenc` exige une clé maître dimensionnée par le chiffrement, et un chiffrement NULL n'a pas de taille de clé. Cette combinaison est réservée au déchiffreur, pour les flux authentifiés uniquement envoyés par d'autres applications ; le déchiffreur a besoin de la clé maître de l'émetteur pour un tel flux.
+
 ### Plateformes
 
 Windows, macOS, Linux.
@@ -613,7 +615,7 @@ L'énumération `SRTPCipher` définit les algorithmes de chiffrement disponibles
 
 ### Valeurs de l'énumération
 
-- `NULL` - Pas de chiffrement. Fournit uniquement l'authentification.
+- `NULL` - Pas de chiffrement. Le déchiffreur l'accepte avec une méthode d'authentification (flux authentifiés uniquement envoyés par d'autres émetteurs) ; le chiffreur ne peut pas démarrer avec cette combinaison, utilisez donc `AES_128_ICM` ou `AES_256_ICM` pour chiffrer.
 - `AES_128_ICM` - AES-128 en Integer Counter Mode. Choix le plus courant ; nécessite une clé de chiffrement de 16 octets, soit une clé maître de 30 octets (60 caractères hex) avec le sel.
 - `AES_256_ICM` - AES-256 en Integer Counter Mode. Sécurité maximale ; nécessite une clé de chiffrement de 32 octets, soit une clé maître de 46 octets (92 caractères hex) avec le sel.
 

@@ -19,6 +19,10 @@ primary_api_classes:
   - SubtitleWriter
   - SubtitleRenderer
   - SubtitleStyle
+video:
+  id: jENZtl9fkQM
+  upload_date: 2026-12-06T10:01:50Z
+  duration: PT4M12S
 ---
 
 # Référence de reconnaissance vocale — SpeechToTextBlock
@@ -36,6 +40,16 @@ using VisioForge.Core.Types.X.AI;
 
 Pour un tutoriel pas à pas — transcrire un fichier, sous-titrer une source en direct et afficher les sous-titres sur la vidéo — consultez
 [Sous-titres en direct et reconnaissance vocale (Whisper)](../../mediablocks/Guides/live-subtitles-whisper-csharp.md).
+
+## Tutoriel vidéo
+
+La vidéo exécute la [Live Subtitles Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/Live%20Subtitles%20Demo) WPF sur un extrait parlé, avec la source Video/audio file et l'option SRT sélectionnées dans ses onglets : les sous-titres de Whisper apparaissent sur la vidéo et dans la transcription pendant la lecture, et la démo écrit un fichier SRT. Elle parcourt ensuite le code : le bloc source, les modèles, `SpeechToTextSettings`, le tee pour la lecture en temps réel, `SubtitleRenderer` et `OnSpeechRecognized`. L'enregistrement utilise le modèle Tiny sur un portable ARM ; Base, le modèle par défaut de la démo, est plus précis et suit le rythme sur un processeur plus rapide. Le code du tee et des files d'attente se trouve dans la [section sur la lecture en temps réel](../../mediablocks/Guides/live-subtitles-whisper-csharp.md#lecture-en-temps-reel-avec-sous-titres-en-direct) du guide.
+
+Le film de la vidéo est [Big Buck Bunny](https://peach.blender.org/) (c) Blender Foundation, sous licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube.com/embed/jENZtl9fkQM?controls=1" frameborder="0" allowfullscreen></iframe>
+</div>
 
 ## Configuration de base du bloc
 
@@ -293,11 +307,11 @@ complète `Audio_Processing_*`/`Audio_OutputBlock` et les règles de cycle de vi
 VAD et Whisper s'exécutent **de manière synchrone sur le thread de streaming GStreamer** : l'audio est
 segmenté et transcrit sur place, et le segment final est vidé en fin de flux. Rien n'est perdu — la
 totalité de l'entrée est transcrite sans perte, et la position du pipeline suit le front de
-transcription (utile pour une barre de progression). Comme la transcription s'exécute en ligne, la
+transcription (utile pour une barre de progression ; un moteur de rendu synchronisé après le bloc, comme dans la [configuration avec tee en temps réel](../../mediablocks/Guides/live-subtitles-whisper-csharp.md#lecture-en-temps-reel-avec-sous-titres-en-direct) du guide, la garde plutôt sur l'horloge de lecture). Comme la transcription s'exécute en ligne, la
 source est cadencée sur Whisper : si Whisper est plus lent que le temps réel, l'amont (y compris un
-périphérique de capture en direct) est ralenti plutôt que de perdre de l'audio. En pratique, Whisper
-Base s'exécute bien au-delà du temps réel, il n'est donc pas le goulot d'étranglement pour une source
-typique.
+périphérique de capture en direct) est ralenti plutôt que de perdre de l'audio. Sur un processeur de bureau typique, Whisper
+Base s'exécute bien au-delà du temps réel, il n'est donc pas le goulot d'étranglement ; sur un processeur
+plus lent ou ARM, il peut ne pas suivre, et Tiny est alors le modèle à utiliser.
 
 `OnSpeechRecognized` est déclenché sur ce même thread de streaming — ne touchez jamais directement à
 l'interface utilisateur depuis le gestionnaire ; orchestrez l'appel vers le dispatcher d'interface
@@ -362,6 +376,36 @@ Commencez avec `Base` (la valeur par défaut) pour la transcription CPU en temps
 `Small`/`Medium`/`LargeV3` (ou leurs variantes quantifiées) pour une précision supérieure si vous
 disposez d'un GPU ou pouvez tolérer un traitement plus lent que le temps réel ; voir le tableau des
 [Tailles de modèle Whisper](#tailles-de-modele-whisper) pour le compromis complet.
+
+## Transcription de la vidéo
+
+### Comment ça marche
+
+Cette application C# écrit des sous-titres en direct avec Whisper. La parole est reconnue sur cet ordinateur, sans service cloud. Voici le pipeline. Un bloc source lit le fichier. Un tee envoie l'audio aux haut-parleurs et au bloc de reconnaissance vocale. Ce bloc exécute Whisper avec le détecteur de voix Silero. Un SubtitleRenderer dessine chaque sous-titre sur la vidéo, et le bloc de reconnaissance vocale peut aussi écrire un fichier SRT. Le projet est la démo Live Subtitles de nos exemples, avec les packages NuGet Media Blocks et Core AI Whisper, plus les packages d'exécution Windows.
+
+### Source et modèles
+
+La source est un UniversalSourceBlock. Il ouvre le fichier et fournit une sortie vidéo et une sortie audio, donc un seul bloc alimente les deux branches. Whisper a besoin de son fichier de modèle. La démo télécharge le modèle que vous choisissez avec le téléchargeur de Whisper.net et le garde sur le disque, donc les exécutions suivantes démarrent aussitôt. Base est plus précis ; sur un processeur plus lent, comme ce portable ARM, Tiny tient le temps réel, donc cette exécution utilise Tiny. Le détecteur de voix Silero est un petit fichier de plus que la démo télécharge.
+
+### Reconnaissance vocale
+
+Passons aux réglages de reconnaissance vocale. Le chemin du modèle, la langue, ou auto pour la détecter, transcrire ou traduire vers l'anglais, et la détection de voix activée. `OutputSrtPath` active l'écriture des sous-titres, qui enregistre chaque sous-titre dans un fichier. Ensuite nous créons le bloc et nous nous abonnons à `OnSpeechRecognized`. Pour la lecture en temps réel, un tee divise l'audio, avec une file de dix secondes sur chaque sortie, qui absorbe un passage de Whisper, donc le son continue de jouer pendant que Whisper rattrape son retard. La sortie zéro va aux haut-parleurs, la sortie un entre dans Whisper, puis un NullRendererBlock. Ce moteur de rendu reste synchronisé sur l'horloge, donc la position du pipeline suit ce que vous entendez, et chaque sous-titre est calé sur le son, pas sur Whisper.
+
+### Sous-titres sur la vidéo
+
+La vidéo passe par un OverlayManagerBlock jusqu'au moteur de rendu. Le SubtitleRenderer place un élément texte sur cette superposition, avec sa position et sa taille de police en pixels vidéo. Connectez les deux branches et démarrez le pipeline. Chaque segment reconnu arrive dans `OnSpeechRecognized`. Passez-le au SubtitleRenderer : il est thread-safe et affiche chaque sous-titre à son heure, ou dès son arrivée quand Whisper est en retard. La liste de transcription a besoin du thread d'interface, donc cette partie passe par le dispatcher, et un appel tardif après Stop est ignoré.
+
+### Lancez-le
+
+Lancez-le. L'onglet Source contient le fichier, l'onglet Models le modèle Tiny et le détecteur de voix, et l'onglet Options la lecture en temps réel et le fichier SRT. Cliquez sur Start : chaque sous-titre apparaît peu après la fin de sa phrase, et la transcription se remplit avec chaque phrase et son heure de début.
+
+### Le fichier SRT
+
+L'écriture des sous-titres a enregistré ce fichier pendant la lecture de la démo : chaque sous-titre avec son numéro, son heure de début et de fin, et son texte, prêt pour un lecteur multimédia ou un éditeur vidéo.
+
+### Étapes suivantes
+
+Le code source complet de la démo est sur GitHub, et la référence de reconnaissance vocale sur visioforge.com/help. Merci d'avoir regardé.
 
 ## Démos
 

@@ -35,7 +35,7 @@ This page provides practical code examples for encoding video and audio using th
 
 - **NVENC Encoder** - NVIDIA hardware encoding (H.264/H.265)
 - **Software Encoders** - H.264, H.265, VP8, VP9, MPEG-2
-- **Audio Encoders** - AAC, MP3, Opus, Vorbis, FLAC
+- **Audio Encoders** - AAC, MP3, Vorbis; Opus and FLAC through the FFMPEG Encoder filter
 - **Muxers** - MP4, MKV, WebM, MPEG-TS, AVI
 
 ---
@@ -54,8 +54,13 @@ using VisioForge.DirectShowLib;
 using System.Runtime.InteropServices;
 ```
 **NuGet Packages**:
+
 - VisioForge.DirectShowAPI
 - MediaFoundationCore
+- VisioForge.Libs.External
+
+> **WebM filters are 32-bit.** The Encoding Filters Pack installs the x86 WebM encoder, Vorbis encoder and muxer; build the process as x86 to use them.
+
 ---
 
 ## NVENC Hardware Encoding Examples
@@ -127,7 +132,7 @@ public void EncodeH265(string inputFile, string outputFile)
     // Add NVENC encoder
     var encoderFilter = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFNVENCEncoder,
+        DSFilterInitInfoConsts.VFH264EncoderNVENC.CLSID,
         "NVENC Encoder");
     var nvenc = encoderFilter as INVEncConfig;
     if (nvenc != null)
@@ -144,7 +149,7 @@ public void EncodeH265(string inputFile, string outputFile)
     // Add muxer
     var muxerFilter = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFMP4Muxer,
+        DSFilterInitInfoConsts.VFMP4DestV10.CLSID,
         "MP4 Muxer");
     var fileSink = muxerFilter as IFileSinkFilter;
     fileSink?.SetFileName(outputFile, null);
@@ -247,7 +252,7 @@ public void EncodeSoftwareH264(string inputFile, string outputFile)
     // Add software H.264 encoder
     var encoderFilter = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFH264Encoder,  // Software encoder
+        DSFilterInitInfoConsts.VFH264EncoderV10.CLSID,  // Software encoder
         "H.264 Encoder");
 
     // Configure encoder (if interface available)
@@ -257,7 +262,7 @@ public void EncodeSoftwareH264(string inputFile, string outputFile)
     // Add muxer
     var muxerFilter = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFMP4Muxer,
+        DSFilterInitInfoConsts.VFMP4DestV10.CLSID,
         "MP4 Muxer");
 
     var fileSink = muxerFilter as IFileSinkFilter;
@@ -290,7 +295,7 @@ public void EncodeAACAudio(string inputFile, string outputFile)
     // Add video encoder (e.g., NVENC)
     var videoEncoderFilter = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFNVENCEncoder,
+        DSFilterInitInfoConsts.VFH264EncoderNVENC.CLSID,
         "NVENC Encoder");
     var nvenc = videoEncoderFilter as INVEncConfig;
     if (nvenc != null)
@@ -303,7 +308,7 @@ public void EncodeAACAudio(string inputFile, string outputFile)
     // Add AAC audio encoder
     var audioEncoderFilter = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFAACEncoder,
+        DSFilterInitInfoConsts.VFAACEncoderV10.CLSID,
         "AAC Encoder");
     // Configure AAC (if interface available)
     // var aacConfig = audioEncoderFilter as IAACEncoderConfig;
@@ -312,7 +317,7 @@ public void EncodeAACAudio(string inputFile, string outputFile)
     // Add muxer
     var muxerFilter = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFMP4Muxer,
+        DSFilterInitInfoConsts.VFMP4DestV10.CLSID,
         "MP4 Muxer");
     var fileSink = muxerFilter as IFileSinkFilter;
     fileSink?.SetFileName(outputFile, null);
@@ -355,29 +360,27 @@ public IBaseFilter CreateAudioEncoder(IFilterGraph2 filterGraph, AudioCodec code
     switch (codec)
     {
         case AudioCodec.AAC:
-            encoderCLSID = Consts.CLSID_VFAACEncoder;
+            encoderCLSID = DSFilterInitInfoConsts.VFAACEncoderV10.CLSID;
             encoderName = "AAC Encoder";
             break;
 
         case AudioCodec.MP3:
-            encoderCLSID = Consts.CLSID_VFMP3Encoder;
+            encoderCLSID = DSFilterInitInfoConsts.LAMEDShowFilter.CLSID;
             encoderName = "MP3 Encoder";
             break;
 
         case AudioCodec.Opus:
-            encoderCLSID = Consts.CLSID_VFOpusEncoder;
-            encoderName = "Opus Encoder";
-            break;
+            // The Encoding Filters Pack has no dedicated Opus encoder filter; use the FFMPEG Encoder filter included in the pack.
+            throw new NotSupportedException("The Encoding Filters Pack has no dedicated Opus encoder filter; use the FFMPEG Encoder filter");
 
         case AudioCodec.Vorbis:
-            encoderCLSID = Consts.CLSID_VFVorbisEncoder;
+            encoderCLSID = DSFilterInitInfoConsts.VFWebMVorbisEncoder.CLSID;
             encoderName = "Vorbis Encoder";
             break;
 
         case AudioCodec.FLAC:
-            encoderCLSID = Consts.CLSID_VFFLACEncoder;
-            encoderName = "FLAC Encoder";
-            break;
+            // The Encoding Filters Pack has no dedicated FLAC encoder filter; use the FFMPEG Encoder filter included in the pack.
+            throw new NotSupportedException("The Encoding Filters Pack has no dedicated FLAC encoder filter; use the FFMPEG Encoder filter");
 
         default:
             throw new ArgumentException("Unsupported audio codec");
@@ -401,17 +404,17 @@ public void CreateMP4(string inputFile, string outputFile)
     // Add video encoder
     var videoEncoder = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFNVENCEncoder,
+        DSFilterInitInfoConsts.VFH264EncoderNVENC.CLSID,
         "NVENC Encoder");
     // Add audio encoder
     var audioEncoder = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFAACEncoder,
+        DSFilterInitInfoConsts.VFAACEncoderV10.CLSID,
         "AAC Encoder");
     // Add MP4 muxer
     var muxerFilter = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFMP4Muxer,
+        DSFilterInitInfoConsts.VFMP4DestV10.CLSID,
         "MP4 Muxer");
     // Set output file
     var fileSink = muxerFilter as IFileSinkFilter;
@@ -435,6 +438,8 @@ public void CreateMP4(string inputFile, string outputFile)
 
 Create Matroska (MKV) files.
 
+> **Matroska muxer dependency.** The Matroska muxer (`MatroskaMuxer.ax`) is installed by the VisioForge SDK redist, not by the Encoding Filters Pack installer.
+
 #### C# MKV Muxing
 
 ```csharp
@@ -448,18 +453,18 @@ public void CreateMKV(string inputFile, string outputFile)
     // Add encoders
     var videoEncoder = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFNVENCEncoder,
+        DSFilterInitInfoConsts.VFH264EncoderNVENC.CLSID,
         "NVENC Encoder");
 
     var audioEncoder = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFAACEncoder,
+        DSFilterInitInfoConsts.VFAACEncoderV10.CLSID,
         "AAC Encoder");
 
     // Add MKV muxer
     var muxerFilter = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFMKVMuxer,
+        new Guid("1E1299A2-9D42-4F12-8791-D79E376F4143"),  // VisioForge Matroska Muxer
         "MKV Muxer");
 
     var fileSink = muxerFilter as IFileSinkFilter;
@@ -489,20 +494,20 @@ public void CreateWebM(string inputFile, string outputFile)
     var filterGraph = (IFilterGraph2)new FilterGraph();
     // Add source
     filterGraph.AddSourceFilter(inputFile, "Source", out IBaseFilter sourceFilter);
-    // Add VP9 video encoder (WebM standard)
+    // Add the WebM video encoder (VP8 by default; IVPXEncoder86.SetEncoderKind(VPXEncoderKind.kVP9Encoder) selects VP9)
     var videoEncoder = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFVP9Encoder,
-        "VP9 Encoder");
-    // Add Opus audio encoder (WebM standard)
+        DSFilterInitInfoConsts.VFWebMVP8Encoder.CLSID,  // VisioForge WebM VP8/VP9 Encoder
+        "WebM Encoder");
+    // Add Vorbis audio encoder (WebM standard)
     var audioEncoder = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFOpusEncoder,
-        "Opus Encoder");
+        DSFilterInitInfoConsts.VFWebMVorbisEncoder.CLSID,
+        "Vorbis Encoder");
     // Add WebM muxer
     var muxerFilter = FilterGraphTools.AddFilterFromClsid(
         filterGraph,
-        Consts.CLSID_VFWebMMuxer,
+        DSFilterInitInfoConsts.VFWebmMuxer.CLSID,
         "WebM Muxer");
     var fileSink = muxerFilter as IFileSinkFilter;
     fileSink?.SetFileName(outputFile, null);
@@ -607,17 +612,17 @@ public class CompleteEncoder : IDisposable
         switch (codec)
         {
             case VideoCodec.H264_NVENC:
-                clsid = Consts.CLSID_VFNVENCEncoder;
+                clsid = DSFilterInitInfoConsts.VFH264EncoderNVENC.CLSID;
                 name = "NVENC H.264";
                 break;
 
             case VideoCodec.H265_NVENC:
-                clsid = Consts.CLSID_VFNVENCEncoder;
+                clsid = DSFilterInitInfoConsts.VFH264EncoderNVENC.CLSID;
                 name = "NVENC H.265";
                 break;
 
             case VideoCodec.H264_Software:
-                clsid = Consts.CLSID_VFH264Encoder;
+                clsid = DSFilterInitInfoConsts.VFH264EncoderV10.CLSID;
                 name = "Software H.264";
                 break;
 
@@ -654,12 +659,12 @@ public class CompleteEncoder : IDisposable
         switch (codec)
         {
             case AudioCodec.AAC:
-                clsid = Consts.CLSID_VFAACEncoder;
+                clsid = DSFilterInitInfoConsts.VFAACEncoderV10.CLSID;
                 name = "AAC Encoder";
                 break;
 
             case AudioCodec.MP3:
-                clsid = Consts.CLSID_VFMP3Encoder;
+                clsid = DSFilterInitInfoConsts.LAMEDShowFilter.CLSID;
                 name = "MP3 Encoder";
                 break;
 
@@ -684,17 +689,17 @@ public class CompleteEncoder : IDisposable
         switch (format)
         {
             case ContainerFormat.MP4:
-                clsid = Consts.CLSID_VFMP4Muxer;
+                clsid = DSFilterInitInfoConsts.VFMP4DestV10.CLSID;
                 name = "MP4 Muxer";
                 break;
 
             case ContainerFormat.MKV:
-                clsid = Consts.CLSID_VFMKVMuxer;
+                clsid = new Guid("1E1299A2-9D42-4F12-8791-D79E376F4143");  // VisioForge Matroska Muxer
                 name = "MKV Muxer";
                 break;
 
             case ContainerFormat.WebM:
-                clsid = Consts.CLSID_VFWebMMuxer;
+                clsid = DSFilterInitInfoConsts.VFWebmMuxer.CLSID;
                 name = "WebM Muxer";
                 break;
 

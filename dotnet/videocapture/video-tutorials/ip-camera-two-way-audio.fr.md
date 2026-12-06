@@ -77,7 +77,7 @@ dotnet add package VisioForge.CrossPlatform.Libav.Windows.x64
 
 ### La fenêtre (MainWindow.xaml)
 
-Les réglages sont à gauche, la caméra à droite. `PasswordBox` affiche des points. Start reste désactivé tant que le SDK n'est pas chargé, et Stop tant que la caméra n'a pas démarré.
+Les réglages sont à gauche, la caméra à droite. `PasswordBox` affiche des points. Start reste désactivé tant que le SDK n'est pas chargé, et Stop tant que la caméra n'a pas démarré ; les réglages sont désactivés pendant la conversation.
 
 ```xml
 <Window x:Class="IpCameraTwoWayAudioWpf.MainWindow"
@@ -93,16 +93,18 @@ Les réglages sont à gauche, la caméra à droite. `PasswordBox` affiche des po
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" Margin="0,0,10,0">
-            <Label Content="Camera URL" />
-            <TextBox x:Name="edURL" />
-            <Label Content="Login" Margin="0,10,0,0" />
-            <TextBox x:Name="edLogin" />
-            <Label Content="Password" Margin="0,10,0,0" />
-            <PasswordBox x:Name="edPassword" />
-            <Label Content="Microphone (to the camera speaker)" Margin="0,10,0,0" />
-            <ComboBox x:Name="cbMicrophone" />
-            <Label Content="Speakers (the camera's sound)" Margin="0,10,0,0" />
-            <ComboBox x:Name="cbSpeakers" />
+            <StackPanel x:Name="pnlSettings">
+                <Label Content="Camera URL" />
+                <TextBox x:Name="edURL" />
+                <Label Content="Login" Margin="0,10,0,0" />
+                <TextBox x:Name="edLogin" />
+                <Label Content="Password" Margin="0,10,0,0" />
+                <PasswordBox x:Name="edPassword" />
+                <Label Content="Microphone (to the camera speaker)" Margin="0,10,0,0" />
+                <ComboBox x:Name="cbMicrophone" />
+                <Label Content="Speakers (the camera's sound)" Margin="0,10,0,0" />
+                <ComboBox x:Name="cbSpeakers" />
+            </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
                 <Button x:Name="btStart" Content="Start" Width="100" IsEnabled="False"
@@ -172,7 +174,9 @@ public partial class MainWindow : Window
 
     private async void btStart_Click(object sender, RoutedEventArgs e)
     {
-        if (!Uri.TryCreate(edURL.Text, UriKind.Absolute, out var url))
+        // Une URL http(s) est l'adresse du service de périphérique ONVIF de la caméra, résolue vers son flux RTSP
+        if (!Uri.TryCreate(edURL.Text, UriKind.Absolute, out var url)
+            || (url.Scheme != "rtsp" && url.Scheme != "rtsps" && url.Scheme != "http" && url.Scheme != "https"))
         {
             Title = "Enter the camera URL";
             return;
@@ -186,6 +190,7 @@ public partial class MainWindow : Window
 
         Title = "Connecting...";
         btStart.IsEnabled = false;
+        pnlSettings.IsEnabled = false;
 
         var started = false;
         try
@@ -209,6 +214,7 @@ public partial class MainWindow : Window
         if (Title == "Connecting...") Title = started ? "Talking to the camera" : "The camera did not start";
         btStop.IsEnabled = started;
         btStart.IsEnabled = !started;
+        pnlSettings.IsEnabled = !started;
     }
 
     private async void btStop_Click(object sender, RoutedEventArgs e)
@@ -217,6 +223,7 @@ public partial class MainWindow : Window
         await videoCapture1.StopAsync();
         Title = "IP Camera Two-Way Audio";
         btStart.IsEnabled = true;
+        pnlSettings.IsEnabled = true;
     }
 
     private async void Window_Closing(object sender, CancelEventArgs e)

@@ -737,6 +737,7 @@ Name: `StreamSourceBlock`.
 The `StreamSourceBlock` is typically instantiated directly with a `System.IO.Stream`. The `StreamSourceSettings` class serves as a wrapper to provide this stream.
 
 - `Stream` (`System.IO.Stream`): The input stream containing the media data. The stream must be readable and, if seeking is required by the pipeline, seekable.
+- `MediaStartOffset` (`long`, default `0`): the byte at which the media starts in the stream, for media embedded after a header. Pass it to `new StreamSourceBlock(stream, offset)` or `new StreamSourceBlockWithDecoder(stream, offset)`, or set `StreamSourceSettings.MediaStartOffset`. With `0` the media is read from the stream's first byte, whatever the stream's current position.
 
 #### The sample pipeline
 

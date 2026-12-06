@@ -534,6 +534,8 @@ var settings = new SRTPSettings("000102030405060708090A0B0C0D0E0F101112131415161
 var encryptor = new SRTPEncryptorBlock(settings);
 ```
 
+El encriptador no puede usar `SRTPCipher.NULL` con un método de autenticación: `srtpenc` requiere una clave maestra dimensionada por el cifrado, y un cifrado NULL no tiene tamaño de clave. Esa combinación es solo para el desencriptador, para flujos con solo autenticación enviados por otras aplicaciones; el desencriptador necesita la clave maestra del remitente para ese flujo.
+
 ### Plataformas
 
 Windows, macOS, Linux.
@@ -612,7 +614,7 @@ El enum `SRTPCipher` define los algoritmos de encriptación disponibles para SRT
 
 ### Valores del Enum
 
-- `NULL` - Sin encriptación. Solo proporciona autenticación.
+- `NULL` - Sin encriptación. El desencriptador lo acepta con un método de autenticación (flujos con solo autenticación enviados por otros remitentes); el encriptador no puede iniciar con esta combinación, así que use `AES_128_ICM` o `AES_256_ICM` para encriptar.
 - `AES_128_ICM` - AES-128 en Modo Contador Entero. Opción más común; requiere una clave de cifrado de 16 bytes, es decir, una clave maestra de 30 bytes (60 caracteres hex) con la sal.
 - `AES_256_ICM` - AES-256 en Modo Contador Entero. Seguridad máxima; requiere una clave de cifrado de 32 bytes, es decir, una clave maestra de 46 bytes (92 caracteres hex) con la sal.
 
