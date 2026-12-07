@@ -162,5 +162,6 @@ Para más información, visite nuestra [página de producto](https://www.visiofo
 - [Guía de implementación en Android](../../deployment-x/Android.md) - Instrucciones detalladas de despliegue para Android
 - [Ejemplos de código](../code-samples/index.md) - Ejemplos funcionales y fragmentos
 - [Guía del reproductor multiplataforma con Avalonia](../guides/avalonia-player.md) - Construyendo apps de video multiplataforma
+- [Reproducción HDR en Android](android-hdr.md) - HDR10 y HLG mostrados como HDR en pantallas HDR
 - [Registro de cambios](../../changelog.md) - Últimas actualizaciones y versiones
 - [Acuerdo de licencia de usuario final](../../../eula.md) - Información de licenciamiento

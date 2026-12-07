@@ -162,5 +162,6 @@ Pour plus d'informations, visitez notre [page produit](https://www.visioforge.co
 - [Guide d'implémentation Android](../../deployment-x/Android.md) — instructions détaillées de déploiement pour Android
 - [Exemples de code](../code-samples/index.md) — exemples et extraits fonctionnels
 - [Guide du lecteur multiplateforme Avalonia](../guides/avalonia-player.md) — construction d'apps vidéo multiplateformes
+- [Lecture HDR sous Android](android-hdr.md) — HDR10 et HLG affichés en HDR sur les écrans HDR
 - [Journal des modifications](../../changelog.md) — dernières mises à jour et versions
 - [Contrat de licence utilisateur final](../../../eula.md) — informations de licence

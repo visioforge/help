@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-06 17:10:51 UTC (0857d9bbba5)
+**Generated:** 2026-12-07 09:01:09 UTC (2203a112c00)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 152 of 511 pages
+**Content:** 152 of 514 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)
 
 ---
@@ -14637,6 +14637,8 @@ For Windows developers, we offer a dedicated installer package that includes:
 ## Licensing and Deployment
 
 Check out our [Licensing](https://www.visioforge.com/licensing) page for more information on the different licensing options available for our SDKs.
+
+For the difference between Developer and Release licenses, and why a license of the wrong type fails validation under a debugger, see [Developer vs Release license](../general/licensing/).
 
 ## Technical Support Resources
 

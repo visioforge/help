@@ -39,6 +39,8 @@ primary_api_classes:
 
 - **Una reanudación o un cambio de nombre de archivo en marcha que fallan terminan la captura**: cuando `Run` fallaba en `Resume` o en `OutputFilename_ChangeOnTheFly`, el fallo solo se informaba mediante `OnError`: el componente seguía en estado de trabajo con el grafo detenido, `OnStop` no llegaba nunca y un cambio de nombre de archivo que no se aplicaba —una ruta no válida o un formato de salida que no admite el cambio en marcha— seguía devolviendo `True`. Ese fallo ahora termina la captura igual que un `Start` fallido: el estado pasa a libre, `OnStop` se dispara y `OutputFilename_ChangeOnTheFly` devuelve `False`.
 
+- **Exploración de canales con un sintonizador de TV en aplicaciones de 64 bits**: `OnTVTunerTuneChannels` se llamaba desde un registro `TVFTVChannel` cuya dirección se truncaba a 32 bits, así que el manejador recibía valores basura o la aplicación se cerraba al explorar canales. Ahora se pasa la dirección completa del registro, y la exploración FM y el aviso de fin de exploración pasan por el mismo mensaje de ventana que la exploración de TV, de modo que `OnTVTunerTuneChannels` y `OnError` se ejecutan en el hilo principal durante toda la exploración.
+
 ## Versión 11.00 - Codificación GPU Mejorada y Soporte para Delphi Moderno
 
 - **Compatibilidad de Framework Expandida**: Añadido soporte para entornos de desarrollo Delphi 10.4 y 11.0

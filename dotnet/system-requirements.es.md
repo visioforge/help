@@ -216,6 +216,8 @@ Para desarrolladores de Windows, ofrecemos un paquete instalador dedicado que in
 
 Consulte nuestra página de [Licenciamiento](https://www.visioforge.com/es/licensing) para más información sobre las diferentes opciones de licenciamiento disponibles para nuestros SDKs.
 
+Para ver la diferencia entre las licencias Developer y Release, y por qué una licencia del tipo equivocado falla la validación con un depurador, consulte [Licencias Developer vs Release](general/licensing.md).
+
 ## Recursos de soporte técnico
 
 Proporcionamos amplios recursos para asegurar una implementación exitosa:

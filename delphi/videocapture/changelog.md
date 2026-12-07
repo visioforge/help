@@ -39,6 +39,8 @@ primary_api_classes:
 
 - **A failed resume or file name change on the fly ends the capture**: when `Run` failed in `Resume` or in `OutputFilename_ChangeOnTheFly`, the failure was only reported through `OnError`: the component stayed in the working state with a stopped graph, `OnStop` never fired, and a file name change that was not applied — an invalid path, or an output format that does not support a change on the fly — still returned `True`. Such a failure now ends the capture the same way as a failed `Start`: the status becomes free, `OnStop` fires and `OutputFilename_ChangeOnTheFly` returns `False`.
 
+- **Channel scanning with a TV tuner in 64-bit applications**: `OnTVTunerTuneChannels` was called from a `TVFTVChannel` record whose address was truncated to 32 bits, so the handler received garbage values or the application crashed when it scanned channels. The full record address is passed now, and the FM scan and the scan-completion call go through the same window message as the TV scan, so `OnTVTunerTuneChannels` and `OnError` run on the main thread for the whole scan.
+
 ## Release 11.00 - Enhanced GPU Encoding & Modern Delphi Support
 
 - **Expanded Framework Compatibility**: Added support for Delphi 10.4 and 11.0 development environments

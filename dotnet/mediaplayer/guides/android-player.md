@@ -162,5 +162,6 @@ For more information, visit our [product page](https://www.visioforge.com/media-
 - [Android Implementation Guide](../../deployment-x/Android.md) - Detailed deployment instructions for Android
 - [Code Samples](../code-samples/index.md) - Working examples and snippets
 - [Cross-Platform Avalonia Player Guide](../guides/avalonia-player.md) - Building cross-platform video apps
+- [Android HDR Playback](android-hdr.md) - HDR10 and HLG shown as HDR on HDR displays
 - [Changelog](../../changelog.md) - Latest updates and releases
 - [End User License Agreement](../../../eula.md) - Licensing information

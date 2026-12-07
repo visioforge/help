@@ -39,6 +39,8 @@ primary_api_classes:
 
 - **Une reprise ou un changement de nom de fichier à la volée qui échouent arrêtent la capture** : lorsque `Run` échouait dans `Resume` ou dans `OutputFilename_ChangeOnTheFly`, l'échec était seulement signalé via `OnError` : le composant restait en état de travail avec le graphe arrêté, `OnStop` n'était jamais déclenché, et un changement de nom de fichier qui n'était pas appliqué — chemin invalide, ou format de sortie qui ne prend pas en charge le changement à la volée — renvoyait quand même `True`. Cet échec arrête désormais la capture comme un `Start` échoué : l'état devient libre, `OnStop` est déclenché et `OutputFilename_ChangeOnTheFly` renvoie `False`.
 
+- **Balayage des chaînes avec un tuner TV dans les applications 64 bits** : `OnTVTunerTuneChannels` était appelé depuis un enregistrement `TVFTVChannel` dont l'adresse était tronquée à 32 bits, si bien que le gestionnaire recevait des valeurs erronées ou que l'application plantait pendant le balayage. L'adresse complète de l'enregistrement est désormais passée, et le balayage FM ainsi que la notification de fin de balayage passent par le même message de fenêtre que le balayage TV, de sorte que `OnTVTunerTuneChannels` et `OnError` s'exécutent sur le thread principal pendant tout le balayage.
+
 ## Version 11.00 — Encodage GPU amélioré et prise en charge des Delphi modernes
 
 - **Compatibilité framework étendue** : ajout de la prise en charge des environnements de développement Delphi 10.4 et 11.0
