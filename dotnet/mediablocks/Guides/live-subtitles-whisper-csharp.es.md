@@ -443,6 +443,14 @@ stt.OnSpeechRecognized += (sender, e) =>
 
 Cada demo incluye un interruptor **Real-time playback** que alterna entre las dos recetas anteriores.
 
+![La demo WPF Live Subtitles Demo en Windows: subtítulos de Whisper dibujados sobre el video en reproducción y las líneas reconocidas debajo](live-subtitles-whisper-wpf-windows.webp)
+
+![La demo MAUI Live Subtitles MB en Windows: el subtítulo actual sobre la transcripción con marcas de tiempo de un archivo de video; esta demo muestra solo texto, sin video](live-subtitles-whisper-maui-windows.webp)
+
+![La demo MAUI Live Subtitles MB en macOS (Mac Catalyst): el subtítulo actual sobre la transcripción con marcas de tiempo; esta demo muestra solo texto, sin video](live-subtitles-whisper-maui-macos.webp)
+
+Video de las capturas: [*Big Buck Bunny*](https://peach.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), con una locución sintetizada.
+
 ## Véase también
 
 - [Referencia de voz a texto — SpeechToTextBlock](../../general/ai/speech-to-text.md)

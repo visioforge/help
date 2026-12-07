@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-07 09:01:09 UTC (2203a112c00)
+**Generated:** 2026-12-07 15:02:09 UTC (4659718d0d9)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 152 of 514 pages
+**Content:** 152 of 515 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)
 
 ---
@@ -21,7 +21,7 @@
 
 VisioForge .NET SDKs capture, play, edit and stream video on Windows, macOS, Linux, iOS and Android, with royalty-free distribution, from €250 per developer per year.
 
-[Download Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](/buy)[NuGet](/help/docs/dotnet/install/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -238,7 +238,7 @@ Thomas Brown - Mobile Developer
 
 Download the fully functional 30-day trial and see how quickly you can build video capture, playback, and editing features. Production use and distribution require a paid license.
 
-[Download Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](/buy)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -3591,7 +3591,7 @@ VisioForge already exposes three other AI-agent surfaces — Agent Skills is the
 
 Capture webcams, IP cameras (RTSP/ONVIF) and screens to MP4, WebM or AVI from C# on Windows, Linux, macOS, Android and iOS — plus Blackmagic Decklink and GenICam industrial cameras on Windows, Linux and macOS.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](https://www.visioforge.com/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -3744,7 +3744,7 @@ Video: [Tears of Steel](https://mango.blender.org/) © Blender Foundation, [CC B
 
 Incorporate an equalizer into your application, allowing users to fine-tune their audio experience. This feature allows them to adjust specific audio frequencies, such as treble, midrange, and bass, to achieve their desired sound profile. Additionally, users can normalize audio levels or amplify volume, providing precise control over the audio output. Many other audio effects are also at their disposal for further customization.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site)
 
 [View Pricing](https://www.visioforge.com/video-capture-sdk-net#pricing)
 
@@ -4717,7 +4717,7 @@ Prefer to feed the entire documentation to your agent? It is also available as p
 
 The fully functional trial lasts 30 days. Depending on the SDK engine and output, it may display a watermark or an unregistered notice.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site)
 
 [Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
 
@@ -5640,7 +5640,7 @@ Modular building blocks for creating:
 
 Media Player SDK .NET is a video player SDK for C# that embeds video and audio playback in WPF, WinForms, MAUI, Avalonia and Unity apps. It plays H.264, HEVC and AV1 files and RTSP, HLS and MPEG-DASH streams, with hardware-accelerated decoding, on Windows, macOS, Linux, Android and iOS.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](https://www.visioforge.com/media-player-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -6446,7 +6446,7 @@ Prefer to feed the entire documentation to your agent? It is also available as p
 
 The fully functional trial lasts 30 days. Depending on the SDK engine and output, it may display a watermark or an unregistered notice.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site)
 
 [Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
 
@@ -9305,7 +9305,7 @@ Video Edit SDK .NET is a video editing SDK for WPF, WinForms, MAUI, Avalonia and
 
 Cross-platform support for Windows, macOS, Linux, Android, and iOS
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](https://www.visioforge.com/video-edit-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -10074,7 +10074,7 @@ Prefer to feed the entire documentation to your agent? It is also available as p
 
 The fully functional trial lasts 30 days. Depending on the SDK engine and output, it may display a watermark or an unregistered notice.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site)
 
 [Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
 
@@ -11637,7 +11637,7 @@ NDI on Windows covers x86 and x64; it is not available in a native Windows ARM64
 
 Build video pipelines from blocks in C# — camera, codec, effect, output — recording to MP4, MKV or AVI and streaming over HLS, RTMP or RTSP.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](https://www.visioforge.com/media-blocks-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -12357,7 +12357,7 @@ Prefer to feed the entire documentation to your agent? It is also available as p
 
 Download the free trial and start building your media pipeline today
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site)
 
 [Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
 
@@ -14678,7 +14678,7 @@ Virtual Camera SDK is a Windows SDK that adds one virtual webcam and one virtual
 
 DirectShow or .NET Push API • Camera + microphone • Up to 4096×2160, 1–60 fps • C#/C++/Delphi • Royalty-free distribution
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_virtual_camera_sdk_setup.zip)[View Pricing](https://www.visioforge.com/virtual-camera-sdk#pricing)[Code Samples on GitHub](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_virtual_camera_sdk_setup.zip?src=site)[View Pricing](https://www.visioforge.com/virtual-camera-sdk#pricing)[Code Samples on GitHub](https://github.com/visioforge/directshow-samples)
 
 From €500/year · Lifetime from €1,800 [Bundles from €750/year](https://www.visioforge.com/virtual-camera-sdk#bundles)
 
@@ -15143,7 +15143,7 @@ RAD Studio and Delphi VCL applications
 
 Download the trial, run a sample, and see your own frames arrive in Zoom or OBS Studio.
 
-[Start Your 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_virtual_camera_sdk_setup.zip)[View Samples on GitHub](https://github.com/visioforge/directshow-samples/tree/main/Virtual%20Camera%20SDK)
+[Start Your 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_virtual_camera_sdk_setup.zip?src=site)[View Samples on GitHub](https://github.com/visioforge/directshow-samples/tree/main/Virtual%20Camera%20SDK)
 
 ## Build with AI coding agents
 
@@ -16291,7 +16291,7 @@ Join thousands of developers worldwide who trust VisioForge SDKs for their multi
 
 Video Encryption SDK is a video encryption library for Windows: DirectShow filters that encode video to MP4 (H.264/AAC) and encrypt it with AES-128 or AES-256, keyed by a password or binary data. A matching decryptor filter plays the protected files, in x86 and x64 apps, with optional GPU encoding.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_video_encryption_sdk_setup.exe)[View Pricing](https://www.visioforge.com/video-encryption-sdk#pricing)[Samples on GitHub](https://github.com/visioforge/directshow-samples)[Video Encryptor Sample](https://files.visioforge.com/trials/visioforge_video_encryptor_setup.exe)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_video_encryption_sdk_setup.exe?src=site)[View Pricing](https://www.visioforge.com/video-encryption-sdk#pricing)[Samples on GitHub](https://github.com/visioforge/directshow-samples)[Video Encryptor Sample](https://files.visioforge.com/trials/visioforge_video_encryptor_setup.exe?src=site)
 
 From €500/year · Lifetime from €1,800
 
@@ -16427,7 +16427,7 @@ await mediaPlayer.PlayAsync();
 
 The Video Encryptor sample allows you to protect your video files with a password. All popular video formats are supported. The app uses the Video Encryption SDK as its engine.
 
-[Video Encryptor Sample](https://files.visioforge.com/trials/visioforge_video_encryptor_setup.exe)
+[Video Encryptor Sample](https://files.visioforge.com/trials/visioforge_video_encryptor_setup.exe?src=site)
 
 ## System Requirements
 
@@ -16555,7 +16555,7 @@ View the End User License Agreement
 
 Download the trial version to test all encryption features with your DirectShow application. Full documentation and sample code included.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_video_encryption_sdk_setup.exe)[Samples on GitHub](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_video_encryption_sdk_setup.exe?src=site)[Samples on GitHub](https://github.com/visioforge/directshow-samples)
 
 ## Build with AI coding agents
 
@@ -17908,7 +17908,7 @@ Annual licenses (Developer and Workgroup) run for one year. Bought as a subscrip
 
 Download the trial version to test all features. Full documentation and sample code included.
 
-### [Windows / .NET](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)
+### [Windows / .NET](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)
 
 Full .NET SDK installer with samples
 
@@ -17916,11 +17916,11 @@ Full .NET SDK installer with samples
 
 NuGet package for all platforms
 
-### [Windows / C++](https://files.visioforge.com/trials/visioforge_video_fingerprinting_sdk_cpp_setup.exe)
+### [Windows / C++](https://files.visioforge.com/trials/visioforge_video_fingerprinting_sdk_cpp_setup.exe?src=site)
 
 C++ SDK for Windows development
 
-### [Linux / C++](https://files.visioforge.com/trials/visioforge_video_fingerprinting_sdk_cpp_linux.zip)
+### [Linux / C++](https://files.visioforge.com/trials/visioforge_video_fingerprinting_sdk_cpp_linux.zip?src=site)
 
 C++ SDK for Linux platforms
 
@@ -18983,7 +18983,7 @@ DelphiActiveX
 
 All-in-One Media Framework (Delphi/ActiveX) is a video SDK that bundles capture, playback and editing. VCL components for Delphi 6–13 and ActiveX controls for Visual Basic 6, MFC and Visual Studio record webcams, IP cameras and screens, play files and streams, and cut and re-encode video on Windows.
 
-[Download Delphi Trial](https://files.visioforge.com/trials/visioforge_media_framework_delphi_trial.exe)[Download ActiveX Trial](https://files.visioforge.com/trials/visioforge_media_framework_activex_trial.exe)
+[Download Delphi Trial](https://files.visioforge.com/trials/visioforge_media_framework_delphi_trial.exe?src=site)[Download ActiveX Trial](https://files.visioforge.com/trials/visioforge_media_framework_activex_trial.exe?src=site)
 
 [View Pricing](https://www.visioforge.com/all-in-one-media-framework#pricing)
 
@@ -19556,7 +19556,7 @@ Latest updates and version notes
 
 Full-featured trial for testing in your environment
 
-[Delphi Trial](https://files.visioforge.com/trials/visioforge_media_framework_delphi_trial.exe)[ActiveX Trial](https://files.visioforge.com/trials/visioforge_media_framework_activex_trial.exe)[Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
+[Delphi Trial](https://files.visioforge.com/trials/visioforge_media_framework_delphi_trial.exe?src=site)[ActiveX Trial](https://files.visioforge.com/trials/visioforge_media_framework_activex_trial.exe?src=site)[Contact Support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new)
 
 ## Frequently Asked Questions
 
@@ -21242,7 +21242,7 @@ The VisioForge Video Fingerprinting SDK provides the flexibility and performance
 
 DirectShow Encoding Filters Pack is a set of DirectShow encoder and muxer filters for Windows apps. It encodes H.264, HEVC, VP8, VP9, AAC, MP3 and Vorbis into MP4, MKV, MPEG-TS and WebM, with GPU H.264 and HEVC on NVIDIA, Intel and AMD, and .NET, C++ and Delphi APIs.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_encoding_filters_pack_setup.exe)[View Pricing](https://www.visioforge.com/encoding-filters-pack#pricing)[Samples on GitHub](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_encoding_filters_pack_setup.exe?src=site)[View Pricing](https://www.visioforge.com/encoding-filters-pack#pricing)[Samples on GitHub](https://github.com/visioforge/directshow-samples)
 
 From €250/year · Lifetime from €750 [Bundles from €750/year](https://www.visioforge.com/encoding-filters-pack#bundles)
 
@@ -21451,7 +21451,7 @@ View the End User License Agreement
 
 Download the trial version to test all features with your DirectShow application. Full documentation and sample code included.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_encoding_filters_pack_setup.exe)[Samples on GitHub](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_encoding_filters_pack_setup.exe?src=site)[Samples on GitHub](https://github.com/visioforge/directshow-samples)
 
 ## Frequently Asked Questions
 
@@ -22269,7 +22269,7 @@ See [examples.md](examples/) for the canonical helper pattern reused across mult
 
 FFmpeg Source DirectShow Filter is a DirectShow source filter that decodes media with FFmpeg in any Windows DirectShow app. It opens MP4, MKV, WebM, MPEG-TS and AVI files and RTSP, RTMP and HLS streams. GPU decoding runs on NVIDIA, Intel and AMD cards, and the filter has .NET, C++ and Delphi APIs.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_ffmpeg_source_filter_setup.exe)[View Pricing](https://www.visioforge.com/ffmpeg-source-directshow-filter#pricing)[Code Samples on GitHub](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_ffmpeg_source_filter_setup.exe?src=site)[View Pricing](https://www.visioforge.com/ffmpeg-source-directshow-filter#pricing)[Code Samples on GitHub](https://github.com/visioforge/directshow-samples)
 
 From €250/year · Lifetime from €750 [Bundles from €750/year](https://www.visioforge.com/ffmpeg-source-directshow-filter#bundles)
 
@@ -22732,7 +22732,7 @@ Professional
 
 Add support for 200+ media formats with hardware acceleration and professional features. Try the FFmpeg Source DirectShow Filter today!
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_ffmpeg_source_filter_setup.exe)[View Sample Projects](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_ffmpeg_source_filter_setup.exe?src=site)[View Sample Projects](https://github.com/visioforge/directshow-samples)
 
 ## System Requirements
 
@@ -23207,7 +23207,7 @@ Following this installation guide will ensure that you have a properly configure
 
 DirectShow Processing Filters Pack is a set of DirectShow video and audio processing filters for Windows apps. It adds text and image overlays, color adjustment, deinterlacing, denoising, chroma key, motion detection, resize, crop and rotation, plus an audio equalizer and volume booster, with .NET, C++ and Delphi APIs.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_processing_filters_pack_setup.exe)[View Pricing](https://www.visioforge.com/processing-filters-pack#pricing)[Samples on GitHub](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_processing_filters_pack_setup.exe?src=site)[View Pricing](https://www.visioforge.com/processing-filters-pack#pricing)[Samples on GitHub](https://github.com/visioforge/directshow-samples)
 
 From €250/year · Lifetime from €750 [Bundles from €750/year](https://www.visioforge.com/processing-filters-pack#bundles)
 
@@ -23747,7 +23747,7 @@ By following this comprehensive guide, you should be able to smoothly install an
 
 VLC Source DirectShow Filter is a DirectShow source filter that plays media in Windows DirectShow apps through bundled libVLC. It opens MKV, MP4 and MPEG-TS files and RTSP, HLS, SRT and HTTP streams, decodes HEVC, VP9 and AV1 with DXVA2 or D3D11, and has C++, C# and Delphi APIs.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup.zip)[View Pricing](https://www.visioforge.com/vlc-source-directshow-filter#pricing)[Code Samples on GitHub](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup.zip?src=site)[View Pricing](https://www.visioforge.com/vlc-source-directshow-filter#pricing)[Code Samples on GitHub](https://github.com/visioforge/directshow-samples)
 
 From €250/year · Lifetime from €750 [Bundles from €750/year](https://www.visioforge.com/vlc-source-directshow-filter#bundles)
 
@@ -24158,7 +24158,7 @@ Use the IVlcSrc COM interface to manage audio and subtitle tracks. Call GetAudio
 
 Join thousands of developers who use VLC Source DirectShow Filter to play any media format in their Windows applications. Try it free for 30 days.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup.zip)[View Sample Code](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup.zip?src=site)[View Sample Code](https://github.com/visioforge/directshow-samples)
 
 ---END OF PAGE---
 
@@ -25119,7 +25119,7 @@ Accelerate your development with these valuable resources:
 
 # Detecting pirated video content
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[View Pricing](/video-fingerprinting-sdk#pricing)[Learn More About Video Fingerprinting SDK](/video-fingerprinting-sdk)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site) [Get the Trial](/download)[View Pricing](/video-fingerprinting-sdk#pricing)[Learn More About Video Fingerprinting SDK](/video-fingerprinting-sdk)
 
 ## Why video upload sites must detect piracy
 
@@ -25272,7 +25272,7 @@ Yes. The fingerprint describes the content of the picture, so a copy is matched 
 
 No. It compares the videos your application gives it: uploads to your platform, recordings, streams you capture. Crawling other websites for copies and sending takedown notices are not part of the SDK; they are work your own system does around it.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe) [Get the Trial](/download)[Learn More About Video Fingerprinting SDK](/video-fingerprinting-sdk)[Contact Us](mailto:sales@visioforge.com)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site) [Get the Trial](/download)[Learn More About Video Fingerprinting SDK](/video-fingerprinting-sdk)[Contact Us](mailto:sales@visioforge.com)
 
 ---END OF PAGE---
 
@@ -26687,6 +26687,8 @@ await pipeline.StartAsync();
 
 For passthrough recording without decoding (e.g., saving the raw MPEG-TS stream), use `SRTRAWSourceBlock` instead.
 
+When the recording keeps the original video and audio (`SRTRAWSourceBlock` → `MPEGTSDemuxBlock` → parsers → an MP4 or MKV sink), set `demux.Settings.SkewCorrections = false` before the pipeline starts. With the default, the demuxer's live clock correction moves some packets a few milliseconds back during the first second, and the file gets video and audio timestamps that go backwards. The setting needs GStreamer 1.28 or newer; on an older runtime, such as the distribution GStreamer on Linux, it is not applied and the SDK log carries a warning.
+
 ## Encryption
 
 SRT supports AES encryption with 128, 192, or 256-bit keys. Both sender and receiver must use the same passphrase and key length.
@@ -26877,7 +26879,7 @@ Lower the `Latency` property on both sender and receiver settings (default is 12
 
 Media Blocks SDK .NET is a commercial .NET SDK built on GStreamer. You build pipelines in C# from typed blocks — sources, encoders, effects and sinks — instead of string pipelines and raw elements, and you can still wrap any GStreamer element as a block when you need one.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -27033,7 +27035,7 @@ Player SDK: MediaPlayerCoreX plays files and network streams on the same GStream
 
 Learn more →
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](/media-blocks-sdk-net#pricing)[NuGet](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -29283,6 +29285,8 @@ Older versions of the SDK (`VideoCaptureCore`, `VideoEditCore`) included a simpl
 ### How it Works
 
 This method leverages built-in Windows components or specific bundled filters. Configuration is done directly via properties on the `VideoCaptureCore` or `VideoEditCore` object.
+
+This output is not available in a Windows ARM64 process: its filters and its H.264 and AAC encoders have no ARM64 build. On Windows ARM64, use `RTSPServerOutput` in `VideoCaptureCoreX` or `RTSPServerBlock` in Media Blocks SDK .NET.
 
 ### Sample Configuration Code
 
@@ -39927,7 +39931,7 @@ Replace archived Accord.NET with modern .NET 6-10 alternatives
 
 Accord.NET is an open-source .NET library for video capture, computer vision and machine learning that is archived on GitHub and no longer maintained; its last release, 3.8.0 from October 2017, ships .NET Framework and .NET Standard 2.0 builds. This guide maps each Accord.NET namespace to a maintained replacement for .NET 6-10. Accord.Video and Accord.Video.DirectShow, which reuse the AForge.Video classes MJPEGStream, ScreenCaptureStream and VideoCaptureDevice, move to VisioForge Video Capture SDK .NET and its VideoCaptureCoreX engine. Accord.Vision and Accord.Imaging move to the computer vision built into VisioForge .NET SDK: Haar cascade and DNN face detector blocks with built-in blur and pixelation, plus a DLib face detector, in Media Blocks SDK, and a HOG pedestrian detector that plugs into VideoCaptureCoreX. Additionally, standalone OpenCvSharp replaces Accord.Imaging filters used outside a video pipeline. Accord.MachineLearning and Accord.Neuro move to ML.NET or ONNX Runtime. For example, a webcam app that detects faces can replace both Accord.Video and Accord.Vision with one Media Blocks SDK pipeline that captures the camera and runs the detector.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -40266,7 +40270,7 @@ Can I migrate from Accord.NET incrementally?
 
 Yes. VisioForge SDKs can coexist with Accord.NET packages during migration. Replace one component at a time — start with video capture, then vision, then ML — and remove Accord.NET NuGet packages as each migration step completes.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -42242,7 +42246,7 @@ Replace abandoned AForge.NET with a modern, cross-platform .NET SDK
 
 AForge.NET is an open-source C# framework for video capture, computer vision and image processing that has been abandoned since July 2013 and targets .NET Framework 2.0. This guide maps each AForge.NET namespace to VisioForge .NET SDK for .NET 6-10. AForge.Video classes move to VideoCaptureCoreX in Video Capture SDK .NET: VideoCaptureDevice becomes VideoCaptureDeviceSourceSettings, MJPEGStream becomes HTTPMJPEGSourceSettings, and ScreenCaptureStream becomes a screen source for Windows, macOS or Linux. AForge.Vision motion detection moves to MotionDetectionExSettings in VideoCaptureCoreX or to CVMotionCellsBlock in Media Blocks SDK. Additionally, AForge.NET never had face or pedestrian detection: VisioForge adds Haar cascade and DNN face detectors with privacy blur, plus a HOG-based pedestrian detector. AForge.Imaging filters map partly to VisioForge CV blocks such as Canny edge detection and histogram equalization, and the rest to OpenCvSharp. For example, a webcam recorder with motion alerts needs one VideoCaptureCoreX engine instead of a separate capture device, motion detector and file writer.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -42687,7 +42691,7 @@ Can I migrate from AForge.NET incrementally?
 
 Yes. VisioForge SDKs can coexist with AForge.NET packages during migration. Replace one component at a time — start with video capture, then detection, then imaging — and remove AForge NuGet packages as each step completes.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -42845,11 +42849,10 @@ Add the required NuGet packages to your application project, and after building,
 
 **Feature-Specific Packages:**
 
-- FFMPEG Integration (IP cameras with the default `Auto_FFMPEG` engine, H.264 camera formats, file output and network streaming): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64)
+- FFMPEG Integration (IP cameras with the default `Auto_FFMPEG` engine, H.264 camera formats, file output including `WebMOutput`, `FLACOutput`, `OGGVorbisOutput` and `SpeexOutput`, and network streaming): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64)
 - MP4 Output Support: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x64) | [ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.arm64) (`MP4HWOutput` and the other Media Foundation outputs with Microsoft encoders, and the low-latency RTSP source)
 - VLC Source Integration (for file/IP camera sources): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VLC.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VLC.x64) | [ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VLC.arm64)
-- WebM Output Format: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.WebM.x86)
-- XIPH Format Support (Ogg, Vorbis, FLAC): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x64)
+- WebM, FLAC, Ogg Vorbis and Speex output: the FFMPEG package above, in x86 and x64 apps. The WebM and XIPH packages are not needed and are no longer updated: remove them from the project when you update the SDK - they pin an older `VisioForge.DotNet.Core.Redist.Base.x86`/`.x64` and NuGet reports a version conflict.
 - Virtual Camera Support: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VirtualCamera.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VirtualCamera.x64) | [ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VirtualCamera.arm64)
 
 > **Windows ARM64:** Most DirectShow filters of the classic engines have no ARM64 build yet. An app running as an ARM64 process cannot load them. AnyCPU apps usually run as ARM64 there too. On Windows ARM64, use `VideoCaptureCoreX` or Media Blocks SDK .NET, or build the app for x64 (`PlatformTarget` set to `x64`; it runs under emulation).
@@ -42867,11 +42870,11 @@ For scenarios where administrator access is available, silent installers provide
 
 **Feature-Specific Installers:**
 
-- FFMPEG Integration: [x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
+- FFMPEG Integration: no installer - deploy the FFMPEG NuGet package, or copy its files as described in the Manual Installation Process below.
 - MP4 Output Support: [x86](https://files.visioforge.com/redists_net/redist_dotnet_mp4_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_mp4_x64.exe)
 - VLC Source Integration: [x86](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x64.exe)
   - The x86 and x64 installers install side by side. On a computer where an earlier x64 installer was run after the x86 one, the x64 files went into the x86 folder: install the new x64 installer, then run the x86 installer, even if it is already installed (it restores the x86 files silently).
-- Additional Format Support: WebM ([x86](https://files.visioforge.com/redists_net/redist_dotnet_webm_x86.exe)) and XIPH formats ([x86](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x64.exe))
+- WebM, FLAC, Ogg Vorbis and Speex output: deploy them as FFMPEG Integration above. The WebM and XIPH installers are no longer needed.
 
 > **Uninstallation Note:** To remove the package, run the installer executable with administrator privileges using the `/x //` parameter.
 
@@ -42895,6 +42898,7 @@ For complete control over the deployment process or in environments with specifi
 - Video Effects: VisioForge\_Video\_Effects\_Pro.ax / VisioForge\_Video\_Effects\_Pro\_x64.ax
 - Audio Processing: VisioForge\_MP3\_Splitter.ax / VisioForge\_MP3\_Splitter\_x64.ax, VisioForge\_Audio\_Mixer.ax / VisioForge\_Audio\_Mixer\_x64.ax
 - Audio and Video Bridge (VLC and FFmpeg IP camera sources with `ForcedFramerate`, MP4 output with `UseSpecialSyncMode`, separate capture with `SeparateCapture_GMFMode` off): VisioForge\_Bridge\_Audio.ax / VisioForge\_Bridge\_Audio\_x64.ax, VisioForge\_Bridge\_Video.ax / VisioForge\_Bridge\_Video\_x64.ax; on Windows ARM64, where the VLC and FFmpeg sources and separate capture use them, VisioForge\_Bridge\_Audio\_arm64.ax, VisioForge\_Bridge\_Video\_arm64.ax in the `arm64` folder of the application. The video bridge also needs the `VisioForge_MFPX` DLL of its architecture and, on x64, `vcomp140.dll` from the `Redist\Filters` folder
+- GMF bridge (separate capture with `SeparateCapture_GMFMode` on, the default): GMFBridge.ax / GMFBridge\_x64.ax; on Windows ARM64, GMFBridge\_arm64.ax in the `arm64` folder of the application
 
 **Legacy Audio Effects:**
 
@@ -42914,14 +42918,12 @@ For complete control over the deployment process or in environments with specifi
 
 **WebM Output:**
 
-- Muxer: VisioForge\_WebM\_Mux.ax / VisioForge\_WebM\_Mux\_x64.ax
-- Encoders: VisioForge\_WebM\_Vorbis\_Encoder.ax, VisioForge\_WebM\_VP8\_Encoder.ax
+- The FFMPEG Encoder files listed under FFMPEG Integration below
 - Audio Enhancement: VisioForge\_Audio\_Enhancer.ax / VisioForge\_Audio\_Enhancer\_x64.ax
 
-**Ogg/FLAC Support:**
+**FLAC, Ogg Vorbis and Speex Output:**
 
-- FLAC: VisioForge\_Xiph\_FLAC\_Encoder.ax / VisioForge\_Xiph\_FLAC\_Encoder\_x64.ax
-- Ogg Vorbis: VisioForge\_Xiph\_Ogg\_Mux.ax, VisioForge\_Xiph\_Vorbis\_Encoder.ax (with x64 variants)
+- The FFMPEG Encoder files listed under FFMPEG Integration below
 
 #### Streaming and Source Components
 
@@ -42938,7 +42940,7 @@ For complete control over the deployment process or in environments with specifi
 **FFMPEG Integration:**
 
 - VisioForge\_FFMPEG\_Source.ax / VisioForge\_FFMPEG\_Source\_x64.ax; on Windows ARM64, VisioForge\_FFMPEG\_Source\_ARM64.ax in the app's `arm64` folder
-- VisioForge\_FFMPEG\_Encoder.ax / VisioForge\_FFMPEG\_Encoder\_x64.ax for file output through [`FFMPEGOutput`](../../general/output-formats/ffmpeg/)
+- VisioForge\_FFMPEG\_Encoder.ax / VisioForge\_FFMPEG\_Encoder\_x64.ax for file output through [`FFMPEGOutput`](../../general/output-formats/ffmpeg/), `WebMOutput`, `FLACOutput`, `OGGVorbisOutput` and `SpeexOutput`
 - Requires all files from Redist\FFMPEG folder (Redist\FFMPEG\arm64 for ARM64) and PATH variable updates
 - The SDK setup installs the x86 and x64 FFMPEG Source `.ax` files once for every VisioForge product, in `Program Files\Common Files\VisioForge\FFMPEG Source\x64` and `Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86` (`Program Files\Common Files\VisioForge\FFMPEG Source\x86` on 32-bit Windows), not in Redist\FFMPEG (the ARM64 one stays in Redist\FFMPEG\arm64): copy them from there, or take them from the `VisioForge.DotNet.Core.Redist.FFMPEG.<arch>` NuGet package
 
@@ -44469,7 +44471,7 @@ Step-by-step guide to migrate from DirectShow.NET (abandoned) to VisioForge .NET
 
 C# developers migrating from DirectShow.NET (directshowlib) to a modern .NET 6-10 video capture, playback, and processing SDK
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
@@ -45031,7 +45033,7 @@ Can I migrate from DirectShow.NET incrementally?
 
 Yes. VisioForge SDKs can coexist with DirectShow.NET in the same project. Replace one filter graph at a time.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg) [Get the Trial](/download)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
 [View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 

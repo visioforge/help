@@ -406,6 +406,28 @@ pipeline.OnStop += (sender, e) =>
 await pipeline.StartAsync();
 ```
 
+### VideoCaptureCore et VideoEditCore
+
+Sous Windows, `VideoCaptureCore` et `VideoEditCore` écrivent le Speex en Ogg avec la classe `SpeexOutput` de l'espace de noms `VisioForge.Core.Types.Output`, dans les applications x86 et x64. Déployez le paquet FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` ou `.x64`) ; le paquet XIPH n'est pas nécessaire. Il n'est plus mis à jour : supprimez-le du projet lors de la mise à jour du SDK.
+
+- `Mode` fixe la fréquence d'échantillonnage : `Narrowband` 8 kHz, `Wideband` 16 kHz, `UltraWideband` 32 kHz. `Auto` prend la plus proche de celle de la source, si bien qu'une source à 44,1 ou 48 kHz est écrite à 32 kHz.
+- `BitrateControl` choisit le contrôle de débit : `CBRQuality` et `VBRQuality` utilisent `Quality` (0-10), `CBRBitrate` et `ABR` utilisent `BitRate` (kbit/s), et `VBRBitrate` utilise la plus haute qualité VBR qui tient dans `BitRate`. `ABR` écrit au `BitRate` défini, sans adaptation du débit. `MaxBitRate` plafonne les deux modes VBR.
+- `Complexity`, `UseVAD` et `UseDTX` vont à l'encodeur ; `UseDenoise` et `UseAGC` ajoutent une réduction de bruit et un contrôle automatique du gain avant lui.
+
+```csharp
+var speex = new SpeexOutput
+{
+    Mode = SpeexEncodeMode.Wideband,
+    BitrateControl = SpeexBitrateControl.VBRQuality,
+    Quality = 8,
+    MaxBitRate = 24,
+    UseDenoise = true
+};
+
+core.Output_Format = speex; // core est VideoCaptureCore ou VideoEditCore
+core.Output_Filename = "voice.spx";
+```
+
 ## Optimisation des performances
 
 Lors de l'implémentation de l'encodage Speex, considérez ces stratégies d'optimisation :
@@ -416,7 +438,7 @@ Lors de l'implémentation de l'encodage Speex, considérez ces stratégies d'opt
 
 3. **Ajustez la complexité selon la plateforme** - Les applications mobiles peuvent bénéficier de valeurs de complexité plus faibles (2-4), tandis que les applications de bureau peuvent utiliser des valeurs plus élevées (5-8)
 
-4. **Utilisez ABR pour le streaming** - Le débit moyen offre une utilisation prévisible de la bande passante tout en maintenant une flexibilité de qualité
+4. **Utilisez ABR pour le streaming** - Le débit moyen offre une utilisation prévisible de la bande passante tout en maintenant une flexibilité de qualité (`SpeexOutput` dans `VideoCaptureCore` et `VideoEditCore` écrit l'ABR au `BitRate` défini, sans adaptation du débit)
 
 5. **Testez différents réglages de qualité** - Souvent un réglage de qualité de 5-7 produit d'excellents résultats sans taille de fichier excessive
 

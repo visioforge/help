@@ -44,7 +44,7 @@ Video Edit SDK .NET 2026.x supports `net472`, `net5.0-windows`, `net6.0-windows`
 </ItemGroup>
 ```
 
-`FastEdit_*Async` runs `vfffmpeg64.exe` from `VisioForge.DotNet.Core.Redist.FFMPEG.x64`. Without that package, on a machine without the SDK installer, the call fails through `OnError` with `vfffmpeg64.exe not found. Looked in: …`. Add WebM or XIPH output the same way — see "Optional codec packages" below.
+`FastEdit_*Async` runs `vfffmpeg64.exe` from `VisioForge.DotNet.Core.Redist.FFMPEG.x64`. Without that package, on a machine without the SDK installer, the call fails through `OnError` with `vfffmpeg64.exe not found. Looked in: …`. Add WebM output the same way — see "Optional codec packages" below.
 
 ### Full minimal csproj
 
@@ -138,9 +138,7 @@ The bundled set (see "NuGet packages" above) covers the FastEdit cut path, MP4 o
 
 | Output / source | Add to csproj |
 |---|---|
-| WebM (VP8/VP9 + Vorbis/Opus) | `VisioForge.DotNet.Core.Redist.WebM.x64` |
-| `FastEdit_*Async` (cut, join); timeline inputs other than WMV, ASF, WMA, WAV and MP3; FFmpeg-based output (custom muxers, network sinks) | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
-| Xiph (Vorbis/Theora/FLAC/Speex) standalone codecs | `VisioForge.DotNet.Core.Redist.XIPH.x64` |
+| `FastEdit_*Async` (cut, join); timeline inputs other than WMV, ASF, WMA, WAV and MP3; FFmpeg-based output (custom muxers, network sinks); WebM, FLAC, Ogg Vorbis and Speex output | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
 
 Pin all redist packages to **the same version as `VisioForge.DotNet.VideoEdit`** — version drift between main and redist is undefined behaviour. For a 32-bit deployment swap `.x64` for `.x86` and set `<PlatformTarget>x86</PlatformTarget>`.
 
@@ -164,7 +162,7 @@ These are the four most common production issues — flag any of them on first r
 
 **Cause**: the chosen `Output_Format` depends on a redist not referenced by the project, *or* the input file uses an exotic codec not in the default decoder set (e.g., HEVC in MOV on older Windows versions).
 
-**Fix (output)**: add the corresponding redist NuGet package and rebuild — for example, `VideoEdit1.Output_Format = new WebMOutput()` without `VisioForge.DotNet.Core.Redist.WebM.x64` triggers this on the WebM filter graph instantiation.
+**Fix (output)**: add the corresponding redist NuGet package and rebuild — for example, `VideoEdit1.Output_Format = new WebMOutput()` without `VisioForge.DotNet.Core.Redist.FFMPEG.x64` triggers this when the FFMPEG Encoder is created.
 
 **Fix (input)**: add `VisioForge.DotNet.Core.Redist.FFMPEG.x64`. The timeline opens every input except WMV, ASF, WMA, WAV and MP3 through its FFMPEG Source filter, and writes the warning `add the VisioForge.DotNet.Core.Redist.FFMPEG package` to the SDK log (not to `OnError`) when it is missing. Or transcode the input through `ffmpeg` to a known-good format first.
 

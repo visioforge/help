@@ -32,6 +32,9 @@ primary_api_classes:
 
 - **Una reanudación fallida termina la conversión**: cuando `Run` fallaba en `Position_Set` o en `Resume`, el fallo solo se informaba mediante `OnError`, así que la conversión continuaba con el grafo en pausa y `OnStop` no llegaba nunca. Ese fallo ahora detiene la conversión igual que `Stop`: la conversión termina, `OnStop` se dispara y el siguiente `Start` comienza de inmediato.
 
+- **Corrupción del heap en una aplicación que no crea hilos propios**: el trabajador de conversión y las llamadas de retorno de los filtros asignan memoria en el mismo gestor que el hilo principal, pero una aplicación que no crea ningún `TThread` propio dejaba ese gestor sin protección: podía fallar con infracciones de acceso aleatorias o quedarse con un grafo roto durante una conversión. La conversión y las llamadas de retorno de los filtros ya son seguras en esas aplicaciones, y una conversión ya no pierde un identificador de hilo en cada `Start`.
+- **`Stop` y el cierre del formulario durante una conversión**: con una conversión en curso, un `Stop` o el cierre del formulario podían liberar el grafo bajo el hilo de conversión y cerrar la aplicación. El desmontaje ahora espera a que ese hilo termine, así que un `Stop` emitido justo después de `Start` espera a la conversión que ya está en marcha; un `Stop` o un `Start` emitido desde un manejador `OnStart`, `OnStop`, `OnProgress`, `OnMotion` o de fotogramas de vídeo se ejecuta cuando la conversión ya no está bloqueada en ese manejador.
+
 ## Versión 10.0
 
 ### Mejoras Principales

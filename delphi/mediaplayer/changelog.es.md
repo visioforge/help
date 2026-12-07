@@ -31,6 +31,8 @@ Este documento detalla la evolución de la biblioteca TVFMediaPlayer, documentan
 
 - **`Play` reanudado desde la pausa devuelve `True`**: `Play` llamado con la reproducción en pausa reanudaba la reproducción pero devolvía `False`; ahora devuelve `True`.
 
+- **Corrupción del heap en una aplicación que no crea hilos propios**: las llamadas de retorno de vídeo y audio asignan memoria en el gestor de Delphi desde los hilos de los filtros, pero una aplicación que no crea ningún `TThread` propio dejaba ese gestor sin protección: podía fallar con infracciones de acceso aleatorias o quedarse con un grafo roto durante la reproducción. La reproducción y sus llamadas de retorno ya son seguras en esas aplicaciones.
+
 ## Versión 10.0: Manejo de Medios Mejorado y Personalización
 
 La versión 10.0 representa un avance significativo, enfocándose en introspección de medios mejorada, registro, personalización y compatibilidad.

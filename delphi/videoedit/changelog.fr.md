@@ -32,6 +32,9 @@ primary_api_classes:
 
 - **Une reprise échouée arrête la conversion** : lorsque `Run` échouait dans `Position_Set` ou dans `Resume`, l'échec était seulement signalé via `OnError`, si bien que la conversion continuait avec le graphe en pause et `OnStop` n'était jamais déclenché. Cet échec arrête désormais la conversion comme `Stop` : la conversion se termine, `OnStop` est déclenché et le `Start` suivant démarre immédiatement.
 
+- **Corruption du tas dans une application qui ne crée aucun thread propre** : le worker de conversion et les rappels des filtres allouent sur le même gestionnaire de mémoire que le thread principal, mais une application qui ne crée aucun `TThread` propre laissait ce gestionnaire sans protection : elle pouvait planter avec des violations d'accès aléatoires ou se retrouver avec un graphe cassé pendant une conversion. La conversion et les rappels des filtres sont désormais sûrs dans ces applications, et une conversion ne fuit plus un handle de thread à chaque `Start`.
+- **`Stop` et la fermeture du formulaire pendant une conversion** : avec une conversion en cours, un `Stop` ou la fermeture du formulaire pouvait libérer le graphe sous le thread de conversion et faire planter l'application. Le démontage attend désormais la fin de ce thread, si bien qu'un `Stop` émis juste après `Start` attend la conversion déjà en cours ; un `Stop` ou un `Start` émis depuis un gestionnaire `OnStart`, `OnStop`, `OnProgress`, `OnMotion` ou d'images vidéo est exécuté une fois la conversion débloquée de ce gestionnaire.
+
 ## Version 10.0
 
 ### Améliorations principales

@@ -41,6 +41,8 @@ primary_api_classes:
 
 - **Balayage des chaînes avec un tuner TV dans les applications 64 bits** : `OnTVTunerTuneChannels` était appelé depuis un enregistrement `TVFTVChannel` dont l'adresse était tronquée à 32 bits, si bien que le gestionnaire recevait des valeurs erronées ou que l'application plantait pendant le balayage. L'adresse complète de l'enregistrement est désormais passée, et le balayage FM ainsi que la notification de fin de balayage passent par le même message de fenêtre que le balayage TV, de sorte que `OnTVTunerTuneChannels` et `OnError` s'exécutent sur le thread principal pendant tout le balayage.
 
+- **Corruption du tas dans une application qui ne crée aucun thread propre** : le worker de capture, le thread d'événements de l'appareil DV et les rappels des filtres allouent sur le même gestionnaire de mémoire que le thread principal, mais une application qui ne crée aucun `TThread` propre laissait ce gestionnaire sans protection : elle pouvait planter avec des violations d'accès aléatoires ou se retrouver avec un graphe cassé pendant la capture. La capture et les rappels des filtres sont désormais sûrs dans ces applications, et une capture DV ne fuit plus un handle de thread à chaque `Start`. Un `Stop` émis depuis un gestionnaire d'événement de filtre est exécuté une fois le gestionnaire terminé.
+
 ## Version 11.00 — Encodage GPU amélioré et prise en charge des Delphi modernes
 
 - **Compatibilité framework étendue** : ajout de la prise en charge des environnements de développement Delphi 10.4 et 11.0

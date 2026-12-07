@@ -58,6 +58,8 @@ Les principaux avantages de WebM incluent :
 
 Sur les plateformes Windows, l'implémentation de VisioForge tire parti de la classe [WebMOutput](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.Output.WebMOutput.html) de l'espace de noms `VisioForge.Core.Types.X.Output`.
 
+`VideoCaptureCore` et `VideoEditCore` écrivent le WebM avec le FFMPEG Encoder, vidéo VP8 ou VP9 et audio Vorbis, dans les applications x86 et x64. Déployez le paquet FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` ou `.x64`) ; le paquet WebM n'est pas nécessaire. Il n'est plus mis à jour : supprimez-le du projet lors de la mise à jour du SDK. Les réglages de `WebMOutput` s'appliquent dans les deux, `Video_Encoder = WebMVideoEncoder.VP9` compris. La sortie WebM a besoin de vidéo : le mode `AudioCapture` et une timeline sans vidéo font échouer le démarrage avec un message `OnError`.
+
 ### Configuration de base
 
 Pour implémenter rapidement la sortie WebM dans votre application Windows :
@@ -103,10 +105,18 @@ Une configuration correcte des keyframes est cruciale pour un streaming et un po
 
 ```csharp
 // Paramètres de keyframe
-webmOutput.Video_Keyframe_MinInterval = 30;   // Nombre minimum d'images entre keyframes
 webmOutput.Video_Keyframe_MaxInterval = 300;  // Nombre maximum d'images entre keyframes
 webmOutput.Video_Keyframe_Mode = VP8KeyframeMode.Auto;
 ```
+
+Ou un intervalle fixe exprimé en temps (unités de 100 ns, ici 2 s), compté en images de la cadence de la source :
+
+```csharp
+webmOutput.Video_Keyframe_Mode = VP8KeyframeMode.Disabled;
+webmOutput.Video_FixedKeyframeInterval = 20_000_000;
+```
+
+`Video_Keyframe_MinInterval` est obsolète : seule une valeur égale à `Video_Keyframe_MaxInterval`, un intervalle fixe en images, s'applique.
 
 ### Optimisation des performances
 
@@ -114,8 +124,8 @@ webmOutput.Video_Keyframe_Mode = VP8KeyframeMode.Auto;
 
 ```csharp
 // Paramètres de performance
-webmOutput.Video_CPUUsed = 0;           // Plage : -16 à 16 (plus élevé = encodage plus rapide, qualité inférieure)
-webmOutput.Video_LagInFrames = 25;      // Tampon d'anticipation d'images (plus élevé = meilleure qualité)
+webmOutput.Video_CPUUsed = 0;           // Plage : -16 à 16, VP9 -8 à 8 (plus élevé = encodage plus rapide, qualité inférieure)
+webmOutput.Video_LagInFrames = 25;      // Tampon d'anticipation d'images, jusqu'à 25 (plus élevé = meilleure qualité)
 webmOutput.Video_ErrorResilient = true; // Activer pour les applications de streaming
 ```
 
@@ -306,8 +316,8 @@ var av1 = new AOMAV1EncoderSettings
 
 Pour implémenter la sortie WebM, ajoutez les paquets NuGet appropriés à votre projet :
 
-- Pour les plateformes x86 : [VisioForge.DotNet.Core.Redist.WebM.x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.WebM.x86)
-- Pour les plateformes x64 : [VisioForge.DotNet.Core.Redist.WebM.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.WebM.x64)
+- Pour les plateformes x86 : [VisioForge.DotNet.Core.Redist.FFMPEG.x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86)
+- Pour les plateformes x64 : [VisioForge.DotNet.Core.Redist.FFMPEG.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64)
 
 ## Ressources d'apprentissage
 

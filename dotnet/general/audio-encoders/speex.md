@@ -407,6 +407,28 @@ pipeline.OnStop += (sender, e) =>
 await pipeline.StartAsync();
 ```
 
+### VideoCaptureCore and VideoEditCore
+
+On Windows, `VideoCaptureCore` and `VideoEditCore` write Speex in Ogg with the `SpeexOutput` class of the `VisioForge.Core.Types.Output` namespace, in x86 and x64 apps. Deploy the FFMPEG package (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` or `.x64`); the XIPH package is not needed. It is no longer updated: remove it from the project when you update the SDK.
+
+- `Mode` sets the sample rate: `Narrowband` 8 kHz, `Wideband` 16 kHz, `UltraWideband` 32 kHz. `Auto` takes the one nearest the source, so a 44.1 or 48 kHz source is written at 32 kHz.
+- `BitrateControl` picks the rate control: `CBRQuality` and `VBRQuality` use `Quality` (0-10), `CBRBitrate` and `ABR` use `BitRate` (kbps), and `VBRBitrate` uses the highest VBR quality that fits `BitRate`. `ABR` writes at the set `BitRate` without rate adaptation. `MaxBitRate` caps both VBR modes.
+- `Complexity`, `UseVAD` and `UseDTX` go to the encoder; `UseDenoise` and `UseAGC` add noise reduction and automatic gain control before it.
+
+```csharp
+var speex = new SpeexOutput
+{
+    Mode = SpeexEncodeMode.Wideband,
+    BitrateControl = SpeexBitrateControl.VBRQuality,
+    Quality = 8,
+    MaxBitRate = 24,
+    UseDenoise = true
+};
+
+core.Output_Format = speex; // core is VideoCaptureCore or VideoEditCore
+core.Output_Filename = "voice.spx";
+```
+
 ## Performance Optimization
 
 When implementing Speex encoding, consider these optimization strategies:
@@ -417,7 +439,7 @@ When implementing Speex encoding, consider these optimization strategies:
 
 3. **Adjust complexity based on platform** - Mobile applications may benefit from lower complexity values (2-4), while desktop applications can use higher values (5-8)
 
-4. **Use ABR for streaming** - Average Bit Rate provides predictable bandwidth usage while maintaining quality flexibility
+4. **Use ABR for streaming** - Average Bit Rate provides predictable bandwidth usage while maintaining quality flexibility (`SpeexOutput` in `VideoCaptureCore` and `VideoEditCore` writes ABR at the set `BitRate`, without rate adaptation)
 
 5. **Test different quality settings** - Often a quality setting of 5-7 provides excellent results without excessive file size
 

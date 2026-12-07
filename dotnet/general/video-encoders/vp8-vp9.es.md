@@ -235,7 +235,7 @@ Optimice el rendimiento de codificación con estas configuraciones:
 
 ```csharp
 var vpx = new VP8EncoderSettings();  // o VP9EncoderSettings
-vpx.CPUUsed = 0;           // Rango: -16 a 16, valores más altos favorecen velocidad sobre calidad
+vpx.CPUUsed = 0;           // Rango: -16 a 16 (VP9: -9 a 9), valores más altos favorecen velocidad sobre calidad
 vpx.NumOfThreads = 4;      // Especificar número de hilos de codificación
 vpx.TokenPartitions = VPXTokenPartitions.Eight;  // Habilitar procesamiento de tokens paralelo
 ```

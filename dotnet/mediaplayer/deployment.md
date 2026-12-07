@@ -81,8 +81,7 @@ NuGet packages provide the simplest deployment method, automatically handling th
   * [x86 Version](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x86/)
   * [x64 Version](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x64/)
   * [ARM64 Version](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.arm64/)
-* **WebM Output Package**:
-  * [x86 Version](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.WebM.x86/)
+* **WebM**: no separate package - the FFMPEG package plays WebM. `VisioForge.DotNet.Core.Redist.WebM.x86` and `.x64` are no longer needed and are no longer updated: remove them from the project when you update the SDK - they pin an older `VisioForge.DotNet.Core.Redist.Base.x86`/`.x64` and NuGet reports a version conflict.
 
 ##### Source Support
 
@@ -93,9 +92,7 @@ NuGet packages provide the simplest deployment method, automatically handling th
 
 ##### Audio Format Support
 
-* **XIPH Formats Package** (Ogg, Vorbis, FLAC output/source):
-  * [x86 Version](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x86/)
-  * [x64 Version](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x64/)
+* **Ogg Vorbis, FLAC and Speex**: no separate package - the FFMPEG package plays them. `VisioForge.DotNet.Core.Redist.XIPH.x86` and `.x64` are no longer needed and are no longer updated: remove them from the project when you update the SDK - they pin an older `VisioForge.DotNet.Core.Redist.Base.x86`/`.x64` and NuGet reports a version conflict.
 
 > **LAV Filters:** `MediaPlayerCore` no longer uses LAV Filters and needs no LAV package. The `LAV` and `GPU` source modes were removed: use `FFMPEG`, and set `Source_FFMPEG_HWDecoder` to pick a hardware decoder. LAV Filters that you install yourself can still be named with `Custom_Splitter` and `Custom_Video_Decoder`. In `File_DS`, when no installed DirectShow splitter can take the file - stock Windows has no MP4 or MKV splitter - the SDK plays it through the FFMPEG Source, so the FFMPEG package is needed for such files too. Multiple video stream mappings (`Multiple_Video_Streams_Mappings_Add`) still need a system splitter.
 
@@ -113,9 +110,7 @@ For scenarios where you prefer installer-based deployment, the SDK offers automa
 
 #### Media Format Support
 
-* **FFMPEG Package** (for file/IP camera sources):
-  * [x86 Installer](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe)
-  * [x64 Installer](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
+* **FFMPEG Package** (for file/IP camera sources): no installer - deploy the FFMPEG NuGet package, or copy its files as described under Manual Installation below.
 
 #### Source Support
 
@@ -126,9 +121,7 @@ For scenarios where you prefer installer-based deployment, the SDK offers automa
 
 #### Audio Format Support
 
-* **XIPH Formats Package** (Ogg, Vorbis, FLAC output/source):
-  * [x86 Installer](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x86.exe)
-  * [x64 Installer](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x64.exe)
+* **Ogg Vorbis, FLAC and Speex**: no installer - deploy them as FFMPEG above. The XIPH installers are no longer needed.
 
 ## Manual Installation
 
@@ -197,12 +190,7 @@ The SDK uses various DirectShow filters for specific functionality. Below is a c
 
 #### WebM Decoding
 
-* VisioForge_WebM_Ogg_Source.ax
-* VisioForge_WebM_Source.ax
-* VisioForge_WebM_Split.ax
-* VisioForge_WebM_Vorbis_Decoder.ax
-* VisioForge_WebM_VP8_Decoder.ax
-* VisioForge_WebM_VP9_Decoder.ax
+* No separate filters: WebM files play through the FFMPEG Source above.
 
 #### Network Streaming Sources
 
@@ -212,9 +200,7 @@ The SDK uses various DirectShow filters for specific functionality. Below is a c
 
 #### Audio Format Sources
 
-* VisioForge_Xiph_FLAC_Source.ax (FLAC source)
-* VisioForge_Xiph_Ogg_Demux2.ax (Ogg Vorbis source)
-* VisioForge_Xiph_Vorbis_Decoder.ax (Ogg Vorbis source)
+* No separate filters: Ogg Vorbis, FLAC and Speex files play through the FFMPEG Source above.
 
 ### Special Feature Filters
 

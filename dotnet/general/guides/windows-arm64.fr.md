@@ -32,7 +32,7 @@ quels paquets référencer, et où se trouvent les deux problèmes connus.
 |---|---|
 | Media Blocks SDK .NET (`MediaBlocksPipeline`) | Oui. GStreamer, les plugins de codecs, le moteur de rendu vidéo et les décodeurs de fichiers sont ARM64. |
 | `VideoCaptureCoreX`, `VideoEditCoreX`, `MediaPlayerCoreX` | Oui. |
-| `VideoCaptureCore`, `VideoEditCore`, `MediaPlayerCore` (DirectShow) | En partie. `VisioForge.DotNet.Core.Redist.Base.arm64` contient les filtres de base, les effets vidéo, l'améliorateur audio, les mélangeurs vidéo et audio, le moteur de rendu audio WASAPI, la source audio ASIO et la capture d'écran Desktop Duplication ; `Redist.MP4.arm64` les sorties MP4, MPEG-TS, MKV et HLS avec les encodeurs H.264/H.265 de Media Foundation ; `Redist.FFMPEG.arm64` le filtre FFMPEG Source, les décodeurs vidéo et audio FFMPEG et l'exécutable FFmpeg de `FFMPEGEXEOutput`, si bien que `MediaPlayerCore` lit les fichiers en natif avec `MediaPlayerSourceMode.FFMPEG`. Les composants de la liste ci-dessous n'ont pas de version ARM64. |
+| `VideoCaptureCore`, `VideoEditCore`, `MediaPlayerCore` (DirectShow) | En partie. `VisioForge.DotNet.Core.Redist.Base.arm64` contient les filtres de base, les effets vidéo, l'améliorateur audio, les mélangeurs vidéo et audio, le moteur de rendu audio WASAPI, la source audio ASIO, la capture d'écran Desktop Duplication et le pont GMF de la capture séparée ; `Redist.MP4.arm64` les sorties MP4, MPEG-TS, MKV et HLS avec les encodeurs H.264/H.265 de Media Foundation ; `Redist.FFMPEG.arm64` le filtre FFMPEG Source, les décodeurs vidéo et audio FFMPEG et l'exécutable FFmpeg de `FFMPEGEXEOutput`, si bien que `MediaPlayerCore` lit les fichiers en natif avec `MediaPlayerSourceMode.FFMPEG`. Les composants de la liste ci-dessous n'ont pas de version ARM64. |
 
 NDI et les SDK de caméras Basler, Allied Vision et Spinnaker n'ont pas de version ARM64, et leurs
 blocs signalent une erreur dans un processus ARM64. Les caméras GenICam et RealSense et les blocs
@@ -51,17 +51,17 @@ classiques n'ont pas de version ARM64 :
 | Decklink Source | Capture Decklink dans `VideoCaptureCore`. |
 | What You Hear Source | Capture de l'audio du système dans `VideoCaptureCore`. |
 | MJPEG Decoder | Le repli pour les caméras MJPEG quand les décodeurs FFMPEG sont absents, dans `VideoCaptureCore` ; avec `Redist.FFMPEG.arm64`, les caméras MJPEG fonctionnent en natif. |
-| GMFBridge | La capture séparée (la valeur par défaut, `SeparateCapture_GMFMode = true`) et la capture de tuner TV (BDA) dans `VideoCaptureCore` ; avec `SeparateCapture_GMFMode = false`, les filtres bridge ARM64 assurent la capture séparée en natif. |
 | Matroska Muxer | La sortie MKV héritée, `MKVv1Output`, dans `VideoCaptureCore`. |
 | VSFilter | Sous-titres externes dans `MediaPlayerCore`. |
 | Memory Source | Lecture d'un flux en mémoire via un splitter personnalisé dans `MediaPlayerCore` ; sans splitter personnalisé, la source FFMPEG le lit en natif. |
 | Audio Tempo | Le réglage du tempo audio, de 0,5× à 4×, dans `MediaPlayerCore`. |
-| Network Streamer et RTSP Sink | Streaming réseau, y compris la sortie RTSP, dans `VideoCaptureCore` et `VideoEditCore`. |
+| Network Streamer et RTSP Sink | Le streaming `NetworkStreamingFormat.External` dans `VideoCaptureCore` et `VideoEditCore`. Dans `VideoCaptureCore`, un `FFMPEGEXEOutput` avec `UsePipe = false`, pour l'enregistrement ou pour le streaming réseau `*_FFMPEG_EXE` ; FFmpeg.exe en mode pipe (`UsePipe = true`, la valeur par défaut) fonctionne en natif avec le FFmpeg.exe ARM64 de `Redist.FFMPEG.arm64`. Le `UsePipe` qui compte pour le streaming est celui de `Output_Format` quand c'est un `FFMPEGEXEOutput` en mode `VideoCapture`, `IPCapture`, `PushSourceCapture`, `CustomCapture` ou `DecklinkSourceCapture` (un seul FFmpeg.exe enregistre et diffuse) ; sinon, celui de `Network_Streaming_Output`. Dans `VideoEditCore`, le streaming réseau `UDP_FFMPEG_EXE`, `RTMP_FFMPEG_EXE` et `RTSP_FFMPEG_EXE` en aperçu, qui n'utilise jamais de pipe ; son enregistrement par FFmpeg.exe utilise toujours un pipe et fonctionne en natif. La sortie RTSP (`NetworkStreamingFormat.RTSP_H264_AAC_SW`) a aussi besoin des encodeurs H.264 et AAC de la sortie MP4 héritée et n'est pas disponible sous ARM64 ; `RTSPServerOutput` dans `VideoCaptureCoreX` et `RTSPServerBlock` dans Media Blocks SDK .NET diffusent le RTSP en natif. |
 | Encryptor et Decryptor v8 et v9 | Lecture de fichiers chiffrés dans `MediaPlayerCore` ; enregistrement chiffré dans `VideoCaptureCore` et `VideoEditCore`. |
-| FFMPEG Encoder | Sortie FFmpeg, `FFMPEGOutput`, dans `VideoCaptureCore` et `VideoEditCore`. |
+| FFMPEG Encoder | Sortie FFmpeg, `FFMPEGOutput`, et les sorties WebM, FLAC, Ogg Vorbis et Speex, dans `VideoCaptureCore` et `VideoEditCore`. |
 | LAV Filters | Décodage via les filtres LAV que vous désignez vous-même avec `Custom_Splitter` ou `Custom_Video_Decoder` dans `MediaPlayerCore`. |
-| Filtres WebM et Xiph | Les sorties WebM, FLAC, Ogg Vorbis et Speex dans `VideoCaptureCore` et `VideoEditCore`. |
 | Encodeurs et muxers DirectShow hérités | La sortie MP4 héritée, `MP4Output`, avec ses encodeurs H.264, AAC et NVENC, dans `VideoCaptureCore` et `VideoEditCore`. |
+
+Le pont GMF a une version ARM64 dans `Redist.Base.arm64`, que charge la capture séparée. La capture de tuner TV (BDA) dans `VideoCaptureCore`, et la capture séparée sans le redist activé (`CustomRedist`), créent le pont par son enregistrement COM : elles ne sont donc pas prises en charge dans un processus ARM64.
 
 Le mode source `FFMPEG` de `MediaPlayerCore` et `IPSourceEngine.Auto_FFMPEG`, qui remplacent les
 modes LAV et GPU et `Auto_LAV` supprimés, lisent via la source FFMPEG : ils fonctionnent donc en ARM64. Une application qui a besoin

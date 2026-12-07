@@ -232,6 +232,8 @@ await pipeline.StartAsync();
 
 For passthrough recording without decoding (e.g., saving the raw MPEG-TS stream), use `SRTRAWSourceBlock` instead.
 
+When the recording keeps the original video and audio (`SRTRAWSourceBlock` → `MPEGTSDemuxBlock` → parsers → an MP4 or MKV sink), set `demux.Settings.SkewCorrections = false` before the pipeline starts. With the default, the demuxer's live clock correction moves some packets a few milliseconds back during the first second, and the file gets video and audio timestamps that go backwards. The setting needs GStreamer 1.28 or newer; on an older runtime, such as the distribution GStreamer on Linux, it is not applied and the SDK log carries a warning.
+
 ## Encryption
 
 SRT supports AES encryption with 128, 192, or 256-bit keys. Both sender and receiver must use the same passphrase and key length.

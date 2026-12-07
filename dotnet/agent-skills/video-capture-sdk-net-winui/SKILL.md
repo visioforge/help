@@ -207,7 +207,7 @@ Five most common production issues in WinUI 3 — flag any of them on first run.
 
 ### 1. `DllNotFoundException` / "Unable to load DLL 'VisioForge_*'" (unpackaged)
 
-**Cause**: in unpackaged mode the native DLLs from `VisioForge.DotNet.Core.Redist.*.x64` need to be in the executable's directory. The redist packages' build targets copy them there (some packages, such as FFMPEG, VLC and XIPH, into its `x64` subfolder), as in WPF and WinForms, but only for a project that references the redist packages itself: the targets do not flow through another project's references.
+**Cause**: in unpackaged mode the native DLLs from `VisioForge.DotNet.Core.Redist.*.x64` need to be in the executable's directory. The redist packages' build targets copy them there (some packages, such as FFMPEG and VLC, into its `x64` subfolder), as in WPF and WinForms, but only for a project that references the redist packages itself: the targets do not flow through another project's references.
 
 **Fix**: reference the redist packages in the app project itself (see `references/Sample.csproj`), then rebuild or publish (for a self-contained unpackaged app: `dotnet publish -c Release -r win-x64 --self-contained true /p:WindowsAppSDKSelfContained=true /p:WindowsPackageType=None`). Verify by listing the output folder — the `VisioForge_*` files must sit next to the .exe or in its `x64` folder.
 
@@ -225,7 +225,7 @@ Five most common production issues in WinUI 3 — flag any of them on first run.
 
 ### 4. `OnError` fires with "Codec not found" / "Filter not registered"
 
-**Cause**: output format depends on a redist not referenced by the project (e.g. `VisioForge.DotNet.Core.Redist.WebM.x64` for WebM, `VisioForge.DotNet.Core.Redist.FFMPEG.x64` for FFMPEG-based muxers).
+**Cause**: output format depends on a redist not referenced by the project (e.g. `VisioForge.DotNet.Core.Redist.FFMPEG.x64` for WebM and the other FFMPEG-based outputs).
 
 **Fix**: add the corresponding redist NuGet package, pin it to the same version as the main package, and rebuild. The bundled `Sample.csproj` already includes VideoCapture, MP4, and FFMPEG; that covers MP4 (CPU and GPU), AVI, WMV, MOV, MPEG-TS, and animated GIF.
 
@@ -244,7 +244,7 @@ Run through these after first integration:
 - [ ] WindowsAppSDK runtime is bundled (`<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>`) or installed on the target machine — otherwise the app fails to launch with a "Windows App Runtime" missing dialog before any SDK code runs.
 - [ ] `Video_CaptureDevices()` returns at least one device on the target machine and preview shows a non-black frame within ~1-2 s of `StartAsync` — confirms DirectShow / Media Foundation device enumeration works under the WinUI process.
 - [ ] Stopping and restarting capture from the UI does not leak `VideoCaptureCore` (always call `VideoCapture1.Dispose()` on `Window.Closed`).
-- [ ] If recording: output file is finalised correctly when the app exits cleanly (`StopAsync` runs to completion before `Dispose`); the chosen output format's redist is referenced (MP4 needs `MP4.x64`, WebM needs `WebM.x64`, etc.).
+- [ ] If recording: output file is finalised correctly when the app exits cleanly (`StopAsync` runs to completion before `Dispose`); the chosen output format's redist is referenced (MP4 needs `MP4.x64`, WebM needs `FFMPEG.x64`, etc.).
 - [ ] If a purchased licence is in use: `SetLicenseCertificateAsync` is called on every `VideoCaptureCore` instance before its `StartAsync` (otherwise the app runs in 30-day trial mode and aborts after 30 days with `"SDK TRIAL period (30 days) is over. Buy a license: https://www.visioforge.com/buy?utm_source=sdk-trial"`). Under MSIX, the certificate path is resolved via `Package.Current.InstalledLocation.Path`.
 - [ ] If publishing unpackaged: `dotnet publish -c Release -r win-x64 --self-contained true /p:WindowsAppSDKSelfContained=true /p:WindowsPackageType=None` — verify the redist files (`VisioForge_*` DLLs and `.ax` files, FFMPEG and VLC libraries) land in the publish root or its `x64` folder.
 - [ ] If publishing MSIX: open the `.msix` ZIP and confirm its root or its `x64` folder contains the VisioForge + redist DLLs and `.ax` files and that `Package.appxmanifest` declares the `runFullTrust` capability.

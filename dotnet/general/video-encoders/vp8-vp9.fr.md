@@ -235,7 +235,7 @@ Optimisez les performances d'encodage avec ces paramètres :
 
 ```csharp
 var vpx = new VP8EncoderSettings();  // ou VP9EncoderSettings
-vpx.CPUUsed = 0;           // Plage : -16 à 16, valeurs plus élevées favorisent la vitesse sur la qualité
+vpx.CPUUsed = 0;           // Plage : -16 à 16 (VP9 : -9 à 9), valeurs plus élevées favorisent la vitesse sur la qualité
 vpx.NumOfThreads = 4;      // Spécifier le nombre de threads d'encodage
 vpx.TokenPartitions = VPXTokenPartitions.Eight;  // Activer le traitement parallèle de jetons
 ```

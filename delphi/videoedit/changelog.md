@@ -32,6 +32,9 @@ primary_api_classes:
 
 - **A failed resume ends the conversion**: when `Run` failed in `Position_Set` or in `Resume`, the failure was only reported through `OnError`, so the conversion went on with the graph paused and `OnStop` never came. Such a failure now stops the conversion the same way as `Stop` does: the conversion ends, `OnStop` fires and the next `Start` begins at once.
 
+- **Heap corruption in an application that creates no threads of its own**: the conversion worker and the filter callbacks allocate on the same memory manager as the main thread, but an application that creates no `TThread` of its own left that memory manager unprotected — it could crash with random access violations or end up with a broken graph during a conversion. The conversion and the filter callbacks are now safe in such an application, and a conversion no longer leaks a thread handle per `Start`.
+- **`Stop` and a form close during a conversion**: with a conversion running, a `Stop` or a form close could free the graph under the conversion thread — the application could crash. The teardown now waits until that thread finishes, so a `Stop` issued right after `Start` waits for the conversion that is already running; a `Stop` or a `Start` issued from an `OnStart`, `OnStop`, `OnProgress`, `OnMotion` or video frame event handler is carried out once the conversion is not blocked in that handler.
+
 ## Version 10.0
 
 ### Core Improvements

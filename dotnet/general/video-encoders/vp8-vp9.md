@@ -235,7 +235,7 @@ Optimize encoding performance with these settings:
 
 ```csharp
 var vpx = new VP8EncoderSettings();  // or VP9EncoderSettings
-vpx.CPUUsed = 0;           // Range: -16 to 16, higher values favor speed over quality
+vpx.CPUUsed = 0;           // Range: -16 to 16 (VP9: -9 to 9), higher values favor speed over quality
 vpx.NumOfThreads = 4;      // Specify number of encoding threads
 vpx.TokenPartitions = VPXTokenPartitions.Eight;  // Enable parallel token processing
 ```

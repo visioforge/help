@@ -68,12 +68,11 @@ Les paquets NuGet offrent la méthode de déploiement la plus simple, ne nécess
 **Composants spécifiques au format** :
 
 - Sortie MP4 : [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x86/) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x64/) | [ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.arm64/)
-- Sortie WebM : [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.WebM.x86/)
-- Formats XIPH (Ogg, Vorbis, FLAC) : [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x86/) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x64/)
+- Sortie WebM, FLAC, Ogg Vorbis et Speex : le paquet FFMPEG ci-dessous, dans les applications x86 et x64. Les paquets WebM et XIPH ne sont pas nécessaires et ne sont plus mis à jour : supprimez-les du projet lors de la mise à jour du SDK ; ils imposent une version plus ancienne de `VisioForge.DotNet.Core.Redist.Base.x86`/`.x64` et NuGet signale un conflit de versions.
 
 **Composants de sources multimédias** :
 
-- FFMPEG (sortie fichier, diffusion réseau et toutes les méthodes `FastEdit_*` : découpe, jonction, multiplexage de flux, extraction audio) : [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86/) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/)
+- FFMPEG (sortie fichier y compris `WebMOutput`, `FLACOutput`, `OGGVorbisOutput` et `SpeexOutput`, diffusion réseau et toutes les méthodes `FastEdit_*` : découpe, jonction, multiplexage de flux, extraction audio) : [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86/) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/)
 
 > **Fichiers d'entrée :** `VideoEditCore` ouvre ses fichiers d'entrée, vidéo comme audio (MP4, MKV, AVI, M4A, FLAC et autres), avec le filtre FFMPEG Source du paquet FFMPEG : ajoutez donc ce paquet. Les fichiers WMV, ASF, WMA, WAV et MP3 s'ouvrent avec les filtres Windows. Les filtres LAV ne sont pas utilisés, même s'ils sont installés sur la machine. `FastEncrypt_Start` suit la même règle pour les fichiers MP4 : il les lit avec FFMPEG Source et copie la vidéo et jusqu'à six pistes audio dans le fichier chiffré sans les réencoder. Si FFMPEG Source ne peut pas ouvrir le fichier, ou si le fichier a plus de six pistes audio, `FastEncrypt_Start` renvoie `false` et `OnError` en donne la raison ; il ne se rabat pas sur un LAV Splitter installé.
 
@@ -91,11 +90,11 @@ Pour les scénarios où des droits administratifs sont disponibles, les installa
 
 **Composants de sources multimédias** :
 
-- Paquet FFMPEG : [x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
+- Paquet FFMPEG : pas d'installateur ; déployez le paquet NuGet FFMPEG ou copiez ses fichiers comme décrit sous Installation manuelle ci-dessous.
 
 **Composants spécifiques au format** :
 
-- Formats XIPH (Ogg, Vorbis, FLAC) : [x86](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x64.exe)
+- Sortie WebM, FLAC, Ogg Vorbis et Speex : déployez-la comme FFMPEG ci-dessus. Les installateurs WebM et XIPH ne sont plus nécessaires.
 
 **Installation et désinstallation** :
 
@@ -148,7 +147,7 @@ L'installation manuelle offre le plus haut niveau de contrôle sur le processus 
 **Source et encodeur FFMPEG** :
 
 - VisioForge_FFMPEG_Source.ax - Entrée multimédia basée sur FFMPEG
-- VisioForge_FFMPEG_Encoder.ax / VisioForge_FFMPEG_Encoder_x64.ax - sortie fichier avec [`FFMPEGOutput`](../general/output-formats/ffmpeg.md)
+- VisioForge_FFMPEG_Encoder.ax / VisioForge_FFMPEG_Encoder_x64.ax - sortie fichier avec [`FFMPEGOutput`](../general/output-formats/ffmpeg.md) (y compris `WebMOutput`, `FLACOutput`, `OGGVorbisOutput` et `SpeexOutput`)
 - Copiez tous les fichiers du dossier Redist\FFMPEG et ajoutez-les au PATH Windows
 - Le setup du SDK installe les fichiers `.ax` x86 et x64 de FFMPEG Source une seule fois pour tous les produits VisioForge, dans `Program Files\Common Files\VisioForge\FFMPEG Source\x64` et `Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86` (`Program Files\Common Files\VisioForge\FFMPEG Source\x86` sous Windows 32 bits), et non dans Redist\FFMPEG : copiez-les depuis ces dossiers ou prenez-les dans le paquet NuGet `VisioForge.DotNet.Core.Redist.FFMPEG.<arch>`
 
@@ -158,23 +157,9 @@ L'installation manuelle offre le plus haut niveau de contrôle sur le processus 
 
 ### Filtres spécifiques aux formats
 
-**Décodage WebM** :
+**Fichiers WebM, FLAC et Ogg Vorbis** :
 
-- VisioForge_WebM_Ogg_Source.ax - Prise en charge des conteneurs WebM/Ogg
-- VisioForge_WebM_Source.ax - Source format WebM
-- VisioForge_WebM_Split.ax - Démultiplexage WebM
-- VisioForge_WebM_Vorbis_Decoder.ax - Décodeur audio Vorbis
-- VisioForge_WebM_VP8_Decoder.ax - Décodeur vidéo VP8
-- VisioForge_WebM_VP9_Decoder.ax - Décodeur vidéo VP9
-
-**Source FLAC** :
-
-- VisioForge_Xiph_FLAC_Source.ax - Prise en charge du format audio FLAC
-
-**Source Ogg Vorbis** :
-
-- VisioForge_Xiph_Ogg_Demux2.ax - Démultiplexeur de conteneur Ogg
-- VisioForge_Xiph_Vorbis_Decoder.ax - Décodeur audio Vorbis
+- Pas de filtres séparés : ils sont ouverts par le FFMPEG Source ci-dessus.
 
 ### Filtres de fonctionnalités avancées
 

@@ -44,7 +44,7 @@ Media Player SDK .NET 2026.x supports `net472`, `netcoreapp3.1`, `net5.0-windows
 
 The default `Source_Mode` is `FFMPEG`: the SDK loads the VisioForge FFMPEG Source from `VisioForge.DotNet.Core.Redist.FFMPEG.x64` without registering it, so without that package, on a machine without the SDK installer, files do not open. LAV Filters are no longer used: the `LAV` and `GPU` modes were removed, use `FFMPEG`.
 
-If you need VLC-backed playback or the standalone WebM/Xiph decoders, add the matching redist explicitly — see "Optional codec packages" below.
+If you need VLC-backed playback, add the matching redist explicitly — see "Optional codec packages" below.
 
 ### Full minimal csproj
 
@@ -163,8 +163,6 @@ You only need these if your `Source_Mode` (or the input format) actually uses th
 | Source / format | Add to csproj |
 |---|---|
 | `Source_Mode = File_VLC` | `VisioForge.DotNet.Core.Redist.VLC.x64` |
-| WebM (VP8/VP9 + Vorbis/Opus) standalone decode path | `VisioForge.DotNet.Core.Redist.WebM.x64` |
-| Xiph (Vorbis/Theora) standalone decoders | `VisioForge.DotNet.Core.Redist.XIPH.x64` |
 
 Pin all redist packages to **the same version as `VisioForge.DotNet.MediaPlayer`** — version drift between main and redist is undefined behaviour.
 

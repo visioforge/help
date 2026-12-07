@@ -439,6 +439,14 @@ writers.
 
 Each demo carries a **Real-time playback** switch that toggles between the two recipes above.
 
+![The WPF Live Subtitles Demo on Windows: Whisper captions drawn over the playing video, the recognized lines listed below it](live-subtitles-whisper-wpf-windows.webp)
+
+![The MAUI Live Subtitles MB demo on Windows: the current caption above the timed transcript of a video file; this demo shows text only, no video](live-subtitles-whisper-maui-windows.webp)
+
+![The MAUI Live Subtitles MB demo on macOS (Mac Catalyst): the current caption above the timed transcript; this demo shows text only, no video](live-subtitles-whisper-maui-macos.webp)
+
+Video in the screenshots: [*Big Buck Bunny*](https://peach.blender.org/) © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), with a synthesized voice-over.
+
 ## See also
 
 - [Speech-to-Text Reference — SpeechToTextBlock](../../general/ai/speech-to-text.md)

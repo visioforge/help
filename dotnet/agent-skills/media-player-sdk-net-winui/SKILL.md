@@ -221,7 +221,7 @@ Six most common production issues in WinUI 3 — flag any of them on first run.
 
 ### 1. `DllNotFoundException` / "Unable to load DLL 'VisioForge_*'" (unpackaged)
 
-**Cause**: in unpackaged mode the native DLLs from `VisioForge.DotNet.Core.Redist.*.x64` need to be in the executable's directory. The redist packages' build targets copy them there (some packages, such as FFMPEG, VLC and XIPH, into its `x64` subfolder), as in WPF and WinForms, but only for a project that references the redist packages itself: the targets do not flow through another project's references.
+**Cause**: in unpackaged mode the native DLLs from `VisioForge.DotNet.Core.Redist.*.x64` need to be in the executable's directory. The redist packages' build targets copy them there (some packages, such as FFMPEG and VLC, into its `x64` subfolder), as in WPF and WinForms, but only for a project that references the redist packages itself: the targets do not flow through another project's references.
 
 **Fix**: reference the redist packages in the app project itself (see `references/Sample.csproj`), then rebuild or publish (for a self-contained unpackaged app: `dotnet publish -c Release -r win-x64 --self-contained true /p:WindowsAppSDKSelfContained=true /p:WindowsPackageType=None`). Verify by listing the output folder — the `VisioForge_*` files must sit next to the .exe or in its `x64` folder.
 

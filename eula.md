@@ -147,7 +147,7 @@ This Agreement constitutes the entire agreement between you and Licensor regardi
 
 ## 14. INSTALLATION REPORT
 
-**14.1.** The installers of the .NET SDKs, of FFMPEG Source, VLC Source, RTSP, Video Encryption SDK and the Encoding and Processing Filters Packs, and of the Delphi and ActiveX All-in-One SDKs send Licensor one short report over HTTPS when the installation ends: that it finished (the Windows installers also report one that failed or was cancelled), the product, its version and, for the Windows installers, whether it was a first install or an upgrade. The Unity package sends the same report the first time a project that contains it is opened in the Unity Editor, once per project folder for each user account.
+**14.1.** The installers of the .NET SDKs, of FFMPEG Source, VLC Source, RTSP, Video Encryption SDK and the Encoding and Processing Filters Packs, and of the Delphi and ActiveX All-in-One SDKs send Licensor one short report over HTTPS when the installation ends, and the Windows installers also send one when it starts: the outcome (finished; for the Windows installers, also started, failed or cancelled), the product, its version and, for the Windows installers, whether it was a first install or an upgrade. The Unity package sends the same report the first time a project that contains it is opened in the Unity Editor, once per project folder for each user account.
 
 **14.2.** The report contains no name, user name, computer name, file path or other identifier. Like any web request, it reaches Licensor's server from your IP address; the address is not stored with the report or passed on. Licensor uses the reports only to count the installations of each product and to find installers that fail.
 

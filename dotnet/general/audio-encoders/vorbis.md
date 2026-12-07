@@ -55,6 +55,8 @@ The [`WebMOutput`](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X
 
 The [`OGGVorbisOutput`](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.Output.OGGVorbisOutput.html) class in namespace `VisioForge.Core.Types.X.Output` provides detailed control over VBR/bitrate modes for OGG-containerised Vorbis. Windows only.
 
+`VideoCaptureCore` and `VideoEditCore` write it in x86 and x64 apps. Deploy the FFMPEG package (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` or `.x64`); the XIPH package is not needed. It is no longer updated: remove it from the project when you update the SDK. In `VorbisMode.Bitrate` the file keeps `AvgBitRate` on average, within `MinBitRate` and `MaxBitRate`; in `VorbisMode.Quality` it follows `Quality`.
+
 #### 3. Flexible VorbisEncoderSettings (cross-platform)
 
 The [`VorbisEncoderSettings`](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.AudioEncoders.VorbisEncoderSettings.html) class in namespace `VisioForge.Core.Types.X.AudioEncoders` drives Vorbis encoding on the X engines (`VideoCaptureCoreX`, `VideoEditCoreX`) and Media Blocks (`VorbisEncoderBlock`). This is the recommended path for cross-platform projects.

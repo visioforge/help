@@ -41,6 +41,8 @@ primary_api_classes:
 
 - **Exploración de canales con un sintonizador de TV en aplicaciones de 64 bits**: `OnTVTunerTuneChannels` se llamaba desde un registro `TVFTVChannel` cuya dirección se truncaba a 32 bits, así que el manejador recibía valores basura o la aplicación se cerraba al explorar canales. Ahora se pasa la dirección completa del registro, y la exploración FM y el aviso de fin de exploración pasan por el mismo mensaje de ventana que la exploración de TV, de modo que `OnTVTunerTuneChannels` y `OnError` se ejecutan en el hilo principal durante toda la exploración.
 
+- **Corrupción del heap en una aplicación que no crea hilos propios**: el trabajador de captura, el hilo de eventos del dispositivo DV y las llamadas de retorno de los filtros asignan memoria en el mismo gestor que el hilo principal, pero una aplicación que no crea ningún `TThread` propio dejaba ese gestor sin protección: podía fallar con infracciones de acceso aleatorias o quedarse con un grafo roto durante la captura. La captura y las llamadas de retorno de los filtros ya son seguras en esas aplicaciones, y una captura DV ya no pierde un identificador de hilo en cada `Start`. Un `Stop` emitido desde un manejador de evento de filtro se ejecuta cuando el manejador retorna.
+
 ## Versión 11.00 - Codificación GPU Mejorada y Soporte para Delphi Moderno
 
 - **Compatibilidad de Framework Expandida**: Añadido soporte para entornos de desarrollo Delphi 10.4 y 11.0

@@ -179,10 +179,8 @@ Add these only if your output format or source uses them. MP4 output (Media Foun
 
 | Output / source | Add to csproj |
 |---|---|
-| WebM (VP8/VP9 + Vorbis/Opus) | `VisioForge.DotNet.Core.Redist.WebM.x64` |
-| IP cameras (`IPSourceEngine.Auto_FFMPEG`, the default), H.264 camera formats, FFmpeg-based output (custom muxers, network sinks) | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
+| IP cameras (`IPSourceEngine.Auto_FFMPEG`, the default), H.264 camera formats, FFmpeg-based output (custom muxers, network sinks); WebM, FLAC, Ogg Vorbis and Speex output | `VisioForge.DotNet.Core.Redist.FFMPEG.x64` |
 | VLC-based source | `VisioForge.DotNet.Core.Redist.VLC.x64` |
-| Xiph (Vorbis/Theora) standalone codecs | `VisioForge.DotNet.Core.Redist.XIPH.x64` |
 
 Pin all redist packages to **the same version as `VisioForge.DotNet.VideoCapture`** — version drift between main and redist is undefined behaviour.
 
@@ -208,7 +206,7 @@ These are the four most common production issues — flag any of them on first r
 
 **Cause**: output format depends on a redist not referenced by the project (see "Optional codec packages" above).
 
-**Fix**: add the corresponding redist NuGet package and rebuild. For example, recording to WebM without `VisioForge.DotNet.Core.Redist.WebM.x64` triggers this on the WebM filter graph instantiation.
+**Fix**: add the corresponding redist NuGet package and rebuild. For example, recording to WebM without `VisioForge.DotNet.Core.Redist.FFMPEG.x64` triggers this when the FFMPEG Encoder is created.
 
 ### 4. Preview is black / frozen on first frame
 

@@ -254,6 +254,8 @@ if (!FLACEncoderSettings.IsAvailable())
 
 La clase [FLACOutput](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.Output.FLACOutput.html) proporciona configuraciones solo para Windows para el codificador FLAC. Esta clase implementa tanto las interfaces `IVideoEditBaseOutput` como `IVideoCaptureBaseOutput`, haciéndola adecuada tanto para escenarios de edición como de captura de video.
 
+`VideoCaptureCore` y `VideoEditCore` escriben FLAC en aplicaciones x86 y x64. Despliegue el paquete FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` o `.x64`); el paquete XIPH no es necesario. Ya no se actualiza: elimínelo del proyecto al actualizar el SDK. Todas las propiedades siguientes se aplican al archivo.
+
 ### Propiedades
 
 #### Nivel de compresión
@@ -300,6 +302,8 @@ La clase [FLACOutput](https://api.visioforge.org/dotnet/api/VisioForge.Core.Type
 - **Predeterminado**: `false`
 - **Descripción**: Habilita la codificación mid-side adaptativa para flujos estéreo. Esto proporciona codificación más rápida que la codificación mid-side completa pero con compresión ligeramente menor al cambiar adaptativamente entre codificación independiente y mid-side.
 
+Con cualquiera de las dos opciones activada, el codificador elige la codificación estéreo de cada trama; con ambas desactivadas, los canales se codifican de forma independiente.
+
 #### Parámetros Rice
 
 ##### Rice mínimo
@@ -315,6 +319,8 @@ La clase [FLACOutput](https://api.visioforge.org/dotnet/api/VisioForge.Core.Type
 - **Tipo**: `int`
 - **Predeterminado**: 3
 - **Descripción**: Establece el orden de partición residual máximo. El residual se particiona en 2^min a 2^max piezas, cada una con su propio parámetro Rice. Las configuraciones óptimas típicamente dependen del tamaño del bloque, con mejores resultados cuando blocksize/(2^n)=128.
+
+`RiceMin` y `RiceMax` se usan hasta 8; un valor mayor cuenta como 8.
 
 #### Opciones avanzadas
 

@@ -57,11 +57,10 @@ Agregue los paquetes NuGet requeridos a su proyecto de aplicación, y después d
 
 **Paquetes Específicos por Característica:**
 
-- Integración FFMPEG (cámaras IP con el motor predeterminado `Auto_FFMPEG`, formatos de cámara H.264, salida de archivo y streaming de red): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64)
+- Integración FFMPEG (cámaras IP con el motor predeterminado `Auto_FFMPEG`, formatos de cámara H.264, salida de archivo incluidas `WebMOutput`, `FLACOutput`, `OGGVorbisOutput` y `SpeexOutput`, y streaming de red): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64)
 - Soporte de Salida MP4: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x64) | [ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.arm64) (`MP4HWOutput` y las demás salidas de Media Foundation con codificadores de Microsoft, y la fuente RTSP de baja latencia)
 - Integración de Fuente VLC (para fuentes de archivo/cámara IP): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VLC.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VLC.x64) | [ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VLC.arm64)
-- Formato de Salida WebM: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.WebM.x86)
-- Soporte de Formatos XIPH (Ogg, Vorbis, FLAC): [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x64)
+- Salida WebM, FLAC, Ogg Vorbis y Speex: el paquete FFMPEG anterior, en aplicaciones x86 y x64. Los paquetes WebM y XIPH no son necesarios y ya no se actualizan: elimínelos del proyecto al actualizar el SDK; fijan una versión anterior de `VisioForge.DotNet.Core.Redist.Base.x86`/`.x64` y NuGet informa de un conflicto de versiones.
 - Soporte de Cámara Virtual: [x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VirtualCamera.x86) | [x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VirtualCamera.x64) | [ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.VirtualCamera.arm64)
 
 > **Windows ARM64:** la mayoría de los filtros DirectShow de los motores clásicos aún no tienen una versión ARM64. Una aplicación que se ejecuta como proceso ARM64 no puede cargarlos. Las aplicaciones AnyCPU también suelen ejecutarse allí como ARM64. En Windows ARM64, use `VideoCaptureCoreX` o Media Blocks SDK .NET, o compile la aplicación para x64 (`PlatformTarget` con el valor `x64`; se ejecuta en emulación).
@@ -79,11 +78,11 @@ Para escenarios donde el acceso de administrador está disponible, los instalado
 
 **Instaladores Específicos por Característica:**
 
-- Integración FFMPEG: [x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
+- Integración FFMPEG: sin instalador; despliegue el paquete NuGet FFMPEG o copie sus archivos como se describe en el proceso de instalación manual más abajo.
 - Soporte de Salida MP4: [x86](https://files.visioforge.com/redists_net/redist_dotnet_mp4_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_mp4_x64.exe)
 - Integración de Fuente VLC: [x86](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x64.exe)
     - Los instaladores x86 y x64 se instalan uno junto al otro. En un equipo donde un instalador x64 anterior se ejecutó después del x86, los archivos x64 quedaron en la carpeta x86: instale el nuevo instalador x64 y después ejecute el instalador x86, aunque ya esté instalado (restaura los archivos x86 sin mostrar ventanas).
-- Soporte de Formatos Adicionales: WebM ([x86](https://files.visioforge.com/redists_net/redist_dotnet_webm_x86.exe)) y formatos XIPH ([x86](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x64.exe))
+- Salida WebM, FLAC, Ogg Vorbis y Speex: despliéguela como la integración FFMPEG arriba. Los instaladores WebM y XIPH ya no son necesarios.
 
 > **Nota de Desinstalación:** Para remover el paquete, ejecute el ejecutable del instalador con privilegios de administrador usando el parámetro `/x //`.
 
@@ -113,6 +112,7 @@ Para control completo sobre el proceso de despliegue o en entornos con requisito
 - Efectos de Video: VisioForge_Video_Effects_Pro.ax / VisioForge_Video_Effects_Pro_x64.ax
 - Procesamiento de Audio: VisioForge_MP3_Splitter.ax / VisioForge_MP3_Splitter_x64.ax, VisioForge_Audio_Mixer.ax / VisioForge_Audio_Mixer_x64.ax
 - Puente de Audio y Video (fuentes de cámara IP VLC y FFmpeg con `ForcedFramerate`, salida MP4 con `UseSpecialSyncMode`, captura separada con `SeparateCapture_GMFMode` desactivado): VisioForge_Bridge_Audio.ax / VisioForge_Bridge_Audio_x64.ax, VisioForge_Bridge_Video.ax / VisioForge_Bridge_Video_x64.ax; en Windows ARM64, donde las fuentes VLC y FFmpeg y la captura separada los usan, VisioForge_Bridge_Audio_arm64.ax, VisioForge_Bridge_Video_arm64.ax en la carpeta `arm64` de la aplicación. El puente de video también necesita la DLL `VisioForge_MFPX` de su arquitectura y, en x64, `vcomp140.dll` de la carpeta `Redist\Filters`
+- Puente GMF (captura separada con `SeparateCapture_GMFMode` activado, el valor predeterminado): GMFBridge.ax / GMFBridge_x64.ax; en Windows ARM64, GMFBridge_arm64.ax en la carpeta `arm64` de la aplicación
 
 #### Componentes Específicos por Formato
 
@@ -128,14 +128,12 @@ Para control completo sobre el proceso de despliegue o en entornos con requisito
 
 **Salida WebM:**
 
-- Muxer: VisioForge_WebM_Mux.ax / VisioForge_WebM_Mux_x64.ax
-- Codificadores: VisioForge_WebM_Vorbis_Encoder.ax, VisioForge_WebM_VP8_Encoder.ax
+- Los archivos de FFMPEG Encoder indicados en Integración FFMPEG más abajo
 - Mejora de Audio: VisioForge_Audio_Enhancer.ax / VisioForge_Audio_Enhancer_x64.ax
 
-**Soporte Ogg/FLAC:**
+**Salida FLAC, Ogg Vorbis y Speex:**
 
-- FLAC: VisioForge_Xiph_FLAC_Encoder.ax / VisioForge_Xiph_FLAC_Encoder_x64.ax
-- Ogg Vorbis: VisioForge_Xiph_Ogg_Mux.ax, VisioForge_Xiph_Vorbis_Encoder.ax (con variantes x64)
+- Los archivos de FFMPEG Encoder indicados en Integración FFMPEG más abajo
 
 #### Componentes de Streaming y Fuente
 
@@ -152,7 +150,7 @@ Para control completo sobre el proceso de despliegue o en entornos con requisito
 **Integración FFMPEG:**
 
 - VisioForge_FFMPEG_Source.ax / VisioForge_FFMPEG_Source_x64.ax; en Windows ARM64, VisioForge_FFMPEG_Source_ARM64.ax en la carpeta `arm64` de la aplicación
-- VisioForge_FFMPEG_Encoder.ax / VisioForge_FFMPEG_Encoder_x64.ax para la salida a archivo con [`FFMPEGOutput`](../general/output-formats/ffmpeg.md)
+- VisioForge_FFMPEG_Encoder.ax / VisioForge_FFMPEG_Encoder_x64.ax para la salida a archivo con [`FFMPEGOutput`](../general/output-formats/ffmpeg.md), `WebMOutput`, `FLACOutput`, `OGGVorbisOutput` y `SpeexOutput`
 - Requiere todos los archivos de la carpeta Redist\FFMPEG (Redist\FFMPEG\arm64 para ARM64) y actualizaciones de la variable PATH
 - El setup del SDK instala los archivos `.ax` x86 y x64 de FFMPEG Source una sola vez para todos los productos de VisioForge, en `Program Files\Common Files\VisioForge\FFMPEG Source\x64` y `Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86` (`Program Files\Common Files\VisioForge\FFMPEG Source\x86` en Windows de 32 bits), no en Redist\FFMPEG (el de ARM64 sigue en Redist\FFMPEG\arm64): cópielos desde esas carpetas o tómelos del paquete NuGet `VisioForge.DotNet.Core.Redist.FFMPEG.<arch>`
 

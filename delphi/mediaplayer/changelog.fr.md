@@ -31,6 +31,8 @@ Ce document détaille l'évolution de la bibliothèque TVFMediaPlayer, en retra�
 
 - **`Play` repris depuis la pause renvoie `True`** : `Play` appelé alors que la lecture était en pause reprenait la lecture mais renvoyait `False` ; il renvoie maintenant `True`.
 
+- **Corruption du tas dans une application qui ne crée aucun thread propre** : les rappels vidéo et audio allouent sur le gestionnaire de mémoire Delphi depuis les threads des filtres, mais une application qui ne crée aucun `TThread` propre laissait ce gestionnaire sans protection : elle pouvait planter avec des violations d'accès aléatoires ou se retrouver avec un graphe cassé pendant la lecture. La lecture et ses rappels sont désormais sûrs dans ces applications.
+
 ## Version 10.0 : gestion multimédia améliorée et personnalisation
 
 La version 10.0 représente une avancée significative, axée sur l'amélioration de l'introspection multimédia, la journalisation, la personnalisation et la compatibilité.

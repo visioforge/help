@@ -81,8 +81,7 @@ Los paquetes NuGet proporcionan el método de despliegue más simple, manejando 
   * [Versión x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x86/)
   * [Versión x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.x64/)
   * [Versión ARM64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.MP4.arm64/)
-* **Paquete de Salida WebM**:
-  * [Versión x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.WebM.x86/)
+* **WebM**: sin paquete aparte; el paquete FFMPEG reproduce WebM. `VisioForge.DotNet.Core.Redist.WebM.x86` y `.x64` ya no son necesarios y ya no se actualizan: elimínelos del proyecto al actualizar el SDK; fijan una versión anterior de `VisioForge.DotNet.Core.Redist.Base.x86`/`.x64` y NuGet informa de un conflicto de versiones.
 
 ##### Soporte de Fuentes
 
@@ -93,9 +92,7 @@ Los paquetes NuGet proporcionan el método de despliegue más simple, manejando 
 
 ##### Soporte de Formatos de Audio
 
-* **Paquete Formatos XIPH** (salida/fuente Ogg, Vorbis, FLAC):
-  * [Versión x86](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x86/)
-  * [Versión x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.XIPH.x64/)
+* **Ogg Vorbis, FLAC y Speex**: sin paquete aparte; el paquete FFMPEG los reproduce. `VisioForge.DotNet.Core.Redist.XIPH.x86` y `.x64` ya no son necesarios y ya no se actualizan: elimínelos del proyecto al actualizar el SDK; fijan una versión anterior de `VisioForge.DotNet.Core.Redist.Base.x86`/`.x64` y NuGet informa de un conflicto de versiones.
 
 > **Filtros LAV:** `MediaPlayerCore` ya no usa los filtros LAV y no necesita ningún paquete LAV. Los modos de fuente `LAV` y `GPU` se eliminaron: use `FFMPEG` y establezca `Source_FFMPEG_HWDecoder` para elegir un decodificador por hardware. Los filtros LAV que instale usted mismo aún pueden indicarse con `Custom_Splitter` y `Custom_Video_Decoder`. En `File_DS`, cuando ningún divisor (splitter) de DirectShow instalado puede abrir el archivo —Windows de fábrica no incluye divisor para MP4 ni MKV—, el SDK lo reproduce con la fuente FFMPEG, así que el paquete FFMPEG también es necesario para esos archivos. Las asignaciones de varios flujos de vídeo (`Multiple_Video_Streams_Mappings_Add`) siguen necesitando un divisor del sistema.
 
@@ -113,9 +110,7 @@ Para escenarios donde prefieras despliegue basado en instaladores, el SDK ofrece
 
 #### Soporte de Formatos Multimedia
 
-* **Paquete FFMPEG** (para fuentes de archivo/cámara IP):
-  * [Instalador x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe)
-  * [Instalador x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
+* **Paquete FFMPEG** (para fuentes de archivo/cámara IP): sin instalador; despliegue el paquete NuGet FFMPEG o copie sus archivos como se describe en Instalación manual más abajo.
 
 #### Soporte de Fuentes
 
@@ -126,9 +121,7 @@ Para escenarios donde prefieras despliegue basado en instaladores, el SDK ofrece
 
 #### Soporte de Formatos de Audio
 
-* **Paquete Formatos XIPH** (salida/fuente Ogg, Vorbis, FLAC):
-  * [Instalador x86](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x86.exe)
-  * [Instalador x64](https://files.visioforge.com/redists_net/redist_dotnet_xiph_x64.exe)
+* **Ogg Vorbis, FLAC y Speex**: sin instalador; despliéguelos como FFMPEG arriba. Los instaladores XIPH ya no son necesarios.
 
 ## Instalación Manual
 
@@ -197,12 +190,7 @@ El SDK usa varios filtros DirectShow para funcionalidad específica. A continuac
 
 #### Decodificación WebM
 
-* VisioForge_WebM_Ogg_Source.ax
-* VisioForge_WebM_Source.ax
-* VisioForge_WebM_Split.ax
-* VisioForge_WebM_Vorbis_Decoder.ax
-* VisioForge_WebM_VP8_Decoder.ax
-* VisioForge_WebM_VP9_Decoder.ax
+* Sin filtros aparte: los archivos WebM se reproducen con el FFMPEG Source de arriba.
 
 #### Fuentes de Streaming en Red
 
@@ -212,9 +200,7 @@ El SDK usa varios filtros DirectShow para funcionalidad específica. A continuac
 
 #### Fuentes de Formato de Audio
 
-* VisioForge_Xiph_FLAC_Source.ax (fuente FLAC)
-* VisioForge_Xiph_Ogg_Demux2.ax (fuente Ogg Vorbis)
-* VisioForge_Xiph_Vorbis_Decoder.ax (fuente Ogg Vorbis)
+* Sin filtros aparte: los archivos Ogg Vorbis, FLAC y Speex se reproducen con el FFMPEG Source de arriba.
 
 ### Filtros de Características Especiales
 

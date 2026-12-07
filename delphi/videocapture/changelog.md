@@ -41,6 +41,8 @@ primary_api_classes:
 
 - **Channel scanning with a TV tuner in 64-bit applications**: `OnTVTunerTuneChannels` was called from a `TVFTVChannel` record whose address was truncated to 32 bits, so the handler received garbage values or the application crashed when it scanned channels. The full record address is passed now, and the FM scan and the scan-completion call go through the same window message as the TV scan, so `OnTVTunerTuneChannels` and `OnError` run on the main thread for the whole scan.
 
+- **Heap corruption in an application that creates no threads of its own**: the capture worker, the DV device-event thread and the filter callbacks allocate on the same memory manager as the main thread, but an application that creates no `TThread` of its own left that memory manager unprotected — it could crash with random access violations or end up with a broken graph while capturing. Capturing and the filter callbacks are now safe in such an application, and a DV capture no longer leaks a thread handle per `Start`. A `Stop` issued from a filter event handler is carried out once that handler returns.
+
 ## Release 11.00 - Enhanced GPU Encoding & Modern Delphi Support
 
 - **Expanded Framework Compatibility**: Added support for Delphi 10.4 and 11.0 development environments

@@ -1,0 +1,63 @@
+---
+title: Dolby and DTS Audio Only Through the Device in C# .NET
+description: Decode AC-3, E-AC-3, TrueHD and DTS tracks only with the device's own decoder or pass them through, never with the SDK's software decoders.
+sidebar_label: Dolby/DTS Device Decoding
+order: 9
+tags:
+  - Media Player SDK
+  - Media Blocks SDK
+  - .NET
+  - MediaPlayerCoreX
+  - MediaBlocksPipeline
+  - Android
+  - GStreamer
+  - Playback
+  - Audio
+  - AC-3
+  - E-AC-3
+  - DTS
+  - C#
+primary_api_classes:
+  - VisioForgeX
+  - MediaPlayerCoreX
+  - UniversalSourceBlockV2
+  - UniversalDecoderBlock
+
+---
+
+# Dolby and DTS Audio Only Through the Device
+
+With `VisioForgeX.DolbyDtsDeviceDecodeOnly` on, Dolby/DTS tracks are decoded only by the device or passed through. The SDK's own software decoders for AC-3, E-AC-3, TrueHD and DTS are never used. The mode is off by default; with it off, these tracks are decoded as before.
+
+## Turning it on
+
+Set the property once, before or after `InitSDK`. It applies to every pipeline built from then on:
+
+```csharp
+VisioForgeX.DolbyDtsDeviceDecodeOnly = true;
+VisioForgeX.InitSDK();
+```
+
+## What happens to a Dolby or DTS track
+
+- **Android:** an AC-3 or E-AC-3 track is decoded by the device's own MediaCodec decoder when the device has one. Many Android TV boxes and some phones do; the SDK uses only what the device reports. Android has no MediaCodec path in the SDK for DTS or TrueHD.
+- **Passthrough:** with [audio passthrough](android-audio-passthrough.md) on, a track the receiver accepts is sent to it undecoded, as before.
+- **Windows, macOS, iOS and Linux:** the SDK has no system decoder path for these formats yet, so every Dolby and DTS track is unsupported there.
+- **Otherwise the track is not played.** Other tracks of the file, such as video or an AAC track, play as usual.
+
+## How an unsupported track is reported
+
+The message names the format and the reason:
+
+```text
+AC-3 audio track is not played: VisioForgeX.DolbyDtsDeviceDecodeOnly is on and this device has no system decoder for it (caps: audio/x-ac3, ...)
+```
+
+- `UniversalSourceBlockV2`, `UniversalDemuxDecoderBlock` and `UniversalDecoderBlock` raise it through the pipeline's `OnError` event and leave the track out.
+- When the file has no other audio or video stream, `CreateAsync` of the source settings throws an `IOException` with this message, because there is nothing left to open.
+- `MediaPlayerCoreX` and `UniversalSourceBlock` leave the track out, as they do for any track without a decoder.
+
+## What the mode does not cover
+
+- The Windows DirectShow engines (`MediaPlayerCore`, `VideoCaptureCore`, `VideoEditCore`) with their VLC and FFmpeg sources: those decode inside their own libraries.
+- A decoder element your application creates by name, for example in a custom pipeline.

@@ -31,6 +31,8 @@ This document details the evolution of the TVFMediaPlayer library, chronicling t
 
 - **`Play` resumed from pause returns `True`**: `Play` called while the player was paused resumed playback but returned `False`; it now returns `True`.
 
+- **Heap corruption in an application that creates no threads of its own**: the video and audio callbacks allocate on the Delphi memory manager from the filters' threads, but an application that creates no `TThread` of its own left that memory manager unprotected — it could crash with random access violations or end up with a broken graph during playback. Playback and its callbacks are now safe in such an application.
+
 ## Version 10.0: Enhanced Media Handling and Customization
 
 Version 10.0 represents a significant step forward, focusing on improved media introspection, logging, customization, and compatibility.

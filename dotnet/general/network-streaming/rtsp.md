@@ -276,6 +276,8 @@ Older versions of the SDK (`VideoCaptureCore`, `VideoEditCore`) included a simpl
 
 This method leverages built-in Windows components or specific bundled filters. Configuration is done directly via properties on the `VideoCaptureCore` or `VideoEditCore` object.
 
+This output is not available in a Windows ARM64 process: its filters and its H.264 and AAC encoders have no ARM64 build. On Windows ARM64, use `RTSPServerOutput` in `VideoCaptureCoreX` or `RTSPServerBlock` in Media Blocks SDK .NET.
+
 ### Sample Configuration Code
 
 ```csharp

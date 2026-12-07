@@ -232,6 +232,8 @@ await pipeline.StartAsync();
 
 Para grabación passthrough sin decodificación (por ejemplo, guardar el flujo MPEG-TS sin procesar), use `SRTRAWSourceBlock` en su lugar.
 
+Cuando la grabación conserva el vídeo y el audio originales (`SRTRAWSourceBlock` → `MPEGTSDemuxBlock` → analizadores → un sink MP4 o MKV), establezca `demux.Settings.SkewCorrections = false` antes de iniciar la canalización. Con el valor predeterminado, la corrección de reloj en vivo del demultiplexor retrasa algunos paquetes unos milisegundos durante el primer segundo, y el archivo obtiene marcas de tiempo de vídeo y audio que retroceden. Este ajuste requiere GStreamer 1.28 o posterior; en un runtime anterior, como el GStreamer de la distribución en Linux, no se aplica y el registro del SDK muestra una advertencia.
+
 ## Cifrado
 
 SRT soporta cifrado AES con claves de 128, 192 o 256 bits. Tanto el emisor como el receptor deben usar la misma frase de contraseña y longitud de clave.

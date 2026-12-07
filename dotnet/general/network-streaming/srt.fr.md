@@ -232,6 +232,8 @@ await pipeline.StartAsync();
 
 Pour un enregistrement direct sans décodage (par exemple, sauvegarder le flux MPEG-TS brut), utilisez `SRTRAWSourceBlock` à la place.
 
+Lorsque l'enregistrement conserve la vidéo et l'audio d'origine (`SRTRAWSourceBlock` → `MPEGTSDemuxBlock` → analyseurs → un sink MP4 ou MKV), définissez `demux.Settings.SkewCorrections = false` avant de démarrer le pipeline. Avec la valeur par défaut, la correction d'horloge en direct du démultiplexeur recule certains paquets de quelques millisecondes pendant la première seconde, et le fichier reçoit des horodatages vidéo et audio qui reculent. Ce réglage nécessite GStreamer 1.28 ou une version plus récente ; avec un runtime plus ancien, comme le GStreamer de la distribution sous Linux, il n'est pas appliqué et le journal du SDK affiche un avertissement.
+
 ## Chiffrement
 
 SRT prend en charge le chiffrement AES avec des clés de 128, 192 ou 256 bits. L'émetteur et le récepteur doivent utiliser la même phrase secrète et la même longueur de clé.

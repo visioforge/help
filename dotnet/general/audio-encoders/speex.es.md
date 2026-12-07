@@ -406,6 +406,28 @@ pipeline.OnStop += (sender, e) =>
 await pipeline.StartAsync();
 ```
 
+### VideoCaptureCore y VideoEditCore
+
+En Windows, `VideoCaptureCore` y `VideoEditCore` escriben Speex en Ogg con la clase `SpeexOutput` del espacio de nombres `VisioForge.Core.Types.Output`, en aplicaciones x86 y x64. Despliegue el paquete FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` o `.x64`); el paquete XIPH no es necesario. Ya no se actualiza: elimínelo del proyecto al actualizar el SDK.
+
+- `Mode` fija la frecuencia de muestreo: `Narrowband` 8 kHz, `Wideband` 16 kHz, `UltraWideband` 32 kHz. `Auto` toma la más cercana a la de la fuente, de modo que una fuente de 44,1 o 48 kHz se escribe a 32 kHz.
+- `BitrateControl` elige el control de tasa: `CBRQuality` y `VBRQuality` usan `Quality` (0-10), `CBRBitrate` y `ABR` usan `BitRate` (kbps), y `VBRBitrate` usa la calidad VBR más alta que cabe en `BitRate`. `ABR` escribe al `BitRate` fijado, sin adaptación de tasa. `MaxBitRate` limita ambos modos VBR.
+- `Complexity`, `UseVAD` y `UseDTX` pasan al codificador; `UseDenoise` y `UseAGC` añaden reducción de ruido y control automático de ganancia antes de él.
+
+```csharp
+var speex = new SpeexOutput
+{
+    Mode = SpeexEncodeMode.Wideband,
+    BitrateControl = SpeexBitrateControl.VBRQuality,
+    Quality = 8,
+    MaxBitRate = 24,
+    UseDenoise = true
+};
+
+core.Output_Format = speex; // core es VideoCaptureCore o VideoEditCore
+core.Output_Filename = "voice.spx";
+```
+
 ## Optimización de rendimiento
 
 Al implementar codificación Speex, considere estas estrategias de optimización:
@@ -416,7 +438,7 @@ Al implementar codificación Speex, considere estas estrategias de optimización
 
 3. **Ajuste la complejidad según la plataforma** - Las aplicaciones móviles pueden beneficiarse de valores de complejidad más bajos (2-4), mientras que las aplicaciones de escritorio pueden usar valores más altos (5-8)
 
-4. **Use ABR para streaming** - La Tasa de Bits Promedio proporciona uso de ancho de banda predecible mientras mantiene flexibilidad de calidad
+4. **Use ABR para streaming** - La Tasa de Bits Promedio proporciona uso de ancho de banda predecible mientras mantiene flexibilidad de calidad (`SpeexOutput` en `VideoCaptureCore` y `VideoEditCore` escribe ABR al `BitRate` fijado, sin adaptación de tasa)
 
 5. **Pruebe diferentes configuraciones de calidad** - A menudo una configuración de calidad de 5-7 proporciona excelentes resultados sin tamaño de archivo excesivo
 

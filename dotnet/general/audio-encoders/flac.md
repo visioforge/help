@@ -254,6 +254,8 @@ if (!FLACEncoderSettings.IsAvailable())
 
 The [FLACOutput](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.Output.FLACOutput.html) class provides Windows-only settings for the FLAC encoder. This class implements both `IVideoEditBaseOutput` and `IVideoCaptureBaseOutput` interfaces, making it suitable for both video editing and capture scenarios.
 
+`VideoCaptureCore` and `VideoEditCore` write FLAC in x86 and x64 apps. Deploy the FFMPEG package (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` or `.x64`); the XIPH package is not needed. It is no longer updated: remove it from the project when you update the SDK. Every property below is applied to the file.
+
 ### Properties
 
 #### Compression Level
@@ -300,6 +302,8 @@ The [FLACOutput](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.O
 - **Default**: `false`
 - **Description**: Enables adaptive mid-side coding for stereo streams. This provides faster encoding than full mid-side coding but with slightly less compression by adaptively switching between independent and mid-side coding.
 
+With either option on, the encoder picks the stereo coding of each frame; with both off, the channels are coded independently.
+
 #### Rice Parameters
 
 ##### Rice Minimum
@@ -315,6 +319,8 @@ The [FLACOutput](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.O
 - **Type**: `int`
 - **Default**: 3
 - **Description**: Sets the maximum residual partition order. The residual is partitioned into 2^min to 2^max pieces, each with its own Rice parameter. Optimal settings typically depend on block size, with best results when blocksize/(2^n)=128.
+
+`RiceMin` and `RiceMax` are used up to 8; a higher value counts as 8.
 
 #### Advanced Options
 

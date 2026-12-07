@@ -55,6 +55,8 @@ La classe [`WebMOutput`](https://api.visioforge.org/dotnet/api/VisioForge.Core.T
 
 La classe [`OGGVorbisOutput`](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.Output.OGGVorbisOutput.html) de l'espace de noms `VisioForge.Core.Types.X.Output` fournit un contrôle détaillé sur les modes VBR/débit pour Vorbis en conteneur OGG. Windows uniquement.
 
+`VideoCaptureCore` et `VideoEditCore` l'écrivent dans les applications x86 et x64. Déployez le paquet FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` ou `.x64`) ; le paquet XIPH n'est pas nécessaire. Il n'est plus mis à jour : supprimez-le du projet lors de la mise à jour du SDK. En `VorbisMode.Bitrate`, le fichier garde `AvgBitRate` en moyenne, entre `MinBitRate` et `MaxBitRate` ; en `VorbisMode.Quality`, il suit `Quality`.
+
 #### 3. VorbisEncoderSettings flexible (multiplateforme)
 
 La classe [`VorbisEncoderSettings`](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.AudioEncoders.VorbisEncoderSettings.html) de l'espace de noms `VisioForge.Core.Types.X.AudioEncoders` pilote l'encodage Vorbis sur les moteurs X (`VideoCaptureCoreX`, `VideoEditCoreX`) et Media Blocks (`VorbisEncoderBlock`). C'est la voie recommandée pour les projets multiplateformes.
