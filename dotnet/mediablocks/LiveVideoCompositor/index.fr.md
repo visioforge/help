@@ -364,6 +364,40 @@ else
 }
 ```
 
+#### Diffuser sur YouTube Live tout en enregistrant en MP4
+
+Chaque sortie démarre et s'arrête indépendamment : un même compositeur peut enregistrer toute la session sur disque et ne passer en direct sur YouTube que pour la partie choisie. `YouTubeOutputBlock` reçoit la clé de flux de YouTube Studio et envoie le H.264 et l'AAC au serveur RTMP de YouTube.
+
+```csharp
+using VisioForge.Core.LiveVideoCompositorV2;
+using VisioForge.Core.MediaBlocks.Sinks;
+using VisioForge.Core.Types.X.AudioEncoders;
+using VisioForge.Core.Types.X.Sinks;
+using VisioForge.Core.Types.X.VideoEncoders;
+
+// Enregistrement : démarre avec le compositeur et couvre toute la session.
+var mp4Output = new MP4OutputBlock(
+    new MP4SinkSettings("show.mp4"), new OpenH264EncoderSettings(), new AVENCAACEncoderSettings());
+var recording = new LVCVideoAudioOutput("Recording", compositor, mp4Output, autostart: true);
+await compositor.Output_AddAsync(recording);
+
+// YouTube Live : ajoutée maintenant, démarrée quand l'émission passe à l'antenne.
+var youTubeOutput = new YouTubeOutputBlock(
+    new YouTubeSinkSettings(streamKey), new OpenH264EncoderSettings(), new AVENCAACEncoderSettings());
+var live = new LVCVideoAudioOutput("YouTube Live", compositor, youTubeOutput, autostart: false);
+await compositor.Output_AddAsync(live);
+
+await compositor.StartAsync();
+
+// Passer en direct.
+await live.StartAsync();
+
+// Terminer la diffusion ; l'enregistrement MP4 continue.
+await live.StopAsync();
+```
+
+Ne mettez pas la clé de flux dans le code source : elle permet à n'importe qui de diffuser sur votre chaîne. Facebook Live fonctionne de la même façon avec `FacebookLiveOutputBlock` et `FacebookLiveSinkSettings`. Plus de détails sur la sortie YouTube et ses paramètres : [Diffusion YouTube](../../general/network-streaming/youtube.md).
+
 ## Sortie Video View LVC
 
 La classe `LVCVideoViewOutput` sert à ajouter un affichage vidéo au pipeline LVC. Vous pouvez l'utiliser pour afficher la vidéo à l'écran.

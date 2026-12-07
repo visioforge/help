@@ -364,6 +364,40 @@ else
 }
 ```
 
+#### Stream to YouTube Live while recording to MP4
+
+Each output starts and stops on its own, so one compositor can record the whole session to disk and go live on YouTube only for the part you choose. `YouTubeOutputBlock` takes the stream key from YouTube Studio and pushes H.264 and AAC to YouTube's RTMP ingest.
+
+```csharp
+using VisioForge.Core.LiveVideoCompositorV2;
+using VisioForge.Core.MediaBlocks.Sinks;
+using VisioForge.Core.Types.X.AudioEncoders;
+using VisioForge.Core.Types.X.Sinks;
+using VisioForge.Core.Types.X.VideoEncoders;
+
+// Recording: starts with the compositor and runs for the whole session.
+var mp4Output = new MP4OutputBlock(
+    new MP4SinkSettings("show.mp4"), new OpenH264EncoderSettings(), new AVENCAACEncoderSettings());
+var recording = new LVCVideoAudioOutput("Recording", compositor, mp4Output, autostart: true);
+await compositor.Output_AddAsync(recording);
+
+// YouTube Live: added now, started when the show goes on air.
+var youTubeOutput = new YouTubeOutputBlock(
+    new YouTubeSinkSettings(streamKey), new OpenH264EncoderSettings(), new AVENCAACEncoderSettings());
+var live = new LVCVideoAudioOutput("YouTube Live", compositor, youTubeOutput, autostart: false);
+await compositor.Output_AddAsync(live);
+
+await compositor.StartAsync();
+
+// Go live.
+await live.StartAsync();
+
+// End the broadcast; the MP4 recording keeps running.
+await live.StopAsync();
+```
+
+Keep the stream key out of source code: it lets anyone broadcast to your channel. Facebook Live works the same way with `FacebookLiveOutputBlock` and `FacebookLiveSinkSettings`. More on the YouTube output and its settings: [YouTube streaming](../../general/network-streaming/youtube.md).
+
 ## LVC Video View Output
 
 The `LVCVideoViewOutput` class is used to add video view to the LVC pipeline. You can use it to display the video on the screen.

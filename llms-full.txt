@@ -6,7 +6,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-07 15:02:09 UTC (4659718d0d9)
+**Generated:** 2026-12-07 16:17:17 UTC (463dfb0281e)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 **Content:** 152 of 515 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)

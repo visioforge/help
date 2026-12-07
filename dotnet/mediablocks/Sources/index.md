@@ -3818,6 +3818,7 @@ Name: UniversalSourceBlockV2.
 | `StartPosition` | `TimeSpan?` | `null` | Playback start position |
 | `StopPosition` | `TimeSpan?` | `null` | Playback stop position |
 | `VideoCustomFrameRate` | `VideoFrameRate?` | `null` | Override output frame rate |
+| `DisableHWDecoders` | `bool` | `false` (`true` on Android) | Decode video in software only. Otherwise a hardware decoder (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) goes first when the container names a profile it takes: H.264 Baseline/Main/High and HEVC Main/Main 10 in MP4, MOV, MKV and RTSP streams, AV1 Main, VP9 profiles 0 and 2; AV1 without a named profile (IVF, MPEG-TS) also goes to hardware first. Set `false` on Android to use MediaCodec |
 
 An NDI sender plays from an `ndi://` URI: `ndi://<host>:<port>/` connects to the sender's address (the port is required), and `ndi:///<MACHINE (Source)>` finds the sender by its full NDI name, URL-encoded. When the URI has both, the name is used.
 

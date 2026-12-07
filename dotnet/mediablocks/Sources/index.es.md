@@ -3809,6 +3809,7 @@ Nombre: UniversalSourceBlockV2.
 | `StartPosition` | `TimeSpan?` | `null` | Posición de inicio de reproducción |
 | `StopPosition` | `TimeSpan?` | `null` | Posición de fin de reproducción |
 | `VideoCustomFrameRate` | `VideoFrameRate?` | `null` | Anular la tasa de fotogramas de salida |
+| `DisableHWDecoders` | `bool` | `false` (`true` en Android) | Decodificar el vídeo solo por software. En caso contrario, se usa primero un decodificador por hardware (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) cuando el contenedor indica un perfil que admite: H.264 Baseline/Main/High y HEVC Main/Main 10 en MP4, MOV, MKV y flujos RTSP, AV1 Main, VP9 perfiles 0 y 2; el AV1 sin perfil indicado (IVF, MPEG-TS) también va primero al hardware. En Android, establezca `false` para usar MediaCodec |
 
 Un emisor NDI se reproduce desde un URI `ndi://`: `ndi://<host>:<port>/` se conecta a la dirección del emisor (el puerto es obligatorio) y `ndi:///<MACHINE (Source)>` busca el emisor por su nombre NDI completo, codificado como URL. Si el URI incluye ambos, se usa el nombre.
 

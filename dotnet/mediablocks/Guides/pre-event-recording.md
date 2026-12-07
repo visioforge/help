@@ -153,6 +153,8 @@ The `PreEventRecordingBlock` sits at the end of an encoding pipeline and operate
 6. After the `PostEventDuration` timer expires, recording stops automatically
 7. The output pipeline is torn down and the block returns to buffering mode
 
+![The ring buffer holds the last 10 seconds; on a trigger, the file starts at the buffered keyframe and continues with live frames](pre-event-recording-timeline.webp)
+
 ```mermaid
 graph TD;
     A[IP Camera RTSP Source] --> B[Video Encoder H.264];
@@ -166,6 +168,8 @@ graph TD;
     G --> H[Post-Event Timer];
     H --> F;
 ```
+
+![The Pre-Event Recording demo on an RTSP stream: motion has triggered a clip; the status shows the buffer and the file being written. Test stream: Sintel, (c) Blender Foundation, durian.blender.org, CC BY 3.0](pre-event-recording-demo.webp)
 
 ## Prerequisites
 

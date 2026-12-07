@@ -152,6 +152,8 @@ El `PreEventRecordingBlock` se ubica al final de un pipeline de codificación y 
 6. Después de que el temporizador `PostEventDuration` expire, la grabación se detiene automáticamente
 7. El pipeline de salida se destruye y el bloque vuelve al modo de almacenamiento en buffer
 
+![El buffer circular guarda los últimos 10 segundos; al dispararse, el archivo empieza en el fotograma clave guardado y sigue con los fotogramas en vivo](pre-event-recording-timeline.webp)
+
 ```mermaid
 graph TD;
     A[Fuente RTSP Cámara IP] --> B[Codificador Video H.264];
@@ -165,6 +167,8 @@ graph TD;
     G --> H[Temporizador Post-Evento];
     H --> F;
 ```
+
+![La demo Pre-Event Recording con un flujo RTSP: el movimiento ha disparado un clip; el estado muestra el buffer y el archivo que se escribe. Flujo de prueba: Sintel, (c) Blender Foundation, durian.blender.org, CC BY 3.0](pre-event-recording-demo.webp)
 
 ## Prerrequisitos
 

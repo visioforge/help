@@ -152,6 +152,8 @@ Le `PreEventRecordingBlock` se trouve à la fin d'un pipeline d'encodage et fonc
 6. Une fois le minuteur `PostEventDuration` expiré, l'enregistrement s'arrête automatiquement
 7. Le pipeline de sortie est démonté et le bloc revient en mode mise en tampon
 
+![Le tampon circulaire garde les 10 dernières secondes ; au déclenchement, le fichier commence à l'image clé en mémoire et continue avec les images en direct](pre-event-recording-timeline.webp)
+
 ```mermaid
 graph TD;
     A[IP Camera RTSP Source] --> B[Video Encoder H.264];
@@ -165,6 +167,8 @@ graph TD;
     G --> H[Post-Event Timer];
     H --> F;
 ```
+
+![La démo Pre-Event Recording sur un flux RTSP : le mouvement a déclenché un clip ; l'état montre le tampon et le fichier en cours d'écriture. Flux de test : Sintel, (c) Blender Foundation, durian.blender.org, CC BY 3.0](pre-event-recording-demo.webp)
 
 ## Prérequis
 
