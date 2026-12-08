@@ -99,4 +99,4 @@ Muchos dispositivos Android TV ofrecen un ajuste de **sonido envolvente** (Ajust
 ## Limitaciones conocidas
 
 - Desfase A/V: el SDK compensa su propio búfer, pero no el retardo de decodificación del receptor.
-- Reproducción larga: con el passthrough activado y un dispositivo que declara algún formato comprimido, la reproducción usa el reloj del sistema del dispositivo (también para las pistas decodificadas a PCM), el vídeo lo sigue y el receptor reproduce al ritmo del reloj de audio HDMI, por lo que audio y vídeo pueden desviarse según la diferencia entre ambos. En una caja Android TV medida fue de 8 ppm, menos de 0,1 s en dos horas.
+- Reproducción larga: el vídeo sigue el reloj de audio del receptor. Si el receptor salta dos veces en una misma reproducción (se resincroniza, por ejemplo tras un corte de HDMI), el vídeo deja de seguirlo y puede desfasarse lentamente, unas decenas de milisegundos en dos horas, hasta que se pausa, se busca otra posición o se reinicia la reproducción.

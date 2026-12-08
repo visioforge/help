@@ -37,6 +37,7 @@ El renderizador decide al iniciarse la canalización. La salida HDR se usa cuand
 - La secuencia es HDR10 (SMPTE ST 2084, PQ) o HLG (ARIB STD-B67), según sus etiquetas de color, y la pantalla informa de ese formato.
 - Un decodificador de hardware del dispositivo acepta la secuencia (por ejemplo HEVC Main 10 o VP9 Profile 2), y la aplicación incluye el redist `VisioForge.CrossPlatform.Core.Android` de esta versión o posterior.
 - La entrada del renderizador procede directamente de un `UniversalSourceBlock`, como mucho a través de bloques `QueueBlock`.
+- No se ha elegido un programa MPEG-TS: con `UniversalSourceSettings.MPEGTSProgramNumber` establecido, la secuencia se reproduce como SDR, porque la información del medio describe solo el primer programa del archivo (`HDRInfo.StreamFormat` es entonces `None`).
 - Nada necesita los propios fotogramas: sin rotación ni volteo, sin velocidad de fotogramas personalizada, sin `KeepLastFrame`, y con el SDK licenciado (la marca de prueba se dibuja en los fotogramas). Los subtítulos no cuentan: mantienen la salida HDR.
 
 Si alguna no se cumple, la secuencia se reproduce como SDR y el registro indica cuál. Con `Letterbox` activado (el valor predeterminado), la imagen conserva su relación de aspecto y se recoloca cuando la vista cambia de tamaño o gira; sin él, la imagen llena la vista.

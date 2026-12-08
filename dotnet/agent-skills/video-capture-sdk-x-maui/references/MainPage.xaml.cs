@@ -172,8 +172,7 @@ namespace SimpleCapture
                 _cameraSelectedIndex = 1;
             }
 
-            btStartCapture.IsEnabled = true;
-            await StartPreview();
+            btStartCapture.IsEnabled = await StartPreview();
 #endif
         }
 
@@ -232,7 +231,15 @@ namespace SimpleCapture
             // Save recorded file to the device gallery on mobile platforms.
             var output = _core.Outputs_Get(0);
             string filename = output.GetFilename();
-            await PhotoGalleryHelper.AddVideoToGalleryAsync(filename);
+            try
+            {
+                await PhotoGalleryHelper.AddVideoToGalleryAsync(filename);
+            }
+            catch (Exception ex)
+            {
+                // The recording is already safe on disk; a gallery failure must not crash the async void handler.
+                Debug.WriteLine($"Error saving video: {ex}");
+            }
 #endif
         }
 
@@ -246,7 +253,7 @@ namespace SimpleCapture
 
 #if __ANDROID__ || (__IOS__ && !__MACCATALYST__)
             await StopAllAsync();
-            await StartPreview();
+            btStartCapture.IsEnabled = await StartPreview();
 #endif
         }
 
@@ -266,10 +273,10 @@ namespace SimpleCapture
 
         // ---- Preview + record ----------------------------------------------
 
-        private async Task StartPreview()
+        private async Task<bool> StartPreview()
         {
             if (_core.State == PlaybackState.Play || _core.State == PlaybackState.Pause)
-                return;
+                return true;
 
 #if MOBILE
             // Mobile: the system audio output is fixed; don't route via Audio_OutputDevice.
@@ -304,7 +311,11 @@ namespace SimpleCapture
             _core.Video_Source = videoSourceSettings;
 
             if (videoSourceSettings == null)
+            {
                 await DisplayAlertAsync("Error", "Unable to configure camera settings", "OK");
+                btStartPreview.Text = "PREVIEW";
+                return false;
+            }
 
             // Audio source.
             IVideoCaptureBaseAudioSourceSettings audioSourceSettings = null;
@@ -328,8 +339,16 @@ namespace SimpleCapture
                                              H264EncoderBlock.GetDefaultSettings(),
                                              new MP3EncoderSettings()), false);
 
-            await _core.StartAsync();
+            // false when a device cannot be opened (for example, camera access denied)
+            if (!await _core.StartAsync())
+            {
+                await DisplayAlertAsync("Error", "Unable to start the preview", "OK");
+                btStartPreview.Text = "PREVIEW";
+                return false;
+            }
+
             btStartPreview.Text = "STOP";
+            return true;
         }
 
         private string GenerateFilename()
@@ -378,8 +397,7 @@ namespace SimpleCapture
                     btStartCapture.IsEnabled = false;
                     break;
                 case PlaybackState.Free:
-                    await StartPreview();
-                    btStartCapture.IsEnabled = true;
+                    btStartCapture.IsEnabled = await StartPreview();
                     break;
             }
         }

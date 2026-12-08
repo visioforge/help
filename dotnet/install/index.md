@@ -76,6 +76,7 @@ These packages hold the managed SDK only. The native engine comes in a separate 
 | X engines | macOS, Mac Catalyst | `VisioForge.CrossPlatform.Core.macOS` |
 | X engines | Android | `VisioForge.CrossPlatform.Core.Android` |
 | X engines | iOS | `VisioForge.CrossPlatform.Core.iOS` |
+| `MediaPlayerCoreX` and `MediaBlocksPipeline` playback | Apple TV (tvOS) | `VisioForge.CrossPlatform.Core.tvOS` ([setup](tvos.md)) |
 | X engines | Linux | `VisioForge.CrossPlatform.Core.Linux.x64` or `VisioForge.CrossPlatform.Core.Linux.arm64`, plus GStreamer 1.20+ from the distribution (1.22+ for some features) |
 | `VideoCaptureCore` (Windows only) | Windows | `VisioForge.DotNet.Core.Redist.VideoCapture.x64`, and `VisioForge.DotNet.Core.Redist.FFMPEG.x64` for IP cameras and H.264 camera formats (`.x86` for 32-bit apps) |
 | `MediaPlayerCore` (Windows only) | Windows | `VisioForge.DotNet.Core.Redist.MediaPlayer.x64` and `VisioForge.DotNet.Core.Redist.FFMPEG.x64`. FFMPEG is the default `Source_Mode`, and the FFMPEG package also serves `Memory_DS`, Blu-ray, `GetFileThumbnail`, frame grabs and `File_DS` whole-file playback of a file no installed DirectShow splitter can open. Add `VisioForge.DotNet.Core.Redist.VLC.x64` for `File_VLC` or `HTTP_RTSP_VLC` (`.x86` of each package for 32-bit apps). An ARM64 app takes `VisioForge.DotNet.Core.Redist.Base.arm64` and `VisioForge.DotNet.Core.Redist.FFMPEG.arm64` with `MediaPlayerSourceMode.FFMPEG` (there is no ARM64 MediaPlayer package) |

@@ -91,4 +91,14 @@ Mac Catalyst inherits the iOS sandbox model PLUS the macOS hardened-runtime enti
 
 ## Windows
 
-No project-level permission paperwork. Camera/microphone access is gated by the system Settings privacy switches, enforced by Windows itself; if the user has denied access globally, `DeviceEnumerator.Shared.VideoSourcesAsync()` returns an empty list. Surface that to the user with an explanatory message in your UI.
+The Windows head is a packaged (MSIX) app and declares the camera and microphone device capabilities in `Platforms/Windows/Package.appxmanifest`, after `runFullTrust`:
+
+```xml
+<Capabilities>
+  <rescap:Capability Name="runFullTrust" />
+  <DeviceCapability Name="webcam" />
+  <DeviceCapability Name="microphone" />
+</Capabilities>
+```
+
+Without them Windows denies the package camera and microphone access after its first capture, and from the next launch on `DeviceEnumerator.Shared.VideoSourcesAsync()` returns an empty list. With them Windows asks the user once. Access is still gated by the Settings privacy switches (Privacy & security → Camera / Microphone); if the user has denied it, the list is empty too. Surface that to the user with an explanatory message in your UI.

@@ -37,6 +37,7 @@ The renderer decides when the pipeline starts. The HDR output is used when all o
 - The stream is HDR10 (SMPTE ST 2084, PQ) or HLG (ARIB STD-B67), as its colour tags say, and the display reports that format.
 - A hardware decoder of the device takes the stream (for example HEVC Main 10 or VP9 Profile 2), and the app ships the `VisioForge.CrossPlatform.Core.Android` redist of this release or later.
 - The renderer's input comes straight from a `UniversalSourceBlock`, through `QueueBlock`s at most.
+- No MPEG-TS program is chosen: with `UniversalSourceSettings.MPEGTSProgramNumber` set, the stream plays as SDR, because the media information describes only the first program of the file (`HDRInfo.StreamFormat` is then `None`).
 - Nothing needs the frames themselves: no rotation or flip, no custom frame rate, no `KeepLastFrame`, and a licensed SDK (the trial mark is drawn into the frames). Subtitles do not count: they keep the HDR output.
 
 When one of them does not hold, the stream plays as SDR, and the log says which one. With `Letterbox` set (the default) the picture keeps its aspect ratio and moves when the view is resized or rotated; with it off, the picture fills the view.

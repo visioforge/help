@@ -20,6 +20,31 @@ sidebar_label: Video Encryption SDK
 
 # Video Encryption SDK
 
+<!-- SDK or app: two products, two paths (visioforge-com #1184). Same block as the website's /video-encryption-sdk. -->
+<div class="vf-choice" markdown="1">
+<p class="vf-choice__title">¿Qué necesita?</p>
+<div class="vf-choice__cards" markdown="1">
+<div class="vf-choice__card" markdown="1">
+<div class="vf-choice__frame"><div class="vf-choice__diagram"><b class="vf-choice__box" style="grid-area:1/1"><span>Su video</span></b><i aria-hidden="true" style="grid-area:1/2">→</i><b class="vf-choice__box" style="grid-area:1/3"><span>Codificador H.264/AAC</span></b><i aria-hidden="true" style="grid-area:1/4">→</i><b class="vf-choice__box vf-choice__key" style="grid-area:1/5"><span>Cifrado <span class="vf-choice__nb">AES-256</span></span></b><i aria-hidden="true" style="grid-area:2/5">↓</i><b class="vf-choice__box" style="grid-area:3/5"><span>MP4 cifrado</span></b><i aria-hidden="true" style="grid-area:3/4">←</i><b class="vf-choice__box vf-choice__key" style="grid-area:3/3"><span>Filtro descifrador</span></b><i aria-hidden="true" style="grid-area:3/2">←</i><b class="vf-choice__box" style="grid-area:3/1"><span>Su reproductor</span></b></div></div>
+<p class="vf-choice__name">Video Encryption SDK</p>
+<p class="vf-choice__note">Integrar el cifrado en su propio software para Windows</p>
+<p class="vf-choice__actions"><a class="md-button md-button--primary" href="https://files.visioforge.com/trials/visioforge_video_encryption_sdk_setup.exe">Descargar prueba</a></p>
+<p class="vf-choice__foot"><a href="https://www.visioforge.com/es/video-encryption-sdk#pricing">Ver Precios</a> · <a href="https://github.com/visioforge/directshow-samples" target="_blank" rel="noopener">Samples en GitHub</a></p>
+</div>
+<div class="vf-choice__card" markdown="1">
+<div class="vf-choice__frame" markdown="1">
+
+[![Lentia Media Encryptor en Windows: una biblioteca de videos y fotos cifrados](lentia-es.webp){ width="1268" height="796" loading="eager" }](https://lentia.app/es/media-encryptor/){ target="_blank" rel="noopener" }
+
+</div>
+<p class="vf-choice__name">Lentia Media Encryptor</p>
+<p class="vf-choice__note">Cifrar sus propios videos, fotos y audios</p>
+<p class="vf-choice__actions"><a class="md-button md-button--primary" href="https://lentia.app/es/media-encryptor/" target="_blank" rel="noopener">Lentia Media Encryptor →</a></p>
+<p class="vf-choice__foot">Descarga gratuita · Windows 10 y 11, macOS 14 o posterior</p>
+</div>
+</div>
+</div>
+
 ## Introducción a la Encriptación de Video
 
 El [Video Encryption SDK](https://www.visioforge.com/video-encryption-sdk) proporciona herramientas robustas para codificar archivos de video en formato MP4 H264/AAC con capacidades avanzadas de encriptación. Los desarrolladores pueden asegurar su contenido multimedia usando contraseñas personalizadas o métodos de encriptación con datos binarios.

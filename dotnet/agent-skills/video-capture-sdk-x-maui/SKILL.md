@@ -225,7 +225,7 @@ For Photos-library save (used by `StopCaptureAsync` in the bundled sample), call
 
 ### Windows
 
-No extra permission paperwork — the system camera privacy switch in Settings is enforced by Windows itself, not declared in the project. If the user has denied access globally, `DeviceEnumerator.Shared.VideoSourcesAsync()` returns an empty list.
+The Windows head is a packaged (MSIX) app: declare `<DeviceCapability Name="webcam" />` and `<DeviceCapability Name="microphone" />` in `Platforms/Windows/Package.appxmanifest`, after the `runFullTrust` capability. Without them Windows denies the package camera and microphone access after its first capture, and from the next launch on `DeviceEnumerator.Shared.VideoSourcesAsync()` returns an empty list. With them Windows asks the user once; if the user denies access, here or in Settings → Privacy & security → Camera, the list is empty too.
 
 ## License registration
 

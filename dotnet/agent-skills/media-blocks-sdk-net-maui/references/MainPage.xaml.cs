@@ -235,7 +235,16 @@ namespace SimpleCaptureMB
 #if __IOS__ && !__MACCATALYST__
                     AddVideoToPhotosLibrary(filename);
 #elif __ANDROID__
-                    await PhotoGalleryHelper.AddVideoToGalleryAsync(filename);
+                    try
+                    {
+                        await PhotoGalleryHelper.AddVideoToGalleryAsync(filename);
+                    }
+                    catch (Exception ex)
+                    {
+                        // The recording is already safe on disk; report the failed gallery copy and keep going.
+                        Debug.WriteLine($"Error saving video: {ex}");
+                        await DisplayAlert("Error", $"Failed to save the video to the gallery: {ex.Message}", "OK");
+                    }
 #endif
                 }
 
@@ -274,7 +283,7 @@ namespace SimpleCaptureMB
         /// Build the source half of the graph (camera + mic). When connect=true, also wires
         /// straight into the renderer/audio-output for preview-only mode.
         /// </summary>
-        private async Task ConfigurePreviewAsync(bool connect)
+        private async Task<bool> ConfigurePreviewAsync(bool connect)
         {
 #if !MOBILE
             var speaker = _speakers.FirstOrDefault(d => d.DisplayName == btSpeakers.Text)
@@ -282,7 +291,7 @@ namespace SimpleCaptureMB
             if (speaker == null)
             {
                 await DisplayAlert("Error", "No audio output device available", "OK");
-                return;
+                return false;
             }
             _audioOutput = new AudioRendererBlock(speaker) { IsSync = false };
 #endif
@@ -309,7 +318,7 @@ namespace SimpleCaptureMB
             if (videoSourceSettings == null)
             {
                 await DisplayAlert("Error", "Unable to configure camera settings", "OK");
-                return;
+                return false;
             }
 
             _videoSource = new SystemVideoSourceBlock(videoSourceSettings);
@@ -330,7 +339,7 @@ namespace SimpleCaptureMB
             if (audioSourceSettings == null)
             {
                 await DisplayAlert("Error", "Unable to configure microphone — pick an input device or check permissions.", "OK");
-                return;
+                return false;
             }
 
             _audioSource = new SystemAudioSourceBlock(audioSourceSettings);
@@ -342,6 +351,8 @@ namespace SimpleCaptureMB
                 _pipeline.Connect(_audioSource.Output, _audioOutput.Input);
 #endif
             }
+
+            return true;
         }
 
         /// <summary>
@@ -418,8 +429,22 @@ namespace SimpleCaptureMB
 
                 if (_pipeline.State == PlaybackState.Free)
                 {
-                    await ConfigurePreviewAsync(true);
-                    await _pipeline.StartAsync();
+                    if (!await ConfigurePreviewAsync(true))
+                    {
+                        await StopAllAsync();
+                        btStartPreview.Text = "PREVIEW";
+                        return;
+                    }
+
+                    // false when a device cannot be opened (for example, camera access denied)
+                    if (!await _pipeline.StartAsync())
+                    {
+                        await StopAllAsync();
+                        await DisplayAlert("Error", "Unable to start the preview", "OK");
+                        btStartPreview.Text = "PREVIEW";
+                        return;
+                    }
+
                     btStartPreview.Text = "PAUSE";
                 }
             }
@@ -440,9 +465,23 @@ namespace SimpleCaptureMB
 
                 if (_pipeline.State == PlaybackState.Free)
                 {
-                    await ConfigurePreviewAsync(false);
+                    if (!await ConfigurePreviewAsync(false))
+                    {
+                        await StopAllAsync();
+                        btStartCapture.Text = "CAPTURE";
+                        return;
+                    }
+
                     ConfigureCapture();
-                    await _pipeline.StartAsync();
+                    // false when a device cannot be opened (for example, camera access denied)
+                    if (!await _pipeline.StartAsync())
+                    {
+                        await StopAllAsync();
+                        await DisplayAlert("Error", "Unable to start the capture", "OK");
+                        btStartCapture.Text = "CAPTURE";
+                        return;
+                    }
+
                     btStartCapture.Text = "PAUSE";
                 }
             }

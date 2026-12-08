@@ -236,6 +236,20 @@ If you encounter issues after deployment:
 3. Ensure native libraries are being extracted to the correct locations
 4. Review Windows security and permission settings that might restrict media functionality
 
+### Camera or Microphone Missing in a Packaged (MSIX) App
+
+A packaged app - a MAUI or WinUI app with a `Package.appxmanifest` - needs the camera and microphone device capabilities. Without them, Windows denies the package camera and microphone access after its first capture: from the next launch on, `DeviceEnumerator` lists no camera and starting a capture fails with access denied (error 5). Declare both in `Package.appxmanifest`, after the other capabilities:
+
+```xml
+<Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <DeviceCapability Name="webcam" />
+    <DeviceCapability Name="microphone" />
+</Capabilities>
+```
+
+Windows then asks the user once whether the app may use the camera and the microphone. If access was denied earlier, the user allows it again in Settings > Privacy & security > Camera (or Microphone).
+
 ### WinForms RESX Files Build Issue
 
 Sometimes you can get the following error:

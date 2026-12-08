@@ -76,6 +76,7 @@ Estos paquetes contienen solo el SDK administrado. El motor nativo llega en un p
 | Motores X | macOS, Mac Catalyst | `VisioForge.CrossPlatform.Core.macOS` |
 | Motores X | Android | `VisioForge.CrossPlatform.Core.Android` |
 | Motores X | iOS | `VisioForge.CrossPlatform.Core.iOS` |
+| Reproducción con `MediaPlayerCoreX` y `MediaBlocksPipeline` | Apple TV (tvOS) | `VisioForge.CrossPlatform.Core.tvOS` ([configuración](tvos.md)) |
 | Motores X | Linux | `VisioForge.CrossPlatform.Core.Linux.x64` o `VisioForge.CrossPlatform.Core.Linux.arm64`, más GStreamer 1.20+ de la distribución (1.22+ para algunas funciones) |
 | `VideoCaptureCore` (solo Windows) | Windows | `VisioForge.DotNet.Core.Redist.VideoCapture.x64`, y `VisioForge.DotNet.Core.Redist.FFMPEG.x64` para cámaras IP y formatos de cámara H.264 (`.x86` para aplicaciones de 32 bits) |
 | `MediaPlayerCore` (solo Windows) | Windows | `VisioForge.DotNet.Core.Redist.MediaPlayer.x64` y `VisioForge.DotNet.Core.Redist.FFMPEG.x64`. FFMPEG es el `Source_Mode` predeterminado, y el paquete FFMPEG también sirve a `Memory_DS`, Blu-ray, `GetFileThumbnail`, la captura de fotogramas y la reproducción `File_DS` de archivo completo de un archivo que ningún divisor de DirectShow instalado pueda abrir. Añada `VisioForge.DotNet.Core.Redist.VLC.x64` para `File_VLC` o `HTTP_RTSP_VLC` (`.x86` de cada paquete para aplicaciones de 32 bits). Una aplicación ARM64 usa `VisioForge.DotNet.Core.Redist.Base.arm64` y `VisioForge.DotNet.Core.Redist.FFMPEG.arm64` con `MediaPlayerSourceMode.FFMPEG` (no hay paquete MediaPlayer para ARM64) |

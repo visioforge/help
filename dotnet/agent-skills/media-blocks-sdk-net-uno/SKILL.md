@@ -237,7 +237,7 @@ macOS then asks the user for access on first use (**System Settings → Privacy 
 
 ### Windows
 
-No project-side permission paperwork for the Windows head. The system camera privacy switch in **Settings → Privacy & security → Camera** is enforced by Windows itself. The upstream sample additionally calls `MediaCapture.RequestAccessAsync` once at startup to surface the Windows consent UI — see `EnsureWindowsPermissionsAsync` in `references/MainPage.xaml.cs`.
+The Windows head is a packaged (MSIX) app: declare `<DeviceCapability Name="webcam" />` and `<DeviceCapability Name="microphone" />` in its `Package.appxmanifest`, after the other capabilities. Without them Windows denies the package camera and microphone access after its first capture, and from the next launch on the camera list is empty. With them Windows asks the user once; the privacy switch in **Settings → Privacy & security → Camera** still applies. The upstream sample additionally calls `MediaCapture.RequestAccessAsync` once at startup to surface the Windows consent UI — see `EnsureWindowsPermissionsAsync` in `references/MainPage.xaml.cs`.
 
 ## Mandatory engine boot
 

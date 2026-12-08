@@ -204,7 +204,16 @@ namespace YourApp
                 if (_isRecording)
                 {
                     await _core.StopCaptureAsync(0);
-                    await PhotoGalleryHelper.AddVideoToGalleryAsync(_filename);
+                    try
+                    {
+                        await PhotoGalleryHelper.AddVideoToGalleryAsync(_filename);
+                    }
+                    catch (Exception ex)
+                    {
+                        // The recording is already safe on disk; a gallery failure must not skip the reset below.
+                        Log.Error("MainActivity", ex.ToString());
+                    }
+
                     _isRecording = false;
                     btStartRecord.SetImageResource(Resource.Drawable.ic_record);
                     btStartRecord.SetBackgroundResource(Resource.Drawable.btn_record);
@@ -281,7 +290,15 @@ namespace YourApp
                 {
                     await _core.StopCaptureAsync(0);
                     _core.Video_Source_AutoUpdateOrientation = true;
-                    await PhotoGalleryHelper.AddVideoToGalleryAsync(_filename);
+                    try
+                    {
+                        await PhotoGalleryHelper.AddVideoToGalleryAsync(_filename);
+                    }
+                    catch (Exception ex)
+                    {
+                        // The recording is already safe on disk; a gallery failure must not leave the stop icon up.
+                        Log.Error("MainActivity", ex.ToString());
+                    }
 
                     _isRecording = false;
                     btStartRecord.SetImageResource(Resource.Drawable.ic_record);

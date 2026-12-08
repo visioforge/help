@@ -99,4 +99,4 @@ De nombreux appareils Android TV proposent un réglage **Son surround** (Paramè
 ## Limites connues
 
 - Décalage A/V : le SDK compense sa propre mise en mémoire tampon, mais pas le délai de décodage de l'ampli.
-- Lecture longue : avec le passthrough activé et un appareil qui déclare un format compressé, la lecture s'appuie sur l'horloge système de l'appareil (y compris pour les pistes décodées en PCM), la vidéo la suit et l'ampli lit au rythme de l'horloge audio HDMI, si bien que l'audio et la vidéo peuvent se décaler de l'écart entre les deux. Sur un boîtier Android TV mesuré, il était de 8 ppm, moins de 0,1 s en deux heures.
+- Lecture longue : la vidéo suit l'horloge audio de l'ampli. Si l'ampli saute deux fois au cours d'une même lecture (il se resynchronise, par exemple après une coupure HDMI), la vidéo cesse de la suivre et peut dériver lentement, de quelques dizaines de millisecondes sur deux heures, jusqu'à une pause, un déplacement dans la lecture ou un redémarrage.

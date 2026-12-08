@@ -54,7 +54,7 @@ AC-3 audio track is not played: VisioForgeX.DolbyDtsDeviceDecodeOnly is on and t
 ```
 
 - `UniversalSourceBlockV2`, `UniversalDemuxDecoderBlock` et `UniversalDecoderBlock` le transmettent par l'événement `OnError` du pipeline et laissent la piste de côté.
-- Lorsque le fichier n'a aucun autre flux audio ou vidéo, `CreateAsync` des paramètres de la source lève une `IOException` avec ce message, car il ne reste rien à ouvrir.
+- Lorsque le fichier n'a aucun autre flux audio ou vidéo, ses informations média listent quand même la piste avec son format ; un fichier AC-3 ou DTS brut et un AVI n'en donnent ni les canaux ni la fréquence d'échantillonnage, et un flux en direct n'est pas couvert. `UniversalSourceBlockV2` transmet le message et la lecture se termine, car il ne reste rien à lire.
 - `MediaPlayerCoreX` et `UniversalSourceBlock` laissent la piste de côté, comme pour toute piste sans décodeur.
 
 ## Ce que le mode ne couvre pas

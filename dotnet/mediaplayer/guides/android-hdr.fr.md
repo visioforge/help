@@ -37,6 +37,7 @@ Le moteur de rendu décide au démarrage du pipeline. La sortie HDR est utilisé
 - Le flux est HDR10 (SMPTE ST 2084, PQ) ou HLG (ARIB STD-B67), d'après ses balises de couleur, et l'écran annonce ce format.
 - Un décodeur matériel de l'appareil accepte le flux (par exemple HEVC Main 10 ou VP9 Profile 2), et l'application embarque le redist `VisioForge.CrossPlatform.Core.Android` de cette version ou ultérieure.
 - L'entrée du moteur de rendu vient directement d'un `UniversalSourceBlock`, au plus à travers des blocs `QueueBlock`.
+- Aucun programme MPEG-TS n'est choisi : avec `UniversalSourceSettings.MPEGTSProgramNumber` défini, le flux est lu en SDR, car les informations du média ne décrivent que le premier programme du fichier (`HDRInfo.StreamFormat` vaut alors `None`).
 - Rien n'a besoin des images elles-mêmes : pas de rotation ni de retournement, pas de fréquence d'images personnalisée, pas de `KeepLastFrame`, et un SDK sous licence (la mention d'essai est dessinée dans les images). Les sous-titres ne comptent pas : ils conservent la sortie HDR.
 
 Si l'une d'elles n'est pas remplie, le flux est lu en SDR, et le journal indique laquelle. Avec `Letterbox` activé (la valeur par défaut), l'image garde ses proportions et se replace lorsque la vue est redimensionnée ou pivotée ; sans lui, l'image remplit la vue.

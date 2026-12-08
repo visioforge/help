@@ -99,4 +99,4 @@ Many Android TV devices expose a **Surround sound** setting (Settings → Displa
 ## Known limits
 
 - A/V offset: the SDK compensates its own buffering, but not the receiver's decoding delay.
-- Long playback: with passthrough on and a device that reports a compressed format, playback runs on the device's system clock (also for tracks decoded to PCM), video follows it and the receiver plays at the HDMI audio clock, so audio and video can drift apart by the difference between the two. On a measured Android TV box it was 8 ppm, under 0.1 s over two hours.
+- Long playback: the video follows the receiver's audio clock. If the receiver jumps twice in one playback (it resyncs, for example after an HDMI hiccup), the video stops following it and can drift slowly, by tens of milliseconds over two hours, until playback is paused, seeked or restarted.

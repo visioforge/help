@@ -244,6 +244,20 @@ Si encuentra problemas después del despliegue:
 3. Asegúrese de que las bibliotecas nativas se extraigan a las ubicaciones correctas
 4. Revise las configuraciones de seguridad y permisos de Windows que podrían restringir la funcionalidad de medios
 
+### Cámara o micrófono ausentes en una aplicación empaquetada (MSIX)
+
+Una aplicación empaquetada (una aplicación MAUI o WinUI con un `Package.appxmanifest`) necesita las capacidades de dispositivo de cámara y micrófono. Sin ellas, Windows deniega al paquete el acceso a la cámara y al micrófono después de su primera captura: a partir del siguiente inicio, `DeviceEnumerator` no muestra ninguna cámara y la captura falla con acceso denegado (error 5). Declare ambas en `Package.appxmanifest`, después de las demás capacidades:
+
+```xml
+<Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <DeviceCapability Name="webcam" />
+    <DeviceCapability Name="microphone" />
+</Capabilities>
+```
+
+Windows pregunta entonces una vez al usuario si la aplicación puede usar la cámara y el micrófono. Si el acceso se denegó antes, el usuario lo vuelve a permitir en Configuración > Privacidad y seguridad > Cámara (o Micrófono).
+
 ### Problema de compilación con archivos RESX de WinForms
 
 A veces puede obtener el siguiente error:

@@ -841,7 +841,15 @@ private async Task StopCaptureAsync()
     string filename = null;
     var output = _core.Outputs_Get(0);
     filename = output.GetFilename();
-    await PhotoGalleryHelper.AddVideoToGalleryAsync(filename);
+    try
+    {
+        await PhotoGalleryHelper.AddVideoToGalleryAsync(filename);
+    }
+    catch (Exception ex)
+    {
+        // The recording is already safe on disk; a gallery failure must not crash the async void handler.
+        System.Diagnostics.Debug.WriteLine($"Error saving video: {ex}");
+    }
 #endif
 }
 ```

@@ -257,7 +257,7 @@ The `references/` folder is a faithful copy of the official sample with the SDK 
 - `references/App.xaml` + `references/App.xaml.cs` — Application entry point.
 - `references/MainWindow.xaml` — XAML with `<win2d:CanvasControl x:Name="canvasControl"/>` for the preview surface plus the device/output/effects/log Pivot UI.
 - `references/MainWindow.xaml.cs` — full code-behind with capture, recording, output-format selection, video effects, recording-time display, and `OnError` wiring. Runs in trial mode by design; add `SetLicenseCertificateAsync` yourself when integrating a purchased licence.
-- `references/Package.appxmanifest` — MSIX manifest (declares `runFullTrust` capability, required for Win32 P/Invoke into the SDK natives).
+- `references/Package.appxmanifest` — MSIX manifest (declares `runFullTrust` capability, required for Win32 P/Invoke into the SDK natives, and the `webcam` and `microphone` device capabilities, without which Windows denies the package camera and microphone access after its first capture).
 
 ## Related
 
