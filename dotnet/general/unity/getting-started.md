@@ -116,7 +116,7 @@ When you are ready to ship:
 
 - [Windows x64](windows.md) — Editor and Standalone Player baseline.
 - [Android](android.md) — IL2CPP arm64, AndroidManifest permissions, build size notes.
-- [macOS](macos.md) — Universal arm64+x86_64, code-signing and notarization.
+- [macOS](macos.md) — Apple silicon arm64, code-signing and notarization.
 - [iOS](ios.md) — Xcode export, Info.plist permissions, IL2CPP arm64 device only.
 
 The cumulative `.unitypackage` contains every platform you opted into when it was built; Unity

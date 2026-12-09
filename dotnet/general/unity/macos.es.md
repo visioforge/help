@@ -24,7 +24,7 @@ primary_api_classes:
 [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net){ .md-button target="_blank" }
 [Video Edit SDK .NET](https://www.visioforge.com/video-edit-sdk-net){ .md-button target="_blank" }
 
-El flavor macOS distribuye un runtime GStreamer Universal (arm64 + x86_64) más los ensamblados
+El flavor macOS distribuye un runtime GStreamer para Apple silicon (arm64) más los ensamblados
 gestionados del paquete compilados contra `netstandard2.1`. El runtime nativo es un conjunto de
 ~300 dylibs separados — libs core de GStreamer, plugins, módulos GIO, backend OpenSSL TLS,
 paquete CA — plano en `Assets/Plugins/macOS/`. Esta página cubre los ajustes del Build Profile,
@@ -41,7 +41,7 @@ macOS juntos — Unity elige los archivos correctos por Build Target a través d
 | Ajuste | Valor | Dónde |
 |---|---|---|
 | Target Platform | **macOS** | File → Build Profiles → macOS |
-| Architecture | **Intel 64-bit + Apple silicon** (Universal) | File → Build Profiles → macOS |
+| Architecture | **Apple silicon** (arm64; los Mac Intel no son compatibles después de 2026.12.3) | File → Build Profiles → macOS |
 | Api Compatibility Level | **.NET Standard 2.1** | Project Settings → Player → Other Settings → Configuration |
 | Scripting Backend | **Mono** *o* **IL2CPP** *(ambos probados)* | Project Settings → Player → Other Settings → Configuration |
 | Mac App Store Validation | **Off** *(o firma primero los dylibs de GStreamer, ver abajo)* | Project Settings → Player → Other Settings |
@@ -88,11 +88,10 @@ durante el resto del proceso — no hay ajuste por versión de Unity.
 
 ## Tamaño de build
 
-El flavor macOS añade aproximadamente **100 MB** al bundle `.app` (Universal arm64 + x86_64).
+El flavor macOS añade sus dylibs arm64 al bundle `.app`, aproximadamente la mitad del tamaño
+de la compilación Universal que distribuían 2026.12.3 y versiones anteriores.
 Es el más grande de los flavors del paquete acumulativo porque cada plugin se distribuye como
-su propio dylib y se incluyen ambas arquitecturas. Si solo apunta a Apple silicon, puede
-post-procesar el bundle para eliminar las slices x86_64 con `lipo`, pero el paquete en sí no
-las separa por defecto.
+su propio dylib.
 
 ## Firma de código y notarización
 
@@ -141,11 +140,10 @@ Editor Mac, mostrará el desajuste de flavor cruzado como `[VisioForge] Native r
 found at '…' for runtime platform OSXEditor` — consulte
 [Bootstrap y ciclo de vida](bootstrap.md).
 
-### ¿Puedo distribuir solo Apple silicon y omitir x86_64?
+### ¿El player funciona en Mac Intel?
 
-Sí. Tras el build, ejecute `lipo -thin arm64 <dylib> -output <dylib>` en cada `.dylib` en
-`Contents/PlugIns/` para eliminar las slices Intel. El paquete no lo hace por defecto porque
-ambas arquitecturas siguen siendo útiles para pruebas de compatibilidad.
+No. El paquete distribuye solo dylibs arm64, así que compile el player para Apple silicon.
+2026.12.3 es el último paquete Unity con slices Intel (x86_64).
 
 ### ¿Funciona el mismo paquete en iOS también?
 

@@ -230,7 +230,7 @@ settings:
 
     | Setting | Value |
     |---|---|
-    | Architecture | Universal arm64 + x86_64 |
+    | Architecture | Apple silicon |
     | Api Compatibility Level | `.NET Standard 2.1` |
     | Scripting Backend | Mono *(default)* or IL2CPP |
 

@@ -218,12 +218,9 @@ Mac Catalyst pueden bloquear silenciosamente el tráfico de la red local sin mos
 
 #### 2. Configurar identificadores de runtime
 
-Para asegurar que su aplicación funcione correctamente tanto en Macs Intel como Apple Silicon, especifica los identificadores de runtime apropiados:
+Las aplicaciones Mac Catalyst se ejecutan solo en Mac con Apple Silicon (2026.12.3 es la última versión para Mac Intel), así que compile para `maccatalyst-arm64`:
 
 ```xml
-<PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'X64' AND $(TargetFramework.Contains('-maccatalyst'))">
-  <RuntimeIdentifier>maccatalyst-x64</RuntimeIdentifier>
-</PropertyGroup>
 <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64' AND $(TargetFramework.Contains('-maccatalyst'))">
   <RuntimeIdentifier>maccatalyst-arm64</RuntimeIdentifier>
 </PropertyGroup>
@@ -237,6 +234,40 @@ Para `net10.0-maccatalyst` y marcos de destino anteriores, habilite el intérpre
 <PropertyGroup>
   <UseInterpreter Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">true</UseInterpreter>
 </PropertyGroup>
+```
+
+#### 4. Agregar el redistribuible de macOS
+
+Agregue el paquete redistribuible de macOS - el mismo que usan las aplicaciones macOS. Contiene las bibliotecas nativas que Mac Catalyst necesita:
+
+```xml
+<!-- Custom NuGet package and target code for maccatalyst to copy NuGet redist files to app file -->
+<ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]" />
+</ItemGroup>
+```
+
+#### 5. Copiar las bibliotecas nativas al bundle de la aplicación
+
+Mac Catalyst no copia estas bibliotecas nativas al bundle `.app` por sí solo. Agregue este objetivo: se ejecuta después de crear el bundle y antes de la firma del código, y copia cada `.dylib` y `.so` a `Contents/MonoBundle`, donde el SDK las busca. Sin él, la aplicación se compila y se inicia, pero la primera llamada al SDK lanza `DllNotFoundException`:
+
+```xml
+<Target Name="CopyNativeLibrariesToMonoBundle" AfterTargets="BeforeCodeSign" Condition="$(TargetFramework.Contains('-maccatalyst'))">
+  <Message Text="Starting CopyNativeLibrariesToMonoBundle target..." Importance="High" />
+  <Error Condition="'$(AppBundleDir)' == ''" Text="AppBundleDir is empty: the Mac Catalyst app bundle was not created; not copying the native libraries." />
+  <PropertyGroup>
+    <MonoBundleDir>$(AppBundleDir)/Contents/MonoBundle</MonoBundleDir>
+  </PropertyGroup>
+  <Message Text="AppBundleDir: $(AppBundleDir)" Importance="High" />
+  <Message Text="MonoBundleDir: $(MonoBundleDir)" Importance="High" />
+  <MakeDir Directories="$(MonoBundleDir)" Condition="!Exists('$(MonoBundleDir)')" />
+  <Copy SourceFiles="@(None-&gt;'%(FullPath)')" DestinationFolder="$(MonoBundleDir)" Condition="'%(Extension)' == '.dylib' Or '%(Extension)' == '.so'">
+    <Output TaskParameter="CopiedFiles" ItemName="CopiedNativeFiles" />
+  </Copy>
+  <Message Text="Copied native files:" Importance="High" Condition="@(CopiedNativeFiles) != ''" />
+  <Message Text=" - %(CopiedNativeFiles.Identity)" Importance="High" Condition="@(CopiedNativeFiles) != ''" />
+  <Message Text="Finished CopyNativeLibrariesToMonoBundle target." Importance="High" />
+</Target>
 ```
 
 Para información más detallada sobre el despliegue en macOS, consulte nuestra página de documentación de [macOS](../deployment-x/macOS.md).

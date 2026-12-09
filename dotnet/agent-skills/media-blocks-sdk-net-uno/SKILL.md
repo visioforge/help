@@ -228,7 +228,7 @@ Camera and microphone access on the desktop head needs the app packaged as an `.
 ```
 
 ```bash
-# osx-x64 for Intel Macs. Optional: -p:CodesignKey="Developer ID Application: <your team>" signs the bundle
+# Apple Silicon only (osx-arm64). Optional: -p:CodesignKey="Developer ID Application: <your team>" signs the bundle
 # with a stable identity, so macOS keeps the camera grant across rebuilds.
 dotnet publish -f net10.0-desktop -r osx-arm64 -p:PackageFormat=app
 ```

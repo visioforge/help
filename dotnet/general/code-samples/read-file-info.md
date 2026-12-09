@@ -12,6 +12,7 @@ tags:
   - C#
 primary_api_classes:
   - MediaInfoReader
+  - MediaInfoReaderX
 
 ---
 
@@ -206,6 +207,27 @@ catch (Exception ex)
     mmInfo.Text += $"Error reading tags: {ex.Message}" + Environment.NewLine;
 }
 ```
+
+### Step 5: Read Chapters (Table of Contents)
+
+The cross-platform `MediaInfoReaderX` exposes the file's chapters through `Info.Container.Chapters`. Chapters are read from the container's table of contents, so MKV files and any other container whose demuxer publishes one are supported. The list is empty when the file has no chapters, and it is never `null`. A source opened with `DeepDiscovery = true` or through the fallback pipeline is read without its table of contents, so its list is empty as well.
+
+```csharp
+using VisioForge.Core.MediaInfoReaderX;
+
+var reader = new MediaInfoReaderX();
+
+if (await reader.OpenAsync(filename))
+{
+    foreach (var chapter in reader.Info.Container.Chapters)
+    {
+        // EndTime is null when the file gives no stop time.
+        Console.WriteLine($"{chapter.StartTime} - {chapter.EndTime}: {chapter.Title}");
+    }
+}
+```
+
+Each chapter carries its title and start time, and its end time when the file provides one. MP4 chapters are not read yet: the MP4 demuxer exposes no table of contents for the chapter track or the `chpl` atom (issue #6719).
 
 ## Best Practices for Media File Analysis
 

@@ -649,7 +649,7 @@ Call `Rate_SetAsync(double rate)` on the player after `OpenAsync`. A rate of 1.0
 
 ### Does the SDK support subtitle rendering?
 
-Yes. `Subtitles_Enabled` is on by default, so `OpenAsync` draws the embedded subtitle track of an MKV or MP4 file. To load an external SRT, ASS or WebVTT file, set `Subtitles_ExternalFile` before `OpenAsync`; `Subtitles_Settings` sets how subtitles look, and `Subtitle_Streams` lists the subtitle tracks the file holds. An embedded SSA/ASS track keeps its own fonts, colours and positions on Android and iOS, and on Windows and macOS with the `VisioForge.CrossPlatform.Core.Windows.Adds.*` or `VisioForge.CrossPlatform.Core.macOS.Adds` package, and on Linux when the system GStreamer has the assrender plugin (gst-plugins-bad); only `Offset` and `Visible` of `Subtitles_Settings` apply to it then.
+Yes. `Subtitles_Enabled` is on by default, so `OpenAsync` draws the embedded subtitle track of an MKV or MP4 file. To load an external SRT, ASS or WebVTT file, set `Subtitles_ExternalFile` before `OpenAsync`; `Subtitles_Settings` sets how subtitles look, and `Subtitle_Streams` lists the subtitle tracks the file holds. An SSA/ASS track, embedded or set in `Subtitles_ExternalFile`, keeps its own fonts, colours and positions on Android, iOS and Apple TV (tvOS), and on Windows and macOS with the `VisioForge.CrossPlatform.Core.Windows.Adds.*` or `VisioForge.CrossPlatform.Core.macOS.Adds` package, and on Linux when the system GStreamer has the assrender plugin (gst-plugins-bad); only `Offset` and `Visible` of `Subtitles_Settings` apply to it then.
 
 ### Can I build a cross-platform video player with this SDK?
 

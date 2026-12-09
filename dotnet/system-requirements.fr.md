@@ -50,7 +50,7 @@ Le développement d'applications utilisant nos SDK est pris en charge sur les pl
 #### macOS
 
 * macOS 12 (Monterey) ou plus récent
-* Processeurs Apple Silicon (M1/M2/M3) et Intel pris en charge
+* Apple Silicon (M1 ou ultérieur) uniquement ; 2026.12.3 est la dernière version pour les Mac Intel, avec les paquets natifs fixés comme l'indique [Prise en charge Intel (x64)](deployment-x/macOS.md#prise-en-charge-intel-x64)
 
 ### Configuration matérielle requise
 
@@ -84,7 +84,7 @@ Nos SDK peuvent être déployés sur une variété de plateformes, permettant un
 #### macOS
 
 * macOS 12 (Monterey) ou plus récent
-* Architectures Intel et Apple Silicon prises en charge nativement
+* Apple Silicon (ARM64) uniquement, en natif
 * Rosetta 2 non requis pour les appareils Apple Silicon
 
 ### Plateformes mobiles

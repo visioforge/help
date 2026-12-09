@@ -44,7 +44,7 @@ Le Video Fingerprinting SDK pour C++ fournit une implémentation native avec un 
 
 - **Windows** — Visual Studio 2019+ (x64)
 - **Linux** — GCC 9+ ou Clang 10+
-- **macOS** — Xcode 12+ (Intel et Apple Silicon)
+- **macOS** — Xcode 12+ (Apple Silicon)
 
 ## Documentation
 

@@ -55,7 +55,7 @@ Installez les paquets GStreamer suivants à l'aide d'apt-get. Nous exigeons la v
 - `gstreamer1.0-gl` : prise en charge du rendu OpenGL
 - `gstreamer1.0-pulseaudio` : intégration PulseAudio
 - `libges-1.0-0` : GStreamer Editing Services
-- `gstreamer1.0-libav` : intégration FFMPEG (FACULTATIF mais recommandée pour une prise en charge étendue des formats)
+- `gstreamer1.0-libav` : intégration FFMPEG, nécessaire à l'encodeur audio AAC par défaut des sorties d'enregistrement et de streaming (MP4, MOV, MKV, M4A, MPEG-TS, FLV, HLS, DASH, RTMP, SRT, RIST, enregistrement pré-événement) et pour une prise en charge étendue des formats
 
 ### Script d'installation complet
 

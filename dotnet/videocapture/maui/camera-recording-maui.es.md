@@ -57,12 +57,9 @@ Puede usar Visual Studio, Rider o la herramienta dotnet para crear un nuevo proy
 
 ### Actualizar Archivo de Proyecto
 
-Agregue targets de runtime para macCatalyst para compatibilidad arm64 y x86_64, lo cual asegura el soporte adecuado de .NET MAUI para entornos Mac:
+Agregue el target de runtime de macCatalyst para Apple Silicon (arm64), la única arquitectura de Mac que admite el SDK (2026.12.3 es la última versión para Mac Intel):
 
 ```xml
-<PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst' AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'X64'">
-  <RuntimeIdentifier>maccatalyst-x64</RuntimeIdentifier>
-</PropertyGroup>
 <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst' AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64'">
   <RuntimeIdentifier>maccatalyst-arm64</RuntimeIdentifier>
 </PropertyGroup>

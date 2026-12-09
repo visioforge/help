@@ -163,7 +163,7 @@ namespace Simple_Edit_MAUI
             // to software: VideoToolbox on Apple, MediaCodec on Android, NVENC/AMF/QSV on
             // Windows. MP4Output makes the same pick by itself, but on Windows only when Video
             // is first read after InitSDKAsync; passing it here makes the choice explicit.
-            // Audio is left to MP4Output: AAC on Windows, MP3 elsewhere.
+            // Audio is left to MP4Output: AAC everywhere (Apple AAC on Apple platforms, AVENC AAC elsewhere).
             _core.Output_Format = new MP4Output(output, H264EncoderBlock.GetDefaultSettings());
             _core.Start();
 

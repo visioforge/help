@@ -76,7 +76,7 @@ Les applications Android utilisent une seule bibliothèque native qui doit être
 Sur macOS, les bibliothèques natives, GStreamer compris, sont fournies dans un paquet NuGet :
 
 - **Distribution des paquets** : composants principaux et bibliothèques GStreamer disponibles via NuGet (`VisioForge.CrossPlatform.Core.macOS`, plus `VisioForge.CrossPlatform.Core.macOS.Adds` pour des plugins supplémentaires comme SRT) ; aucune installation séparée de GStreamer n'est nécessaire
-- **Prise en charge des architectures** : Intel (x64) et Apple Silicon (ARM64) prises en charge
+- **Prise en charge des architectures** : Apple Silicon (ARM64) uniquement ; 2026.12.3 est la dernière version pour les Mac Intel (x64), avec les paquets natifs fixés comme l'indique [Prise en charge Intel (x64)](macOS.md#prise-en-charge-intel-x64)
 - **Bibliothèques natives** : plusieurs bibliothèques non managées requises
 - **Options de framework** : macOS natif, MAUI et Avalonia pris en charge
 - **Intégration au bundle** : une attention particulière est nécessaire pour une structure correcte du bundle d'application
@@ -124,7 +124,7 @@ Uno Platform simplifie le développement multiplateforme tout en tirant parti de
 Les appareils cibles doivent satisfaire à ces exigences minimales :
 
 - **Windows** : Windows 10 ou ultérieur (x86 ou x64), et Windows on Arm (ARM64)
-- **macOS** : macOS 12 (Monterey) ou ultérieur (x64 ou ARM64)
+- **macOS** : macOS 12 (Monterey) ou ultérieur (Apple Silicon ARM64)
 - **iOS** : iOS 18.0 ou ultérieur (ARM64)
 - **Android** : Android 7.0 (API niveau 24) ou ultérieur
 - **Linux** : Ubuntu 22.04 LTS ou ultérieur, Debian 12 ou ultérieur, ou une autre distribution avec GStreamer 1.20 ou ultérieur (x64 ou ARM64) ; certaines fonctionnalités, comme les blocs OpenCV et le canal de retour audio ONVIF, nécessitent GStreamer 1.22 ou ultérieur (Ubuntu 24.04, Debian 12)

@@ -712,7 +712,7 @@ Windows, macOS, Linux, iOS, Android.
 
 ### GL Video Mixer
 
-Le `GLVideoMixerBlock` compose plusieurs flux vidéo d'entrée en une seule sortie sur le GPU, avec positionnement, mise à l'échelle, ordre Z, fondu alpha et incrustation par chrominance propres à chaque flux. Il est configuré avec `GLVideoMixerSettings` (voir [Paramètres du mélangeur](#parametres-du-melangeur-glvideomixersettings) ci-dessus) et expose un pin d'entrée par flux configuré. Le bloc implémente `IVideoMixerControl`, de sorte que les flux d'entrée peuvent être interrogés, mis à jour, animés (`Input_Move`, `StartFadeIn`, `StartFadeOut`) et incrustés par chrominance à l'exécution.
+Le `GLVideoMixerBlock` compose plusieurs flux vidéo d'entrée en une seule sortie sur le GPU, avec positionnement, mise à l'échelle, ordre Z, fondu alpha et incrustation par chrominance propres à chaque flux. Il est configuré avec `GLVideoMixerSettings` (voir [Paramètres du mélangeur](#parametres-du-melangeur-glvideomixersettings) ci-dessus) et expose un pin d'entrée par flux configuré. Le bloc implémente `IVideoMixerControl`, de sorte que les flux d'entrée peuvent être interrogés, mis à jour, animés (`Input_Move`, `StartFadeIn`, `StartFadeOut`) et incrustés par chrominance à l'exécution. Sur une machine virtuelle dotée d'un adaptateur d'affichage de base ou sur un serveur sans GPU (pas de prise en charge des shaders), le démarrage du pipeline (`Start` ou `StartAsync`) renvoie `false` et `OnError` en donne la raison ; utilisez alors `VideoMixerBlock` avec `VideoMixerSettings` (CPU).
 
 #### Informations sur le bloc
 

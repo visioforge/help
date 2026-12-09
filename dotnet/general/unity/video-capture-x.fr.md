@@ -181,7 +181,7 @@ même portée **Windows / macOS**.
 
     | Paramètre | Valeur |
     |---|---|
-    | Architecture | Universal arm64 + x86_64 |
+    | Architecture | Apple silicon |
     | Api Compatibility Level | `.NET Standard 2.1` |
     | Scripting Backend | Mono *(par défaut)* ou IL2CPP |
     | Privacy | Ajoutez les descriptions d'usage / autorisations caméra + microphone |

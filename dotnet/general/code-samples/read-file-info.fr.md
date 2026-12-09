@@ -12,6 +12,7 @@ tags:
   - C#
 primary_api_classes:
   - MediaInfoReader
+  - MediaInfoReaderX
 
 ---
 
@@ -206,6 +207,27 @@ catch (Exception ex)
     mmInfo.Text += $"Error reading tags: {ex.Message}" + Environment.NewLine;
 }
 ```
+
+### Étape 5 : lire les chapitres (table des matières)
+
+Le lecteur multiplateforme `MediaInfoReaderX` expose les chapitres du fichier via `Info.Container.Chapters`. Les chapitres sont lus dans la table des matières du conteneur : les fichiers MKV et tout autre conteneur dont le démultiplexeur en publie une sont pris en charge. La liste est vide lorsque le fichier n'a pas de chapitres et n'est jamais `null`. Une source ouverte avec `DeepDiscovery = true` ou via le pipeline de secours est lue sans sa table des matières : sa liste est donc vide elle aussi.
+
+```csharp
+using VisioForge.Core.MediaInfoReaderX;
+
+var reader = new MediaInfoReaderX();
+
+if (await reader.OpenAsync(filename))
+{
+    foreach (var chapter in reader.Info.Container.Chapters)
+    {
+        // EndTime est null lorsque le fichier ne fournit pas d'heure de fin.
+        Console.WriteLine($"{chapter.StartTime} - {chapter.EndTime}: {chapter.Title}");
+    }
+}
+```
+
+Chaque chapitre porte son titre et son heure de début, et son heure de fin lorsque le fichier la fournit. Les chapitres MP4 ne sont pas encore lus : le démultiplexeur MP4 n'expose aucune table des matières pour la piste de chapitres ni pour l'atome `chpl` (issue #6719).
 
 ## Bonnes pratiques pour l'analyse de fichiers multimédias
 

@@ -29,8 +29,10 @@ This guide sets up a .NET tvOS app that plays video on Apple TV with the cross-p
 
 - Playback of local files, HTTP and HTTPS streams, HLS and RTSP, with H.264, HEVC, VP9 and AV1 video. AV1 is decoded in software: an 8-bit 2160p60 stream at 15 Mbit/s plays in real time on Apple TV 4K (3rd generation); test high resolutions on older models
 - HDR10 and HLG video (HEVC Main 10, VP9 profile 2), decoded in 10 bits and shown in HDR. When the stream gives its frame rate, the `VideoView` asks Apple TV for its dynamic range and frame rate: the TV switches to them when **Match Content** is on in the Apple TV settings (**Video and Audio**) and the TV takes HDR, and the mode goes back when playback stops
+- HDR10 and HLG video on a TV that cannot show HDR is tone-mapped to SDR (BT.709) on the GPU, so it keeps its contrast and colors instead of looking washed out. Set `VideoRendererSettingsX.HDRMode` to `VideoHDRMode.SDR` on the `VideoView`'s `RendererSettings` to tone-map on an HDR TV too. Tone mapping follows the stream's mastering display or content light level metadata, and assumes a 1000 cd/m² peak without it
 - Dolby Vision profile 8.1 plays as its HDR10 base layer and profile 8.4 as its HLG base layer; the Dolby Vision mode itself is not used. Profile 5, which has no HDR10 or HLG base layer, is refused with an error that names it
 - Pause, resume, seeking, stop
+- Subtitles: SSA/ASS tracks, embedded or from an external file (`Subtitles_ExternalFile`), keep their fonts, colors and positions; SRT, WebVTT and the other text formats are drawn as text. The `VideoView` draws subtitles as a layer over the video instead of into every frame, so 4K video at 60 fps plays at full rate with subtitles on and HDR video keeps its 10 bits
 - The Metal `VideoView` from the `VisioForge.Core.UI.Apple` namespace, shipped in [VisioForge.DotNet.Core](https://www.nuget.org/packages/VisioForge.DotNet.Core)
 
 Not available on tvOS: camera, screen and microphone capture (Video Capture SDK .NET), recording and encoding, and Video Edit SDK .NET.

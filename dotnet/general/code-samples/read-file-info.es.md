@@ -12,6 +12,7 @@ tags:
   - C#
 primary_api_classes:
   - MediaInfoReader
+  - MediaInfoReaderX
 ---
 
 # Lectura de Información de Archivos de Medios en C\#
@@ -205,6 +206,27 @@ catch (Exception ex)
     mmInfo.Text += $"Error leyendo etiquetas: {ex.Message}" + Environment.NewLine;
 }
 ```
+
+### Paso 5: Leer los capítulos (tabla de contenido)
+
+El lector multiplataforma `MediaInfoReaderX` expone los capítulos del archivo a través de `Info.Container.Chapters`. Los capítulos se leen de la tabla de contenido del contenedor, así que se admiten los archivos MKV y cualquier otro contenedor cuyo demultiplexor publique una. La lista está vacía cuando el archivo no tiene capítulos y nunca es `null`. Un origen abierto con `DeepDiscovery = true` o mediante el pipeline de reserva se lee sin su tabla de contenido, así que su lista también está vacía.
+
+```csharp
+using VisioForge.Core.MediaInfoReaderX;
+
+var reader = new MediaInfoReaderX();
+
+if (await reader.OpenAsync(filename))
+{
+    foreach (var chapter in reader.Info.Container.Chapters)
+    {
+        // EndTime es null cuando el archivo no da una hora de fin.
+        Console.WriteLine($"{chapter.StartTime} - {chapter.EndTime}: {chapter.Title}");
+    }
+}
+```
+
+Cada capítulo lleva su título y su hora de inicio, y su hora de fin cuando el archivo la proporciona. Los capítulos de MP4 aún no se leen: el demultiplexor de MP4 no expone ninguna tabla de contenido para la pista de capítulos ni para el átomo `chpl` (issue #6719).
 
 ## Mejores prácticas para análisis de archivos de medios
 

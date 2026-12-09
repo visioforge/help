@@ -171,7 +171,7 @@ Para Linux, necesita instalar el runtime de GStreamer en su sistema:
 sudo apt-get install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
 
 # Fedora
-sudo dnf install gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free gstreamer1-plugins-ugly-free
+sudo dnf install gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free gstreamer1-plugins-ugly-free gstreamer1-plugin-libav
 ```
 
 Después, añada el paquete core de la arquitectura de destino. Contiene las bibliotecas nativas propias del SDK (la conversión de color que usan las capturas de imagen, la conversión de fotogramas a mapas de bits y las superposiciones, el efecto 3D LUT, Data Matrix) y nada de GStreamer. Sin él, la aplicación se inicia, pero esas funciones fallan en tiempo de ejecución con `VisioForge_VAP is not available`:
@@ -378,7 +378,7 @@ La captura de cámara y micrófono requiere empaquetar la aplicación como bundl
 ```
 
 ```bash
-# osx-x64 para Mac Intel. Opcional: -p:CodesignKey="Developer ID Application: <your team>" firma el bundle
+# Solo Apple Silicon (osx-arm64). Opcional: -p:CodesignKey="Developer ID Application: <your team>" firma el bundle
 # con una identidad estable, y macOS conserva el permiso de cámara entre compilaciones.
 dotnet publish -f net10.0-desktop -r osx-arm64 -p:PackageFormat=app
 ```

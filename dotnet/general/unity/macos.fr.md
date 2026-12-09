@@ -1,5 +1,5 @@
 ---
-title: Compiler un jeu Unity de lecture vidéo pour macOS Universel
+title: Compiler un jeu Unity avec vidéo pour macOS (Apple Silicon)
 description: Réglages de build, organisation des dylibs, signature de code et dépannage pour le VisioForge Media Blocks SDK .NET dans Unity 6 sur macOS Standalone.
 sidebar_label: Compilation pour macOS
 order: 55
@@ -24,7 +24,7 @@ primary_api_classes:
 [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net){ .md-button target="_blank" }
 [Video Edit SDK .NET](https://www.visioforge.com/video-edit-sdk-net){ .md-button target="_blank" }
 
-La déclinaison macOS livre un runtime GStreamer Universel (arm64 + x86_64) plus les assemblies
+La déclinaison macOS livre un runtime GStreamer pour Apple silicon (arm64) plus les assemblies
 managés du paquet compilés contre `netstandard2.1`. Le runtime natif est un ensemble de
 ~300 dylibs séparés — libs core GStreamer, plugins, modules GIO, backend OpenSSL TLS, bundle
 CA — à plat dans `Assets/Plugins/macOS/`. Cette page couvre les réglages du Build Profile,
@@ -41,7 +41,7 @@ macOS ensemble — Unity choisit les bons fichiers par Build Target via les mét
 | Réglage | Valeur | Où |
 |---|---|---|
 | Target Platform | **macOS** | File → Build Profiles → macOS |
-| Architecture | **Intel 64-bit + Apple silicon** (Universel) | File → Build Profiles → macOS |
+| Architecture | **Apple silicon** (arm64 ; les Mac Intel ne sont plus pris en charge après 2026.12.3) | File → Build Profiles → macOS |
 | Api Compatibility Level | **.NET Standard 2.1** | Project Settings → Player → Other Settings → Configuration |
 | Scripting Backend | **Mono** *ou* **IL2CPP** *(les deux sont testés)* | Project Settings → Player → Other Settings → Configuration |
 | Mac App Store Validation | **Off** *(ou signez d'abord les dylibs GStreamer, voir plus bas)* | Project Settings → Player → Other Settings |
@@ -88,11 +88,10 @@ en cache pour le reste du processus — pas de réglage par version d'Unity.
 
 ## Taille de build
 
-La déclinaison macOS ajoute environ **100 Mo** au bundle `.app` (Universel arm64 + x86_64). C'est
+La déclinaison macOS ajoute ses dylibs arm64 au bundle `.app`, environ la moitié de la taille de
+la version Universelle livrée jusqu'à 2026.12.3. C'est
 la plus grosse des déclinaisons du paquet cumulatif parce que chaque plugin est livré sous forme de
-son propre dylib et que les deux architectures sont incluses. Si vous ne ciblez qu'Apple
-silicon, vous pouvez post-traiter le bundle pour retirer les slices x86_64 avec `lipo`, mais
-le paquet lui-même ne les sépare pas par défaut.
+son propre dylib.
 
 ## Signature de code et notarisation
 
@@ -144,11 +143,10 @@ ouvert dans un Éditeur Mac fera apparaître le décalage inter-déclinaisons so
 `[VisioForge] Native runtime folder not found at '…' for runtime platform OSXEditor` —
 consultez [Démarrage et cycle de vie](bootstrap.md).
 
-### Puis-je livrer seulement Apple silicon et omettre x86_64 ?
+### Le player fonctionne-t-il sur les Mac Intel ?
 
-Oui. Après le build, exécutez `lipo -thin arm64 <dylib> -output <dylib>` sur chaque `.dylib`
-dans `Contents/PlugIns/` pour retirer les slices Intel. Le paquet ne le fait pas par défaut
-parce que les deux architectures restent utiles pour les tests de compatibilité.
+Non. Le paquet livre uniquement des dylibs arm64 : compilez le player pour Apple silicon.
+2026.12.3 est le dernier paquet Unity avec des slices Intel (x86_64).
 
 ### Le même paquet fonctionne-t-il sur iOS aussi ?
 

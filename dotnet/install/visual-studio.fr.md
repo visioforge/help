@@ -121,13 +121,10 @@ Les moteurs natifs vont, eux, dans le fichier projet, chacun sous la condition d
 </ItemGroup>
 ```
 
-Sur un Mac, Mac Catalyst compile pour le processeur du Mac lui-même :
+Sur un Mac, Mac Catalyst compile pour Apple Silicon (arm64), la seule architecture Mac prise en charge par le SDK :
 
 ```xml
-<!-- Mac Catalyst : compiler pour le processeur du Mac lui-même -->
-<PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'X64' AND $(TargetFramework.Contains('-maccatalyst'))">
-  <RuntimeIdentifier>maccatalyst-x64</RuntimeIdentifier>
-</PropertyGroup>
+<!-- Mac Catalyst : Apple Silicon (arm64) uniquement -->
 <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64' AND $(TargetFramework.Contains('-maccatalyst'))">
   <RuntimeIdentifier>maccatalyst-arm64</RuntimeIdentifier>
 </PropertyGroup>

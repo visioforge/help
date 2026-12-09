@@ -123,7 +123,7 @@ dotnet restore
 
     - Windows (x86, x64 y ARM64; ARM64 requiere .NET 6+ y la versión 2026.10.23 o posterior de `VisioForge.DotNet.Core` y de `VisioForge.DotNet.Core.Redist.VideoFingerprinting`, en ARM64 una aplicación .NET Framework debe ejecutarse como x86, o como x64 en Windows 11)
     - Linux (x64 y ARM64)
-    - macOS (Intel y Apple Silicon)
+    - macOS (Apple Silicon)
 
     Las bibliotecas específicas de plataforma correctas se seleccionan y despliegan automáticamente basadas en su tiempo de ejecución objetivo.
 

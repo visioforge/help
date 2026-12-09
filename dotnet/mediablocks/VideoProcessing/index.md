@@ -2629,7 +2629,7 @@ The blend properties of `D3D11VideoCompositorStream` (`BlendSourceRGB`, `BlendDe
 
 #### 3. OpenGL Video Mixer (GLVideoMixerSettings)
 
-The `GLVideoMixerSettings` enables hardware-accelerated video mixing using OpenGL. This is a cross-platform solution for leveraging GPU capabilities on Windows, macOS, and Linux.
+The `GLVideoMixerSettings` enables hardware-accelerated video mixing using OpenGL. This is a cross-platform solution for leveraging GPU capabilities on Windows, macOS, and Linux. It needs a GPU with shader support: on a virtual machine with a basic display adapter or a server without a GPU, the pipeline's start (`Start` or `StartAsync`) returns `false` and `OnError` gives the reason; use `VideoMixerSettings` (CPU) there.
 
 ```csharp
 // Output resolution 1920x1080 at 30 FPS

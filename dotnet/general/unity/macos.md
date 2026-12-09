@@ -1,5 +1,5 @@
 ---
-title: Build a Unity Game with Video Playback for macOS (Universal)
+title: Build a Unity Video Playback Game for macOS (Apple Silicon)
 description: Build settings, dylib layout, code-signing, and troubleshooting for the VisioForge Media Blocks SDK .NET in Unity 6 on macOS Standalone.
 sidebar_label: Build for macOS
 order: 55
@@ -24,7 +24,7 @@ primary_api_classes:
 [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net){ .md-button target="_blank" }
 [Video Edit SDK .NET](https://www.visioforge.com/video-edit-sdk-net){ .md-button target="_blank" }
 
-The macOS flavor ships a Universal (arm64 + x86_64) GStreamer runtime plus the package's managed
+The macOS flavor ships an Apple silicon (arm64) GStreamer runtime plus the package's managed
 assemblies built against `netstandard2.1`. The native runtime is a set of ~300 separate dylibs —
 core GStreamer libs, plugins, GIO modules, OpenSSL TLS backend, CA bundle — flat in
 `Assets/Plugins/macOS/`. This page covers the Build Profile settings, the dylib layout, and the
@@ -40,7 +40,7 @@ metadata.
 | Setting | Value | Where |
 |---|---|---|
 | Target Platform | **macOS** | File → Build Profiles → macOS |
-| Architecture | **Intel 64-bit + Apple silicon** (Universal) | File → Build Profiles → macOS |
+| Architecture | **Apple silicon** (arm64; Intel Macs are not supported after 2026.12.3) | File → Build Profiles → macOS |
 | Api Compatibility Level | **.NET Standard 2.1** | Project Settings → Player → Other Settings → Configuration |
 | Scripting Backend | **Mono** *or* **IL2CPP** *(both are tested)* | Project Settings → Player → Other Settings → Configuration |
 | Mac App Store Validation | **Off** *(or sign the GStreamer dylibs first, see below)* | Project Settings → Player → Other Settings |
@@ -86,11 +86,9 @@ the rest of the process — there is no setting you adjust per Unity version.
 
 ## Build size
 
-The macOS flavor adds roughly **100 MB** to the `.app` bundle (Universal arm64 + x86_64). It is
-the largest of the cumulative-package flavors because every plugin ships as its own dylib and
-both architectures are included. If you target Apple silicon only, you can post-process the
-bundle to strip the x86_64 slices with `lipo`, but the package itself does not split them by
-default.
+The macOS flavor adds its arm64 dylibs to the `.app` bundle, about half the size of the
+Universal build that 2026.12.3 and earlier shipped. It is the largest of the cumulative-package
+flavors because every plugin ships as its own dylib.
 
 ## Code-signing and notarization
 
@@ -138,11 +136,10 @@ Mac-host Editor to find a native runtime to load. A Windows-only package, opened
 Editor, will surface the cross-flavor mismatch as `[VisioForge] Native runtime folder not found
 at '…' for runtime platform OSXEditor` — see [Bootstrap and lifecycle](bootstrap.md).
 
-### Can I ship Apple silicon only and skip x86_64?
+### Does the player run on Intel Macs?
 
-Yes. After the build, run `lipo -thin arm64 <dylib> -output <dylib>` on each `.dylib` in
-`Contents/PlugIns/` to strip the Intel slices. The package does not do this by default because
-both architectures are still useful for compatibility testing.
+No. The package ships arm64 dylibs only, so build the player for Apple silicon. 2026.12.3 is the
+last Unity package with Intel (x86_64) slices.
 
 ### Does the same package work on iOS too?
 

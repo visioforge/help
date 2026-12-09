@@ -712,7 +712,7 @@ Windows, macOS, Linux, iOS, Android.
 
 ### GL Video Mixer
 
-El `GLVideoMixerBlock` compone múltiples streams de video de entrada en una sola salida en la GPU, con posicionamiento, escalado, orden Z, mezcla alfa y chroma key por stream. Se configura con `GLVideoMixerSettings` (ver [Ajustes de Mezclador](#ajustes-de-mezclador-glvideomixersettings) arriba) y expone un pad de entrada por cada stream configurado. El bloque implementa `IVideoMixerControl`, por lo que los streams de entrada pueden consultarse, actualizarse, animarse (`Input_Move`, `StartFadeIn`, `StartFadeOut`) y aplicárseles chroma key en tiempo de ejecución.
+El `GLVideoMixerBlock` compone múltiples streams de video de entrada en una sola salida en la GPU, con posicionamiento, escalado, orden Z, mezcla alfa y chroma key por stream. Se configura con `GLVideoMixerSettings` (ver [Ajustes de Mezclador](#ajustes-de-mezclador-glvideomixersettings) arriba) y expone un pad de entrada por cada stream configurado. El bloque implementa `IVideoMixerControl`, por lo que los streams de entrada pueden consultarse, actualizarse, animarse (`Input_Move`, `StartFadeIn`, `StartFadeOut`) y aplicárseles chroma key en tiempo de ejecución. En una máquina virtual con un adaptador de pantalla básico o en un servidor sin GPU (sin soporte de shaders), el inicio del pipeline (`Start` o `StartAsync`) devuelve `false` y `OnError` indica el motivo; utilice allí `VideoMixerBlock` con `VideoMixerSettings` (CPU).
 
 #### Información del bloque
 

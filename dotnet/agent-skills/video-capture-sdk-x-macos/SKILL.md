@@ -14,7 +14,7 @@ Pinned NuGet versions: wrapper **`2026.12.3`**, macOS native redist at the versi
 - Native .NET for macOS (AppKit) capture/recording apps using `NSApplication` + Storyboards / `.xib`, **not** MAUI and **not** Mac Catalyst.
 - Webcam, USB UVC, screen, IP camera, NDI capture into an `NSView` host with a single `VideoViewGL` preview.
 - Recording captured video/audio to MP4 (incl. fragmented), MOV, MPEG-TS, WebM, AVI.
-- Apple Silicon (arm64) and Intel (x64) macOS — the redist is a fat binary; one project covers both.
+- Apple Silicon (arm64) macOS only — Intel Macs are not supported; 2026.12.3 is the last release that runs there.
 - Sharing capture/recording code with companion apps on Windows / Linux / iOS / Android — the `VideoCaptureCoreX` API is identical across platforms.
 
 ## When NOT to use this skill
@@ -51,7 +51,7 @@ Two packages — the .NET wrapper plus a single macOS native redist. There is no
 
 `VisioForge.DotNet.VideoCapture` is the **same wrapper package** the legacy Windows-only SDK uses — both `VideoCaptureCore` (legacy DirectShow) and `VideoCaptureCoreX` (cross-platform) ship in it. On `net10.0-macos` only the X engine is reachable; the redist (`VisioForge.CrossPlatform.Core.macOS`) is what makes it actually run.
 
-The macOS redist is a **fat binary** that contains both `arm64` (Apple Silicon) and `x86_64` (Intel) native libraries — one PackageReference covers both architectures. Do **not** look for a `.macOS.arm64` / `.macOS.x64` pair like on Windows; they don't exist for this SDK.
+The macOS redist contains `arm64` (Apple Silicon) native libraries only — Intel Macs are not supported. Do **not** look for a `.macOS.arm64` / `.macOS.x64` pair like on Windows; they don't exist for this SDK.
 
 ### Full minimal csproj
 
@@ -213,7 +213,7 @@ These are the five most common production issues — flag any of them on first r
 
 **Cause**: `VisioForge.CrossPlatform.Core.macOS` is not referenced (build succeeds against the managed wrapper alone; the `dlopen` happens on first `VideoCaptureCoreX` use). Or: the `.app` bundle was assembled by hand and the `.dylib` files under `bin/.../net10.0-macos/<RID>/` were not copied into the bundle's `Contents/MonoBundle/`.
 
-**Fix**: confirm the redist PackageReference is present and pinned (see "NuGet packages"). For Apple Silicon vs Intel, the redist is a fat binary — one reference covers both. If you use `dotnet publish -r osx-arm64` / `osx-x64`, `dotnet publish` handles the native copy; for hand-assembled bundles, mirror the layout that `dotnet publish` produces.
+**Fix**: confirm the redist PackageReference is present and pinned (see "NuGet packages"). The redist is arm64 only (Apple Silicon; Intel Macs are not supported). If you use `dotnet publish -r osx-arm64`, `dotnet publish` handles the native copy; for hand-assembled bundles, mirror the layout that `dotnet publish` produces.
 
 ### 4. Trial-mode message (or "SDK TRIAL period (30 days) is over") on startup
 
@@ -233,7 +233,7 @@ Run through these after first integration:
 
 - [ ] `dotnet workload install macos` is installed; `dotnet build` succeeds with the bundled `references/` files copied into a fresh `net10.0-macos` project (no missing-DLL warnings during build).
 - [ ] On first run a macOS system prompt asks for Camera and Microphone access (the `NSCameraUsageDescription` / `NSMicrophoneUsageDescription` strings appear verbatim in the prompt).
-- [ ] After granting access, the webcam preview appears in `videoViewHost` within ~1-3 s on Apple Silicon, ~2-5 s on Intel (registry build, one-time).
+- [ ] After granting access, the webcam preview appears in `videoViewHost` within ~1-3 s on Apple Silicon (registry build, one-time).
 - [ ] Stopping and restarting capture from the UI does not leak `VideoCaptureCoreX` (always call `await _core.StopAsync(); await _core.DisposeAsync();` on stop).
 - [ ] On clean window close, `CustomWindowDelegate.WindowShouldClose` runs `VisioForgeX.DestroySDK()`.
 - [ ] If recording to MP4: the output file is finalised correctly when the window closes (`StopAsync` runs to completion before `DisposeAsync`).

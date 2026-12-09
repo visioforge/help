@@ -521,7 +521,7 @@ macOS, iOS. Sur iOS, les éléments Metal ne font partie que du runtime de l'app
 ## Fonctionnalités
 
 - Intégration native avec les frameworks Apple (AVFoundation, Core Audio, Core Video)
-- Traitement accéléré matériellement sur Apple Silicon et Mac Intel
+- Traitement accéléré matériellement sur Apple Silicon
 - Optimisé pour une faible consommation d'énergie sur les appareils mobiles
 - Prise en charge de l'encodage ProRes haute qualité
 - Intégration avec les autorisations caméra et microphone iOS

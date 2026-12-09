@@ -2629,7 +2629,7 @@ Les propriétés de mélange de `D3D11VideoCompositorStream` (`BlendSourceRGB`, 
 
 #### 3. Mélangeur vidéo OpenGL (GLVideoMixerSettings)
 
-`GLVideoMixerSettings` permet un mélange vidéo accéléré matériellement via OpenGL. C'est une solution multiplateforme pour exploiter les capacités du GPU sur Windows, macOS et Linux.
+`GLVideoMixerSettings` permet un mélange vidéo accéléré matériellement via OpenGL. C'est une solution multiplateforme pour exploiter les capacités du GPU sur Windows, macOS et Linux. Il exige un GPU prenant en charge les shaders : sur une machine virtuelle dotée d'un adaptateur d'affichage de base ou sur un serveur sans GPU, le démarrage du pipeline (`Start` ou `StartAsync`) renvoie `false` et `OnError` en donne la raison ; utilisez alors `VideoMixerSettings` (CPU).
 
 ```csharp
 // Résolution de sortie 1920x1080 à 30 FPS

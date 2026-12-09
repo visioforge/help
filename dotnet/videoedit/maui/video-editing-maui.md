@@ -226,7 +226,7 @@ private void btRender_Clicked(object sender, EventArgs e)
     It lives in the `VisioForge.Core.MediaBlocks.VideoEncoders` namespace, but it is a shared
     helper rather than a Media Blocks pipeline — `MP4Output` itself calls it.
 
-    Leave the audio encoder unset: `MP4Output` picks AAC on Windows and MP3 elsewhere.
+    Leave the audio encoder unset: `MP4Output` picks AAC on every platform: the OS encoder on Apple platforms, AVENC AAC elsewhere.
 
 Write to a per-app directory such as `FileSystem.Current.AppDataDirectory`. It needs no runtime
 permission on any platform, unlike the shared media store on Android.

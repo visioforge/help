@@ -195,8 +195,7 @@ var encoder = new QSVHEVCEncoderSettings
 
 ## Encodeur HEVC Apple VideoToolbox
 
-VideoToolbox est l'encodeur matériel sur macOS, Mac Catalyst et iOS. Il est disponible sur
-Apple Silicon et sur les Mac Intel dotés d'une puce graphique compatible QuickSync.
+VideoToolbox est l'encodeur matériel sur macOS, Mac Catalyst et iOS. Le SDK l'utilise sur Apple Silicon.
 
 ### Caractéristiques principales
 
@@ -247,7 +246,7 @@ sur une fenêtre de cette durée ».
 ### Le CBR n'est pas constant partout
 
 Le débit réellement constant est une capacité de VideoToolbox, pas du SDK : il exige macOS 13+
-ou iOS 16+ sur Apple Silicon. Sur les systèmes antérieurs et sur les Mac Intel, VideoToolbox
+ou iOS 16+ sur Apple Silicon. Sur les systèmes antérieurs, VideoToolbox
 émule le CBR au moyen de limites de débit qui lui sont propres, dérivées de `Bitrate`, et le
 signale dans son propre journal (`CBR is unsupported on your system, emulating with custom data
 rate limits`). La sortie encodée est alors quasi constante plutôt que constante, ce qui compte

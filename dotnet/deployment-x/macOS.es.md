@@ -27,7 +27,7 @@ primary_api_classes:
 
 Los potentes SDKs .NET de VisioForge proporcionan capacidades completas de procesamiento de medios para desarrolladores macOS. Ya sea que esté construyendo aplicaciones de captura de video, reproductores de medios, editores de video o pipelines complejos de procesamiento de medios, nuestros SDKs ofrecen las herramientas que necesita para entregar soluciones de alta calidad en las plataformas de Apple.
 
-El SDK de VisioForge proporciona soporte completo para desarrollo de aplicaciones macOS usando tecnologías .NET. Puede aprovechar este SDK para construir aplicaciones robustas de procesamiento de medios que se ejecuten nativamente en macOS, incluyendo soporte para arquitecturas Intel (x64) y Apple Silicon (ARM64).
+El SDK de VisioForge proporciona soporte completo para desarrollo de aplicaciones macOS usando tecnologías .NET. Puede aprovechar este SDK para construir aplicaciones robustas de procesamiento de medios que se ejecuten nativamente en macOS sobre Apple Silicon (ARM64).
 
 Esta guía cubre todo lo que necesita saber para instalar, configurar y desplegar aplicaciones para entornos macOS y MacCatalyst usando el SDK de VisioForge. Ya sea que esté construyendo aplicaciones macOS tradicionales o soluciones multiplataforma usando frameworks como MAUI o Avalonia, este documento le ayudará a navegar el proceso de instalación y despliegue.
 
@@ -37,7 +37,7 @@ Antes de comenzar el proceso de instalación y despliegue, asegúrese de que su 
 
 ### Requisitos de hardware
 
-- Computadora Mac con procesador Intel (x64) o Apple Silicon (ARM64)
+- Computadora Mac con Apple Silicon (ARM64); 2026.12.3 es la última versión para Mac Intel (x64)
 - Mínimo 8GB RAM (16GB recomendado para procesamiento de video)
 - Espacio de disco suficiente para herramientas de desarrollo y activos de aplicación
 
@@ -60,13 +60,13 @@ xcode-select --install
 
 ## Soporte de arquitectura
 
-El SDK de VisioForge para macOS soporta ambas arquitecturas principales de procesador:
+El SDK de VisioForge para macOS se ejecuta solo en Apple Silicon (ARM64). Sus paquetes nativos incluyen únicamente binarios ARM64, para aplicaciones macOS y Mac Catalyst.
 
 ### Soporte Intel (x64)
 
-- Compatible con todas las computadoras Mac basadas en Intel
-- Usa bibliotecas x64 nativas para rendimiento óptimo
-- Soporte completo de características en todos los componentes del SDK
+- Las versiones actuales no se ejecutan en computadoras Mac basadas en Intel
+- **2026.12.3 es la última versión que se ejecuta en Mac Intel.** Una aplicación que todavía deba ejecutarse allí mantiene los paquetes del SDK en 2026.12.3 y fija los paquetes nativos, con versiones exactas (`[...]`), en sus últimas compilaciones universales: `VisioForge.CrossPlatform.Core.macOS` 2026.11.30, `Core.macOS.Adds` 2026.11.29, `OpenCV.macOS` 2026.11.12.2, `AWS.macOS` 2026.12.2, `Core.iOS` 2026.11.26 y `VisioForge.DotNet.Core.Redist.VideoFingerprinting` 2026.11.17
+- Una compilación x64 de una aplicación no puede cargar las bibliotecas nativas ARM64, ni con Rosetta 2 ni de otro modo
 
 ### Soporte Apple Silicon (ARM64)
 
@@ -74,20 +74,18 @@ El SDK de VisioForge para macOS soporta ambas arquitecturas principales de proce
 - Bibliotecas nativas ARM64 optimizadas para máximo rendimiento
 - Aceleración de hardware aprovechando el Neural Engine de Apple donde sea aplicable
 
-### Consideraciones de Universal Binary
+### Identificadores de runtime
 
-Al apuntar a ambas arquitecturas, considere construir binarios universales que incluyan código tanto x64 como ARM64. Este enfoque asegura que su aplicación se ejecute nativamente en cualquiera de las plataformas sin depender de la traducción Rosetta 2. Una compilación Release de una aplicación `net*-macos` ya genera ambas arquitecturas; fije los identificadores siguientes cuando los necesite en Debug o quiera declararlos explícitamente.
-
-Para builds de binarios universales apuntando tanto a Intel como Apple Silicon:
+Compile para `osx-arm64` (Mac Catalyst: `maccatalyst-arm64`). Una compilación Release de una aplicación `net*-macos` genera por defecto ambas arquitecturas, y su mitad x64 no tendría bibliotecas nativas, así que fije el identificador explícitamente:
 
 ```xml
 <PropertyGroup>
-  <RuntimeIdentifiers>osx-x64;osx-arm64</RuntimeIdentifiers>
+  <RuntimeIdentifiers>osx-arm64</RuntimeIdentifiers>
   <UseHardenedRuntime>true</UseHardenedRuntime>
 </PropertyGroup>
 ```
 
-Los proyectos `Microsoft.NET.Sdk.Web` (Blazor Server y otros hosts de ASP.NET Core) no pueden usar esa receta. En macOS, Release genera por defecto un `.app` universal, y el manifiesto de static web assets de un proyecto web se escribe entonces solo por identificador de runtime, mientras que la compilación que lo lee lo busca en la carpeta común: `dotnet build -c Release` falla con `Manifest file at 'obj/Release/net10.0-macos/staticwebassets.build.json' not found`, y definir `RuntimeIdentifiers` explícitamente rompe también Debug del mismo modo. Fije un único identificador de runtime — un host del SDK Web necesita además su propio identificador de bundle y no usar server GC — y publique una arquitectura a la vez:
+Los proyectos `Microsoft.NET.Sdk.Web` (Blazor Server y otros hosts de ASP.NET Core) no pueden usar esa receta. En macOS, Release genera por defecto un `.app` universal, y el manifiesto de static web assets de un proyecto web se escribe entonces solo por identificador de runtime, mientras que la compilación que lo lee lo busca en la carpeta común: `dotnet build -c Release` falla con `Manifest file at 'obj/Release/net10.0-macos/staticwebassets.build.json' not found`, y definir `RuntimeIdentifiers` explícitamente rompe también Debug del mismo modo. Fije un único identificador de runtime — un host del SDK Web necesita además su propio identificador de bundle y no usar server GC:
 
 ```xml
 <PropertyGroup>
@@ -97,7 +95,7 @@ Los proyectos `Microsoft.NET.Sdk.Web` (Blazor Server y otros hosts de ASP.NET Co
 </PropertyGroup>
 ```
 
-`dotnet publish -c Release -r osx-x64` (o `-r osx-arm64`) genera entonces un bundle para esa arquitectura. Si el proyecto conserva además el `RuntimeIdentifiers` en plural, la compilación pasa a ser multi-RID y genera un bundle por arquitectura.
+`dotnet publish -c Release -r osx-arm64` genera entonces el bundle. Si el proyecto conserva además el `RuntimeIdentifiers` en plural, la compilación vuelve a ser multi-RID.
 
 ## Tecnologías principales
 
@@ -146,7 +144,7 @@ Este paquete contiene:
 - Bibliotecas nativas para procesamiento de medios
 - Componentes GStreamer para reproducción y codificación de medios
 - Ensamblados de interfaz para integración .NET
-- Binarios tanto x64 como ARM64
+- Binarios ARM64
 
 ### Visión por computadora con OpenCV
 
@@ -154,7 +152,7 @@ Para aplicaciones que requieran procesamiento de imágenes y visión por computa
 
 - [VisioForge.CrossPlatform.OpenCV.macOS](https://www.nuget.org/packages/VisioForge.CrossPlatform.OpenCV.macOS)
 
-El paquete incluye un único plugin de GStreamer universal (x64 + ARM64) con OpenCV enlazado estáticamente, por lo que no hay bibliotecas OpenCV adicionales que desplegar, además de los ficheros de cascadas Haar que `CVFaceDetectBlock`, `CVFaceBlurBlock` y `CVHandDetectBlock` cargan por defecto. Proporciona los Media Blocks del espacio de nombres `VisioForge.Core.MediaBlocks.OpenCV`:
+El paquete incluye un único plugin de GStreamer ARM64 con OpenCV enlazado estáticamente, por lo que no hay bibliotecas OpenCV adicionales que desplegar, además de los ficheros de cascadas Haar que `CVFaceDetectBlock`, `CVFaceBlurBlock` y `CVHandDetectBlock` cargan por defecto. Proporciona los Media Blocks del espacio de nombres `VisioForge.Core.MediaBlocks.OpenCV`:
 
 - Transformación de imagen: `CVDewarpBlock`, `CVDilateBlock`, `CVErodeBlock`
 - Detección de bordes y características: `CVEdgeDetectBlock`, `CVLaplaceBlock`, `CVSobelBlock`
@@ -343,7 +341,7 @@ if (Directory.Exists(shellDir)) Environment.CurrentDirectory = shellDir;
 </PropertyGroup>
 ```
 
-Un host de Blazor Server con el destino `net10.0-macos` necesita la misma limpieza del contexto y el mismo ajuste de `RunWithOpen`. No cambie su directorio de trabajo: ASP.NET toma de él la raíz del contenido. También necesita un único `RuntimeIdentifier` en lugar de la receta de binario universal anterior, que rompe su manifiesto de static web assets.
+Un host de Blazor Server con el destino `net10.0-macos` necesita la misma limpieza del contexto y el mismo ajuste de `RunWithOpen`. No cambie su directorio de trabajo: ASP.NET toma de él la raíz del contenido. También necesita un único `RuntimeIdentifier` en lugar de la receta de `RuntimeIdentifiers` anterior, que rompe su manifiesto de static web assets.
 
 ## Solución de problemas comunes
 

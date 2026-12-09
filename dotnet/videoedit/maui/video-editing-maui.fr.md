@@ -232,7 +232,7 @@ private void btRender_Clicked(object sender, EventArgs e)
     Il réside dans l'espace de noms `VisioForge.Core.MediaBlocks.VideoEncoders`, mais c'est un
     utilitaire partagé et non un pipeline Media Blocks — `MP4Output` l'appelle lui-même.
 
-    Laissez l'encodeur audio non spécifié : `MP4Output` choisit AAC sur Windows et MP3 ailleurs.
+    Laissez l'encodeur audio non spécifié : `MP4Output` choisit AAC sur toutes les plateformes : l'encodeur du système sur les plateformes Apple, AVENC AAC ailleurs.
 
 Écrivez dans un répertoire propre à l'application, comme `FileSystem.Current.AppDataDirectory`.
 Cela ne nécessite aucune permission au runtime sur aucune plateforme, contrairement au stockage

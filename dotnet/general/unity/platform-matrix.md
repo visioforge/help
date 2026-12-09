@@ -38,7 +38,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Build target | Architecture | Scripting backend | Min. version |
 |---|---|---|---|
 | Windows Editor + Standalone Player | x86_64 | Mono *(default)* or IL2CPP | Windows 10 1809 / Server 2019 |
-| macOS Editor + Standalone Player | Universal arm64 + x86_64 | Mono *(default)* or IL2CPP | macOS 11 Big Sur |
+| macOS Editor + Standalone Player | arm64 (Apple silicon) | Mono *(default)* or IL2CPP | macOS 11 Big Sur |
 | Android Standalone Player | arm64-v8a | IL2CPP *(mandatory)* | Android 7.0 / API 24 |
 | iOS Standalone Player | device arm64 | IL2CPP *(mandatory)* | iOS 18.0 |
 
@@ -148,7 +148,7 @@ shipped from `https://files.visioforge.com/unity/` carries:
 
 - Windows-x64 (always)
 - Android arm64
-- macOS Universal
+- macOS arm64 (Apple silicon)
 - iOS device arm64
 
 If a private build skipped a platform with the matching `-Include*` switch left out, the

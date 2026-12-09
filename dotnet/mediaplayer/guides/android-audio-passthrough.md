@@ -100,3 +100,4 @@ Many Android TV devices expose a **Surround sound** setting (Settings → Displa
 
 - A/V offset: the SDK compensates its own buffering, but not the receiver's decoding delay.
 - Long playback: the video follows the receiver's audio clock. If the receiver jumps twice in one playback (it resyncs, for example after an HDMI hiccup), the video stops following it and can drift slowly, by tens of milliseconds over two hours, until playback is paused, seeked or restarted.
+- Gaps in the audio timestamps (common in files joined or cut without re-encoding): an AC-3 or E-AC-3 track gets silence for each gap and stays in sync. A gap that comes before the SDK has prepared that silence, at most 2 s into playback, is not filled, and the audio then runs ahead of the video by that gap. A DTS track plays on through the gap, so its audio runs ahead of the video by the gaps passed so far, up to about 0.2 s.

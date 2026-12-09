@@ -195,8 +195,7 @@ var encoder = new QSVHEVCEncoderSettings
 
 ## Apple VideoToolbox HEVC Encoder
 
-VideoToolbox is the hardware encoder on macOS, Mac Catalyst and iOS. It is available on
-Apple Silicon and on Intel Macs with QuickSync-capable graphics.
+VideoToolbox is the hardware encoder on macOS, Mac Catalyst and iOS. The SDK uses it on Apple Silicon.
 
 ### Key Features
 
@@ -246,7 +245,7 @@ already a ceiling. The limits apply in `ABR` mode, where they turn "aim for this
 ### CBR is not constant everywhere
 
 True constant bitrate is a VideoToolbox capability, not an SDK one: it requires macOS 13+ or
-iOS 16+ on Apple Silicon. On older systems and on Intel Macs, VideoToolbox emulates CBR
+iOS 16+ on Apple Silicon. On older systems, VideoToolbox emulates CBR
 through data rate limits of its own, derived from `Bitrate`, and reports it in its own log
 (`CBR is unsupported on your system, emulating with custom data rate limits`). The encoded
 output is then near-constant rather than constant, which matters if you are sizing a fixed

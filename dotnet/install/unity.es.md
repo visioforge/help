@@ -53,7 +53,7 @@ completo de productos y ejemplos. Para el atajo de cinco pasos, consulte la
 | | |
 |---|---|
 | Unity | **6 (6000.x)** — verificado en `6000.4.6f1` |
-| Targets de build distribuidos | **Windows x64**, **Android arm64**, **macOS Universal arm64+x86_64**, **iOS dispositivo arm64** |
+| Targets de build distribuidos | **Windows x64**, **Android arm64**, **macOS arm64 (Apple silicon)**, **iOS dispositivo arm64** |
 | TFM gestionado | **`netstandard2.1`** |
 | Ajustes obligatorios del Editor | `Api Compatibility Level = .NET Standard 2.1` |
 
@@ -103,7 +103,7 @@ El paquete agrega:
 | SDK gestionado (`netstandard2.1`) + dependencias | `Assets/Plugins/` (+ subcarpetas `Android/`, `macOS/`, `iOS/Managed/`) | los ensamblados del Media Blocks SDK .NET, por plataforma |
 | Runtime nativo de Windows | `Assets/StreamingAssets/VisioForge/x64/` | libs y plugins de GStreamer para Windows |
 | Runtime nativo de Android | `Assets/Plugins/Android/libs/arm64-v8a/` | `libgstreamer_android.so` monolítico + AAR Java |
-| Runtime nativo de macOS | `Assets/Plugins/macOS/` | dylibs universales (arm64+x86_64) |
+| Runtime nativo de macOS | `Assets/Plugins/macOS/` | dylibs arm64 (Apple silicon) |
 | Runtime nativo de iOS | `Assets/Plugins/iOS/GStreamerX.framework/` | framework embebido (dispositivo arm64) |
 | Preservación IL2CPP | `Assets/VisioForge/link.xml` | preservación de tipos / miembros para Android e iOS |
 | Scripts reutilizables | `Assets/Scripts/` | los asistentes `VisioForgeEnvironment` y `VisioForgeVideoView` más los seis scripts de ejemplo |
@@ -174,7 +174,7 @@ tiene sus propios ajustes y trampas. Lee la página correspondiente:
 - [Compilar para Windows](../general/unity/windows.md) — x86_64 Editor + Standalone Player.
 - [Compilar para Android](../general/unity/android.md) — IL2CPP arm64, permisos
   AndroidManifest.
-- [Compilar para macOS](../general/unity/macos.md) — Universal arm64+x86_64, firma de código.
+- [Compilar para macOS](../general/unity/macos.md) — Apple silicon arm64, firma de código.
 - [Compilar para iOS](../general/unity/ios.md) — flujo de exportación a Xcode, permisos
   Info.plist.
 

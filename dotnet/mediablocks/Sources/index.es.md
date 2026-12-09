@@ -2574,7 +2574,7 @@ Windows, macOS, Linux, iOS, Android.
 
 El `VideoMixerSourceBlock` compone múltiples fuentes de video en un único stream de salida. Cada entrada se coloca en un rectángulo configurable sobre el lienzo de salida. Durante la reproducción, el bloque admite reposicionamiento en vivo, fundidos de opacidad y eliminación de clave de color por entrada.
 
-El backend del mezclador se controla mediante `VideoMixerType`: CPU (predeterminado), OpenGL o Direct3D 11.
+El backend del mezclador se controla mediante `VideoMixerType`: CPU (predeterminado), OpenGL o Direct3D 11. OpenGL requiere una GPU con soporte de shaders: en una máquina virtual con un adaptador de pantalla básico o en un servidor sin GPU, el inicio del pipeline, de `VideoCaptureCoreX` o de `MediaPlayerCoreX` devuelve `false` y `OnError` indica el motivo; utilice allí `VideoMixerType.CPU`.
 
 #### Información del bloque
 
@@ -3810,12 +3810,35 @@ Nombre: UniversalSourceBlockV2.
 | `StopPosition` | `TimeSpan?` | `null` | Posición de fin de reproducción |
 | `VideoCustomFrameRate` | `VideoFrameRate?` | `null` | Anular la tasa de fotogramas de salida |
 | `DisableHWDecoders` | `bool` | `false` (`true` en Android) | Decodificar el vídeo solo por software. En caso contrario, se usa primero un decodificador por hardware (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) cuando el contenedor indica un perfil que admite: H.264 Baseline/Main/High y HEVC Main/Main 10 en MP4, MOV, MKV y flujos RTSP, AV1 Main, VP9 perfiles 0 y 2; el AV1 sin perfil indicado (IVF, MPEG-TS) también va primero al hardware. En Android, establezca `false` para usar MediaCodec |
+| `PreferredAudioStreamIndex` | `int?` | `null` | HLS/DASH con varias pistas de audio: el índice en `GetInfo().AudioStreams` de la pista que se reproduce en `AudioOutputs[0]`. Tiene prioridad sobre `PreferredAudioLanguage` |
+| `PreferredAudioLanguage` | `string` | `null` | HLS/DASH con varias pistas de audio: el idioma de la pista que se reproduce en `AudioOutputs[0]`, ISO 639-1 o 639-2 (`fr` = `fra`), sin distinguir mayúsculas; la primera pista en ese idioma |
 
 Un emisor NDI se reproduce desde un URI `ndi://`: `ndi://<host>:<port>/` se conecta a la dirección del emisor (el puerto es obligatorio) y `ndi:///<MACHINE (Source)>` busca el emisor por su nombre NDI completo, codificado como URL. Si el URI incluye ambos, se usa el nombre.
 
 ```csharp
 var settings = await UniversalSourceSettingsV2.CreateAsync(new Uri("ndi://192.168.1.45:5961/"));
 var source = new UniversalSourceBlockV2(settings);
+```
+
+#### Elegir la pista de audio de un flujo HLS o DASH
+
+Un flujo HLS o DASH con varias pistas de audio (idiomas) reproduce su pista predeterminada en `AudioOutputs[0]`, y solo se descarga esa pista. Para reproducir otra, establezca `PreferredAudioStreamIndex` (su índice en `GetInfo().AudioStreams`) o `PreferredAudioLanguage` (un código ISO 639-1 o 639-2) antes de crear el bloque; si se establecen ambas, gana el índice. La pista elegida se reproduce en `AudioOutputs[0]` y las demás salidas de audio terminan sin datos. Una pista que el flujo no tiene reproduce la pista predeterminada y registra una advertencia. Un idioma con región (`pt-BR`) prefiere la pista etiquetada así y, si no la hay, cualquier pista en ese idioma. El índice cuenta las pistas de `GetInfo().AudioStreams`; cuando el demultiplexor del flujo enumera otro número de pistas de audio, el índice no se usa y se reproduce la pista predeterminada. La elección requiere los demultiplexores adaptivedemux2 de GStreamer (hlsdemux2, dashdemux2, GStreamer 1.22 o posterior); con los anteriores se reproduce la pista predeterminada. Los archivos ignoran ambas propiedades: cada pista de audio de un archivo tiene su propia salida, y `AudioOutputs[n]` reproduce `AudioStreams[n]`.
+
+```csharp
+var settings = await UniversalSourceSettingsV2.CreateAsync(new Uri("https://example.com/movie/master.m3u8"));
+
+// Listar las pistas de audio
+var audio = settings.GetInfo().AudioStreams;
+for (var i = 0; i < audio.Count; i++)
+{
+    Console.WriteLine($"{i}: {audio[i].Codec}, {audio[i].Channels} channels");
+}
+
+settings.PreferredAudioStreamIndex = 1;         // la segunda pista
+// settings.PreferredAudioLanguage = "fr";      // o por idioma
+
+var source = new UniversalSourceBlockV2(settings);
+pipeline.Connect(source.AudioOutputs[0], new AudioRendererBlock().Input);
 ```
 
 #### El pipeline de muestra

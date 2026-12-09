@@ -50,7 +50,7 @@ El desarrollo de aplicaciones usando nuestros SDKs es soportado en las siguiente
 #### macOS
 
 * macOS 12 (Monterey) o más reciente
-* Procesadores Apple Silicon (M1/M2/M3) e Intel soportados
+* Solo Apple Silicon (M1 o posterior); 2026.12.3 es la última versión para Mac Intel, con los paquetes nativos fijados como indica [Soporte Intel (x64)](deployment-x/macOS.md#soporte-intel-x64)
 
 ### Requisitos de hardware
 
@@ -84,7 +84,7 @@ Nuestros SDKs pueden desplegarse en una variedad de plataformas, permitiendo una
 #### macOS
 
 * macOS 12 (Monterey) o más reciente
-* Arquitecturas Intel y Apple Silicon soportadas nativamente
+* Solo Apple Silicon (ARM64), de forma nativa
 * Rosetta 2 no requerido para dispositivos Apple Silicon
 
 ### Plataformas móviles

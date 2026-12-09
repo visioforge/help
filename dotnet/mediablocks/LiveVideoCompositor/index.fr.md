@@ -31,6 +31,8 @@ Vous pouvez ainsi créer des applications qui prennent simultanément en charge 
 
 Par exemple, le LVC vous permet de démarrer la diffusion vers YouTube au moment précis voulu tout en enregistrant simultanément la vidéo sur disque.
 Avec le LVC, vous pouvez créer une application similaire à OBS Studio.
+Le guide [Studio de diffusion en direct en C#](../Guides/live-streaming-studio-csharp.md) en construit une pas à pas : sources, scènes en direct, enregistrement MP4 et diffusion sur YouTube et Facebook.
+Le guide [Habillage graphique et incrustations vidéo en direct en C#](../Guides/live-video-overlays-csharp.md) ajoute des bandeaux de titre, un défilant, un logo, une horloge et des transitions animées sur le mixage.
 
 Chaque source et chaque sortie possède un identifiant unique utilisable pour les ajouter et les retirer en temps réel.
 
@@ -50,7 +52,7 @@ La classe `LiveVideoCompositor` est la classe principale qui permet l'ajout et l
 
 `LiveVideoCompositorSettings` permet de définir les paramètres vidéo et audio. Propriétés clés :
 
-- `MixerType` : spécifie le type de mélangeur vidéo (par ex. `LVCMixerType.OpenGL`, `LVCMixerType.D3D11` (Windows uniquement) ou `LVCMixerType.CPU`).
+- `MixerType` : spécifie le type de mélangeur vidéo (par ex. `LVCMixerType.OpenGL`, `LVCMixerType.D3D11` (Windows uniquement) ou `LVCMixerType.CPU`). Le mélangeur OpenGL nécessite un GPU prenant en charge les shaders : sur une machine virtuelle dotée d'une carte graphique de base ou sur un serveur sans GPU, `StartAsync` renvoie `false` et `OnError` en indique la raison ; utilisez alors `LVCMixerType.CPU`.
 - `AudioEnabled` : booléen indiquant si le flux audio est activé.
 - `VideoWidth`, `VideoHeight`, `VideoFrameRate` : définissent la résolution et la fréquence d'images de sortie.
 - `AudioFormat`, `AudioSampleRate`, `AudioChannels` : définissent les paramètres audio de sortie.
@@ -197,6 +199,24 @@ else
     src.Dispose();
 }
 ```
+
+### Déplacer, redimensionner et estomper une entrée en direct
+
+`Rectangle`, `ZOrder` et `ResizePolicy` de `LVCVideoInput` fixent la disposition de l'entrée pour sa première construction seulement ; les modifier ensuite ne la déplace pas. Dès lors, la disposition est un `VideoMixerStream` : lisez-le avec `Input_VideoStream_Get`, modifiez `Rectangle`, `ZOrder` ou `Alpha`, puis appliquez-le avec `Input_VideoStream_Update`. Le changement s'applique aussitôt au mixage en cours ; compositeur arrêté, le prochain démarrage l'utilise.
+
+```csharp
+// Incrustation : l'écran occupe l'image, la caméra se place dans le coin inférieur droit.
+var stream = _compositor.Input_VideoStream_Get(cameraInput);
+if (stream != null)
+{
+    stream.Rectangle = new Rect(1280, 720, 1900, 1060); // gauche, haut, droite, bas
+    stream.ZOrder = 2;                                  // au-dessus de la source écran
+    stream.Alpha = 0.8;                                 // 0 = transparent, 1 = opaque
+    _compositor.Input_VideoStream_Update(stream);
+}
+```
+
+`Input_VideoStream_Get` renvoie `null` pour une entrée sans vidéo et avant la première construction de l'entrée ; jusque-là, définissez la disposition sur le `LVCVideoInput` lui-même.
 
 ## Entrée audio LVC
 

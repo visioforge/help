@@ -2578,7 +2578,7 @@ Windows, macOS, Linux, iOS, Android.
 
 The `VideoMixerSourceBlock` composites multiple video sources into a single output stream. Each input is placed at a configurable rectangle on the output canvas. During playback the block supports live repositioning, opacity fading, and chroma key removal per input.
 
-The mixer backend is controlled by `VideoMixerType`: CPU (default), OpenGL, or Direct3D 11.
+The mixer backend is controlled by `VideoMixerType`: CPU (default), OpenGL, or Direct3D 11. OpenGL needs a GPU with shader support: on a virtual machine with a basic display adapter or a server without a GPU, the start of the pipeline, `VideoCaptureCoreX` or `MediaPlayerCoreX` returns `false` and `OnError` gives the reason; use `VideoMixerType.CPU` there.
 
 #### Block info
 
@@ -3819,12 +3819,35 @@ Name: UniversalSourceBlockV2.
 | `StopPosition` | `TimeSpan?` | `null` | Playback stop position |
 | `VideoCustomFrameRate` | `VideoFrameRate?` | `null` | Override output frame rate |
 | `DisableHWDecoders` | `bool` | `false` (`true` on Android) | Decode video in software only. Otherwise a hardware decoder (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) goes first when the container names a profile it takes: H.264 Baseline/Main/High and HEVC Main/Main 10 in MP4, MOV, MKV and RTSP streams, AV1 Main, VP9 profiles 0 and 2; AV1 without a named profile (IVF, MPEG-TS) also goes to hardware first. Set `false` on Android to use MediaCodec |
+| `PreferredAudioStreamIndex` | `int?` | `null` | HLS/DASH with several audio tracks: the index in `GetInfo().AudioStreams` of the track to play on `AudioOutputs[0]`. Wins over `PreferredAudioLanguage` |
+| `PreferredAudioLanguage` | `string` | `null` | HLS/DASH with several audio tracks: the language of the track to play on `AudioOutputs[0]`, ISO 639-1 or 639-2 (`fr` = `fra`), case-insensitive; the first track in that language |
 
 An NDI sender plays from an `ndi://` URI: `ndi://<host>:<port>/` connects to the sender's address (the port is required), and `ndi:///<MACHINE (Source)>` finds the sender by its full NDI name, URL-encoded. When the URI has both, the name is used.
 
 ```csharp
 var settings = await UniversalSourceSettingsV2.CreateAsync(new Uri("ndi://192.168.1.45:5961/"));
 var source = new UniversalSourceBlockV2(settings);
+```
+
+#### Choose the audio track of an HLS or DASH stream
+
+An HLS or DASH stream with several audio tracks (languages) plays its default track on `AudioOutputs[0]`, and only that track is downloaded. To play another one, set `PreferredAudioStreamIndex` (its index in `GetInfo().AudioStreams`) or `PreferredAudioLanguage` (an ISO 639-1 or 639-2 code) before creating the block; when both are set, the index wins. The chosen track plays on `AudioOutputs[0]`, and the other audio outputs end with no data. A track the stream does not have plays the default track and logs a warning. A language with a region (`pt-BR`) prefers the track tagged so, then any track in that language. The index counts the tracks of `GetInfo().AudioStreams`; when the stream's demuxer lists another number of audio tracks, the index is not used and the default track plays. The choice needs the GStreamer adaptivedemux2 demuxers (hlsdemux2, dashdemux2, GStreamer 1.22 or later); with the older ones the default track plays. Files ignore both properties: every audio track of a file has its own output, `AudioOutputs[n]` playing `AudioStreams[n]`.
+
+```csharp
+var settings = await UniversalSourceSettingsV2.CreateAsync(new Uri("https://example.com/movie/master.m3u8"));
+
+// List the audio tracks
+var audio = settings.GetInfo().AudioStreams;
+for (var i = 0; i < audio.Count; i++)
+{
+    Console.WriteLine($"{i}: {audio[i].Codec}, {audio[i].Channels} channels");
+}
+
+settings.PreferredAudioStreamIndex = 1;         // the second track
+// settings.PreferredAudioLanguage = "fr";      // or by language
+
+var source = new UniversalSourceBlockV2(settings);
+pipeline.Connect(source.AudioOutputs[0], new AudioRendererBlock().Input);
 ```
 
 #### The sample pipeline

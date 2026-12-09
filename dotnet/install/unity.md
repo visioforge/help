@@ -52,7 +52,7 @@ the overview with the full product and sample catalog. For the five-step shortcu
 | | |
 |---|---|
 | Unity | **6 (6000.x)** — verified on `6000.4.6f1` |
-| Build targets shipped | **Windows x64**, **Android arm64**, **macOS Universal arm64+x86_64**, **iOS device arm64** |
+| Build targets shipped | **Windows x64**, **Android arm64**, **macOS arm64 (Apple silicon)**, **iOS device arm64** |
 | Managed TFM | **`netstandard2.1`** |
 | Mandatory Editor settings | `Api Compatibility Level = .NET Standard 2.1` |
 
@@ -98,7 +98,7 @@ The package adds:
 | Managed SDK (`netstandard2.1`) + dependencies | `Assets/Plugins/` (+ `Android/`, `macOS/`, `iOS/Managed/` subfolders) | the Media Blocks SDK .NET assemblies, per platform |
 | Windows native runtime | `Assets/StreamingAssets/VisioForge/x64/` | Windows GStreamer libs and plugins |
 | Android native runtime | `Assets/Plugins/Android/libs/arm64-v8a/` | monolithic `libgstreamer_android.so` + Java AAR |
-| macOS native runtime | `Assets/Plugins/macOS/` | universal dylibs (arm64+x86_64) |
+| macOS native runtime | `Assets/Plugins/macOS/` | arm64 dylibs (Apple silicon) |
 | iOS native runtime | `Assets/Plugins/iOS/GStreamerX.framework/` | embedded framework (device arm64) |
 | IL2CPP preservation | `Assets/VisioForge/link.xml` | type / member preservation for Android & iOS |
 | Reusable scripts | `Assets/Scripts/` | `VisioForgeEnvironment` and `VisioForgeVideoView` helpers plus the six sample scripts |
@@ -162,7 +162,7 @@ own settings and gotchas. Read the matching page:
 
 - [Build for Windows](../general/unity/windows.md) — x86_64 Editor + Standalone Player.
 - [Build for Android](../general/unity/android.md) — IL2CPP arm64, AndroidManifest permissions.
-- [Build for macOS](../general/unity/macos.md) — Universal arm64+x86_64, code-signing.
+- [Build for macOS](../general/unity/macos.md) — Apple silicon arm64, code-signing.
 - [Build for iOS](../general/unity/ios.md) — Xcode export workflow, Info.plist permissions.
 
 ## Uninstalling or upgrading the package

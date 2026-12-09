@@ -1,6 +1,6 @@
 ---
 title: Déployer VisioForge .NET sur macOS — Intel et Apple Silicon
-description: Déployez VisioForge .NET sur macOS — paquets NuGet, intégration NSView, publication App Store, bibliothèques natives x64 et ARM64.
+description: Déployez VisioForge .NET sur macOS — paquets NuGet, intégration NSView, publication App Store, bibliothèques natives Apple Silicon (ARM64).
 tags:
   - Video Capture SDK
   - Media Player SDK
@@ -27,7 +27,7 @@ primary_api_classes:
 
 Les puissants SDK .NET de VisioForge fournissent des capacités complètes de traitement multimédia pour les développeurs macOS. Que vous créiez des applications de capture vidéo, des lecteurs multimédias, des éditeurs vidéo ou des pipelines de traitement multimédia complexes, nos SDK offrent les outils dont vous avez besoin pour livrer des solutions de haute qualité sur les plateformes Apple.
 
-Le SDK VisioForge fournit une prise en charge complète du développement d'applications macOS avec les technologies .NET. Vous pouvez tirer parti de ce SDK pour créer des applications robustes de traitement multimédia qui s'exécutent nativement sur macOS, avec une prise en charge à la fois des architectures Intel (x64) et Apple Silicon (ARM64).
+Le SDK VisioForge fournit une prise en charge complète du développement d'applications macOS avec les technologies .NET. Vous pouvez tirer parti de ce SDK pour créer des applications robustes de traitement multimédia qui s'exécutent nativement sur macOS sur Apple Silicon (ARM64).
 
 Ce guide couvre tout ce que vous devez savoir pour configurer, paramétrer et déployer des applications pour les environnements macOS et MacCatalyst à l'aide du SDK VisioForge. Que vous créiez des applications macOS traditionnelles ou des solutions multiplateformes utilisant des frameworks comme MAUI ou Avalonia, ce document vous aidera à naviguer dans le processus d'installation et de déploiement.
 
@@ -37,7 +37,7 @@ Avant de commencer le processus d'installation et de déploiement, assurez-vous 
 
 ### Exigences matérielles
 
-- Ordinateur Mac avec processeur Intel (x64) ou Apple Silicon (ARM64)
+- Ordinateur Mac avec Apple Silicon (ARM64) ; 2026.12.3 est la dernière version pour les Mac Intel (x64)
 - Minimum 8 Go de RAM (16 Go recommandés pour le traitement vidéo)
 - Espace disque suffisant pour les outils de développement et les ressources de l'application
 
@@ -60,13 +60,13 @@ xcode-select --install
 
 ## Prise en charge des architectures
 
-Le SDK VisioForge pour macOS prend en charge les deux principales architectures de processeur :
+Le SDK VisioForge pour macOS s'exécute uniquement sur Apple Silicon (ARM64). Ses paquets natifs ne fournissent que des binaires ARM64, pour les applications macOS et Mac Catalyst.
 
 ### Prise en charge Intel (x64)
 
-- Compatible avec tous les ordinateurs Mac à base Intel
-- Utilise des bibliothèques natives x64 pour des performances optimales
-- Prise en charge complète des fonctionnalités sur tous les composants du SDK
+- Les versions actuelles ne s'exécutent pas sur les ordinateurs Mac à base Intel
+- **2026.12.3 est la dernière version qui s'exécute sur les Mac Intel.** Une application qui doit encore s'y exécuter garde les paquets du SDK en 2026.12.3 et fixe les paquets natifs, avec des versions exactes (`[...]`), sur leurs dernières versions universelles : `VisioForge.CrossPlatform.Core.macOS` 2026.11.30, `Core.macOS.Adds` 2026.11.29, `OpenCV.macOS` 2026.11.12.2, `AWS.macOS` 2026.12.2, `Core.iOS` 2026.11.26 et `VisioForge.DotNet.Core.Redist.VideoFingerprinting` 2026.11.17
+- Une build x64 d'une application ne peut pas charger les bibliothèques natives ARM64, ni sous Rosetta 2 ni autrement
 
 ### Prise en charge Apple Silicon (ARM64)
 
@@ -74,20 +74,18 @@ Le SDK VisioForge pour macOS prend en charge les deux principales architectures 
 - Bibliothèques natives ARM64 optimisées pour des performances maximales
 - Accélération matérielle exploitant le Neural Engine d'Apple lorsque cela est applicable
 
-### Considérations sur les binaires universels
+### Identificateurs de runtime
 
-Lorsque vous ciblez les deux architectures, envisagez de produire des binaires universels qui incluent à la fois du code x64 et ARM64. Cette approche garantit que votre application s'exécute nativement sur chaque plateforme sans dépendre de la traduction Rosetta 2. Une build Release d'une application `net*-macos` produit déjà les deux architectures ; renseignez les identificateurs ci-dessous lorsque vous en avez besoin en Debug ou que vous voulez les rendre explicites.
-
-Pour des builds de binaires universels ciblant à la fois Intel et Apple Silicon :
+Compilez pour `osx-arm64` (Mac Catalyst : `maccatalyst-arm64`). Une build Release d'une application `net*-macos` produit par défaut les deux architectures, et sa moitié x64 n'aurait pas de bibliothèques natives : renseignez donc l'identificateur explicitement :
 
 ```xml
 <PropertyGroup>
-  <RuntimeIdentifiers>osx-x64;osx-arm64</RuntimeIdentifiers>
+  <RuntimeIdentifiers>osx-arm64</RuntimeIdentifiers>
   <UseHardenedRuntime>true</UseHardenedRuntime>
 </PropertyGroup>
 ```
 
-Les projets `Microsoft.NET.Sdk.Web` (Blazor Server et les autres hôtes ASP.NET Core) ne peuvent pas utiliser cette recette. Sous macOS, une build Release produit un `.app` universel par défaut, et le manifeste des static web assets d'un projet web n'est alors écrit que par identificateur de runtime, alors que la build qui le lit le cherche dans le dossier commun : `dotnet build -c Release` échoue avec `Manifest file at 'obj/Release/net10.0-macos/staticwebassets.build.json' not found`, et définir `RuntimeIdentifiers` explicitement casse aussi Debug de la même manière. Fixez plutôt un seul identificateur de runtime — un hôte du SDK Web a aussi besoin de son propre identificateur de bundle et ne doit pas utiliser le server GC — et publiez une architecture à la fois :
+Les projets `Microsoft.NET.Sdk.Web` (Blazor Server et les autres hôtes ASP.NET Core) ne peuvent pas utiliser cette recette. Sous macOS, une build Release produit un `.app` universel par défaut, et le manifeste des static web assets d'un projet web n'est alors écrit que par identificateur de runtime, alors que la build qui le lit le cherche dans le dossier commun : `dotnet build -c Release` échoue avec `Manifest file at 'obj/Release/net10.0-macos/staticwebassets.build.json' not found`, et définir `RuntimeIdentifiers` explicitement casse aussi Debug de la même manière. Fixez plutôt un seul identificateur de runtime — un hôte du SDK Web a aussi besoin de son propre identificateur de bundle et ne doit pas utiliser le server GC :
 
 ```xml
 <PropertyGroup>
@@ -97,7 +95,7 @@ Les projets `Microsoft.NET.Sdk.Web` (Blazor Server et les autres hôtes ASP.NET 
 </PropertyGroup>
 ```
 
-`dotnet publish -c Release -r osx-x64` (ou `-r osx-arm64`) produit alors un bundle pour cette architecture. Si le projet conserve en plus le `RuntimeIdentifiers` au pluriel, la build repasse en multi-RID et produit un bundle par architecture.
+`dotnet publish -c Release -r osx-arm64` produit alors le bundle. Si le projet conserve en plus le `RuntimeIdentifiers` au pluriel, la build repasse en multi-RID.
 
 ## Technologies fondamentales
 
@@ -146,7 +144,7 @@ Ce paquet contient :
 - Bibliothèques natives pour le traitement multimédia
 - Composants GStreamer pour la lecture et l'encodage multimédias
 - Assemblies d'interface pour l'intégration .NET
-- Binaires x64 et ARM64
+- Binaires ARM64
 
 ### Vision par ordinateur avec OpenCV
 
@@ -154,7 +152,7 @@ Pour les applications nécessitant du traitement d'image et de la vision par ord
 
 - [VisioForge.CrossPlatform.OpenCV.macOS](https://www.nuget.org/packages/VisioForge.CrossPlatform.OpenCV.macOS)
 
-Le paquet fournit un unique plugin GStreamer universel (x64 + ARM64) avec OpenCV lié statiquement, donc aucune bibliothèque OpenCV supplémentaire à déployer, ainsi que les fichiers de cascades de Haar que `CVFaceDetectBlock`, `CVFaceBlurBlock` et `CVHandDetectBlock` chargent par défaut. Il fournit les Media Blocks de l'espace de noms `VisioForge.Core.MediaBlocks.OpenCV` :
+Le paquet fournit un unique plugin GStreamer ARM64 avec OpenCV lié statiquement, donc aucune bibliothèque OpenCV supplémentaire à déployer, ainsi que les fichiers de cascades de Haar que `CVFaceDetectBlock`, `CVFaceBlurBlock` et `CVHandDetectBlock` chargent par défaut. Il fournit les Media Blocks de l'espace de noms `VisioForge.Core.MediaBlocks.OpenCV` :
 
 - Transformation d'image : `CVDewarpBlock`, `CVDilateBlock`, `CVErodeBlock`
 - Détection de contours et de caractéristiques : `CVEdgeDetectBlock`, `CVLaplaceBlock`, `CVSobelBlock`
@@ -350,7 +348,7 @@ if (Directory.Exists(shellDir)) Environment.CurrentDirectory = shellDir;
 </PropertyGroup>
 ```
 
-Un hôte Blazor Server qui cible `net10.0-macos` a besoin du même effacement de contexte et du même réglage `RunWithOpen`. Ne changez pas son dossier de travail : ASP.NET y prend sa racine de contenu. Il lui faut aussi un seul `RuntimeIdentifier` au lieu de la recette de binaire universel ci-dessus, qui casse son manifeste de static web assets.
+Un hôte Blazor Server qui cible `net10.0-macos` a besoin du même effacement de contexte et du même réglage `RunWithOpen`. Ne changez pas son dossier de travail : ASP.NET y prend sa racine de contenu. Il lui faut aussi un seul `RuntimeIdentifier` au lieu de la recette `RuntimeIdentifiers` ci-dessus, qui casse son manifeste de static web assets.
 
 ## Dépannage des problèmes courants
 

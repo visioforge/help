@@ -712,7 +712,7 @@ Windows, macOS, Linux, iOS, Android.
 
 ### GL Video Mixer
 
-The `GLVideoMixerBlock` composites multiple input video streams into a single output on the GPU, with per-stream positioning, scaling, Z-order, alpha blending, and chroma key. It is configured with `GLVideoMixerSettings` (see [Mixer Settings](#mixer-settings-glvideomixersettings) above) and exposes one input pad per configured stream. The block implements `IVideoMixerControl`, so input streams can be queried, updated, animated (`Input_Move`, `StartFadeIn`, `StartFadeOut`), and chroma-keyed at runtime.
+The `GLVideoMixerBlock` composites multiple input video streams into a single output on the GPU, with per-stream positioning, scaling, Z-order, alpha blending, and chroma key. It is configured with `GLVideoMixerSettings` (see [Mixer Settings](#mixer-settings-glvideomixersettings) above) and exposes one input pad per configured stream. The block implements `IVideoMixerControl`, so input streams can be queried, updated, animated (`Input_Move`, `StartFadeIn`, `StartFadeOut`), and chroma-keyed at runtime. On a virtual machine with a basic display adapter or a server without a GPU (no shader support), the pipeline's start (`Start` or `StartAsync`) returns `false` and `OnError` gives the reason; use `VideoMixerBlock` with `VideoMixerSettings` (CPU) there.
 
 #### Block info
 

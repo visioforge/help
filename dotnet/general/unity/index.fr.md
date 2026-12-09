@@ -32,8 +32,7 @@ primary_api_classes:
 Le **Media Blocks SDK .NET** est livré avec un **`.unitypackage`** multiplateforme prêt à
 importer qui apporte la lecture de fichiers vidéo, le streaming RTSP / IP en direct et le
 reste du pipeline Media Blocks dans **Unity 6**. Le même paquet cible quatre
-plateformes — **Windows x64**, **Android (IL2CPP arm64)**, **macOS Standalone
-(Universel arm64+x86_64)** et **iOS Standalone (appareil arm64)**. Importez une fois, basculez
+plateformes — **Windows x64**, **Android (IL2CPP arm64)**, **macOS Standalone (Apple silicon arm64)** et **iOS Standalone (appareil arm64)**. Importez une fois, basculez
 Build Target, compilez.
 
 Pour installer le paquet, consultez
@@ -66,7 +65,7 @@ bonne copie quand vous basculez Build Target. Il n'y a pas de téléchargement p
 |---|---|---|---|
 | Windows | installation GStreamer à plat dans `StreamingAssets/VisioForge/x64/` | x86_64 | [Compilation pour Windows](windows.md) |
 | Android | `libgstreamer_android.so` monolithique + AAR Java | arm64-v8a | [Compilation pour Android](android.md) |
-| macOS | ~300 dylibs séparés dans `Plugins/macOS/` | Universel arm64 + x86_64 | [Compilation pour macOS](macos.md) |
+| macOS | ~300 dylibs séparés dans `Plugins/macOS/` | arm64 (Apple silicon) | [Compilation pour macOS](macos.md) |
 | iOS | `GStreamerX.framework` embarqué (plugins enregistrés statiquement) | appareil arm64 | [Compilation pour iOS](ios.md) |
 
 Les quatre déclinaisons partagent la même surface managée — `MediaBlocksPipeline`,

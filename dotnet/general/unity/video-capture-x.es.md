@@ -181,7 +181,7 @@ local tiene el mismo alcance **Windows / macOS**.
 
     | Ajuste | Valor |
     |---|---|
-    | Architecture | Universal arm64 + x86_64 |
+    | Architecture | Apple silicon |
     | Api Compatibility Level | `.NET Standard 2.1` |
     | Scripting Backend | Mono *(predeterminado)* o IL2CPP |
     | Privacy | Añada descripciones de uso / entitlements de cámara + micrófono |

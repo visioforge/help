@@ -124,7 +124,7 @@ Quand vous êtes prêt à déployer :
 
 - [Windows x64](windows.md) — base Éditeur et Standalone Player.
 - [Android](android.md) — IL2CPP arm64, permissions AndroidManifest, notes de taille.
-- [macOS](macos.md) — Universel arm64+x86_64, signature de code et notarisation.
+- [macOS](macos.md) — Apple silicon arm64, signature de code et notarisation.
 - [iOS](ios.md) — export Xcode, permissions Info.plist, IL2CPP arm64 appareil seulement.
 
 Le `.unitypackage` cumulatif contient chaque plateforme pour laquelle il a été opté lors de sa

@@ -69,7 +69,7 @@ La manière la plus simple de créer une instance MP4Output consiste à utiliser
 var output = new MP4Output("output.mp4");
 ```
 
-Cela crée un MP4Output avec les paramètres par défaut d'encodeur vidéo et audio. Sur Windows, l'audio utilise AVENC AAC. L'encodeur vidéo est choisi à la première lecture de `Video` : NVENC, AMF ou QSV lorsque son élément GStreamer est disponible, sinon OpenH264. Une première lecture avant `VisioForgeX.InitSDK()` renvoie OpenH264.
+Cela crée un MP4Output avec les paramètres par défaut d'encodeur vidéo et audio. L'audio utilise AVENC AAC sur Windows, Android et Linux, et l'encodeur intégré au système (`AppleAACEncoderSettings`) sur macOS, Mac Catalyst, iOS et tvOS. L'encodeur vidéo est choisi à la première lecture de `Video` : NVENC, AMF ou QSV lorsque son élément GStreamer est disponible, sinon OpenH264. Une première lecture avant `VisioForgeX.InitSDK()` renvoie OpenH264.
 
 Un élément disponible ne prouve pas que le GPU peut encoder à cet instant : par exemple, toutes les sessions NVENC peuvent être occupées, et l'enregistrement échoue alors. Pour le vérifier au préalable, après `VisioForgeX.InitSDK()`, appelez `await H264EncoderBlock.CanEncodeAsync((IH264EncoderSettings)output.Video)`. Pour rester sur le CPU, définissez `output.Video = new OpenH264EncoderSettings()`.
 

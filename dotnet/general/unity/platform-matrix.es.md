@@ -39,7 +39,7 @@ Leyenda: ✅ soportado · ⚠️ parcial · ❌ no soportado
 | Target de build | Arquitectura | Backend de scripting | Versión mínima |
 |---|---|---|---|
 | Windows Editor + Standalone Player | x86_64 | Mono *(predeterminado)* o IL2CPP | Windows 10 1809 / Server 2019 |
-| macOS Editor + Standalone Player | Universal arm64 + x86_64 | Mono *(predeterminado)* o IL2CPP | macOS 11 Big Sur |
+| macOS Editor + Standalone Player | arm64 (Apple silicon) | Mono *(predeterminado)* o IL2CPP | macOS 11 Big Sur |
 | Android Standalone Player | arm64-v8a | IL2CPP *(obligatorio)* | Android 7.0 / API 24 |
 | iOS Standalone Player | dispositivo arm64 | IL2CPP *(obligatorio)* | iOS 18.0 |
 
@@ -149,7 +149,7 @@ construyó. El paquete distribuido desde `https://files.visioforge.com/unity/` l
 
 - Windows-x64 (siempre)
 - Android arm64
-- macOS Universal
+- macOS arm64 (Apple silicon)
 - iOS dispositivo arm64
 
 Si un build privado omitió una plataforma con el switch `-Include*` correspondiente fuera, los

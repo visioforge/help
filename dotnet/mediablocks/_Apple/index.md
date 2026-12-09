@@ -521,7 +521,7 @@ macOS, iOS. On iOS the Metal elements are part of the device runtime only - they
 ## Features
 
 - Native integration with Apple frameworks (AVFoundation, Core Audio, Core Video)
-- Hardware-accelerated processing on Apple Silicon and Intel Macs
+- Hardware-accelerated processing on Apple Silicon
 - Optimized for low power consumption on mobile devices
 - Support for high-quality ProRes encoding
 - Integration with iOS camera and microphone permissions

@@ -55,7 +55,7 @@ Install the following GStreamer packages using apt-get. We require v1.20.0 or la
 - `gstreamer1.0-gl`: OpenGL rendering support
 - `gstreamer1.0-pulseaudio`: PulseAudio integration
 - `libges-1.0-0`: GStreamer Editing Services
-- `gstreamer1.0-libav`: FFMPEG integration (OPTIONAL but recommended for broader format support)
+- `gstreamer1.0-libav`: FFMPEG integration, required by the default AAC audio encoder of the recording and streaming outputs (MP4, MOV, MKV, M4A, MPEG-TS, FLV, HLS, DASH, RTMP, SRT, RIST, pre-event recording) and for broader format support
 
 ### Complete Installation Script
 

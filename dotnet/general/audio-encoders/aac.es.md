@@ -53,7 +53,7 @@ Los SDK con capacidad multiplataforma (VideoCaptureCoreX, VideoEditCoreX, MediaB
 1. [Codificador AVENC AAC](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.AudioEncoders.AVENCAACEncoderSettings.html) - Un codificador multiplataforma con muchas características.
 2. [Codificador VO-AAC](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.AudioEncoders.VOAACEncoderSettings.html) - Un codificador multiplataforma simplificado, ahora obsoleto; prefiera AVENC AAC.
 3. Codificador AAC de Media Foundation - Un codificador de sistema específico de Windows, accesible en plataformas Windows a través de `MFAACEncoderSettings`.
-4. Codificador Apple AAC - El codificador de AudioToolbox integrado en macOS, accesible en macOS y Mac Catalyst a través de `AppleAACEncoderSettings`.
+4. Codificador Apple AAC - El codificador de AudioToolbox integrado en macOS, accesible en macOS, Mac Catalyst, iOS y tvOS a través de `AppleAACEncoderSettings`.
 
 ### Codificador AVENC AAC
 
@@ -120,12 +120,11 @@ var aacSettings = new VOAACEncoderSettings
 - **Tasas de muestreo**: 8000 a 96000 Hz
 - **Canales**: 1-2 canales
 
-### Codificador Apple AAC (macOS y Mac Catalyst)
+### Codificador Apple AAC (macOS, Mac Catalyst, iOS y tvOS)
 
 `AppleAACEncoderSettings` envuelve `atenc`, el codificador AAC integrado en el sistema operativo a
 través de AudioToolbox — el mismo con el que el resto de macOS codifica AAC. Está disponible en
-macOS y Mac Catalyst; el runtime de iOS que se distribuye con el SDK todavía no lo incluye, por lo
-que conviene comprobar siempre `IsAvailable()` en lugar de la plataforma.
+macOS, Mac Catalyst, iOS y tvOS; compruebe `IsAvailable()` en lugar de la plataforma.
 
 #### Características principales
 
@@ -161,13 +160,17 @@ var aacSettings = new AppleAACEncoderSettings
 - **Tasas de muestreo**: 8000 a 48000 Hz
 - **Canales**: 1 a 8 canales
 
-!!! note "No es el predeterminado"
-    `AVENCAACEncoderSettings` sigue siendo el codificador AAC predeterminado en macOS. Medido en
+!!! note "Dónde es el predeterminado"
+    `MP4Output` y `PreEventRecordingOutput` usan `AppleAACEncoderSettings` por defecto en macOS, Mac
+    Catalyst, iOS y tvOS; las demás salidas usan `AVENCAACEncoderSettings` allí. Medido en
     Apple Silicon contra una fuente sin pérdidas, ambos codificadores se alternan según la tasa de
     bits - `atenc` queda por detrás a 96 kbps, empata a 128 kbps y va por delante a 192 kbps - y su
     coste de CPU es indistinguible, ya que la codificación AAC corre a más de cien veces el tiempo
-    real en ambos casos. Elija `AppleAACEncoderSettings` explícitamente cuando quiera el codificador
-    de la plataforma, más de seis canales o VBR real.
+    real en ambos casos. Elija `AppleAACEncoderSettings` explícitamente en las demás salidas cuando
+    quiera el codificador de la plataforma, más de seis canales o VBR real. Actualice los paquetes
+    nativos de Apple (`VisioForge.CrossPlatform.Core.macOS`, `.iOS`, `.tvOS`) junto con el SDK: con uno
+    anterior, el codificador detiene el audio tras una pausa y reanudación, un nuevo archivo previo al
+    evento o un salto en las marcas de tiempo de una fuente en directo.
 
 ### Codificador AAC de Media Foundation (solo Windows)
 
@@ -190,7 +193,7 @@ Este codificador es específico para plataformas Windows y ofrece una solución 
 Cada codificador proporciona un método estático `IsAvailable()` para verificar si el codificador puede usarse en el entorno actual. Esto es útil para verificaciones de compatibilidad en tiempo de ejecución.
 
 ```csharp
-#if __MACOS__ || __MACCATALYST__
+#if __MACOS__ || __MACCATALYST__ || __IOS__ || __TVOS__
 if (AppleAACEncoderSettings.IsAvailable())
 {
     // Usar el codificador AAC propio del sistema operativo
@@ -233,8 +236,8 @@ output.Audio = new AVENCAACEncoderSettings();
 output.Audio = new MFAACEncoderSettings();
 #endif
 
-// Para el codificador Apple AAC (macOS y Mac Catalyst)
-#if __MACOS__ || __MACCATALYST__
+// Para el codificador Apple AAC (macOS, Mac Catalyst, iOS y tvOS)
+#if __MACOS__ || __MACCATALYST__ || __IOS__ || __TVOS__
 output.Audio = new AppleAACEncoderSettings();
 #endif
 ```
@@ -317,7 +320,7 @@ var m4aOutput = new M4AOutputBlock(sinkSettings, aac);
 ### Recomendaciones
 
 - Para codificación de audio avanzada con máximo control, use el codificador AVENC AAC
-- Para codificación simple multiplataforma, use el codificador AVENC AAC (el predeterminado en todas las plataformas)
+- Para codificación simple multiplataforma, use el codificador AVENC AAC (el predeterminado en todas las plataformas, salvo `MP4Output` y `PreEventRecordingOutput` en las plataformas de Apple)
 - Para codificación optimizada específica de Windows, use el codificador Media Foundation
 
 ### Consideraciones de rendimiento y calidad

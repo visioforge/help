@@ -15,7 +15,7 @@ Pinned NuGet versions: wrapper **`2026.12.3`**, macOS native redist at the versi
 - Custom pipeline topologies on macOS the high-level capture/playback SDKs don't expose: split-with-tee preview + record, multi-source mix, transcode without preview, dynamic source switch, stream + record with separate encoders.
 - Capturing → encoding → muxing to MP4 / MOV / MPEG-TS / WebM with explicit control over each stage on macOS.
 - Network streaming sinks (RTSP server, SRT, RIST, NDI, WebRTC WHIP, YouTube/Facebook RTMP) wired into a custom graph on macOS.
-- Apple Silicon (arm64) and Intel (x64) macOS — the redist is a fat binary; one project covers both.
+- Apple Silicon (arm64) macOS only — Intel Macs are not supported; 2026.12.3 is the last release that runs there.
 - Sharing pipeline code with companion apps on Windows / Linux / iOS / Android — the block API is identical across platforms; only the host control and the redist change.
 
 ## When NOT to use this skill
@@ -29,7 +29,7 @@ Pinned NuGet versions: wrapper **`2026.12.3`**, macOS native redist at the versi
 
 ### Target framework
 
-`net10.0-macos`. The csproj uses the plain **`Microsoft.NET.Sdk`** with `<TargetFramework>net10.0-macos</TargetFramework>` and `<RuntimeIdentifiers>osx-arm64;osx-x64</RuntimeIdentifiers>`. The macOS-specific workload (installed via `dotnet workload install macos`) brings in the AppKit/Foundation bindings. `<SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>` matches the upstream sample; bump higher only if you actually require API from a newer macOS.
+`net10.0-macos`. The csproj uses the plain **`Microsoft.NET.Sdk`** with `<TargetFramework>net10.0-macos</TargetFramework>` and `<RuntimeIdentifiers>osx-arm64</RuntimeIdentifiers>` (Apple Silicon only: the SDK ships no Intel Mac natives, and 2026.12.3 is the last release for Intel Macs). The macOS-specific workload (installed via `dotnet workload install macos`) brings in the AppKit/Foundation bindings. `<SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>` matches the upstream sample; bump higher only if you actually require API from a newer macOS.
 
 ```bash
 dotnet workload install macos
@@ -50,7 +50,7 @@ Two packages — the .NET wrapper plus a single macOS native redist. There is no
 </ItemGroup>
 ```
 
-The macOS redist is a **fat binary** that contains both `arm64` (Apple Silicon) and `x86_64` (Intel) native libraries — one PackageReference covers both architectures. Do **not** look for a `.macOS.arm64` / `.macOS.x64` pair like on Windows; they don't exist for this SDK. A redist ahead of the wrapper is undefined behaviour and surfaces as `DllNotFoundException` / `dlopen` failures or `Element 'X' not found` errors at pipeline start.
+The macOS redist contains `arm64` (Apple Silicon) native libraries only — Intel Macs are not supported. Do **not** look for a `.macOS.arm64` / `.macOS.x64` pair like on Windows; they don't exist for this SDK. A redist ahead of the wrapper is undefined behaviour and surfaces as `DllNotFoundException` / `dlopen` failures or `Element 'X' not found` errors at pipeline start.
 
 ### Full minimal csproj
 
@@ -132,7 +132,7 @@ View.Window.Delegate = new CustomWindowDelegate();
 
 Skipping `VisioForgeX.DestroySDK()` is benign for one-shot apps but leaves the GStreamer pipeline running on close in long-lived processes — eventually leading to GPU resource exhaustion if the app is relaunched many times in a single session. Always wire the window delegate. Tear down each `MediaBlocksPipeline` instance with `await _pipeline.StopAsync(); await _pipeline.DisposeAsync();` *before* the window delegate fires; the delegate only handles the SDK-wide teardown.
 
-The first `MediaBlocksPipeline` construction on a fresh machine builds the GStreamer plugin-registry cache (~2-5 s on Apple Silicon, ~3-7 s on Intel, one-time, blocking). Construct on the main thread inside `InvokeOnMainThread` so the UI does not appear hung; subsequent launches are instant.
+The first `MediaBlocksPipeline` construction on a fresh machine builds the GStreamer plugin-registry cache (~2-5 s on Apple Silicon, one-time, blocking). Construct on the main thread inside `InvokeOnMainThread` so the UI does not appear hung; subsequent launches are instant.
 
 ## License registration
 
@@ -248,7 +248,7 @@ These are the five most common production issues — flag any of them on first r
 **Cause B — hand-assembled bundle**: the `.app` bundle was assembled by hand and the `.dylib` files under `bin/.../net10.0-macos/<RID>/` were not copied into the bundle's `Contents/MonoBundle/`.
 **Cause C — wrapper/redist drift**: the redist is not the one the pinning rule above selects — either it runs ahead of the wrapper, or it was left several releases further behind than the newest one published at or before the wrapper's release, far enough back to cross an ABI boundary. The same symptom surfaces as a missing element from the GStreamer plugin registry rather than a `dlopen` error.
 
-**Fix**: confirm the redist PackageReference is present and pinned per the rule in "NuGet packages" - newest version published for that package at or before your wrapper's release. The redist is a fat binary — one reference covers both Apple Silicon and Intel. If you use `dotnet publish -r osx-arm64` / `osx-x64`, `dotnet publish` handles the native copy; for hand-assembled bundles, mirror the layout that `dotnet publish` produces.
+**Fix**: confirm the redist PackageReference is present and pinned per the rule in "NuGet packages" - newest version published for that package at or before your wrapper's release. The redist is arm64 only (Apple Silicon). If you use `dotnet publish -r osx-arm64`, `dotnet publish` handles the native copy; for hand-assembled bundles, mirror the layout that `dotnet publish` produces.
 
 ### 4. Trial-mode message (or "SDK TRIAL period (30 days) is over") on startup
 
@@ -270,7 +270,7 @@ Run through these after first integration:
 
 - [ ] `dotnet workload install macos` is installed; `dotnet build` succeeds with the bundled `references/` files copied into a fresh `net10.0-macos` project (no missing-DLL warnings during build).
 - [ ] On first run a macOS system prompt asks for Camera and Microphone access (the `NSCameraUsageDescription` / `NSMicrophoneUsageDescription` strings appear verbatim in the prompt).
-- [ ] After granting access, the webcam preview appears in `videoViewHost` within ~2-5 s on Apple Silicon, ~3-7 s on Intel (registry build, one-time); subsequent runs are instant.
+- [ ] After granting access, the webcam preview appears in `videoViewHost` within ~2-5 s on Apple Silicon (registry build, one-time); subsequent runs are instant.
 - [ ] Stopping and restarting the pipeline from the UI does not leak (always call `await _pipeline.StopAsync(); await _pipeline.DisposeAsync(); _pipeline = null;` on stop, then construct a fresh `MediaBlocksPipeline` on the next start).
 - [ ] On clean window close, `CustomWindowDelegate.WindowShouldClose` runs `VisioForgeX.DestroySDK()`.
 - [ ] If recording to a file sink: output file is finalised correctly when the window closes (`StopAsync` runs to completion before `DisposeAsync`).

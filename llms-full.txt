@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-08 14:33:22 UTC (d764feec59c)
+**Generated:** 2026-12-09 17:04:55 UTC (1cbf0e2d24d)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 152 of 516 pages
+**Content:** 152 of 519 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)
 
 ---
@@ -26,26 +26,6 @@ VisioForge .NET SDKs capture, play, edit and stream video on Windows, macOS, Lin
 [View Pricing](/buy)[NuGet](/help/docs/dotnet/install/)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
 
 Capture, playback and editing from cameras, IP streams, screens and files — for C#, VB.NET and Delphi.
-
-Live camera preview with Media Blocks SDK .NETC#
-
-```
-// Call from the UI thread once your window exists
-await VisioForgeX.InitSDKAsync();
-
-var device = (await DeviceEnumerator.Shared.VideoSourcesAsync())[0];
-var pipeline = new MediaBlocksPipeline();
-var settings = new VideoCaptureDeviceSourceSettings(device);
-var source = new SystemVideoSourceBlock(settings);
-// videoView is a control that implements IVideoView
-var renderer = new VideoRendererBlock(pipeline, videoView);
-pipeline.AddBlock(source);
-pipeline.AddBlock(renderer);
-pipeline.Connect(source.Output, renderer.Input);
-await pipeline.StartAsync();
-
-// Keep the pipeline in a field; StopAsync() and Dispose() when the window closes
-```
 
 ## Advanced tools for video capture
 
@@ -93,6 +73,26 @@ Powerful video editing capabilities including trimming, effects, overlays, mixin
 A video SDK helps developers integrate multi-source video recording into custom apps efficiently. It simplifies capturing from webcams, screens, or IP cameras, providing reliable performance and reducing development time across various multimedia application types.
 
 Not sure which SDK fits your project? Compare them in the [SDK Selection Guide](/which-dotnet-sdk).
+
+Live camera preview with Media Blocks SDK .NETC#
+
+```
+// Call from the UI thread once your window exists
+await VisioForgeX.InitSDKAsync();
+
+var device = (await DeviceEnumerator.Shared.VideoSourcesAsync())[0];
+var pipeline = new MediaBlocksPipeline();
+var settings = new VideoCaptureDeviceSourceSettings(device);
+var source = new SystemVideoSourceBlock(settings);
+// videoView is a control that implements IVideoView
+var renderer = new VideoRendererBlock(pipeline, videoView);
+pipeline.AddBlock(source);
+pipeline.AddBlock(renderer);
+pipeline.Connect(source.Output, renderer.Input);
+await pipeline.StartAsync();
+
+// Keep the pipeline in a field; StopAsync() and Dispose() when the window closes
+```
 
 ## Frequently Asked Questions
 
@@ -198,41 +198,41 @@ Build specialized media players with adaptive streaming, support for niche forma
 
 Trusted by thousands of developers worldwide
 
-"We are a call center and use the VisioForge control to record 100% of our agents while they are in call. This product is easier to use, works better, and with Roman providing both responsive and amazing support it has changed our recording solution for the better. Thanks!!"
+“We have been using VisioForge for over 12 years and we have been extremely pleased with it. Its features have evolved considerably, the performance has been outstanding, and when we have needed support, Roman and his team have helped us quickly and efficiently. In short, our experience with VisioForge has been incredible.”
 
-Andrew Parisio - Senior I.T. Systems Engineer
+Kurt Hansen
 
-"I really liked your Video Edit SDK .NET, the wonderful features it supports like the audio mixing. And yes the client support is another excellent thing considering the fact that extreme development like video processing will need good support where you meet all the needs."
+Founder & CEO, Innovative Timing Systems
 
-Santhosh V. - .NET developer, Xminds Solutions
+“We used the VisioForge Media Blocks SDK .NET to build a desktop app for discovering and viewing ONVIF-supporting security cameras. We also use it for integrating camera video into our security control applications. We've tried and used several solutions over the years and VisioForge has proven to be the best.”
 
-"Video Capture SDK .NET is an outstanding package for developing video-centric applications in Visual Studio. VisioForge's framework far surpassed the features available in other third-party SDK's. VF has managed to provide an extremely robust solution, that integrates perfectly with current and emerging video standards."
+Lance Hodges
 
-Jeremy Littler - UniteCast Lead Developer
+cofounder, Creative Technologies (manufacturer of Secured State)
 
-"The cross-platform support is fantastic. We deployed our application on Windows, macOS, and Linux with minimal code changes. The SDKs handle platform differences seamlessly."
+“We develop flight simulator systems for military applications, utilizing the VisioForge Video Capture SDK .NET development tool to implement a simultaneous recording and documentation system. The system captures all transmitted video and audio across multiple channels, with the playback synchronized to the recorded data. Working with this tool is very intuitive and straightforward, and the support we received has enabled us to operate effectively within a large-scale development environment.”
 
-Emily Watson - Software Architect
+Omer Hirshler
 
-"Video Edit SDK saved us months of development time. The built-in effects, transitions, and format conversion work perfectly. It's been rock-solid in production for over two years."
+CEO, NewVision Digital Ltd
 
-James Liu - Full Stack Developer
+“Working with VisioForge Media Blocks has been an excellent experience. I've used it to build video and audio recording solutions (for various municipalities and boards in my country), integrating multiple IP cameras, webcams, audio sources, composition, and streaming into a single flexible workflow. I especially love its flexibility, overall stability, and the team's commitment to continuous improvements and frequent updates.”
 
-"The GStreamer integration provides incredible flexibility. We can leverage the entire GStreamer ecosystem while enjoying the simplicity of the .NET wrapper. Best of both worlds."
+Luis Rodríguez García
 
-Anna Martinez - Technical Lead
+Manager, TecnoAsesores de Centroamérica
 
-"Hardware acceleration support across different platforms is superb. NVENC on Windows, VideoToolbox on macOS - everything just works. Our rendering times dropped by 70%."
+“We use VisioForge's .NET SDK Bundle to develop professional medical applications that require real-time video capture, recording, image acquisition and integration with a wide range of video devices. The SDK has saved us considerable development time and provides the flexibility needed to work with different hardware configurations.”
 
-Robert Taylor - Principal Engineer
+Arturo Bustos
 
-"Deployment is straightforward with clear documentation. The licensing model is flexible, and the fully functional 30-day trial gave us enough time to properly evaluate the SDKs."
+Software Developer, Meditecnia Innova S.L.
 
-Lisa Anderson - DevOps Engineer
+“I really liked your Video Edit SDK .NET, the wonderful features it supports like the audio mixing. And yes the client support is another excellent thing considering the fact that extreme development like video processing will need good support where you meet all the needs.”
 
-"MAUI and Avalonia support made our cross-platform development much easier. The same codebase works beautifully on desktop and mobile platforms. Truly impressive engineering."
+Santhosh V.
 
-Thomas Brown - Mobile Developer
+.NET developer, Xminds Solutions
 
 ## Ready to Add Video to Your App?
 
@@ -384,7 +384,7 @@ Android applications use a single native library that must be correctly deployed
 On macOS the native libraries, GStreamer included, come in a NuGet package:
 
 - **Package Distribution**: Core components and the GStreamer libraries available via NuGet (`VisioForge.CrossPlatform.Core.macOS`, plus `VisioForge.CrossPlatform.Core.macOS.Adds` for additional plugins such as SRT); no separate GStreamer installation is needed
-- **Architecture Support**: Intel (x64) and Apple Silicon (ARM64) architectures supported
+- **Architecture Support**: Apple Silicon (ARM64) only; 2026.12.3 is the last release for Intel (x64) Macs, with the native packages pinned as [Intel (x64) Support](macOS/#intel-x64-support) lists
 - **Native Libraries**: Multiple unmanaged libraries required
 - **Framework Options**: Native macOS, MAUI, and Avalonia supported
 - **Bundle Integration**: Special attention needed for proper app bundle structure
@@ -432,7 +432,7 @@ Uno Platform simplifies multi-platform development while leveraging native capab
 Target devices must meet these minimum requirements:
 
 - **Windows**: Windows 10 or later (x86 or x64), and Windows on Arm (ARM64)
-- **macOS**: macOS 12 (Monterey) or later (x64 or ARM64)
+- **macOS**: macOS 12 (Monterey) or later (Apple Silicon ARM64)
 - **iOS**: iOS 18.0 or later (ARM64)
 - **Android**: Android 7.0 (API level 24) or later
 - **Linux**: Ubuntu 22.04 LTS or later, Debian 12 or later, or another distribution with GStreamer 1.20 or later (x64 or ARM64); some features, such as the OpenCV blocks and the ONVIF audio backchannel, need GStreamer 1.22 or later (Ubuntu 24.04, Debian 12)
@@ -3585,11 +3585,11 @@ VisioForge already exposes three other AI-agent surfaces — Agent Skills is the
 
 ## Video Capture SDK .NET — Webcam, RTSP, ONVIF, Screen in C#
 **URL:** https://www.visioforge.com/video-capture-sdk-net
-**Description:** Record webcams, IP cameras (RTSP/ONVIF), screens, and USB devices to MP4/AVI. C# / VB.NET SDK for Unity, WPF, MAUI, Avalonia. Free 30-day trial.
+**Description:** Royalty-free .NET video capture SDK for Windows, macOS, Linux, Android, iOS. Record webcams, RTSP/ONVIF IP cameras and screens to MP4 in C#. Free 30-day trial.
 
 # Video Capture SDK .NET — Record from Webcams, Screens & IP Cameras in C#
 
-Capture webcams, IP cameras (RTSP/ONVIF) and screens to MP4, WebM or AVI from C# on Windows, Linux, macOS, Android and iOS — plus Blackmagic Decklink and GenICam industrial cameras on Windows, Linux and macOS.
+Capture webcams, IP cameras (RTSP/ONVIF) and screens to MP4, WebM or AVI from C# on Windows, Linux, macOS, Android and iOS — plus Blackmagic Decklink and GenICam industrial cameras on Windows, Linux and macOS. All paid licenses include royalty-free distribution.
 
 [Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
@@ -3643,13 +3643,15 @@ The SDK takes video from webcams, RTSP/ONVIF IP cameras, screens and windows, Bl
     -   `VisioForge.CrossPlatform.Core.*` Windows.x64 · Windows.x86 · Windows.arm64 · macOS · Android · iOS · Linux.x64 · Linux.arm64 · Linux: GStreamer from the distribution
     -   `VisioForge.DotNet.Core.Redist.VideoCapture.x64 / .x86` \+ VisioForge.DotNet.Core.Redist.FFMPEG.x64 / .x86 · FFMPEG: IP cameras and H.264 camera formats
 
-## Video capture tools for developers
+## Video capture API for .NET developers
 
 Video Capture SDK .NET is a C# library for recording video from USB webcams, IP cameras over RTSP and ONVIF, desktop screens, and Blackmagic Decklink capture cards on Windows, macOS and Linux. The cross-platform engine, VideoCaptureCoreX, is built on GStreamer and runs on Windows, macOS, Linux, Android and iOS. The classic VideoCaptureCore engine uses DirectShow and runs on Windows only.
 
 Recordings go to MP4 with H.264 or HEVC video and AAC audio, to WebM with VP8, VP9 or AV1, or to MKV and AVI. Hardware encoding uses Intel Quick Sync, NVIDIA NVENC or AMD AMF when the GPU supports it; every output format can also be encoded in software on the CPU.
 
 For example, a WPF or MAUI app can preview a webcam, record it to MP4, and stream the same feed over RTMP or SRT in one session. The SDK handles device enumeration, format selection and audio source management, so application code stays focused on its own logic. Installation starts with the VisioForge.DotNet.VideoCapture NuGet package.
+
+All paid licenses include royalty-free distribution, so end users of your application need no license of their own, and the fully functional 30-day trial is free.
 
 ### Video capture pipeline
 
@@ -3787,7 +3789,7 @@ MP4, WebM, AVI, WMV, and more
 ### Platform Support
 
 -   [**Windows** 10/11 · x86/x64/ARM64 · Server 2016+](/help/docs/dotnet/deployment-x/Windows/)
--   [**Linux** Ubuntu 22+ · Debian · x64/ARM](/help/docs/dotnet/deployment-x/Ubuntu/)
+-   [**Linux** Ubuntu 22+ · Debian 12+ · x64/ARM](/help/docs/dotnet/deployment-x/Ubuntu/)
 -   [**macOS** 12+ · Intel/M1/M2/M3](/help/docs/dotnet/deployment-x/macOS/)
 -   [**Android** 7.0+ · ARM/x86](/help/docs/dotnet/deployment-x/Android/)
 -   [**iOS** 18+ · iPhone/iPad](/help/docs/dotnet/deployment-x/iOS/)
@@ -3904,6 +3906,57 @@ Unity capture is delivered through the VideoCaptureCoreX engine. Verified on Uni
 
 [View Unity documentation →](/help/docs/dotnet/general/unity/video-capture-x/)
 
+## Video Capture in .NET MAUI
+
+VideoCaptureCoreX runs in .NET MAUI apps on Android, iOS, macOS and Windows: preview the device camera in the VideoView control, record the camera and microphone to MP4, and use IP cameras over RTSP and ONVIF as sources, with the same C# code on every platform.
+
+Platforms:AndroidiOSmacOS (Mac Catalyst)Windows
+
+### Record the device camera to MP4 in a MAUI page
+
+C#
+
+Collapse
+
+Copy
+
+```csharp
+// Android, iOS and Mac Catalyst ask the user before the camera and microphone open;
+// on a refusal, tell the user why the preview stays empty.
+var micGranted = true;
+#if __ANDROID__ || __IOS__ || __MACCATALYST__
+if (await Permissions.RequestAsync<Permissions.Camera>() != PermissionStatus.Granted)
+    return;
+micGranted = await Permissions.RequestAsync<Permissions.Microphone>() == PermissionStatus.Granted;
+#endif
+
+// Once per app, before the first engine is created.
+await VisioForgeX.InitSDKAsync();
+
+// The first camera and microphone of the phone, tablet or PC.
+var cameras = await DeviceEnumerator.Shared.VideoSourcesAsync();
+if (cameras.Length == 0)
+    return;
+var mics = await DeviceEnumerator.Shared.AudioSourcesAsync();
+
+// videoView is the <vf:VideoView x:Name="videoView" /> declared in the page XAML.
+var capture = new VideoCaptureCoreX(videoView.GetVideoView());
+capture.Video_Source = new VideoCaptureDeviceSourceSettings(cameras[0]);
+if (micGranted && mics.Length > 0)
+{
+    capture.Audio_Source = mics[0].CreateSourceSettingsVC(mics[0].GetDefaultFormat());
+    capture.Audio_Record = true;
+}
+capture.Audio_Play = false;
+
+// Preview in the VideoView and record to MP4 in the app's data folder. On Windows the
+// default AAC audio encoder of MP4Output comes from VisioForge.CrossPlatform.Libav.Windows.x64.
+capture.Outputs_Add(new MP4Output(Path.Combine(FileSystem.AppDataDirectory, "capture.mp4")));
+await capture.StartAsync();
+```
+
+[.NET MAUI video SDK overview →](/maui-video-sdk)[MAUI camera recording tutorial →](/help/docs/dotnet/videocapture/maui/camera-recording-maui/)
+
 ## Supported Sources, Formats and Effects
 
 Everything you need to build professional video capture applications
@@ -4003,7 +4056,7 @@ Everything you need to build professional video capture applications
 
 -   •HLS (Android/iOS compatible)
 -   •RTSP server
--   •Smooth Streaming to IIS
+-   •IIS Smooth Streaming (VideoCaptureCore engine on Windows, via FFmpeg)
 -   •RTMP to media servers (Facebook, YouTube, etc.)
 -   •SRT (Secure Reliable Transport)
 -   •UDP streaming
@@ -4011,7 +4064,7 @@ Everything you need to build professional video capture applications
 
 ### Capture Hardware by Platform
 
-On Linux the SDK is the same .NET SDK with the VisioForge.CrossPlatform.Core.Linux.x64 or Linux.arm64 native package, running on the system GStreamer 1.22+; there is no separate native Linux SDK.
+On Linux the SDK is the same .NET SDK with the VisioForge.CrossPlatform.Core.Linux.x64 or Linux.arm64 native package, running on the system GStreamer 1.20+ (1.22+ for some features, such as the OpenCV blocks); there is no separate native Linux SDK.
 
 | Source | Windows | Linux | macOS | Android | iOS |
 | --- | --- | --- | --- | --- | --- |
@@ -4052,7 +4105,6 @@ On Linux the SDK sees USB and PCI capture devices through V4L2 only: a card whos
 -   •Virtual Camera SDK output
 -   •Service applications support
 -   •Audio/video file tags support
--   •madVR video renderer
 -   •Low latency RTSP/MJPEG playback
 -   •OBS streaming support
 
@@ -4569,7 +4621,7 @@ Buy Now
  |
 
 Developer licenses cover one named developer and Workgroup licenses three; Lifetime·Team licenses cover the purchasing organization's developers at one location in one city. All include email support.
-Lifetime·Team licenses include minor and major updates for the product lifetime. Annual licenses include 12 months of updates.
+Lifetime·Team licenses include minor and major updates for the product lifetime. Annual licenses include 12 months of updates. All licenses include royalty-free distribution: end users of your applications need no license of their own.
 
 Free for one-developer projects that earn no revenue, with the trial watermark and the VisioForge logo on the video. [Request a community license](/community-license)
 
@@ -4755,6 +4807,10 @@ Yes. Video Capture SDK .NET ships a ready-to-import .unitypackage. The VideoCapt
 
 Yes. Beyond live preview, VideoCaptureCoreX records the captured camera and microphone to MP4 with hardware-accelerated H.264 / HEVC encoding (NVENC, AMF and Quick Sync on Windows, MediaCodec on Android, VideoToolbox on macOS / iOS) — all from inside your Unity build.
 
+### Can I use Video Capture SDK .NET in a .NET MAUI app?
+
+Yes. VideoCaptureCoreX previews and records the device camera and microphone in .NET MAUI apps on Android 7.0+, iOS 18+, macOS (Mac Catalyst) and Windows x64. Add VisioForge.DotNet.VideoCapture, VisioForge.DotNet.Core.UI.MAUI for the VideoView control and one runtime package per platform; the Simple Capture MAUI sample shows the full app. On Windows, add VisioForge.CrossPlatform.Libav.Windows.x64 as well: MP4 recording uses its AAC encoder.
+
 ### Can Video Capture SDK detect objects or recognize faces from a live webcam or IP camera?
 
 Yes. Register YOLOObjectDetectorBlock, ObjectAnalyticsBlock, or FaceRecognitionBlock with VideoCaptureCoreX.Video\_Processing\_AddBlock before StartAsync. Detection and recognition run on-device via ONNX Runtime on every captured frame, with results delivered through the block's own event and optional overlays drawn into the preview and recording.
@@ -4762,6 +4818,10 @@ Yes. Register YOLOObjectDetectorBlock, ObjectAnalyticsBlock, or FaceRecognitionB
 ### Can I add live captions or subtitles while recording video?
 
 Yes. Register a SpeechToTextBlock with VideoCaptureCoreX.Audio\_Processing\_AddBlock before StartAsync. It transcribes the microphone locally with Whisper and Silero VAD, and can render live subtitles or write SRT/VTT files alongside the recording.
+
+### Can I use Video Capture SDK .NET as the capture and rendering layer of a video call app?
+
+Yes, for the media side of the call. VideoCaptureCoreX captures the camera, microphone or screen, applies effects and overlays, shows the local preview in your VideoView and streams it over WHIP to your WebRTC server, or over RTMP or SRT; all three need the Premium edition. Media Blocks SDK plays the other participants' streams with its WHEP source. Signaling, rooms and the conferencing server are not part of the SDK; they come from your WebRTC server or service.
 
 ### Is there a Visual Studio or dotnet new project template for Video Capture SDK .NET?
 
@@ -4935,7 +4995,7 @@ See: [Picture-In-Picture Effects](code-samples/picture-in-picture/)
 | Platform | UI Frameworks | Engine | Notes |
 | --- | --- | --- | --- |
 | Windows x64 | WinForms, WPF, MAUI, Avalonia, Console | VideoEditCore, VideoEditCoreX | Full feature set including DirectShow bridges |
-| macOS | MAUI, Avalonia, Console | VideoEditCoreX | Intel and Apple Silicon |
+| macOS | MAUI, Avalonia, Console | VideoEditCoreX | Apple Silicon |
 | Linux x64, ARM64 | Avalonia, Console | VideoEditCoreX | Ubuntu, Debian, CentOS |
 | Android | MAUI | VideoEditCoreX | See [Video editing in .NET MAUI](maui/video-editing-maui/) |
 | iOS | MAUI | VideoEditCoreX | See [Video editing in .NET MAUI](maui/video-editing-maui/) |
@@ -5366,7 +5426,7 @@ The Video Fingerprinting SDK for C++ provides a native implementation with direc
 
 - **Windows** - Visual Studio 2019+ (x64)
 - **Linux** - GCC 9+ or Clang 10+
-- **macOS** - Xcode 12+ (Intel and Apple Silicon)
+- **macOS** - Xcode 12+ (Apple Silicon)
 
 ## Documentation
 
@@ -5874,6 +5934,38 @@ await _player.Position_SetAsync(TimeSpan.FromSeconds(30));
 Unity playback is delivered through the MediaPlayerCoreX engine. Verified on Unity 6 (6000.x); requires the .NET Standard 2.1 API Compatibility Level. All four SDKs ship in one cumulative .unitypackage built from the same SDK source as the VisioForge.DotNet.Core NuGet — the package build date and NuGet version are tracked separately.
 
 [View Unity documentation →](https://www.visioforge.com/help/docs/dotnet/general/unity/simple-player/)
+
+## Video Playback in .NET MAUI
+
+MediaPlayerCoreX plays local files and HTTP, HLS and RTSP streams in .NET MAUI apps on Android, iOS, macOS and Windows. It renders into the VideoView control, with seek, pause, playback speed and volume control from one C# codebase.
+
+Platforms:AndroidiOSmacOS (Mac Catalyst)Windows
+
+### Play a file or stream in a MAUI page
+
+C#
+
+Collapse
+
+Copy
+
+```csharp
+// Once per app, before the first engine is created.
+await VisioForgeX.InitSDKAsync();
+
+// videoView is the <vf:VideoView x:Name="videoView" /> declared in the page XAML.
+var player = new MediaPlayerCoreX(videoView.GetVideoView());
+
+// A local file, an HTTP or HLS URL, or an RTSP camera stream.
+await player.OpenAsync(new Uri("https://example.com/video.mp4"));
+await player.PlayAsync();
+
+// Seek to one minute and set the volume to 80%.
+await player.Position_SetAsync(TimeSpan.FromMinutes(1));
+player.Audio_OutputDevice_Volume = 0.8;
+```
+
+[.NET MAUI video SDK overview →](/maui-video-sdk)[MAUI video player tutorial →](https://www.visioforge.com/help/docs/dotnet/mediaplayer/guides/maui-player/)
 
 ## Major Features
 
@@ -6588,7 +6680,7 @@ When you are ready to ship:
 
 - [Windows x64](../windows/) — Editor and Standalone Player baseline.
 - [Android](../android/) — IL2CPP arm64, AndroidManifest permissions, build size notes.
-- [macOS](../macos/) — Universal arm64+x86\_64, code-signing and notarization.
+- [macOS](../macos/) — Apple silicon arm64, code-signing and notarization.
 - [iOS](../ios/) — Xcode export, Info.plist permissions, IL2CPP arm64 device only.
 
 The cumulative `.unitypackage` contains every platform you opted into when it was built; Unity picks the right runtime per Build Target via the per-file `PluginImporter` metadata.
@@ -7862,7 +7954,7 @@ Both packages must be installed for the SDK to function properly. The redistribu
 
 - Windows (x86, x64 and ARM64; ARM64 needs .NET 6+ and version 2026.10.23 or later of both `VisioForge.DotNet.Core` and `VisioForge.DotNet.Core.Redist.VideoFingerprinting`, on ARM64 a .NET Framework app must run as x86, or as x64 on Windows 11)
 - Linux (x64 and ARM64)
-- macOS (Intel and Apple Silicon)
+- macOS (Apple Silicon)
 
 The correct platform-specific libraries are automatically selected and deployed based on your target runtime.
 
@@ -10159,7 +10251,7 @@ Legend: ✅ supported · ⚠️ partial · ❌ not supported
 | Build target | Architecture | Scripting backend | Min. version |
 | --- | --- | --- | --- |
 | Windows Editor + Standalone Player | x86\_64 | Mono *(default)* or IL2CPP | Windows 10 1809 / Server 2019 |
-| macOS Editor + Standalone Player | Universal arm64 + x86\_64 | Mono *(default)* or IL2CPP | macOS 11 Big Sur |
+| macOS Editor + Standalone Player | arm64 (Apple silicon) | Mono *(default)* or IL2CPP | macOS 11 Big Sur |
 | Android Standalone Player | arm64-v8a | IL2CPP *(mandatory)* | Android 7.0 / API 24 |
 | iOS Standalone Player | device arm64 | IL2CPP *(mandatory)* | iOS 18.0 |
 
@@ -10263,7 +10355,7 @@ The cumulative `.unitypackage` contains the platforms its build was opted into. 
 
 - Windows-x64 (always)
 - Android arm64
-- macOS Universal
+- macOS arm64 (Apple silicon)
 - iOS device arm64
 
 If a private build skipped a platform with the matching `-Include*` switch left out, the package's `PluginImporter` slots for that platform are absent and Unity will fail to load the SDK when the Build Target is switched to it.
@@ -12228,6 +12320,40 @@ Media Blocks ships as a single cumulative .unitypackage for Unity 6, with sample
 
 [See Unity video support →](/unity-video-sdk)[View Unity documentation →](https://www.visioforge.com/help/docs/dotnet/general/unity/)
 
+## Media Blocks Pipelines in .NET MAUI
+
+MediaBlocksPipeline runs in .NET MAUI apps on Android, iOS, macOS and Windows. Connect an RTSP or camera source to a VideoRendererBlock bound to the VideoView, or build an RTMP streamer, a WebRTC video call (iOS, macOS and Windows) or an on-device AI analyzer from the same blocks; the MAUI samples include all of these.
+
+Platforms:AndroidiOSmacOS (Mac Catalyst)Windows
+
+### View an RTSP camera in a MAUI page
+
+C#
+
+Collapse
+
+Copy
+
+```csharp
+// Once per app, before the first pipeline is created.
+await VisioForgeX.InitSDKAsync();
+
+var pipeline = new MediaBlocksPipeline();
+
+// An RTSP camera (an ONVIF device-service URL is resolved to its stream); video only here.
+var rtsp = await RTSPSourceSettings.CreateAsync(
+    new Uri("rtsp://192.168.1.10:554/stream"), "admin", "password", audioEnabled: false);
+var source = new RTSPSourceBlock(rtsp);
+
+// Render into the <vf:VideoView x:Name="videoView" /> declared in the page XAML.
+var renderer = new VideoRendererBlock(pipeline, videoView.GetVideoView()) { IsSync = false };
+pipeline.Connect(source.VideoOutput, renderer.Input);
+
+await pipeline.StartAsync();
+```
+
+[.NET MAUI video SDK overview →](/maui-video-sdk)[MAUI installation guide →](https://www.visioforge.com/help/docs/dotnet/install/maui/)
+
 ## How Media Blocks compares
 
 Side-by-side comparisons against the libraries and SDKs teams usually evaluate alongside it.
@@ -12412,6 +12538,10 @@ Unity's Video Player is fine for bundled clips, but it has no RTSP / IP-camera i
 ### Can I record or stream video from a Unity app?
 
 Yes. From inside a Unity build you can record to MP4, MKV, or WebM and broadcast over RTMP, SRT, HLS, or a built-in RTSP server, using hardware-accelerated H.264 / H.265 encoders on mobile. Combine sources, overlays, and a video mixer to compose exactly what you record or stream — on desktop and mobile.
+
+### Does Media Blocks SDK .NET work in .NET MAUI?
+
+Yes. MediaBlocksPipeline runs in .NET MAUI apps on Android, iOS, macOS (Mac Catalyst) and Windows, rendering through VideoRendererBlock into the VideoView control from VisioForge.DotNet.Core.UI.MAUI. The MAUI samples include an RTSP viewer, an RTMP streamer, a WebRTC video call (iOS, macOS and Windows) and AI demos such as YOLO object detection and OCR.
 
 ### Is there a Visual Studio or dotnet new project template for Media Blocks SDK .NET?
 
@@ -14477,7 +14607,7 @@ Development of applications using our SDKs is supported on the following platfor
 #### macOS
 
 - macOS 12 (Monterey) or newer
-- Apple Silicon (M1/M2/M3) and Intel processors supported
+- Apple Silicon (M1 or later) only; 2026.12.3 is the last release for Intel Macs, with the native packages pinned as [Intel (x64) Support](../deployment-x/macOS/#intel-x64-support) lists
 
 ### Hardware Requirements
 
@@ -14511,7 +14641,7 @@ Our SDKs can be deployed to a variety of platforms, enabling wide-reaching distr
 #### macOS
 
 - macOS 12 (Monterey) or newer
-- Both Intel and Apple Silicon architectures supported natively
+- Apple Silicon (ARM64) only, natively
 - Rosetta 2 not required for Apple Silicon devices
 
 ### Mobile Platforms
@@ -16865,12 +16995,9 @@ If your application connects to a server or device on the local network, add `NS
 
 #### 2. Configure Runtime Identifiers
 
-To ensure your application works correctly on both Intel and Apple Silicon Macs, specify the appropriate runtime identifiers:
+Mac Catalyst apps run on Apple Silicon Macs only (2026.12.3 is the last release for Intel Macs), so build for `maccatalyst-arm64`:
 
 ```
-<PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'X64' AND $(TargetFramework.Contains('-maccatalyst'))">
-  <RuntimeIdentifier>maccatalyst-x64</RuntimeIdentifier>
-</PropertyGroup>
 <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64' AND $(TargetFramework.Contains('-maccatalyst'))">
   <RuntimeIdentifier>maccatalyst-arm64</RuntimeIdentifier>
 </PropertyGroup>
@@ -16884,6 +17011,40 @@ For `net10.0-maccatalyst` and earlier target frameworks, enable the interpreter 
 <PropertyGroup>
   <UseInterpreter Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">true</UseInterpreter>
 </PropertyGroup>
+```
+
+#### 4. Add macOS Redistributable
+
+Add the macOS redistributable package - the same package macOS applications use. It carries the native libraries Mac Catalyst needs:
+
+```
+<!-- Custom NuGet package and target code for maccatalyst to copy NuGet redist files to app file -->
+<ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]" />
+</ItemGroup>
+```
+
+#### 5. Copy Native Libraries into the App Bundle
+
+Mac Catalyst does not copy these native libraries into the `.app` bundle by itself. Add this target: it runs after the bundle is created and before code signing, and copies every `.dylib` and `.so` into `Contents/MonoBundle`, where the SDK looks for them. Without it the app builds and launches, but the first SDK call throws `DllNotFoundException`:
+
+```
+<Target Name="CopyNativeLibrariesToMonoBundle" AfterTargets="BeforeCodeSign" Condition="$(TargetFramework.Contains('-maccatalyst'))">
+  <Message Text="Starting CopyNativeLibrariesToMonoBundle target..." Importance="High" />
+  <Error Condition="'$(AppBundleDir)' == ''" Text="AppBundleDir is empty: the Mac Catalyst app bundle was not created; not copying the native libraries." />
+  <PropertyGroup>
+    <MonoBundleDir>$(AppBundleDir)/Contents/MonoBundle</MonoBundleDir>
+  </PropertyGroup>
+  <Message Text="AppBundleDir: $(AppBundleDir)" Importance="High" />
+  <Message Text="MonoBundleDir: $(MonoBundleDir)" Importance="High" />
+  <MakeDir Directories="$(MonoBundleDir)" Condition="!Exists('$(MonoBundleDir)')" />
+  <Copy SourceFiles="@(None-&gt;'%(FullPath)')" DestinationFolder="$(MonoBundleDir)" Condition="'%(Extension)' == '.dylib' Or '%(Extension)' == '.so'">
+    <Output TaskParameter="CopiedFiles" ItemName="CopiedNativeFiles" />
+  </Copy>
+  <Message Text="Copied native files:" Importance="High" Condition="@(CopiedNativeFiles) != ''" />
+  <Message Text=" - %(CopiedNativeFiles.Identity)" Importance="High" Condition="@(CopiedNativeFiles) != ''" />
+  <Message Text="Finished CopyNativeLibrariesToMonoBundle target." Importance="High" />
+</Target>
 ```
 
 For more detailed information about macOS deployment, refer to our [macOS](../../deployment-x/macOS/) documentation page.
@@ -21552,8 +21713,10 @@ This guide sets up a .NET tvOS app that plays video on Apple TV with the cross-p
 
 - Playback of local files, HTTP and HTTPS streams, HLS and RTSP, with H.264, HEVC, VP9 and AV1 video. AV1 is decoded in software: an 8-bit 2160p60 stream at 15 Mbit/s plays in real time on Apple TV 4K (3rd generation); test high resolutions on older models
 - HDR10 and HLG video (HEVC Main 10, VP9 profile 2), decoded in 10 bits and shown in HDR. When the stream gives its frame rate, the `VideoView` asks Apple TV for its dynamic range and frame rate: the TV switches to them when **Match Content** is on in the Apple TV settings (**Video and Audio**) and the TV takes HDR, and the mode goes back when playback stops
+- HDR10 and HLG video on a TV that cannot show HDR is tone-mapped to SDR (BT.709) on the GPU, so it keeps its contrast and colors instead of looking washed out. Set `VideoRendererSettingsX.HDRMode` to `VideoHDRMode.SDR` on the `VideoView`'s `RendererSettings` to tone-map on an HDR TV too. Tone mapping follows the stream's mastering display or content light level metadata, and assumes a 1000 cd/m² peak without it
 - Dolby Vision profile 8.1 plays as its HDR10 base layer and profile 8.4 as its HLG base layer; the Dolby Vision mode itself is not used. Profile 5, which has no HDR10 or HLG base layer, is refused with an error that names it
 - Pause, resume, seeking, stop
+- Subtitles: SSA/ASS tracks, embedded or from an external file (`Subtitles_ExternalFile`), keep their fonts, colors and positions; SRT, WebVTT and the other text formats are drawn as text. The `VideoView` draws subtitles as a layer over the video instead of into every frame, so 4K video at 60 fps plays at full rate with subtitles on and HDR video keeps its 10 bits
 - The Metal `VideoView` from the `VisioForge.Core.UI.Apple` namespace, shipped in [VisioForge.DotNet.Core](https://www.nuget.org/packages/VisioForge.DotNet.Core)
 
 Not available on tvOS: camera, screen and microphone capture (Video Capture SDK .NET), recording and encoding, and Video Edit SDK .NET.
@@ -22906,7 +23069,7 @@ For what's inside and how to use it, see **[Using VisioForge in Unity](../../gen
 |  |  |
 | --- | --- |
 | Unity | **6 (6000.x)** — verified on `6000.4.6f1` |
-| Build targets shipped | **Windows x64**, **Android arm64**, **macOS Universal arm64+x86\_64**, **iOS device arm64** |
+| Build targets shipped | **Windows x64**, **Android arm64**, **macOS arm64 (Apple silicon)**, **iOS device arm64** |
 | Managed TFM | **`netstandard2.1`** |
 | Mandatory Editor settings | `Api Compatibility Level = .NET Standard 2.1` |
 
@@ -22941,7 +23104,7 @@ The package adds:
 | Managed SDK (`netstandard2.1`) + dependencies | `Assets/Plugins/` (+ `Android/`, `macOS/`, `iOS/Managed/` subfolders) | the Media Blocks SDK .NET assemblies, per platform |
 | Windows native runtime | `Assets/StreamingAssets/VisioForge/x64/` | Windows GStreamer libs and plugins |
 | Android native runtime | `Assets/Plugins/Android/libs/arm64-v8a/` | monolithic `libgstreamer_android.so` + Java AAR |
-| macOS native runtime | `Assets/Plugins/macOS/` | universal dylibs (arm64+x86\_64) |
+| macOS native runtime | `Assets/Plugins/macOS/` | arm64 dylibs (Apple silicon) |
 | iOS native runtime | `Assets/Plugins/iOS/GStreamerX.framework/` | embedded framework (device arm64) |
 | IL2CPP preservation | `Assets/VisioForge/link.xml` | type / member preservation for Android & iOS |
 | Reusable scripts | `Assets/Scripts/` | `VisioForgeEnvironment` and `VisioForgeVideoView` helpers plus the six sample scripts |
@@ -22987,7 +23150,7 @@ The cumulative `.unitypackage` contains every supported platform, but each Build
 
 - [Build for Windows](../../general/unity/windows/) — x86\_64 Editor + Standalone Player.
 - [Build for Android](../../general/unity/android/) — IL2CPP arm64, AndroidManifest permissions.
-- [Build for macOS](../../general/unity/macos/) — Universal arm64+x86\_64, code-signing.
+- [Build for macOS](../../general/unity/macos/) — Apple silicon arm64, code-signing.
 - [Build for iOS](../../general/unity/ios/) — Xcode export workflow, Info.plist permissions.
 
 ## Uninstalling or upgrading the package
@@ -24298,13 +24461,10 @@ The native engines go into the project file instead, each under the condition of
 </ItemGroup>
 ```
 
-On a Mac, Mac Catalyst builds for the Mac's own processor:
+On a Mac, Mac Catalyst builds for Apple Silicon (arm64), the only Mac architecture the SDK supports:
 
 ```
-<!-- Mac Catalyst: build for the Mac's own CPU -->
-<PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'X64' AND $(TargetFramework.Contains('-maccatalyst'))">
-  <RuntimeIdentifier>maccatalyst-x64</RuntimeIdentifier>
-</PropertyGroup>
+<!-- Mac Catalyst: Apple Silicon (arm64) only -->
 <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64' AND $(TargetFramework.Contains('-maccatalyst'))">
   <RuntimeIdentifier>maccatalyst-arm64</RuntimeIdentifier>
 </PropertyGroup>
@@ -26172,6 +26332,333 @@ By following this detailed guide, you can successfully install and integrate the
 
 
 
+## .NET MAUI Video SDK: Camera, Player, RTSP | VisioForge
+**URL:** https://www.visioforge.com/maui-video-sdk
+**Description:** Add camera capture, recording, video playback, RTSP and RTMP streaming to .NET MAUI apps on Android, iOS, macOS and Windows. C# samples, NuGet packages.
+
+# .NET MAUI Video SDK: Capture, Playback and Streaming
+
+VisioForge .NET SDKs add camera capture, MP4 recording, video and RTSP playback and custom Media Blocks pipelines to .NET MAUI apps on Android, iOS, macOS (Mac Catalyst) and Windows, from one C# codebase and one VideoView control.
+
+[Browse the SDKs](https://www.visioforge.com/maui-video-sdk#products)[MAUI Documentation](https://www.visioforge.com/help/docs/dotnet/install/maui/)
+
+## One VideoView, four platforms
+
+The VisioForge.DotNet.Core.UI.MAUI NuGet package provides a VideoView control and a handler you register once in MauiProgram. The cross-platform engines (VideoCaptureCoreX, MediaPlayerCoreX and MediaBlocksPipeline) render into that view and run on GStreamer, which ships per platform as a NuGet redistributable, so there is nothing to install on the device.
+
+MAUI support is part of the regular Video Capture, Media Player and Media Blocks SDK .NET licenses; there is no separate MAUI product to buy.
+
+## Choose the SDK for your MAUI app
+
+All three use the same VideoView control and the same platform packages.
+
+Capture and record
+
+### Video Capture SDK .NET
+
+VideoCaptureCoreX previews the phone, tablet or desktop camera and microphone and records to MP4, with IP cameras over RTSP and ONVIF as sources.
+
+[Video Capture + MAUI →](/video-capture-sdk-net#maui)
+
+Play files and streams
+
+### Media Player SDK .NET
+
+MediaPlayerCoreX plays local files and HTTP, HLS and RTSP streams with seek, pause, speed and volume control, and with video and audio effects.
+
+[Media Player + MAUI →](/media-player-sdk-net#maui)
+
+Build custom pipelines
+
+### Media Blocks SDK .NET
+
+MediaBlocksPipeline connects sources, encoders, effects and sinks: an RTSP viewer, an RTMP streamer to YouTube Live, a WebRTC video call (iOS, macOS and Windows) or an on-device AI analyzer.
+
+[Media Blocks + MAUI →](/media-blocks-sdk-net#maui)
+
+## Platforms and NuGet packages
+
+Add the SDK package and VisioForge.DotNet.Core.UI.MAUI, then one runtime package per target framework.
+
+| Platform | Target framework | Runtime package | Notes |
+| --- | --- | --- | --- |
+| Android | net10.0-android | VisioForge.CrossPlatform.Core.Android | Android 7.0 (API 24) or later; add the VisioForge Android binding project from the samples repository. |
+| iOS | net10.0-ios | VisioForge.CrossPlatform.Core.iOS | iOS 18.0 or later; test on a physical device, not the simulator. |
+| macOS (Mac Catalyst) | net10.0-maccatalyst | VisioForge.CrossPlatform.Core.macOS | Apple Silicon and Intel Macs (maccatalyst-arm64, maccatalyst-x64). |
+| Windows | net10.0-windows10.0.19041.0 | VisioForge.CrossPlatform.Core.Windows.x64 | Windows 10 or 11, x64; also add VisioForge.CrossPlatform.Libav.Windows.x64: the default AAC audio encoder of MP4Output comes from it. |
+
+Camera and microphone access needs the usual permission entries: CAMERA and RECORD\_AUDIO on Android, NSCameraUsageDescription and NSMicrophoneUsageDescription on iOS and Mac Catalyst. Mac Catalyst also needs the App Sandbox Camera and Audio Input entitlements (com.apple.security.device.\*), and the native libraries copied into the app bundle, as the samples' CopyNativeLibrariesToMonoBundle target does. WebRTC also needs VisioForge.CrossPlatform.Core.Windows.Adds.x64 on Windows or VisioForge.CrossPlatform.Core.macOS.Adds on Mac; the Mobile Streamer sample uses the Mac package as well.
+
+## Play a video in .NET MAUI in three steps
+
+The same pattern drives VideoCaptureCoreX and MediaBlocksPipeline: create the engine with the view, configure it, start it.
+
+### 1\. Register the VideoView handler in MauiProgram.cs
+
+C#
+
+Collapse
+
+Copy
+
+```csharp
+using SkiaSharp.Views.Maui.Controls.Hosting;
+using VisioForge.Core.UI.MAUI;
+
+public static class MauiProgram
+{
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .UseSkiaSharp()
+            // Registers the VisioForge VideoView handler.
+            .ConfigureMauiHandlers(handlers => handlers.AddVisioForgeHandlers());
+
+        return builder.Build();
+    }
+}
+```
+
+### 2\. Add the VideoView to a page
+
+XML
+
+Collapse
+
+Copy
+
+```xml
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vf="clr-namespace:VisioForge.Core.UI.MAUI;assembly=VisioForge.Core.UI.MAUI">
+    <vf:VideoView x:Name="videoView"
+                  HorizontalOptions="FillAndExpand"
+                  VerticalOptions="FillAndExpand"
+                  Background="Black" />
+</ContentPage>
+```
+
+### 3\. Open and play a file or stream
+
+C#
+
+Collapse
+
+Copy
+
+```csharp
+using VisioForge.Core;
+using VisioForge.Core.MediaPlayerX;
+
+// Once per app, before the first engine is created.
+await VisioForgeX.InitSDKAsync();
+
+// videoView is the VideoView declared in the page XAML.
+var player = new MediaPlayerCoreX(videoView.GetVideoView());
+
+// A local file, an HTTP or HLS URL, or an RTSP camera stream.
+await player.OpenAsync(new Uri("https://example.com/video.mp4"));
+await player.PlayAsync();
+
+// When the page closes:
+await player.StopAsync();
+await player.DisposeAsync();
+
+// Once, when the app window closes (Window.Destroying), not per page:
+VisioForgeX.DestroySDK();
+```
+
+## MAUI sample apps
+
+Full source on GitHub. Each project targets the platforms listed with it.
+
+Video Capture SDK .NET
+
+### [Simple Capture](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Video%20Capture%20SDK%20X/MAUI/SimpleCapture)
+
+Camera and microphone preview with MP4 recording.
+
+Platforms: Android, iOS, macOS, Windows
+
+Video Capture SDK .NET
+
+### [Photo Capture](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Video%20Capture%20SDK%20X/MAUI/PhotoCapture)
+
+Camera preview with still-photo capture.
+
+Platforms: Android, iOS, Windows
+
+Media Player SDK .NET
+
+### [Simple Player](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/MAUI/SimplePlayer)
+
+File player with seek, speed and volume controls.
+
+Platforms: Android, iOS, macOS, Windows
+
+Media Blocks SDK .NET
+
+### [RTSP Viewer](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/MAUI/RTSPViewer)
+
+RTSP and ONVIF IP camera viewer with a low-latency mode.
+
+Platforms: Android, iOS, macOS, Windows
+
+Media Blocks SDK .NET
+
+### [Mobile Streamer](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/MAUI/MobileStreamer)
+
+Camera to YouTube Live, Facebook Live or any RTMP server, with local preview.
+
+Platforms: Android, iOS, macOS, Windows
+
+Media Blocks SDK .NET
+
+### [WebRTC Video Call](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/MAUI/WebRTC%20Video%20Call)
+
+Two-way video call with a web browser over WebRTC, with no media server.
+
+Platforms: iOS, macOS, Windows
+
+[All .NET samples on GitHub →](https://github.com/visioforge/.Net-SDK-s-samples)
+
+## VisioForge, MediaElement and LibVLCSharp in .NET MAUI
+
+What each option documents for MAUI apps, from each project's own documentation (December 2026).
+
+| Feature | VisioForge .NET SDKs | MediaElement (.NET MAUI Community Toolkit) | LibVLCSharp.MAUI |
+| --- | --- | --- | --- |
+| Platforms | Android, iOS, macOS, Windows | Android 8.0+, iOS, macOS, Windows | Android, iOS |
+| File and HTTP playback | Yes | Yes, through each platform's player | Yes |
+| RTSP and ONVIF IP cameras | Yes | Not documented | RTSP through LibVLC |
+| Camera capture and MP4 recording | Yes | No | No |
+| Live streaming out (RTMP, WebRTC) | Yes, with Media Blocks (WebRTC on iOS, macOS and Windows) | No | Not documented for MAUI |
+| Custom pipelines and frame access | Yes, with Media Blocks | No | Not documented for MAUI |
+| License | Commercial, free trial | MIT | LGPL 2.1 or commercial |
+
+[Detailed comparison with LibVLCSharp →](/compare/media-player-vs-libvlcsharp)
+
+## .NET MAUI video: frequently asked questions
+
+### Which VisioForge SDKs work in .NET MAUI?
+
+Video Capture SDK .NET (VideoCaptureCoreX), Media Player SDK .NET (MediaPlayerCoreX) and Media Blocks SDK .NET (MediaBlocksPipeline) run in .NET MAUI apps and render into the VideoView control from VisioForge.DotNet.Core.UI.MAUI. Video Edit SDK .NET (VideoEditCoreX) can also be used from MAUI.
+
+### Which platforms are supported?
+
+Android 7.0 or later, iOS 18.0 or later, macOS through Mac Catalyst on Apple Silicon and Intel, and Windows 10 or 11 x64. Each platform needs its own runtime NuGet package: VisioForge.CrossPlatform.Core.Android, .iOS, .macOS or .Windows.x64. On Windows, add VisioForge.CrossPlatform.Libav.Windows.x64 as well: MP4 recording uses its AAC encoder.
+
+### Can I record the phone camera to MP4 in a MAUI app?
+
+Yes. VideoCaptureCoreX enumerates the cameras and microphones with DeviceEnumerator, shows a live preview in the VideoView and writes MP4 through Outputs\_Add(new MP4Output(...)). The Simple Capture sample does this on Android, iOS, macOS and Windows.
+
+### Can a MAUI app play RTSP streams from IP cameras?
+
+Yes. MediaPlayerCoreX opens RTSP URLs directly, and the Media Blocks RTSP Viewer sample uses RTSPSourceBlock with a low-latency mode; an ONVIF device-service URL is resolved to the camera's stream.
+
+### How is this different from MediaElement in the .NET MAUI Community Toolkit?
+
+MediaElement wraps each platform's built-in player for playback. VisioForge adds camera capture and recording, RTSP and ONVIF cameras, RTMP streaming, WebRTC on iOS, macOS and Windows and custom pipelines.
+
+### Do I need to install GStreamer or FFmpeg on the device?
+
+No. The native runtime ships inside the per-platform NuGet packages and is deployed with your app.
+
+### What do I need to initialize in my MAUI project?
+
+Register the view with ConfigureMauiHandlers(handlers => handlers.AddVisioForgeHandlers()) in MauiProgram, call await VisioForgeX.InitSDKAsync() before the first engine is created, and call VisioForgeX.DestroySDK() when the app shuts down.
+
+### Is there a separate license for MAUI?
+
+No. MAUI support is part of the Video Capture, Media Player and Media Blocks SDK .NET licenses.
+
+## Start your MAUI video app
+
+Follow the MAUI installation guide, then open a sample or the step-by-step player tutorial.
+
+[MAUI installation guide](https://www.visioforge.com/help/docs/dotnet/install/maui/)[MAUI video player tutorial](https://www.visioforge.com/help/docs/dotnet/mediaplayer/guides/maui-player/)
+
+---END OF PAGE---
+
+
+
+## Install TVFVideoEdit ActiveX Control in Visual Basic 6
+**URL:** https://www.visioforge.com/help/docs/delphi/videoedit/install/visual-basic-6/
+**Description:** Install TVFVideoEdit ActiveX control in Visual Basic 6 with x86 compatibility for video editing features in legacy applications.
+**Tags:** All-in-One Media Framework, Delphi, ActiveX, Windows, VCL, Editing
+**API:** TVFVideoEdit
+
+# Installing TVFVideoEdit ActiveX Control in Visual Basic 6
+
+## Introduction
+
+Visual Basic 6 remains a popular development environment for creating Windows applications. By leveraging our TVFVideoEdit library as an ActiveX control, developers can incorporate advanced video editing and processing capabilities into their VB6 applications without extensive coding.
+
+## Technical Requirements and Limitations
+
+Microsoft Visual Basic 6 operates as a 32-bit development platform and cannot produce 64-bit applications. Due to this architectural constraint, only the x86 (32-bit) version of our library is compatible with VB6 projects. Despite this limitation, the 32-bit implementation delivers excellent performance and provides full access to the library's extensive feature set.
+
+## Installation Process
+
+Follow these detailed steps to properly install the TVFVideoEdit ActiveX control in your Visual Basic 6 environment:
+
+### Step 1: Create a New Project
+
+Begin by launching Visual Basic 6 and creating a new project:
+
+1. Open Visual Basic 6 IDE
+2. Select "New Project" from the File menu
+3. Choose "Standard EXE" as the project type
+4. Click "OK" to create the baseline project
+
+### Step 2: Access Components Dialog
+
+Next, you need to register the ActiveX control within your development environment:
+
+1. In the menu, navigate to "Project"
+2. Select "Components" to open the components dialog
+
+### Step 3: Select the TVFVideoEdit Control
+
+From the Components dialog:
+
+1. Scroll through the available controls
+2. Locate and check the box for "VisioForge Video Edit Control"
+3. Click "OK" to confirm your selection
+
+### Step 4: Verify Control Registration
+
+After successful registration:
+
+1. The TVFVideoEdit control icon appears in your toolbox
+2. This confirms the control is ready for use in your application
+
+### Step 5: Implement the Control
+
+To begin using the control in your application:
+
+1. Select the TVFVideoEdit control from the toolbox
+2. Click and drag on your form to place an instance of the control
+3. Size the control appropriately for your interface
+4. Access properties and methods through the Properties window and code
+
+## Advanced Implementation Tips
+
+- Set appropriate control properties before loading media files
+- Handle events for user interaction and processing notifications
+- Consider memory management when working with large video files
+- Test your application thoroughly with various media formats
+
+---
+
+For technical questions or implementation challenges, contact our [support team](https://helpdesk.visioforge.com/helpdesk/my-tickets/new). Access additional code examples and resources on our [GitHub repository](https://github.com/visioforge/).
+
+---END OF PAGE---
+
+
+
 ## Refund Policy for Products & Services | VisioForge
 **URL:** https://www.visioforge.com/refund-policy
 **Description:** VisioForge's conditional 30-day refund policy for unresolved, reproducible software problems, subject to stated exclusions and mandatory statutory rights.
@@ -26291,76 +26778,82 @@ VisioForge © 2006 - 2026
 
 
 
-## Install TVFVideoEdit ActiveX Control in Visual Basic 6
-**URL:** https://www.visioforge.com/help/docs/delphi/videoedit/install/visual-basic-6/
-**Description:** Install TVFVideoEdit ActiveX control in Visual Basic 6 with x86 compatibility for video editing features in legacy applications.
-**Tags:** All-in-One Media Framework, Delphi, ActiveX, Windows, VCL, Editing
+## Install TVFVideoEdit ActiveX Control in Visual Studio
+**URL:** https://www.visioforge.com/help/docs/delphi/videoedit/install/visual-studio/
+**Description:** Install TVFVideoEdit ActiveX controls in Visual Studio 2010+ for C++, C#, and VB.NET projects with wrapper assembly configuration.
+**Tags:** Video Edit SDK, All-in-One Media Framework, Delphi, ActiveX, Windows, VCL, Editing
 **API:** TVFVideoEdit
 
-# Installing TVFVideoEdit ActiveX Control in Visual Basic 6
+# Install TVFVideoEdit in Visual Studio
 
-## Introduction
+## Overview
 
-Visual Basic 6 remains a popular development environment for creating Windows applications. By leveraging our TVFVideoEdit library as an ActiveX control, developers can incorporate advanced video editing and processing capabilities into their VB6 applications without extensive coding.
+> Related products: [All-in-One Media Framework (Delphi / ActiveX)](https://www.visioforge.com/all-in-one-media-framework)
 
-## Technical Requirements and Limitations
+TVFVideoEdit provides powerful video editing capabilities through ActiveX controls that integrate smoothly with various development environments. This guide walks you through the installation process specifically for Visual Studio 2010 and later versions.
 
-Microsoft Visual Basic 6 operates as a 32-bit development platform and cannot produce 64-bit applications. Due to this architectural constraint, only the x86 (32-bit) version of our library is compatible with VB6 projects. Despite this limitation, the 32-bit implementation delivers excellent performance and provides full access to the library's extensive feature set.
+## Compatibility Information
 
-## Installation Process
+The ActiveX control can be used directly in C++ projects without additional wrappers. For C# or VB.NET development, Visual Studio automatically creates a custom wrapper assembly that enables the ActiveX API in managed code environments.
 
-Follow these detailed steps to properly install the TVFVideoEdit ActiveX control in your Visual Basic 6 environment:
+## Prerequisites
 
-### Step 1: Create a New Project
+Before beginning the installation process, ensure you have:
 
-Begin by launching Visual Basic 6 and creating a new project:
+- Visual Studio 2010 or later installed on your development machine
+- Administrative privileges (required for ActiveX registration)
+- Both x86 and x64 ActiveX controls registered (Visual Studio might use x86 for the UI designer even when targeting x64)
 
-1. Open Visual Basic 6 IDE
-2. Select "New Project" from the File menu
-3. Choose "Standard EXE" as the project type
-4. Click "OK" to create the baseline project
+## Step-by-Step Installation Guide
 
-### Step 2: Access Components Dialog
+### Creating a New Project
 
-Next, you need to register the ActiveX control within your development environment:
+1. Start Visual Studio and create a new project using C++, C#, or Visual Basic.
+2. For this demonstration, we'll use a C# Windows Forms application, but the process applies similarly to VB.NET and C++ MFC projects.
 
-1. In the menu, navigate to "Project"
-2. Select "Components" to open the components dialog
+### Adding the ActiveX Control to Your Toolbox
 
-### Step 3: Select the TVFVideoEdit Control
+1. Right-click on the Toolbox panel in Visual Studio
+2. Select the "Choose Items" option from the context menu that appears
 
-From the Components dialog:
+### Selecting the Video Edit Control
 
-1. Scroll through the available controls
-2. Locate and check the box for "VisioForge Video Edit Control"
-3. Click "OK" to confirm your selection
+1. In the Choose Toolbox Items dialog, locate the COM Components tab
+2. Browse through the list or use the search functionality
+3. Find and select the "VisioForge Video Edit Control" item
+4. Click OK to add the control to your toolbox
 
-### Step 4: Verify Control Registration
+### Implementing the Control in Your Form
 
-After successful registration:
+1. Locate the newly added control in your toolbox
+2. Click and drag it onto your form design surface
+3. The control is now ready for implementation in your application
 
-1. The TVFVideoEdit control icon appears in your toolbox
-2. This confirms the control is ready for use in your application
+## Advanced Integration Options
 
-### Step 5: Implement the Control
+### .NET Development Recommendations
 
-To begin using the control in your application:
+For developers working with .NET applications, we strongly recommend considering the native [.NET SDK](https://www.visioforge.com/video-edit-sdk-net) as an alternative to ActiveX integration. The .NET SDK offers several advantages:
 
-1. Select the TVFVideoEdit control from the toolbox
-2. Click and drag on your form to place an instance of the control
-3. Size the control appropriately for your interface
-4. Access properties and methods through the Properties window and code
+- Enhanced performance and stability
+- Native support for WinForms, WPF, and MAUI controls
+- Broader feature set and API capabilities
+- Simpler integration with modern development practices
 
-## Advanced Implementation Tips
+## Troubleshooting Common Issues
 
-- Set appropriate control properties before loading media files
-- Handle events for user interaction and processing notifications
-- Consider memory management when working with large video files
-- Test your application thoroughly with various media formats
+When integrating TVFVideoEdit, you might encounter these common challenges:
 
----
+- Registration issues: Ensure you have administrative privileges
+- Architecture mismatches: Verify both x86 and x64 versions are properly registered
+- Reference errors: Check that all required dependencies are included in your project
 
-For technical questions or implementation challenges, contact our [support team](https://helpdesk.visioforge.com/helpdesk/my-tickets/new). Access additional code examples and resources on our [GitHub repository](https://github.com/visioforge/).
+## Additional Resources
+
+If you encounter any difficulties following this tutorial or need specialized assistance with your implementation, our development team is available to provide technical guidance.
+
+- Access additional code samples on our [GitHub repository](https://github.com/visioforge/)
+- Contact our [technical support team](https://helpdesk.visioforge.com/helpdesk/my-tickets/new) for personalized assistance
 
 ---END OF PAGE---
 
@@ -26533,87 +27026,6 @@ It is the same battle-tested .NET SDKs you use in WPF, MAUI, and Avalonia — ru
 Follow the step-by-step Unity guides — installation, per-platform builds, and ready-to-run sample scenes.
 
 [Unity Documentation](https://www.visioforge.com/help/docs/dotnet/general/unity/)
-
----END OF PAGE---
-
-
-
-## Install TVFVideoEdit ActiveX Control in Visual Studio
-**URL:** https://www.visioforge.com/help/docs/delphi/videoedit/install/visual-studio/
-**Description:** Install TVFVideoEdit ActiveX controls in Visual Studio 2010+ for C++, C#, and VB.NET projects with wrapper assembly configuration.
-**Tags:** Video Edit SDK, All-in-One Media Framework, Delphi, ActiveX, Windows, VCL, Editing
-**API:** TVFVideoEdit
-
-# Install TVFVideoEdit in Visual Studio
-
-## Overview
-
-> Related products: [All-in-One Media Framework (Delphi / ActiveX)](https://www.visioforge.com/all-in-one-media-framework)
-
-TVFVideoEdit provides powerful video editing capabilities through ActiveX controls that integrate smoothly with various development environments. This guide walks you through the installation process specifically for Visual Studio 2010 and later versions.
-
-## Compatibility Information
-
-The ActiveX control can be used directly in C++ projects without additional wrappers. For C# or VB.NET development, Visual Studio automatically creates a custom wrapper assembly that enables the ActiveX API in managed code environments.
-
-## Prerequisites
-
-Before beginning the installation process, ensure you have:
-
-- Visual Studio 2010 or later installed on your development machine
-- Administrative privileges (required for ActiveX registration)
-- Both x86 and x64 ActiveX controls registered (Visual Studio might use x86 for the UI designer even when targeting x64)
-
-## Step-by-Step Installation Guide
-
-### Creating a New Project
-
-1. Start Visual Studio and create a new project using C++, C#, or Visual Basic.
-2. For this demonstration, we'll use a C# Windows Forms application, but the process applies similarly to VB.NET and C++ MFC projects.
-
-### Adding the ActiveX Control to Your Toolbox
-
-1. Right-click on the Toolbox panel in Visual Studio
-2. Select the "Choose Items" option from the context menu that appears
-
-### Selecting the Video Edit Control
-
-1. In the Choose Toolbox Items dialog, locate the COM Components tab
-2. Browse through the list or use the search functionality
-3. Find and select the "VisioForge Video Edit Control" item
-4. Click OK to add the control to your toolbox
-
-### Implementing the Control in Your Form
-
-1. Locate the newly added control in your toolbox
-2. Click and drag it onto your form design surface
-3. The control is now ready for implementation in your application
-
-## Advanced Integration Options
-
-### .NET Development Recommendations
-
-For developers working with .NET applications, we strongly recommend considering the native [.NET SDK](https://www.visioforge.com/video-edit-sdk-net) as an alternative to ActiveX integration. The .NET SDK offers several advantages:
-
-- Enhanced performance and stability
-- Native support for WinForms, WPF, and MAUI controls
-- Broader feature set and API capabilities
-- Simpler integration with modern development practices
-
-## Troubleshooting Common Issues
-
-When integrating TVFVideoEdit, you might encounter these common challenges:
-
-- Registration issues: Ensure you have administrative privileges
-- Architecture mismatches: Verify both x86 and x64 versions are properly registered
-- Reference errors: Check that all required dependencies are included in your project
-
-## Additional Resources
-
-If you encounter any difficulties following this tutorial or need specialized assistance with your implementation, our development team is available to provide technical guidance.
-
-- Access additional code samples on our [GitHub repository](https://github.com/visioforge/)
-- Contact our [technical support team](https://helpdesk.visioforge.com/helpdesk/my-tickets/new) for personalized assistance
 
 ---END OF PAGE---
 
@@ -34001,7 +34413,7 @@ Call `Rate_SetAsync(double rate)` on the player after `OpenAsync`. A rate of 1.0
 
 ### Does the SDK support subtitle rendering?
 
-Yes. `Subtitles_Enabled` is on by default, so `OpenAsync` draws the embedded subtitle track of an MKV or MP4 file. To load an external SRT, ASS or WebVTT file, set `Subtitles_ExternalFile` before `OpenAsync`; `Subtitles_Settings` sets how subtitles look, and `Subtitle_Streams` lists the subtitle tracks the file holds. An embedded SSA/ASS track keeps its own fonts, colours and positions on Android and iOS, and on Windows and macOS with the `VisioForge.CrossPlatform.Core.Windows.Adds.*` or `VisioForge.CrossPlatform.Core.macOS.Adds` package, and on Linux when the system GStreamer has the assrender plugin (gst-plugins-bad); only `Offset` and `Visible` of `Subtitles_Settings` apply to it then.
+Yes. `Subtitles_Enabled` is on by default, so `OpenAsync` draws the embedded subtitle track of an MKV or MP4 file. To load an external SRT, ASS or WebVTT file, set `Subtitles_ExternalFile` before `OpenAsync`; `Subtitles_Settings` sets how subtitles look, and `Subtitle_Streams` lists the subtitle tracks the file holds. An SSA/ASS track, embedded or set in `Subtitles_ExternalFile`, keeps its own fonts, colours and positions on Android, iOS and Apple TV (tvOS), and on Windows and macOS with the `VisioForge.CrossPlatform.Core.Windows.Adds.*` or `VisioForge.CrossPlatform.Core.macOS.Adds` package, and on Linux when the system GStreamer has the assrender plugin (gst-plugins-bad); only `Offset` and `Visible` of `Subtitles_Settings` apply to it then.
 
 ### Can I build a cross-platform video player with this SDK?
 
@@ -35975,7 +36387,7 @@ Legacy AirCam cameras use `ubnt` / `ubnt` as default credentials. Current UniFi 
 **URL:** https://www.visioforge.com/help/docs/dotnet/general/code-samples/read-file-info/
 **Description:** MediaInfoReader API returns video/audio stream details, subtitle tracks, FOURCC codes, and ID3 tags. Cross-platform file analysis with VisioForge SDK.
 **Tags:** Video Capture SDK, Media Player SDK, Video Edit SDK, .NET, Windows, Metadata, MP4, C#
-**API:** MediaInfoReader
+**API:** MediaInfoReader, MediaInfoReaderX
 
 # Reading Media File Information in C#
 
@@ -36168,6 +36580,27 @@ catch (Exception ex)
     mmInfo.Text += $"Error reading tags: {ex.Message}" + Environment.NewLine;
 }
 ```
+
+### Step 5: Read Chapters (Table of Contents)
+
+The cross-platform `MediaInfoReaderX` exposes the file's chapters through `Info.Container.Chapters`. Chapters are read from the container's table of contents, so MKV files and any other container whose demuxer publishes one are supported. The list is empty when the file has no chapters, and it is never `null`. A source opened with `DeepDiscovery = true` or through the fallback pipeline is read without its table of contents, so its list is empty as well.
+
+```
+using VisioForge.Core.MediaInfoReaderX;
+
+var reader = new MediaInfoReaderX();
+
+if (await reader.OpenAsync(filename))
+{
+    foreach (var chapter in reader.Info.Container.Chapters)
+    {
+        // EndTime is null when the file gives no stop time.
+        Console.WriteLine($"{chapter.StartTime} - {chapter.EndTime}: {chapter.Title}");
+    }
+}
+```
+
+Each chapter carries its title and start time, and its end time when the file provides one. MP4 chapters are not read yet: the MP4 demuxer exposes no table of contents for the chapter track or the `chpl` atom (issue #6719).
 
 ## Best Practices for Media File Analysis
 
@@ -38846,7 +39279,7 @@ The simplest way to create an MP4Output instance is using the constructor with a
 var output = new MP4Output("output.mp4");
 ```
 
-This creates an MP4Output with default video and audio encoder settings. On Windows, audio uses AVENC AAC. The video encoder is picked the first time `Video` is read: NVENC, AMF or QSV when its GStreamer element is available, otherwise OpenH264. A first read before `VisioForgeX.InitSDK()` returns OpenH264.
+This creates an MP4Output with default video and audio encoder settings. Audio uses AVENC AAC on Windows, Android and Linux, and the encoder built into the OS (`AppleAACEncoderSettings`) on macOS, Mac Catalyst, iOS and tvOS. The video encoder is picked the first time `Video` is read: NVENC, AMF or QSV when its GStreamer element is available, otherwise OpenH264. A first read before `VisioForgeX.InitSDK()` returns OpenH264.
 
 An available element doesn't prove that the GPU can encode right now: all NVENC sessions can be in use, for example, and the recording then fails. To check first, after `VisioForgeX.InitSDK()`, call `await H264EncoderBlock.CanEncodeAsync((IH264EncoderSettings)output.Video)`. To stay on the CPU, set `output.Video = new OpenH264EncoderSettings()`.
 
@@ -44730,620 +45163,6 @@ msiexec /i MyApp.msi /quiet /norestart
 - [NSIS Documentation](https://nsis.sourceforge.io/Docs/)
 - [Inno Setup Documentation](https://jrsoftware.org/ishelp/)
 - [Windows Installer (MSI) Documentation](https://learn.microsoft.com/en-us/windows/win32/Msi/windows-installer-portal)
-
----END OF PAGE---
-
-
-
-## DirectShow.NET Migration Guide — Move to VisioForge SDK
-**URL:** https://www.visioforge.com/compare/migrate-from-directshow-net
-**Description:** Step-by-step guide to migrate from DirectShow.NET (abandoned) to VisioForge .NET SDK for video capture, playback, and processing on .NET 6-10.
-
-Last updated: November 2026
-
-# DirectShow.NET Alternative: Migration Guide to VisioForge .NET SDK
-
-Step-by-step guide to migrate from DirectShow.NET (abandoned) to VisioForge .NET SDK for video capture, playback, and processing on .NET 6-10.
-
-C# developers migrating from DirectShow.NET (directshowlib) to a modern .NET 6-10 video capture, playback, and processing SDK
-
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
-
-[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
-
-From €250/year · Lifetime from €900
-
-## Why Replace DirectShow.NET?
-
-DirectShow.NET has been abandoned since February 2010 — 15+ years without updates. It provides raw COM interface definitions for Microsoft's DirectShow API, which Microsoft lists as a legacy feature superseded by Media Foundation.
-
-| Risk | Impact |
-| --- | --- |
-| DirectShow is a legacy Microsoft API | No new features, codecs, or platform support |
-| Library unmaintained | .NET Framework 2.0, no .NET 6+ support |
-| COM complexity | Hundreds of lines for basic tasks, manual memory management |
-| Codec hunting | Must find, install, and register third-party DirectShow filters |
-| Filter graph debugging | Opaque pipeline failures, no diagnostic tools |
-| Windows-only | COM/DirectShow cannot run on macOS, Linux, or mobile |
-| No modern codecs | No native H.265, AV1, VP9 without third-party filters |
-| Registry issues | Filter registration problems on modern Windows |
-
-## DirectShow Concepts Explained
-
-Understanding how DirectShow architecture maps to VisioForge SDKs helps you plan your migration. The table below shows how each core DirectShow concept translates to the modern .NET equivalent.
-
-### DirectShow Architecture to VisioForge Equivalents
-
-| DirectShow Concept | VisioForge Equivalent |
-| --- | --- |
-| Filter Graph (IGraphBuilder) | Pipeline — managed automatically by SDK, or explicit MediaBlocksPipeline |
-| Source Filter (device/file) | Source settings: VideoCaptureDeviceSourceSettings, RTSPSourceSettings, etc. |
-| Transform Filter (effects/encoder) | Built-in video/audio effects + encoder classes (OpenH264EncoderSettings, NVENCH264EncoderSettings, etc.) |
-| Renderer Filter (video window) | VideoView control (WinForms, WPF, MAUI, Avalonia) |
-| Mux Filter (AVI/MP4 mux) | Output format classes: MP4Output, AVIOutput, MKVOutput, WebMOutput |
-| Pin connections | Automatic — or explicit pipeline.Connect() in Media Blocks SDK |
-| Media Types (AM\_MEDIA\_TYPE) | Handled automatically — no manual format negotiation |
-| Filter Categories (device enumeration) | DeviceEnumerator.Shared.VideoSourcesAsync() / AudioSourcesAsync() |
-| DirectShow filter registration (regsvr32) | NuGet packages — no system registration needed |
-| GraphEdit debugging tool | Pipeline events, logging, OnError events |
-
-## Which VisioForge SDK Replaces What?
-
-### DirectShow.NET Usage to VisioForge Replacement
-
-| DirectShow.NET Usage | VisioForge Replacement |
-| --- | --- |
-| C# webcam capture via filter graph | Video Capture SDK .NET — \`VideoCaptureCoreX\` |
-| C# IP camera capture (RTSP/MJPEG) | Video Capture SDK .NET — \`RTSPSourceSettings\` |
-| C# screen capture and recording | Video Capture SDK .NET — \`ScreenCaptureDX9SourceSettings\` |
-| File playback via \`IGraphBuilder\` | Media Player SDK .NET — \`MediaPlayerCoreX\` |
-| DVD playback via \`IDvdControl2\` | Media Player SDK .NET — \`MediaPlayerCore\` DVD navigation API (Windows) |
-| TV tuner via \`IAMTVTuner\` | Video Capture SDK .NET — \`VideoCaptureCore\` |
-| File transcoding | Video Edit SDK .NET — \`VideoEditCoreX\` |
-| Custom filter graphs | Media Blocks SDK .NET — modular pipeline (400+ blocks) |
-| \`ISampleGrabber\` frame access | \`OnVideoFrameBuffer\` event on any SDK |
-
-## C# DirectShow Interface Mapping
-
-### C# DirectShow Interface Mapping
-
-| DirectShow.NET Interface | VisioForge Equivalent |
-| --- | --- |
-| \`IGraphBuilder\` | Pipeline built automatically by SDK |
-| \`ICaptureGraphBuilder2\` | \`VideoCaptureCoreX\` constructor |
-| \`IMediaControl\` (Run/Stop/Pause) | \`StartAsync()\` / \`StopAsync()\` / \`PauseAsync()\` |
-| \`IMediaEvent\` | SDK events (\`OnError\`, \`OnStop\`, etc.) |
-| \`IVideoWindow\` | \`VideoView\` control (WinForms/WPF/MAUI/Avalonia) |
-| \`ISampleGrabber\` | \`OnVideoFrameBuffer\` event |
-| \`IBaseFilter\` | Not needed — SDK manages filters internally |
-| \`IPin\` / pin connections | Not needed — SDK connects pipeline automatically |
-| \`DsDevice.GetDevicesOfCat()\` | \`DeviceEnumerator.Shared.VideoSourcesAsync()\` |
-| \`FilterCategory.VideoInputDevice\` | \`DeviceEnumerator.Shared.VideoSourcesAsync()\` |
-| \`FilterCategory.AudioInputDevice\` | \`DeviceEnumerator.Shared.AudioSourcesAsync()\` |
-| \`IAMTVTuner\` | \`VideoCaptureCore.TVTuner\_\*\` members |
-| \`IDvdControl2\` | \`MediaPlayerCore.DVD\_\*\` methods |
-| \`Marshal.ReleaseComObject()\` | \`await sdk.DisposeAsync()\` |
-
-### C# Webcam Capture with Preview
-
-### DirectShow.NET — webcam capture (before)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-// 80+ lines of COM interop
-var graphBuilder = (IGraphBuilder)new FilterGraph();
-var captureGraph = (ICaptureGraphBuilder2)new CaptureGraphBuilder2();
-int hr = captureGraph.SetFiltergraph(graphBuilder);
-DsError.ThrowExceptionForHR(hr);
-
-// Find video device
-var devices = DsDevice.GetDevicesOfCat(FilterCategory.VideoInputDevice);
-IBaseFilter sourceFilter;
-hr = graphBuilder.AddSourceFilterForMoniker(
-    devices[0].Mon, null, devices[0].Name, out sourceFilter);
-DsError.ThrowExceptionForHR(hr);
-
-// Render preview
-hr = captureGraph.RenderStream(
-    PinCategory.Preview, MediaType.Video, sourceFilter, null, null);
-DsError.ThrowExceptionForHR(hr);
-
-// Set video window
-var videoWindow = (IVideoWindow)graphBuilder;
-videoWindow.put_Owner(panelHandle);
-videoWindow.put_WindowStyle(WindowStyle.Child | WindowStyle.ClipSiblings);
-videoWindow.SetWindowPosition(0, 0, panel.Width, panel.Height);
-
-// Start
-var mediaControl = (IMediaControl)graphBuilder;
-hr = mediaControl.Run();
-DsError.ThrowExceptionForHR(hr);
-
-// Cleanup (must release EVERY COM object)
-Marshal.ReleaseComObject(sourceFilter);
-Marshal.ReleaseComObject(captureGraph);
-Marshal.ReleaseComObject(graphBuilder);
-```
-
-### VisioForge — C# webcam capture (after)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-await VisioForgeX.InitSDKAsync();
-var capture = new VideoCaptureCoreX(videoView);
-var devices = await DeviceEnumerator.Shared.VideoSourcesAsync();
-capture.Video_Source = new VideoCaptureDeviceSourceSettings(devices[0]);
-await capture.StartAsync();
-
-// Cleanup
-await capture.StopAsync();
-await capture.DisposeAsync();
-```
-
-### C# Webcam Recording to MP4
-
-### DirectShow.NET — webcam to MP4 (before)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-// Must find H.264 encoder filter, MP4 mux filter, file writer
-// Each requires separate COM object management
-var graphBuilder = (IGraphBuilder)new FilterGraph();
-var captureGraph = (ICaptureGraphBuilder2)new CaptureGraphBuilder2();
-captureGraph.SetFiltergraph(graphBuilder);
-
-// Add source
-var devices = DsDevice.GetDevicesOfCat(FilterCategory.VideoInputDevice);
-IBaseFilter sourceFilter;
-graphBuilder.AddSourceFilterForMoniker(
-    devices[0].Mon, null, devices[0].Name, out sourceFilter);
-
-// Find and add H.264 encoder (must be installed on system!)
-// This varies by system — no guarantee the filter exists
-Guid h264Clsid = new Guid("some-encoder-guid");
-IBaseFilter encoder = (IBaseFilter)Activator.CreateInstance(
-    Type.GetTypeFromCLSID(h264Clsid));
-graphBuilder.AddFilter(encoder, "H.264 Encoder");
-
-// Find and add MP4 mux
-// Find and add file writer
-// Connect source → encoder → mux → writer pins manually
-// Each pin connection can fail silently or throw cryptic COM errors
-
-// Configure encoder properties via ICodecAPI or IPropertyBag
-// Different for every encoder filter...
-
-var mediaControl = (IMediaControl)graphBuilder;
-mediaControl.Run();
-
-// Cleanup: release 5+ COM objects
-```
-
-### VisioForge — C# webcam recording to MP4 (after)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-await VisioForgeX.InitSDKAsync();
-var capture = new VideoCaptureCoreX(videoView);
-var devices = await DeviceEnumerator.Shared.VideoSourcesAsync();
-capture.Video_Source = new VideoCaptureDeviceSourceSettings(devices[0]);
-capture.Outputs_Add(new MP4Output("recording.mp4"), true);
-await capture.StartAsync();
-```
-
-### C# Video File Playback
-
-### DirectShow.NET — video playback (before)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-var graphBuilder = (IGraphBuilder)new FilterGraph();
-int hr = graphBuilder.RenderFile("video.mp4", null);
-DsError.ThrowExceptionForHR(hr);
-
-var videoWindow = (IVideoWindow)graphBuilder;
-videoWindow.put_Owner(panelHandle);
-videoWindow.put_WindowStyle(WindowStyle.Child);
-videoWindow.SetWindowPosition(0, 0, panel.Width, panel.Height);
-
-var mediaControl = (IMediaControl)graphBuilder;
-mediaControl.Run();
-
-// Seeking
-var mediaSeeking = (IMediaSeeking)graphBuilder;
-long position = 50000000; // 5 seconds in 100ns units
-mediaSeeking.SetPositions(
-    ref position, AMSeekingSeekingFlags.AbsolutePositioning,
-    null, AMSeekingSeekingFlags.NoPositioning);
-```
-
-### VisioForge — C# video player (after)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-await VisioForgeX.InitSDKAsync();
-var player = new MediaPlayerCoreX(videoView);
-
-// Without an output device the player runs silent
-var device = (await player.Audio_OutputDevicesAsync()).First();
-player.Audio_OutputDevice = new AudioRendererSettings(device);
-
-await player.OpenAsync(await UniversalSourceSettings.CreateAsync("video.mp4"));
-await player.PlayAsync();
-
-// Seeking
-await player.Position_SetAsync(TimeSpan.FromSeconds(5));
-```
-
-### C# Video Frame Grabbing
-
-### DirectShow.NET — ISampleGrabber frame capture (before)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-// Must insert ISampleGrabber into filter graph
-var sampleGrabber = (ISampleGrabber)new SampleGrabber();
-var mediaType = new AMMediaType();
-mediaType.majorType = MediaType.Video;
-mediaType.subType = MediaSubType.RGB24;
-sampleGrabber.SetMediaType(mediaType);
-
-graphBuilder.AddFilter((IBaseFilter)sampleGrabber, "Grabber");
-// Connect pins...
-sampleGrabber.SetBufferSamples(true);
-
-// In callback: manually read buffer, create Bitmap from raw bytes
-sampleGrabber.GetCurrentBuffer(ref bufferSize, buffer);
-// Manual pixel format conversion, stride calculation, etc.
-```
-
-### VisioForge — C# video frame capture (after)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-capture.OnVideoFrameBuffer += (s, e) =>
-{
-    // Frame data available as managed buffer
-    // Or convert to SKBitmap/Bitmap directly
-    var bitmap = e.Frame.ToBitmap();
-    ProcessFrame(bitmap);
-};
-```
-
-### C# IP Camera (RTSP) Capture
-
-### DirectShow.NET — RTSP capture (before)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-// Must find and install a third-party RTSP source filter
-// No standard DirectShow RTSP filter ships with Windows
-var graphBuilder = (IGraphBuilder)new FilterGraph();
-
-// Add RTSP source filter (if installed)
-Guid rtspFilterClsid = new Guid("some-rtsp-filter-guid");
-IBaseFilter rtspSource = (IBaseFilter)Activator.CreateInstance(
-    Type.GetTypeFromCLSID(rtspFilterClsid));
-graphBuilder.AddFilter(rtspSource, "RTSP Source");
-
-// Configure URL via IFileSourceFilter or custom interface
-var fileSource = (IFileSourceFilter)rtspSource;
-fileSource.Load("rtsp://camera-ip:554/stream", null);
-
-// Must manually connect pins to decoder, renderer
-// No reconnection logic — if stream drops, graph stops
-// No authentication helpers
-// No ONVIF support
-```
-
-### VisioForge — RTSP capture (after)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-var capture = new VideoCaptureCoreX(videoView);
-// RTSPSourceSettings requires async factory (private constructor)
-capture.Video_Source = await RTSPSourceSettings.CreateAsync(
-    new Uri("rtsp://camera-ip:554/stream"), "admin", "password", audioEnabled: true);
-capture.Outputs_Add(new MP4Output("recording.mp4"), true);
-await capture.StartAsync();
-```
-
-### C# Screen Capture and Recording
-
-### DirectShow.NET — screen capture (before)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-// DirectShow has no built-in screen capture filter
-// Must use third-party filter or custom push source
-// Common approach: manually capture GDI/BitBlt in a thread,
-// feed frames through a custom IBaseFilter implementation
-
-// 200+ lines of custom filter code:
-// - Implement IBaseFilter, IPin, IMediaSample
-// - Manual frame rate timing with Thread.Sleep
-// - Manual pixel format conversion
-// - No GPU acceleration
-// - No mouse cursor rendering
-// - No multi-monitor support
-```
-
-### VisioForge — screen capture (after)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-await VisioForgeX.InitSDKAsync();
-var capture = new VideoCaptureCoreX(videoView);
-capture.Video_Source = new ScreenCaptureDX9SourceSettings
-{
-    Monitor = 0,
-    FrameRate = new VideoFrameRate(25),
-    CaptureCursor = true
-};
-capture.Outputs_Add(new MP4Output("recording.mp4"), true);
-await capture.StartAsync();
-```
-
-### C# Audio Recording from Microphone
-
-### DirectShow.NET — audio capture (before)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-var graphBuilder = (IGraphBuilder)new FilterGraph();
-var captureGraph = (ICaptureGraphBuilder2)new CaptureGraphBuilder2();
-captureGraph.SetFiltergraph(graphBuilder);
-
-// Find audio device
-var audioDevices = DsDevice.GetDevicesOfCat(
-    FilterCategory.AudioInputDevice);
-IBaseFilter audioSource;
-graphBuilder.AddSourceFilterForMoniker(
-    audioDevices[0].Mon, null, audioDevices[0].Name,
-    out audioSource);
-
-// Must find WAV/MP3 encoder filter
-// Must find file writer filter
-// Must connect pins manually
-// Configure sample rate/channels via IAMStreamConfig
-
-var mediaControl = (IMediaControl)graphBuilder;
-mediaControl.Run();
-
-// Manual COM cleanup for all objects
-```
-
-### VisioForge — audio capture (after)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-var capture = new VideoCaptureCoreX();
-var audioDevices = await DeviceEnumerator.Shared
-    .AudioSourcesAsync();
-capture.Audio_Source = audioDevices[0].CreateSourceSettingsVC();
-capture.Audio_Record = true;
-capture.Outputs_Add(new WAVOutput("audio.wav"), true);
-await capture.StartAsync();
-```
-
-### C# Custom Processing Pipeline
-
-### DirectShow.NET — custom filter graph (before)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-// Building a custom graph: source > resize > overlay > encode > mux > write
-// Each step requires finding/creating a filter, adding to graph,
-// connecting pins with compatible media types
-
-var graphBuilder = (IGraphBuilder)new FilterGraph();
-// Add source filter...
-// Add resize filter (must find one that's installed)...
-// Add overlay filter (must write custom or find one)...
-// Add H.264 encoder (system-dependent)...
-// Add MP4 mux (system-dependent)...
-// Add file writer...
-// Connect each pair of pins manually...
-// Handle format negotiation failures...
-// Total: 150-300 lines, fragile, system-dependent
-```
-
-### VisioForge Media Blocks — custom pipeline (after)
-
-C#
-
-Collapse
-
-Copy
-
-```csharp
-var pipeline = new MediaBlocksPipeline();
-
-var source = new SystemVideoSourceBlock(
-    new VideoCaptureDeviceSourceSettings(device));
-var resize = new VideoResizeBlock(1920, 1080);
-var overlay = new TextOverlayBlock(
-    new TextOverlaySettings("Recording..."));
-var encoder = new H264EncoderBlock();
-var sink = new MP4SinkBlock("output.mp4");
-
-pipeline.Connect(source.Output, resize.Input);
-pipeline.Connect(resize.Output, overlay.Input);
-pipeline.Connect(overlay.Output, encoder.Input);
-pipeline.Connect(encoder.Output,
-    sink.CreateNewInput(MediaBlockPadMediaType.Video));
-
-await pipeline.StartAsync();
-```
-
-## Migration Checklist
-
--   [ ] Audit DirectShow.NET usage — Find all \`using DirectShowLib\` references
--   [ ] Identify filter graph purpose — Capture, playback, transcoding, or custom processing
--   [ ] Choose VisioForge SDK — Video Capture, Media Player, Video Edit, or Media Blocks
--   [ ] Install NuGet packages — Replace DirectShowLib NuGet with VisioForge packages
--   [ ] Replace filter graph code
--   [ ] Remove COM cleanup code — VisioForge uses \`IAsyncDisposable\`
--   [ ] Remove third-party DirectShow filter dependencies — VisioForge includes codecs
--   [ ] Target modern .NET — .NET 6-10
--   [ ] Test cross-platform
--   [ ] Remove DirectShow filter registration — No longer needed
-
-## What You Gain After Migration
-
-| Aspect | DirectShow.NET | After Migration |
-| --- | --- | --- |
-| Lines of code | 100+ per feature | 5-10 per feature |
-| Framework | .NET Framework 2.0 | .NET 6-10 |
-| Platforms | Windows only | Windows, macOS, Linux, iOS, Android |
-| API style | Raw COM, manual pin connections | Typed async C# API |
-| Codecs | Must find and install DirectShow filters | Built-in (H.264, H.265, AV1, VP9) |
-| Memory management | Manual \`Marshal.ReleaseComObject\` | \`IAsyncDisposable\` |
-| Debugging | Opaque COM errors (HRESULT) | OnError events, logging |
-| Video effects | Must find effect filters | 40+ built-in (GPU + CPU) |
-| Audio effects | None | 40+ across both engines (EQ, reverb, chorus, 3D) |
-| Streaming | Not available | RTMP, HLS, SRT, NDI |
-| Detection | Not available | Motion, object detection (MOG2), face (Haar/DNN/DLib), pedestrian (HOG+SVM), barcode |
-| Hardware encoding | Must find encoder filters | NVENC, QSV, AMF, VideoToolbox |
-| IP cameras | Manual filter graph | RTSP, RTMP, HLS, ONVIF; opt-in reconnection on VideoCaptureCoreX |
-| Maintenance | Abandoned (2010) | Active development |
-
-## Frequently Asked Questions
-
-Is DirectShow.NET still maintained?
-
-No. DirectShow.NET has been abandoned since February 2010. Microsoft also lists the underlying DirectShow API as a legacy feature superseded by Media Foundation.
-
-What is the best DirectShow.NET alternative for C# video capture?
-
-VisioForge Video Capture SDK .NET replaces DirectShow filter graphs with a typed async API. Webcam capture that required 80+ lines of COM interop becomes 5 lines of C# code, with built-in recording, hardware encoding, and cross-platform support.
-
-Can VisioForge replace custom DirectShow filter graphs?
-
-Yes. The VisioForge Media Blocks SDK provides a modular pipeline with 400+ blocks that replaces custom filter graph construction.
-
-Does VisioForge support .NET 6, .NET 8, .NET 9, and .NET 10?
-
-Yes. All VisioForge .NET SDK packages support .NET 6 through .NET 10, including cross-platform deployment.
-
-Do I still need DirectShow filters installed on the system?
-
-No. VisioForge bundles its own codecs and decoders. H.264, H.265, AV1, VP9, AAC, and other codecs work out of the box.
-
-Can I migrate from DirectShow.NET incrementally?
-
-Yes. VisioForge SDKs can coexist with DirectShow.NET in the same project. Replace one filter graph at a time.
-
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
-
-[View Pricing](/video-capture-sdk-net#pricing)[Code Samples on GitHub](https://github.com/visioforge/.Net-SDK-s-samples)
-
-From €250/year · Lifetime from €900
-
-## Start Your Migration
-
-### [Installation guide](/help/docs/dotnet/install/)
-
-Setup for Visual Studio, Rider, and VS for Mac
-
-### [Video Capture SDK](https://www.visioforge.com/video-capture-sdk-net)
-
-Replaces DirectShow capture filter graphs
-
-### [Media Player SDK](https://www.visioforge.com/media-player-sdk-net)
-
-Replaces DirectShow playback and DVD graphs
-
-### [Media Blocks SDK](https://www.visioforge.com/media-blocks-sdk-net)
-
-Replaces custom filter graphs with 400+ typed blocks
-
-### [Documentation](https://www.visioforge.com/help/docs/dotnet/videocapture/)
-
-API reference, tutorials, and deployment guides
-
-### [Browse code samples](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Video%20Capture%20SDK%20X)
-
-Working C# examples
-
-## Related Migration Guides
-
-[AForge.NET Migration Guide](/compare/migrate-from-aforge-net)[Accord.NET Migration Guide](/compare/migrate-from-accord-net)
 
 ---END OF PAGE---
 

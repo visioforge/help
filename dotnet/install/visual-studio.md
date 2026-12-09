@@ -121,13 +121,10 @@ The native engines go into the project file instead, each under the condition of
 </ItemGroup>
 ```
 
-On a Mac, Mac Catalyst builds for the Mac's own processor:
+On a Mac, Mac Catalyst builds for Apple Silicon (arm64), the only Mac architecture the SDK supports:
 
 ```xml
-<!-- Mac Catalyst: build for the Mac's own CPU -->
-<PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'X64' AND $(TargetFramework.Contains('-maccatalyst'))">
-  <RuntimeIdentifier>maccatalyst-x64</RuntimeIdentifier>
-</PropertyGroup>
+<!-- Mac Catalyst: Apple Silicon (arm64) only -->
 <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64' AND $(TargetFramework.Contains('-maccatalyst'))">
   <RuntimeIdentifier>maccatalyst-arm64</RuntimeIdentifier>
 </PropertyGroup>

@@ -2076,7 +2076,7 @@ Le projet complet est [vst3-short-console](https://github.com/visioforge/.Net-SD
 
 #### Plateformes
 
-Windows x64 et ARM64, macOS (Apple Silicon et Intel) et Linux x64, fournis dans les paquets `VisioForge.CrossPlatform.Core.Windows.Adds.x64`, `VisioForge.CrossPlatform.Core.Windows.Adds.arm64`, `VisioForge.CrossPlatform.Core.macOS.Adds` et `VisioForge.CrossPlatform.Core.Linux.Adds.x64`. Sous Linux, le GStreamer du système doit être en version 1.22 ou ultérieure. Windows x86, Linux ARM64, iOS et Android ne sont pas encore pris en charge. Le plug-in doit être compilé pour la même architecture que l'application : une application 64 bits charge des plug-ins 64 bits, et un processus ARM64 natif ne charge que des plug-ins ARM64 ou ARM64X - un plug-in x64 ne fonctionne que dans une application x64, émulée sur Windows on Arm.
+Windows x64 et ARM64, macOS (Apple Silicon) et Linux x64, fournis dans les paquets `VisioForge.CrossPlatform.Core.Windows.Adds.x64`, `VisioForge.CrossPlatform.Core.Windows.Adds.arm64`, `VisioForge.CrossPlatform.Core.macOS.Adds` et `VisioForge.CrossPlatform.Core.Linux.Adds.x64`. Sous Linux, le GStreamer du système doit être en version 1.22 ou ultérieure. Windows x86, Linux ARM64, iOS et Android ne sont pas encore pris en charge. Le plug-in doit être compilé pour la même architecture que l'application : une application 64 bits charge des plug-ins 64 bits, et un processus ARM64 natif ne charge que des plug-ins ARM64 ou ARM64X - un plug-in x64 ne fonctionne que dans une application x64, émulée sur Windows on Arm.
 
 VST est une marque déposée de Steinberg Media Technologies GmbH.
 

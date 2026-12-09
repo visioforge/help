@@ -242,7 +242,7 @@ Every `VideoEditCoreX` instance needs its own call before its `Start()`.
 
 **Cause**: `MP4Output` picks its encoder the first time `Video` is read, so a read before `VisioForgeX.InitSDKAsync()` keeps `OpenH264EncoderSettings` — software H.264. After it, the output uses `H264EncoderBlock.GetDefaultSettings()`, the SDK's platform selector — VideoToolbox on Apple, MediaCodec on Android, then NVENC / AMF / QSV, software last.
 
-**Fix**: call `await VisioForgeX.InitSDKAsync();` before you create the output, which covers `GetDefaultSettings()` too, or set the encoder yourself. Despite the `VisioForge.Core.MediaBlocks.VideoEncoders` namespace `GetDefaultSettings()` is a shared helper, not a Media Blocks pipeline. Leave the audio encoder unset so `MP4Output` picks AAC on Windows and MP3 elsewhere.
+**Fix**: call `await VisioForgeX.InitSDKAsync();` before you create the output, which covers `GetDefaultSettings()` too, or set the encoder yourself. Despite the `VisioForge.Core.MediaBlocks.VideoEncoders` namespace `GetDefaultSettings()` is a shared helper, not a Media Blocks pipeline. Leave the audio encoder unset so `MP4Output` picks AAC on every platform (Apple AAC on Apple platforms, AVENC AAC elsewhere). On iOS, pass `new AVENCAACEncoderSettings()` to avoid the Apple encoder's known memory growth until its fix ships.
 
 ### 3. `Input_AddAudioVideoFile` gets a path that does not exist (iOS)
 
