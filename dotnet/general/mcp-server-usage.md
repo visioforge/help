@@ -297,8 +297,8 @@ Get platform-specific file copying/build configuration code. Returns MSBuild tar
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.3]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.11.30]"/>
+  <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.11]"/>
   <ProjectReference Include="..\AndroidDependency\VisioForge.Core.Android.X10.csproj" />
 </ItemGroup>
 ```

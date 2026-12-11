@@ -180,11 +180,12 @@ namespace SimpleCaptureMB
 
         private async Task StopAllAsync()
         {
-            if (_pipeline == null) return;
-
-            await _pipeline.StopAsync();
-            await _pipeline.DisposeAsync();
-            _pipeline = null;
+            if (_pipeline != null)
+            {
+                await _pipeline.StopAsync();
+                await _pipeline.DisposeAsync();
+                _pipeline = null;
+            }
 
             _videoEncoder?.Dispose(); _videoEncoder = null;
             _mp4Sink?.Dispose(); _mp4Sink = null;
@@ -424,35 +425,53 @@ namespace SimpleCaptureMB
         {
             try
             {
+                // While the preview runs, the button pauses and resumes it; a running capture is
+                // another mode, so the button switches to preview as before.
+                if (_pipeline != null && _mp4Sink == null)
+                {
+                    if (_pipeline.State == PlaybackState.Play)
+                    {
+                        await _pipeline.PauseAsync();
+                        btStartPreview.Text = "PREVIEW";
+                        return;
+                    }
+
+                    if (_pipeline.State == PlaybackState.Pause)
+                    {
+                        await _pipeline.ResumeAsync();
+                        btStartPreview.Text = "PAUSE";
+                        return;
+                    }
+                }
+
                 await StopAllAsync();
+                btStartPreview.Text = "PREVIEW";
+                btStartCapture.Text = "CAPTURE";
                 CreateEngine();
 
-                if (_pipeline.State == PlaybackState.Free)
+                if (!await ConfigurePreviewAsync(true))
                 {
-                    if (!await ConfigurePreviewAsync(true))
-                    {
-                        await StopAllAsync();
-                        btStartPreview.Text = "PREVIEW";
-                        return;
-                    }
-
-                    // false when a device cannot be opened (for example, camera access denied)
-                    if (!await _pipeline.StartAsync())
-                    {
-                        await StopAllAsync();
-                        await DisplayAlert("Error", "Unable to start the preview", "OK");
-                        btStartPreview.Text = "PREVIEW";
-                        return;
-                    }
-
-                    btStartPreview.Text = "PAUSE";
+                    await StopAllAsync();
+                    return;
                 }
+
+                // false when a device cannot be opened (for example, camera access denied)
+                if (!await _pipeline.StartAsync())
+                {
+                    await StopAllAsync();
+                    await DisplayAlert("Error", "Unable to start the preview", "OK");
+                    return;
+                }
+
+                btStartPreview.Text = "PAUSE";
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"Error starting preview: {ex.Message}");
+                await StopAllAsync();
                 await DisplayAlert("Error", $"Failed to start preview: {ex.Message}", "OK");
                 btStartPreview.Text = "PREVIEW";
+                btStartCapture.Text = "CAPTURE";
             }
         }
 
@@ -460,36 +479,54 @@ namespace SimpleCaptureMB
         {
             try
             {
+                // While the capture runs, the button pauses and resumes it; a running preview is
+                // another mode, so the button switches to capture as before.
+                if (_pipeline != null && _mp4Sink != null)
+                {
+                    if (_pipeline.State == PlaybackState.Play)
+                    {
+                        await _pipeline.PauseAsync();
+                        btStartCapture.Text = "CAPTURE";
+                        return;
+                    }
+
+                    if (_pipeline.State == PlaybackState.Pause)
+                    {
+                        await _pipeline.ResumeAsync();
+                        btStartCapture.Text = "PAUSE";
+                        return;
+                    }
+                }
+
                 await StopAllAsync();
+                btStartPreview.Text = "PREVIEW";
+                btStartCapture.Text = "CAPTURE";
                 CreateEngine();
 
-                if (_pipeline.State == PlaybackState.Free)
+                if (!await ConfigurePreviewAsync(false))
                 {
-                    if (!await ConfigurePreviewAsync(false))
-                    {
-                        await StopAllAsync();
-                        btStartCapture.Text = "CAPTURE";
-                        return;
-                    }
-
-                    ConfigureCapture();
-                    // false when a device cannot be opened (for example, camera access denied)
-                    if (!await _pipeline.StartAsync())
-                    {
-                        await StopAllAsync();
-                        await DisplayAlert("Error", "Unable to start the capture", "OK");
-                        btStartCapture.Text = "CAPTURE";
-                        return;
-                    }
-
-                    btStartCapture.Text = "PAUSE";
+                    await StopAllAsync();
+                    return;
                 }
+
+                ConfigureCapture();
+                // false when a device cannot be opened (for example, camera access denied)
+                if (!await _pipeline.StartAsync())
+                {
+                    await StopAllAsync();
+                    await DisplayAlert("Error", "Unable to start the capture", "OK");
+                    return;
+                }
+
+                btStartCapture.Text = "PAUSE";
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"Error starting capture: {ex.Message}");
+                await StopAllAsync();
                 await DisplayAlert("Error", $"Failed to start capture: {ex.Message}", "OK");
                 btStartCapture.Text = "CAPTURE";
+                btStartPreview.Text = "PREVIEW";
             }
         }
     }

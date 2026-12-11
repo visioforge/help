@@ -2,7 +2,7 @@
 
 > VisioForge provides enterprise-grade .NET SDKs for comprehensive video/audio processing, built on proven native libraries (FFmpeg, GStreamer) with managed wrappers. Cross-platform support for Windows, macOS, Linux, iOS, and Android.
 
-**Generated:** 2026-12-09 17:04:55 UTC (1cbf0e2d24d)
+**Generated:** 2026-12-11 19:09:52 UTC (b7b5eb09b97)
 
 ## MCP Server (for AI coding agents)
 

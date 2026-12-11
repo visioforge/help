@@ -108,16 +108,16 @@ Los motores nativos van, en cambio, en el archivo de proyecto, cada uno bajo la 
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.11.30]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.11]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.11.26]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.9]" />
 </ItemGroup>
 ```
 

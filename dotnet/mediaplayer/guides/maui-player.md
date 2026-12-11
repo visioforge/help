@@ -55,20 +55,20 @@ primary_api_classes:
 ## NuGet Packages
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.3]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.11]"/>
 
 <!-- Platform redists — include only the targets you build for -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64"
-                  Condition="$(TargetFramework.Contains('windows'))" Version="[2026.12.2]"/>
+                  Condition="$(TargetFramework.Contains('windows'))" Version="[2026.12.11]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64"
-                  Condition="$(TargetFramework.Contains('windows'))" Version="[2026.12.2]"/>
+                  Condition="$(TargetFramework.Contains('windows'))" Version="[2026.12.11]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Core.macOS"
-                  Condition="$(TargetFramework.Contains('maccatalyst'))" Version="[2026.11.30]"/>
+                  Condition="$(TargetFramework.Contains('maccatalyst'))" Version="[2026.12.7]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Core.Android"
-                  Condition="$(TargetFramework.Contains('android'))" Version="[2026.11.30]"/>
+                  Condition="$(TargetFramework.Contains('android'))" Version="[2026.12.11]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Core.iOS"
-                  Condition="$(TargetFramework.Contains('ios'))" Version="[2026.11.26]"/>
+                  Condition="$(TargetFramework.Contains('ios'))" Version="[2026.12.9]"/>
 ```
 
 ## MauiProgram.cs

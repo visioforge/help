@@ -55,7 +55,7 @@ La clase [`WebMOutput`](https://api.visioforge.org/dotnet/api/VisioForge.Core.Ty
 
 La clase [`OGGVorbisOutput`](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.Output.OGGVorbisOutput.html) en el espacio de nombres `VisioForge.Core.Types.X.Output` proporciona control detallado sobre modos VBR/bitrate para Vorbis en contenedor OGG. Solo Windows.
 
-`VideoCaptureCore` y `VideoEditCore` la escriben en aplicaciones x86 y x64. Despliegue el paquete FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` o `.x64`); el paquete XIPH no es necesario. Ya no se actualiza: elimínelo del proyecto al actualizar el SDK. En `VorbisMode.Bitrate` el archivo mantiene `AvgBitRate` de media, entre `MinBitRate` y `MaxBitRate`; en `VorbisMode.Quality` sigue `Quality`.
+`VideoCaptureCore` y `VideoEditCore` la escriben en aplicaciones x86 y x64. Despliegue el paquete FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` o `.x64`); el paquete XIPH no es necesario. Ya no se actualiza: elimínelo del proyecto al actualizar el SDK. El instalador FFMPEG ([x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)) instala los mismos archivos. En `VorbisMode.Bitrate` el archivo mantiene `AvgBitRate` de media, entre `MinBitRate` y `MaxBitRate`; en `VorbisMode.Quality` sigue `Quality`.
 
 #### 3. VorbisEncoderSettings flexible (multiplataforma)
 

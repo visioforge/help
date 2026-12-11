@@ -301,6 +301,16 @@ public Form1()
 </Window>
 ```
 
+### Vídeo HDR10 y HLG en Windows
+
+Un archivo o flujo HDR10 o HLG reproducido con `MediaPlayerCoreX`, o mediante un `UniversalSourceBlock` o `UniversalSourceBlockV2` en un pipeline de Media Blocks, se convierte a SDR (BT.709) con mapeo de tonos en la GPU siempre que la vista no pueda mostrarlo en HDR, de modo que conserva su contraste y sus colores en lugar de verse deslavado:
+
+- El `VideoView` de WinForms y WPF con el renderizador Direct3D 11 predeterminado muestra HDR10 en HDR cuando el HDR de Windows está activado en la pantalla donde está la ventana, y aplica el mapeo de tonos en cualquier otra pantalla; el HLG siempre se convierte con mapeo de tonos. Establezca `VideoRendererSettingsX.HDRMode` en `VideoHDRMode.SDR` para aplicar el mapeo de tonos también en una pantalla HDR.
+- Las vistas que el SDK llena con fotogramas (WinUI, MAUI, Uno, la vista WPF que dibuja en un mapa de bits, Avalonia en modo software, `CallbackVideoView`) y el renderizador OpenGL siempre aplican el mapeo de tonos. Un `CallbackVideoView` cuyo `Format` tiene más de 8 bits, como `P01010LE`, recibe los fotogramas HDR tal como son, salvo que `HDRMode` sea `VideoHDRMode.SDR`.
+- La elección se hace al iniciar la reproducción: mover la ventana a otra pantalla o activar o desactivar el HDR de Windows surte efecto en el siguiente inicio.
+- El mapeo de tonos sigue los metadatos de pantalla de masterización o de nivel de luz del contenido del flujo, y supone un pico de 1000 cd/m² sin ellos.
+- Requiere el paquete redistribuible `VisioForge.CrossPlatform.Core.Windows` de la misma versión. Las cámaras, las fuentes de red y los fotogramas enviados se muestran como antes.
+
 ### Aplicaciones MAUI
 
 ```csharp

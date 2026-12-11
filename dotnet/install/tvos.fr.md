@@ -67,7 +67,7 @@ Le SDK a besoin de l'interpréteur .NET sur tvOS, en Debug comme en Release. San
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="2026.*" />
-    <PackageReference Include="VisioForge.CrossPlatform.Core.tvOS" Version="[2026.12.7]" />
+    <PackageReference Include="VisioForge.CrossPlatform.Core.tvOS" Version="[2026.12.8]" />
   </ItemGroup>
 </Project>
 ```

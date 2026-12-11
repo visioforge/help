@@ -78,11 +78,11 @@ Para escenarios donde el acceso de administrador está disponible, los instalado
 
 **Instaladores Específicos por Característica:**
 
-- Integración FFMPEG: sin instalador; despliegue el paquete NuGet FFMPEG o copie sus archivos como se describe en el proceso de instalación manual más abajo.
+- Integración FFMPEG: [x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
 - Soporte de Salida MP4: [x86](https://files.visioforge.com/redists_net/redist_dotnet_mp4_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_mp4_x64.exe)
 - Integración de Fuente VLC: [x86](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x64.exe)
     - Los instaladores x86 y x64 se instalan uno junto al otro. En un equipo donde un instalador x64 anterior se ejecutó después del x86, los archivos x64 quedaron en la carpeta x86: instale el nuevo instalador x64 y después ejecute el instalador x86, aunque ya esté instalado (restaura los archivos x86 sin mostrar ventanas).
-- Salida WebM, FLAC, Ogg Vorbis y Speex: despliéguela como la integración FFMPEG arriba. Los instaladores WebM y XIPH ya no son necesarios.
+- La salida WebM, FLAC, Ogg Vorbis y Speex solo necesita el instalador FFMPEG.
 
 > **Nota de Desinstalación:** Para remover el paquete, ejecute el ejecutable del instalador con privilegios de administrador usando el parámetro `/x //`.
 

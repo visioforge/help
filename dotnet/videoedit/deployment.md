@@ -90,11 +90,11 @@ For scenarios where administrative rights are available, silent installers provi
 
 **Media Source Components**:
 
-- FFMPEG Package: no installer - deploy the FFMPEG NuGet package, or copy its files as described under Manual Installation below.
+- FFMPEG Package: [x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
 
 **Format-Specific Components**:
 
-- WebM, FLAC, Ogg Vorbis and Speex Output: deploy them as FFMPEG above. The WebM and XIPH installers are no longer needed.
+- WebM, FLAC, Ogg Vorbis and Speex Output: use the FFMPEG installer above. The WebM and XIPH installers are not needed.
 
 **Installation and Uninstallation**:
 

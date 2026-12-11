@@ -90,11 +90,11 @@ Pour les scénarios où des droits administratifs sont disponibles, les installa
 
 **Composants de sources multimédias** :
 
-- Paquet FFMPEG : pas d'installateur ; déployez le paquet NuGet FFMPEG ou copiez ses fichiers comme décrit sous Installation manuelle ci-dessous.
+- Paquet FFMPEG : [x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
 
 **Composants spécifiques au format** :
 
-- Sortie WebM, FLAC, Ogg Vorbis et Speex : déployez-la comme FFMPEG ci-dessus. Les installateurs WebM et XIPH ne sont plus nécessaires.
+- Sortie WebM, FLAC, Ogg Vorbis et Speex : utilisez l'installateur FFMPEG ci-dessus. Les installateurs WebM et XIPH ne sont pas nécessaires.
 
 **Installation et désinstallation** :
 

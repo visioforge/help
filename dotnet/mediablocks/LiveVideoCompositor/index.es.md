@@ -33,6 +33,7 @@ Por ejemplo, el LVC le permite comenzar a transmitir a YouTube en el momento jus
 Usando el LVC, puede crear una aplicación similar a OBS Studio.
 La guía [Estudio de streaming en vivo en C#](../Guides/live-streaming-studio-csharp.md) construye una paso a paso: fuentes, escenas en vivo, grabación MP4 y streaming a YouTube y Facebook.
 La guía [Gráficos de emisión y superposiciones de vídeo en vivo en C#](../Guides/live-video-overlays-csharp.md) añade rótulos, un ticker, un logotipo, un reloj y transiciones animadas sobre la mezcla.
+La guía [Clave de croma y un plató virtual en C#](../Guides/chroma-key-virtual-set-csharp.md) recorta un clip de pantalla verde sobre la pantalla o un vídeo y ajusta la clave mientras la mezcla se ejecuta.
 
 Cada fuente y salida tiene su identificador único que puede usarse para agregar y eliminar fuentes y salidas en tiempo real.
 
@@ -217,6 +218,27 @@ if (stream != null)
 ```
 
 `Input_VideoStream_Get` devuelve `null` para una entrada sin vídeo y antes de la primera construcción de la entrada; hasta entonces, fije la disposición en el propio `LVCVideoInput`.
+
+### Clave de croma (pantalla verde) en una entrada
+
+Asigne `ChromaKey` en un `LVCVideoInput` o `LVCVideoAudioInput` antes de `Input_AddAsync`: el color de la clave (verde, azul o uno personalizado) se vuelve transparente y las entradas con un `ZOrder` menor se ven a través de él. Funciona con todos los `LVCMixerType`, para una entrada añadida antes de `StartAsync` y para una añadida con el compositor en marcha. Para ajustar la clave en directo, convierta el flujo de la entrada en `VideoMixerStreamChromaKey`, cambie su configuración o `ChromaKeyEnabled` y aplíquelo con `Input_VideoStream_Update`; el flujo conserva esos valores tras detener e iniciar.
+
+```csharp
+var keyedInput = new LVCVideoInput("Green screen", _compositor, greenScreenSource, greenScreenInfo, new Rect(0, 0, 1920, 1080), autostart: true)
+{
+    ZOrder = 2, // encima de la entrada de fondo
+    ChromaKey = new ChromaKeySettingsX(new Size(greenScreenInfo.Width, greenScreenInfo.Height), ChromaKeyColor.Green, sensitivity: 30, noiseLevel: 3),
+};
+await _compositor.Input_AddAsync(keyedInput);
+
+// Más tarde, en directo: amplíe la clave o desactívela con false.
+if (_compositor.Input_VideoStream_Get(keyedInput) is VideoMixerStreamChromaKey keyed)
+{
+    keyed.ChromaKeySettings.Sensitivity = 40; // tolerancia de color, 0-90 grados
+    keyed.ChromaKeyEnabled = true;            // false muestra la entrada sin clave
+    _compositor.Input_VideoStream_Update(keyed);
+}
+```
 
 ## Entrada de Audio LVC
 

@@ -409,7 +409,7 @@ await pipeline.StartAsync();
 
 ### VideoCaptureCore and VideoEditCore
 
-On Windows, `VideoCaptureCore` and `VideoEditCore` write Speex in Ogg with the `SpeexOutput` class of the `VisioForge.Core.Types.Output` namespace, in x86 and x64 apps. Deploy the FFMPEG package (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` or `.x64`); the XIPH package is not needed. It is no longer updated: remove it from the project when you update the SDK.
+On Windows, `VideoCaptureCore` and `VideoEditCore` write Speex in Ogg with the `SpeexOutput` class of the `VisioForge.Core.Types.Output` namespace, in x86 and x64 apps. Deploy the FFMPEG package (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` or `.x64`); the XIPH package is not needed. It is no longer updated: remove it from the project when you update the SDK. The FFMPEG installer ([x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)) installs the same files.
 
 - `Mode` sets the sample rate: `Narrowband` 8 kHz, `Wideband` 16 kHz, `UltraWideband` 32 kHz. `Auto` takes the one nearest the source, so a 44.1 or 48 kHz source is written at 32 kHz.
 - `BitrateControl` picks the rate control: `CBRQuality` and `VBRQuality` use `Quality` (0-10), `CBRBitrate` and `ABR` use `BitRate` (kbps), and `VBRBitrate` uses the highest VBR quality that fits `BitRate`. `ABR` writes at the set `BitRate` without rate adaptation. `MaxBitRate` caps both VBR modes.

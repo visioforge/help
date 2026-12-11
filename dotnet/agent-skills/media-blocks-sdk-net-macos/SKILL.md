@@ -7,7 +7,7 @@ description: Integrate VisioForge Media Blocks SDK into a native .NET for macOS 
 
 This skill helps you add **VisioForge Media Blocks SDK .NET** to a **native .NET for macOS** application (`net10.0-macos`, AppKit / Storyboards / `NSApplication`). Media Blocks is a graph-based pipeline SDK (think GStreamer-style filter chains) — you compose a pipeline by instantiating individual blocks (`SystemVideoSourceBlock`, `H264EncoderBlock`, `MP4SinkBlock`, `VideoRendererBlock`, `TeeBlock`, …), wiring their pads with `pipeline.Connect(output, input)`, then calling `await pipeline.StartAsync()`. On macOS the host UI is AppKit (`NSViewController`, `NSWindow`) and the preview surface is `VideoView` from `VisioForge.Core.UI.Apple`.
 
-Pinned NuGet versions: wrapper **`2026.12.3`**, macOS native redist at the version shown in the csproj below (matches the [official Simple Video Capture MB sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/macOS/SimpleVideoCaptureMBMac)). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
+Pinned NuGet versions: wrapper **`2026.12.11`**, macOS native redist at the version shown in the csproj below (matches the [official Simple Video Capture MB sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/macOS/SimpleVideoCaptureMBMac)). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
 
 ## When to use this skill
 
@@ -15,7 +15,7 @@ Pinned NuGet versions: wrapper **`2026.12.3`**, macOS native redist at the versi
 - Custom pipeline topologies on macOS the high-level capture/playback SDKs don't expose: split-with-tee preview + record, multi-source mix, transcode without preview, dynamic source switch, stream + record with separate encoders.
 - Capturing → encoding → muxing to MP4 / MOV / MPEG-TS / WebM with explicit control over each stage on macOS.
 - Network streaming sinks (RTSP server, SRT, RIST, NDI, WebRTC WHIP, YouTube/Facebook RTMP) wired into a custom graph on macOS.
-- Apple Silicon (arm64) macOS only — Intel Macs are not supported; 2026.12.3 is the last release that runs there.
+- Apple Silicon (arm64) macOS only — Intel Macs are not supported; 2026.12.11 is the last release that runs there.
 - Sharing pipeline code with companion apps on Windows / Linux / iOS / Android — the block API is identical across platforms; only the host control and the redist change.
 
 ## When NOT to use this skill
@@ -43,10 +43,10 @@ Two packages — the .NET wrapper plus a single macOS native redist. There is no
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.3]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.11]"/>
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
 </ItemGroup>
 ```
 

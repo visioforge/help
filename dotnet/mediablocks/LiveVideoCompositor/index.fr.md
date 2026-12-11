@@ -33,6 +33,7 @@ Par exemple, le LVC vous permet de démarrer la diffusion vers YouTube au moment
 Avec le LVC, vous pouvez créer une application similaire à OBS Studio.
 Le guide [Studio de diffusion en direct en C#](../Guides/live-streaming-studio-csharp.md) en construit une pas à pas : sources, scènes en direct, enregistrement MP4 et diffusion sur YouTube et Facebook.
 Le guide [Habillage graphique et incrustations vidéo en direct en C#](../Guides/live-video-overlays-csharp.md) ajoute des bandeaux de titre, un défilant, un logo, une horloge et des transitions animées sur le mixage.
+Le guide [Incrustation chroma et plateau virtuel en C#](../Guides/chroma-key-virtual-set-csharp.md) incruste un clip sur fond vert au-dessus de l'écran ou d'une vidéo et règle la clé pendant le mixage.
 
 Chaque source et chaque sortie possède un identifiant unique utilisable pour les ajouter et les retirer en temps réel.
 
@@ -217,6 +218,27 @@ if (stream != null)
 ```
 
 `Input_VideoStream_Get` renvoie `null` pour une entrée sans vidéo et avant la première construction de l'entrée ; jusque-là, définissez la disposition sur le `LVCVideoInput` lui-même.
+
+### Incruster une entrée (fond vert)
+
+Définissez `ChromaKey` sur un `LVCVideoInput` ou un `LVCVideoAudioInput` avant `Input_AddAsync` : la couleur de l'incrustation (vert, bleu ou une couleur personnalisée) devient transparente, et les entrées de `ZOrder` inférieur apparaissent à travers. Cela fonctionne avec tous les `LVCMixerType`, pour une entrée ajoutée avant `StartAsync` comme pour une entrée ajoutée pendant que le compositeur tourne. Pour régler l'incrustation en direct, convertissez le flux de l'entrée en `VideoMixerStreamChromaKey`, modifiez ses réglages ou `ChromaKeyEnabled`, puis appliquez-le avec `Input_VideoStream_Update` ; le flux garde ces valeurs après un arrêt et un redémarrage.
+
+```csharp
+var keyedInput = new LVCVideoInput("Green screen", _compositor, greenScreenSource, greenScreenInfo, new Rect(0, 0, 1920, 1080), autostart: true)
+{
+    ZOrder = 2, // au-dessus de l'entrée d'arrière-plan
+    ChromaKey = new ChromaKeySettingsX(new Size(greenScreenInfo.Width, greenScreenInfo.Height), ChromaKeyColor.Green, sensitivity: 30, noiseLevel: 3),
+};
+await _compositor.Input_AddAsync(keyedInput);
+
+// Plus tard, en direct : élargir l'incrustation, ou la couper avec false.
+if (_compositor.Input_VideoStream_Get(keyedInput) is VideoMixerStreamChromaKey keyed)
+{
+    keyed.ChromaKeySettings.Sensitivity = 40; // tolérance de couleur, 0-90 degrés
+    keyed.ChromaKeyEnabled = true;            // false affiche l'entrée sans incrustation
+    _compositor.Input_VideoStream_Update(keyed);
+}
+```
 
 ## Entrée audio LVC
 

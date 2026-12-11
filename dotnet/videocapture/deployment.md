@@ -78,11 +78,11 @@ For scenarios where administrator access is available, silent installers provide
 
 **Feature-Specific Installers:**
 
-- FFMPEG Integration: no installer - deploy the FFMPEG NuGet package, or copy its files as described in the Manual Installation Process below.
+- FFMPEG Integration: [x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
 - MP4 Output Support: [x86](https://files.visioforge.com/redists_net/redist_dotnet_mp4_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_mp4_x64.exe)
 - VLC Source Integration: [x86](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x64.exe)
     - The x86 and x64 installers install side by side. On a computer where an earlier x64 installer was run after the x86 one, the x64 files went into the x86 folder: install the new x64 installer, then run the x86 installer, even if it is already installed (it restores the x86 files silently).
-- WebM, FLAC, Ogg Vorbis and Speex output: deploy them as FFMPEG Integration above. The WebM and XIPH installers are no longer needed.
+- WebM, FLAC, Ogg Vorbis and Speex output need only the FFMPEG installer.
 
 > **Uninstallation Note:** To remove the package, run the installer executable with administrator privileges using the `/x //` parameter.
 

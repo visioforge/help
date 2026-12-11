@@ -110,7 +110,9 @@ Para escenarios donde prefieras despliegue basado en instaladores, el SDK ofrece
 
 #### Soporte de Formatos Multimedia
 
-* **Paquete FFMPEG** (para fuentes de archivo/cámara IP): sin instalador; despliegue el paquete NuGet FFMPEG o copie sus archivos como se describe en Instalación manual más abajo.
+* **Paquete FFMPEG** (para fuentes de archivo/cámara IP):
+  * [Instalador x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe)
+  * [Instalador x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
 
 #### Soporte de Fuentes
 
@@ -121,7 +123,7 @@ Para escenarios donde prefieras despliegue basado en instaladores, el SDK ofrece
 
 #### Soporte de Formatos de Audio
 
-* **Ogg Vorbis, FLAC y Speex**: sin instalador; despliéguelos como FFMPEG arriba. Los instaladores XIPH ya no son necesarios.
+* **Ogg Vorbis, FLAC y Speex**: sin instalador aparte; el instalador FFMPEG los cubre. Los instaladores XIPH ya no son necesarios.
 
 ## Instalación Manual
 

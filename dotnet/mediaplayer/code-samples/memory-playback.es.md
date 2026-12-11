@@ -62,9 +62,9 @@ El video instala el redist LAV. El SDK ya no usa los filtros LAV, así que insta
 - [VisioForge.DotNet.Core.Redist.FFMPEG.x64](https://www.nuget.org/packages/VisioForge.DotNet.Core.Redist.FFMPEG.x64/) — la fuente FFMPEG, que encuentra las pistas de video y audio en el stream y las decodifica
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.3]" />
-<PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.12.3]" />
-<PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.12.3]" />
+<PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.11]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.MediaPlayer.x64" Version="[2026.12.11]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.FFMPEG.x64" Version="[2026.12.11]" />
 ```
 
 Son los paquetes x64, por lo que el proyecto establece `<PlatformTarget>x64</PlatformTarget>`; una aplicación de 32 bits usa los paquetes `.x86`. Consulte la [guía de despliegue](../deployment.md) para ver la lista completa.

@@ -58,7 +58,7 @@ The key advantages of WebM include:
 
 On Windows platforms, VisioForge's implementation leverages the [WebMOutput](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.Output.WebMOutput.html) class from the `VisioForge.Core.Types.X.Output` namespace.
 
-`VideoCaptureCore` and `VideoEditCore` write WebM with the FFMPEG Encoder, VP8 or VP9 video and Vorbis audio, in x86 and x64 apps. Deploy the FFMPEG package (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` or `.x64`); the WebM package is not needed. It is no longer updated: remove it from the project when you update the SDK. The `WebMOutput` settings take effect in both, `Video_Encoder = WebMVideoEncoder.VP9` included. WebM output needs video: `AudioCapture` mode and a timeline with no video fail the start with an `OnError` message.
+`VideoCaptureCore` and `VideoEditCore` write WebM with the FFMPEG Encoder, VP8 or VP9 video and Vorbis audio, in x86 and x64 apps. Deploy the FFMPEG package (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` or `.x64`); the WebM package is not needed. It is no longer updated: remove it from the project when you update the SDK. The FFMPEG installer ([x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)) installs the same files. The `WebMOutput` settings take effect in both, `Video_Encoder = WebMVideoEncoder.VP9` included. WebM output needs video: `AudioCapture` mode and a timeline with no video fail the start with an `OnError` message.
 
 ### Basic Configuration
 

@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-09 17:04:55 UTC (1cbf0e2d24d)
+**Generated:** 2026-12-11 19:09:52 UTC (b7b5eb09b97)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 152 of 519 pages
+**Content:** 152 of 520 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)
 
 ---
@@ -519,11 +519,11 @@ Add platform-specific native dependencies:
 
 ```
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 
 <!-- macOS -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
 
 <!-- Linux x64 (needs system GStreamer 1.20+) -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]"/>
@@ -867,11 +867,11 @@ Add platform-specific native dependencies:
 
 ```
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 
 <!-- macOS -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
 
 <!-- Linux x64 (needs system GStreamer 1.20+) -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]"/>
@@ -7929,8 +7929,8 @@ dotnet restore
 
 ```
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.3]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.11.17]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.9]"/>
 
   <!-- Optional: MongoDB integration -->
   <PackageReference Include="VisioForge.DotNet.VideoFingerprinting.MongoDB" Version="[2025.8.6]"/>
@@ -12624,13 +12624,13 @@ The Avalonia template uses central package management, so NuGet writes the versi
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.3" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.3" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.2" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.2" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.11.26" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.12.7" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.9" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="2026.10.26" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Linux.arm64" Version="2026.10.26" />
 </ItemGroup>
@@ -15647,6 +15647,16 @@ public Form1()
 </Window>
 ```
 
+### HDR10 and HLG video on Windows
+
+An HDR10 or HLG file or stream played with `MediaPlayerCoreX`, or through a `UniversalSourceBlock` or `UniversalSourceBlockV2` in a Media Blocks pipeline, is tone-mapped to SDR (BT.709) on the GPU wherever the view cannot show it as HDR, so it keeps its contrast and colors instead of looking washed out:
+
+- The WinForms and WPF `VideoView` with the default Direct3D 11 renderer shows HDR10 as HDR when Windows HDR is on for the display the window is on, and tone-maps it on any other display; HLG is always tone-mapped. Set `VideoRendererSettingsX.HDRMode` to `VideoHDRMode.SDR` to tone-map on an HDR display too.
+- Views the SDK fills with frames (WinUI, MAUI, Uno, the WPF view drawing into a bitmap, Avalonia in software mode, `CallbackVideoView`) and the OpenGL renderer always tone-map. A `CallbackVideoView` whose `Format` is deeper than 8 bits, such as `P01010LE`, gets the HDR frames as they are, unless `HDRMode` is `VideoHDRMode.SDR`.
+- The choice is made when playback starts: moving the window to another display or switching Windows HDR on or off takes effect at the next start.
+- Tone mapping follows the stream's mastering display or content light level metadata, and assumes a 1000 cd/m² peak without it.
+- It needs the `VisioForge.CrossPlatform.Core.Windows` redist package of the same release. Cameras, network sources and pushed frames are shown as before.
+
 ### MAUI Applications
 
 ```
@@ -16971,7 +16981,7 @@ Add the iOS-specific package to your project:
   <!-- The iOS redist version trails the SDK version on purpose - it tracks the
        GStreamer-iOS rebuild cadence, not the wrapper release. Do not bump it to
        match VisioForge.DotNet.*; there is no 2026.x on nuget.org. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.11.26]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.9]"/>
 </ItemGroup>
 ```
 
@@ -17020,7 +17030,7 @@ Add the macOS redistributable package - the same package macOS applications use.
 ```
 <!-- Custom NuGet package and target code for maccatalyst to copy NuGet redist files to app file -->
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]" />
 </ItemGroup>
 ```
 
@@ -17046,6 +17056,8 @@ Mac Catalyst does not copy these native libraries into the `.app` bundle by itse
   <Message Text="Finished CopyNativeLibrariesToMonoBundle target." Importance="High" />
 </Target>
 ```
+
+After a build, check the `Contents/MonoBundle` folder inside the `.app`: it should contain the `.dylib` files. The default build hides the target's messages - the .NET 9+ terminal logger does not print them - so to see the copy list, build with `dotnet build -v:d -tl:off` or pass `-bl` and open the `.binlog` in the MSBuild Structured Log Viewer; the target then prints `AppBundleDir:` and every copied file under `Copied native files:`. If the folder has no native libraries, they did not reach the bundle.
 
 For more detailed information about macOS deployment, refer to our [macOS](../../deployment-x/macOS/) documentation page.
 
@@ -21751,7 +21763,7 @@ The SDK needs the .NET interpreter on tvOS, in Debug and in Release. Without `Mt
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="2026.*" />
-    <PackageReference Include="VisioForge.CrossPlatform.Core.tvOS" Version="[2026.12.7]" />
+    <PackageReference Include="VisioForge.CrossPlatform.Core.tvOS" Version="[2026.12.8]" />
   </ItemGroup>
 </Project>
 ```
@@ -23687,12 +23699,12 @@ The Uno template uses central package management, so NuGet writes the versions t
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.3" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.3" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.2" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.2" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.11.30" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.11.26" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.9" />
 </ItemGroup>
 ```
 
@@ -24448,16 +24460,16 @@ The native engines go into the project file instead, each under the condition of
 
 ```
 <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.11.30]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.11]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.11.26]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.9]" />
 </ItemGroup>
 ```
 
@@ -29121,9 +29133,9 @@ This guide walks you through building a full-featured video player application i
 ## Required NuGet Packages
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.3]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 ```
 
 ## Complete VB.NET Video Player Example
@@ -33917,9 +33929,9 @@ Its code: [video-player-short-wpf on GitHub](https://github.com/visioforge/.Net-
 - [VisioForge.CrossPlatform.Libav.Windows.x64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64/) — the FFmpeg (libav) codecs that many formats decode through
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.3]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 ```
 
 These are the x64 packages, so the project sets `<PlatformTarget>x64</PlatformTarget>`; a 32-bit app takes the `.x86` packages instead. See [Windows deployment](../../../deployment-x/Windows/) for the full list.
@@ -34963,8 +34975,8 @@ The main project, `SimplePlayerMVVM.csproj`, targets multiple platforms. Key pac
   <PackageReference Include="Avalonia.Android" Version="12.1.6" />
  </ItemGroup>
  <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.3]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.3]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.11]"/>
  </ItemGroup>
 </Project>
 ```
@@ -34986,15 +34998,15 @@ Each platform head project (`SimplePlayerMVVM.Android.csproj`, `SimplePlayerMVVM
     <OutputType>WinExe</OutputType>
   </PropertyGroup>
   <ItemGroup Condition="$([MSBuild]::IsOsPlatform('Windows'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
-    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
   </ItemGroup>
   <PropertyGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">
     <TargetFramework>net10.0-macos</TargetFramework>
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
   </ItemGroup>
   <PropertyGroup Condition="$([MSBuild]::IsOsPlatform('Linux'))">
     <TargetFramework>net10.0</TargetFramework>
@@ -35031,7 +35043,7 @@ Each platform head project (`SimplePlayerMVVM.Android.csproj`, `SimplePlayerMVVM
     <ProjectReference Include="..\SimplePlayerMVVM\SimplePlayerMVVM.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.11.30]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.11]"/>
   </ItemGroup>
 </Project>
 ```
@@ -35054,7 +35066,7 @@ Each platform head project (`SimplePlayerMVVM.Android.csproj`, `SimplePlayerMVVM
   <!-- ... other items ... -->
   <ItemGroup>
     <PackageReference Include="Avalonia.iOS" Version="12.1.6" />
-    <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.11.26]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.9]"/>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SimplePlayerMVVM\SimplePlayerMVVM.csproj" />
@@ -35941,11 +35953,11 @@ To abstract platform-specific functionality, interfaces are defined in the core 
   ```
   ```xml
   <ItemGroup Condition="$([MSBuild]::IsOsPlatform('Windows'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
-    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
   </ItemGroup>
   <ItemGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
   </ItemGroup>
   ```
   ```
@@ -38911,7 +38923,7 @@ Video Capture SDK .NET relies on native libraries to access webcam devices and p
 Main SDK package:
 
 ```
-<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.11]"/>
 ```
 
 ### Platform-Specific Redist Packages
@@ -38919,15 +38931,15 @@ Main SDK package:
 Windows x64:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 ```
 
 For other platforms:
 
 ```
 <!-- macOS -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
 
 <!-- Linux x64 (needs system GStreamer 1.20+) -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]"/>
@@ -41352,22 +41364,22 @@ Platform-specific native runtimes — add the ones you target:
 
 ```
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 
 <!-- Windows x86 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.11]"/>
 
 <!-- macOS / macCatalyst -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
 
 <!-- Linux x64 (needs system GStreamer 1.20+, 1.22+ for some features) -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]"/>
 
 <!-- Android / iOS -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.11.26]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.9]"/>
 ```
 
 On Linux ARM64, `VisioForge.CrossPlatform.Core.Linux.arm64` replaces the `.Linux.x64` package; see [Ubuntu deployment](../../deployment-x/Ubuntu/) for a project fragment that picks one by runtime identifier.
@@ -41522,27 +41534,27 @@ All cross-platform targets use a GStreamer-backed decoding pipeline with hardwar
 Main SDK package (always required):
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.11]"/>
 ```
 
 Windows x64 native runtime:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 ```
 
 Windows x86 native runtime:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.11]"/>
 ```
 
 macOS (native) and MacCatalyst (MAUI macOS):
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
 ```
 
 Linux x64 (plus system GStreamer 1.20+):
@@ -41556,15 +41568,15 @@ On Linux ARM64, `VisioForge.CrossPlatform.Core.Linux.arm64` replaces the `.Linux
 Android and iOS:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.11.26]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.9]"/>
 ```
 
 Optional UI framework packages — add whichever you target:
 
 ```
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.3]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.11]"/>
 ```
 
 Full per-IDE install walkthrough: [install/index.md](../../install/).
@@ -41722,7 +41734,7 @@ Claude Code: `claude mcp add --transport http visioforge-sdk https://mcp.visiofo
 One package ships both engines — `VideoEditCoreX` and the legacy `VideoEditCore` live side by side in it, so the engine is a code-level choice, not a packaging one:
 
 ```
-<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.11]"/>
 ```
 
 It pulls in `VisioForge.DotNet.Core` as a dependency; you do not need to reference `Core` separately.
@@ -41883,28 +41895,28 @@ Claude Code: `claude mcp add --transport http visioforge-sdk https://mcp.visiofo
 Main SDK package (all platforms):
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.11]"/>
 ```
 
 Windows x64 runtime (pick x86 for 32-bit apps):
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
 <!-- Optional: extra decoders/encoders via Libav -->
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 ```
 
 Windows x86:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.2]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.2]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.11]"/>
 ```
 
 macOS (native and MAUI / macCatalyst):
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
 ```
 
 Linux x64 (also requires GStreamer 1.20+ installed on the system):
@@ -41918,15 +41930,15 @@ On Linux ARM64, `VisioForge.CrossPlatform.Core.Linux.arm64` replaces the `.Linux
 Android and iOS:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.11.30]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.11.26]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.9]"/>
 ```
 
 UI integration packages (optional, per framework):
 
 ```
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.3]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.3]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.11]"/>
 ```
 
 Full install walkthrough: [install/index.md](../../install/).
@@ -43579,11 +43591,11 @@ For scenarios where administrator access is available, silent installers provide
 
 **Feature-Specific Installers:**
 
-- FFMPEG Integration: no installer - deploy the FFMPEG NuGet package, or copy its files as described in the Manual Installation Process below.
+- FFMPEG Integration: [x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
 - MP4 Output Support: [x86](https://files.visioforge.com/redists_net/redist_dotnet_mp4_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_mp4_x64.exe)
 - VLC Source Integration: [x86](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_vlc_x64.exe)
   - The x86 and x64 installers install side by side. On a computer where an earlier x64 installer was run after the x86 one, the x64 files went into the x86 folder: install the new x64 installer, then run the x86 installer, even if it is already installed (it restores the x86 files silently).
-- WebM, FLAC, Ogg Vorbis and Speex output: deploy them as FFMPEG Integration above. The WebM and XIPH installers are no longer needed.
+- WebM, FLAC, Ogg Vorbis and Speex output need only the FFMPEG installer.
 
 > **Uninstallation Note:** To remove the package, run the installer executable with administrator privileges using the `/x //` parameter.
 

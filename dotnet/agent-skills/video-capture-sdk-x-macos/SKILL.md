@@ -7,14 +7,14 @@ description: Integrate VisioForge Video Capture SDK X (cross-platform edition) i
 
 This skill helps you add **VisioForge Video Capture SDK X** — the cross-platform "X" edition of the capture SDK — to a **native .NET for macOS** application (`net10.0-macos`, AppKit / Storyboards / `NSApplication`). The X SDK shares its runtime with Media Blocks (GStreamer-backed under the hood) and exposes the high-level `VideoCaptureCoreX` god-object with the same API across all platforms; on macOS the host UI is AppKit (`NSViewController`, `NSWindow`) and the preview surface is `VideoViewGL` from `VisioForge.Core.UI.Apple`.
 
-Pinned NuGet versions: wrapper **`2026.12.3`**, macOS native redist at the version shown in the csproj below (matches the [official Simple Video Capture sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Video%20Capture%20SDK%20X/macOS/SimpleVideoCapture)). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
+Pinned NuGet versions: wrapper **`2026.12.11`**, macOS native redist at the version shown in the csproj below (matches the [official Simple Video Capture sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Video%20Capture%20SDK%20X/macOS/SimpleVideoCapture)). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
 
 ## When to use this skill
 
 - Native .NET for macOS (AppKit) capture/recording apps using `NSApplication` + Storyboards / `.xib`, **not** MAUI and **not** Mac Catalyst.
 - Webcam, USB UVC, screen, IP camera, NDI capture into an `NSView` host with a single `VideoViewGL` preview.
 - Recording captured video/audio to MP4 (incl. fragmented), MOV, MPEG-TS, WebM, AVI.
-- Apple Silicon (arm64) macOS only — Intel Macs are not supported; 2026.12.3 is the last release that runs there.
+- Apple Silicon (arm64) macOS only — Intel Macs are not supported; 2026.12.11 is the last release that runs there.
 - Sharing capture/recording code with companion apps on Windows / Linux / iOS / Android — the `VideoCaptureCoreX` API is identical across platforms.
 
 ## When NOT to use this skill
@@ -42,10 +42,10 @@ Two packages — the .NET wrapper plus a single macOS native redist. There is no
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.3]"/>
+  <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.11]"/>
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
 </ItemGroup>
 ```
 

@@ -110,7 +110,9 @@ For scenarios where you prefer installer-based deployment, the SDK offers automa
 
 #### Media Format Support
 
-* **FFMPEG Package** (for file/IP camera sources): no installer - deploy the FFMPEG NuGet package, or copy its files as described under Manual Installation below.
+* **FFMPEG Package** (for file/IP camera sources):
+  * [x86 Installer](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe)
+  * [x64 Installer](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
 
 #### Source Support
 
@@ -121,7 +123,7 @@ For scenarios where you prefer installer-based deployment, the SDK offers automa
 
 #### Audio Format Support
 
-* **Ogg Vorbis, FLAC and Speex**: no installer - deploy them as FFMPEG above. The XIPH installers are no longer needed.
+* **Ogg Vorbis, FLAC and Speex**: no separate installer - the FFMPEG installer covers them. The XIPH installers are no longer needed.
 
 ## Manual Installation
 

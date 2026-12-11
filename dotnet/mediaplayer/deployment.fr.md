@@ -110,7 +110,9 @@ Pour les scénarios où vous préférez un déploiement basé sur un installeur,
 
 #### Prise en charge des formats multimédias
 
-* **Paquet FFMPEG** (pour les sources fichier/caméra IP) : pas d'installeur ; déployez le paquet NuGet FFMPEG ou copiez ses fichiers comme décrit sous Installation manuelle ci-dessous.
+* **Paquet FFMPEG** (pour les sources fichier / caméra IP) :
+  * [Installeur x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe)
+  * [Installeur x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)
 
 #### Prise en charge des sources
 
@@ -121,7 +123,7 @@ Pour les scénarios où vous préférez un déploiement basé sur un installeur,
 
 #### Prise en charge des formats audio
 
-* **Ogg Vorbis, FLAC et Speex** : pas d'installeur ; déployez-les comme FFMPEG ci-dessus. Les installeurs XIPH ne sont plus nécessaires.
+* **Ogg Vorbis, FLAC et Speex** : pas d'installeur séparé, l'installeur FFMPEG les couvre. Les installeurs XIPH ne sont plus nécessaires.
 
 ## Installation manuelle
 

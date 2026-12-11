@@ -254,7 +254,7 @@ if (!FLACEncoderSettings.IsAvailable())
 
 La clase [FLACOutput](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.Output.FLACOutput.html) proporciona configuraciones solo para Windows para el codificador FLAC. Esta clase implementa tanto las interfaces `IVideoEditBaseOutput` como `IVideoCaptureBaseOutput`, haciéndola adecuada tanto para escenarios de edición como de captura de video.
 
-`VideoCaptureCore` y `VideoEditCore` escriben FLAC en aplicaciones x86 y x64. Despliegue el paquete FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` o `.x64`); el paquete XIPH no es necesario. Ya no se actualiza: elimínelo del proyecto al actualizar el SDK. Todas las propiedades siguientes se aplican al archivo.
+`VideoCaptureCore` y `VideoEditCore` escriben FLAC en aplicaciones x86 y x64. Despliegue el paquete FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` o `.x64`); el paquete XIPH no es necesario. Ya no se actualiza: elimínelo del proyecto al actualizar el SDK. El instalador FFMPEG ([x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)) instala los mismos archivos. Todas las propiedades siguientes se aplican al archivo.
 
 ### Propiedades
 

@@ -192,7 +192,7 @@ Add the iOS-specific package to your project:
   <!-- The iOS redist version trails the SDK version on purpose - it tracks the
        GStreamer-iOS rebuild cadence, not the wrapper release. Do not bump it to
        match VisioForge.DotNet.*; there is no 2026.x on nuget.org. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.11.26]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.9]"/>
 </ItemGroup>
 ```
 
@@ -243,7 +243,7 @@ Add the macOS redistributable package - the same package macOS applications use.
 ```xml
 <!-- Custom NuGet package and target code for maccatalyst to copy NuGet redist files to app file -->
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.11.30]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]" />
 </ItemGroup>
 ```
 
@@ -269,6 +269,8 @@ Mac Catalyst does not copy these native libraries into the `.app` bundle by itse
   <Message Text="Finished CopyNativeLibrariesToMonoBundle target." Importance="High" />
 </Target>
 ```
+
+After a build, check the `Contents/MonoBundle` folder inside the `.app`: it should contain the `.dylib` files. The default build hides the target's messages - the .NET 9+ terminal logger does not print them - so to see the copy list, build with `dotnet build -v:d -tl:off` or pass `-bl` and open the `.binlog` in the MSBuild Structured Log Viewer; the target then prints `AppBundleDir:` and every copied file under `Copied native files:`. If the folder has no native libraries, they did not reach the bundle.
 
 For more detailed information about macOS deployment, refer to our [macOS](../deployment-x/macOS.md) documentation page.
 

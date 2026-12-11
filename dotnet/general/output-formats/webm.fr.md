@@ -58,7 +58,7 @@ Les principaux avantages de WebM incluent :
 
 Sur les plateformes Windows, l'implémentation de VisioForge tire parti de la classe [WebMOutput](https://api.visioforge.org/dotnet/api/VisioForge.Core.Types.X.Output.WebMOutput.html) de l'espace de noms `VisioForge.Core.Types.X.Output`.
 
-`VideoCaptureCore` et `VideoEditCore` écrivent le WebM avec le FFMPEG Encoder, vidéo VP8 ou VP9 et audio Vorbis, dans les applications x86 et x64. Déployez le paquet FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` ou `.x64`) ; le paquet WebM n'est pas nécessaire. Il n'est plus mis à jour : supprimez-le du projet lors de la mise à jour du SDK. Les réglages de `WebMOutput` s'appliquent dans les deux, `Video_Encoder = WebMVideoEncoder.VP9` compris. La sortie WebM a besoin de vidéo : le mode `AudioCapture` et une timeline sans vidéo font échouer le démarrage avec un message `OnError`.
+`VideoCaptureCore` et `VideoEditCore` écrivent le WebM avec le FFMPEG Encoder, vidéo VP8 ou VP9 et audio Vorbis, dans les applications x86 et x64. Déployez le paquet FFMPEG (`VisioForge.DotNet.Core.Redist.FFMPEG.x86` ou `.x64`) ; le paquet WebM n'est pas nécessaire. Il n'est plus mis à jour : supprimez-le du projet lors de la mise à jour du SDK. L'installateur FFMPEG ([x86](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x86.exe) | [x64](https://files.visioforge.com/redists_net/redist_dotnet_ffmpeg_x64.exe)) installe les mêmes fichiers. Les réglages de `WebMOutput` s'appliquent dans les deux, `Video_Encoder = WebMVideoEncoder.VP9` compris. La sortie WebM a besoin de vidéo : le mode `AudioCapture` et une timeline sans vidéo font échouer le démarrage avec un message `OnError`.
 
 ### Configuration de base
 

@@ -59,10 +59,10 @@ Le contrôle construit et gère ce pipeline pour vous via `HlsStreamManager`. Il
 
 <ItemGroup>
   <Reference Include="System.Web" />
-  <PackageReference Include="VisioForge.DotNet.Core.UI.WebForms" Version="[2026.12.3]"/>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.3]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.2]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.2]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.WebForms" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 </ItemGroup>
 ```
 
