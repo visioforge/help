@@ -33,7 +33,7 @@ video:
 
 The Media Player SDK for .NET is a C# video player API that lets you play video and audio files, network streams (RTSP, HLS, MPEG-DASH), and special content like 360-degree videos in your .NET applications. It replaces low-level DirectShow playback code and Windows Media Player SDK integration with a modern async API — open a file, start playback, and control seeking and volume in a few lines of C#.
 
-The SDK uses GStreamer-based decoding with hardware acceleration and runs on Windows, macOS, Linux, Android, and iOS. Whether you need to build a desktop video player, embed media playback in a kiosk app, or stream RTSP feeds from IP cameras, the API covers it.
+The SDK has two playback engines. **MediaPlayerCoreX** is the cross-platform engine: GStreamer-based decoding with hardware acceleration on Windows, macOS, Linux, Android, and iOS. **MediaPlayerCore** is the classic Windows-only engine: DirectShow playback with optional FFMPEG filters or VLC, and DVD support. Whether you need to build a desktop video player, embed media playback in a kiosk app, or stream RTSP feeds from IP cameras, the API covers it.
 
 ## Quick Start
 
@@ -72,6 +72,8 @@ await VisioForgeX.InitSDKAsync();
 ```
 
 ### 3. Play Video in C# (Minimal Example)
+
+The sample uses the cross-platform **MediaPlayerCoreX** engine (the X API).
 
 ```csharp
 using VisioForge.Core;
@@ -274,6 +276,8 @@ See: [Loop Mode and Position Range Playback](guides/loop-and-position-range.md)
 | Linux x64, ARM64 | Avalonia, Console | GStreamer-based decoding |
 | Android | MAUI | Via MAUI integration |
 | iOS | MAUI | Via MAUI integration |
+
+Every platform above uses **MediaPlayerCoreX**; the Windows-only **MediaPlayerCore** adds DirectShow playback.
 
 For cross-platform implementations, see the [Avalonia Player Guide](guides/avalonia-player.md) (desktop, includes Linux) or the [.NET MAUI Player Guide](guides/maui-player.md) (mobile + desktop).
 

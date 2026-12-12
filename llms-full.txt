@@ -6,7 +6,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-11 19:09:52 UTC (b7b5eb09b97)
+**Generated:** 2026-12-12 17:46:12 UTC (3f46d337ee9)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 **Content:** 152 of 520 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)
@@ -853,7 +853,7 @@ For a detailed migration guide with side-by-side code examples, see [Migrate fro
 
 The Media Player SDK for .NET is a C# video player API that lets you play video and audio files, network streams (RTSP, HLS, MPEG-DASH), and special content like 360-degree videos in your .NET applications. It replaces low-level DirectShow playback code and Windows Media Player SDK integration with a modern async API — open a file, start playback, and control seeking and volume in a few lines of C#.
 
-The SDK uses GStreamer-based decoding with hardware acceleration and runs on Windows, macOS, Linux, Android, and iOS. Whether you need to build a desktop video player, embed media playback in a kiosk app, or stream RTSP feeds from IP cameras, the API covers it.
+The SDK has two playback engines. **MediaPlayerCoreX** is the cross-platform engine: GStreamer-based decoding with hardware acceleration on Windows, macOS, Linux, Android, and iOS. **MediaPlayerCore** is the classic Windows-only engine: DirectShow playback with optional FFMPEG filters or VLC, and DVD support. Whether you need to build a desktop video player, embed media playback in a kiosk app, or stream RTSP feeds from IP cameras, the API covers it.
 
 ## Quick Start
 
@@ -892,6 +892,8 @@ await VisioForgeX.InitSDKAsync();
 ```
 
 ### 3. Play Video in C# (Minimal Example)
+
+The sample uses the cross-platform **MediaPlayerCoreX** engine (the X API).
 
 ```
 using VisioForge.Core;
@@ -1090,6 +1092,8 @@ See: [Loop Mode and Position Range Playback](guides/loop-and-position-range/)
 | Linux x64, ARM64 | Avalonia, Console | GStreamer-based decoding |
 | Android | MAUI | Via MAUI integration |
 | iOS | MAUI | Via MAUI integration |
+
+Every platform above uses **MediaPlayerCoreX**; the Windows-only **MediaPlayerCore** adds DirectShow playback.
 
 For cross-platform implementations, see the [Avalonia Player Guide](guides/avalonia-player/) (desktop, includes Linux) or the [.NET MAUI Player Guide](guides/maui-player/) (mobile + desktop).
 
@@ -5694,11 +5698,13 @@ Modular building blocks for creating:
 
 ## Media Player SDK & API for .NET — C# Video Player Library
 **URL:** https://www.visioforge.com/media-player-sdk-net
-**Description:** Video player SDK for C# / .NET: H.264, HEVC, AV1, RTSP, HLS, DASH with GPU decoding. MAUI, Avalonia and Unity apps on Windows, macOS, Android and iOS.
+**Description:** Video player SDK for C# / .NET: MediaPlayerCoreX on GStreamer (Windows, macOS, Linux, Android, iOS) and MediaPlayerCore on DirectShow (Windows). H.264, HEVC, AV1, RTSP, HLS and MPEG-DASH with GPU decoding.
 
 # Media Player SDK .NET — Video Playback for WPF, MAUI & WinForms
 
 Media Player SDK .NET is a video player SDK for C# that embeds video and audio playback in WPF, WinForms, MAUI, Avalonia and Unity apps. It plays H.264, HEVC and AV1 files and RTSP, HLS and MPEG-DASH streams, with hardware-accelerated decoding, on Windows, macOS, Linux, Android and iOS.
+
+Quick start in C#: open a local file or an RTSP/HLS stream in a WPF or WinForms app with MediaPlayerCoreX — the Quick Start sample below is the complete pipeline. [Jump to the Quick Start sample](https://www.visioforge.com/media-player-sdk-net#quick-start) · [Build a C# video player for WPF and WinForms](https://www.visioforge.com/help/docs/dotnet/mediaplayer/guides/video-player-csharp/)
 
 [Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.exe?src=site)[Also for macOS (.pkg)](https://files.visioforge.com/trials/visioforge_sdks_installer_dotnet_setup.pkg?src=site) [Get the Trial](/download)
 
@@ -5744,7 +5750,9 @@ OSD, frame grabber, VR/360 video, motion detection
 
 ### SDK structure
 
-The SDK allows developers to select specific video and audio sources, apply a range of effects for processing, and then route the media for rendering. It is versatile and accommodates different UI frameworks by providing a unique VideoView control for each one — whether WPF, WinForms, MAUI, Uno Platform, Avalonia, or others — ensuring seamless integration and display of media within various application interfaces.
+The SDK allows developers to select specific video and audio sources, apply a range of effects for processing, and then route the media for rendering.
+
+The SDK ships two playback engines: MediaPlayerCoreX on GStreamer (Windows, macOS, Linux, Android and iOS) and the Windows-only MediaPlayerCore on DirectShow. It is versatile and accommodates different UI frameworks by providing a unique VideoView control for each one — whether WPF, WinForms, MAUI, Uno Platform, Avalonia, or others — ensuring seamless integration and display of media within various application interfaces.
 
 Inputs
 
@@ -5786,6 +5794,8 @@ Media Player SDK .NET is a C# library for playing video and audio files and netw
 The SDK opens MP4, MKV, MOV, AVI, MPEG-TS and WMV files with H.264, HEVC, AV1 or VP9 video. It also plays RTSP, RTMP, SRT, HLS and MPEG-DASH streams from cameras and media servers. Hardware decoding in MediaPlayerCoreX uses NVIDIA NVDEC, Intel Quick Sync or Direct3D 11/12 on Windows (Direct3D also covers AMD GPUs), VideoToolbox on macOS and iOS, VA-API on Linux and MediaCodec on Android; formats no GPU decoder handles are decoded in software on the CPU.
 
 For example, a WPF or MAUI app can open an RTSP camera, seek a recorded MP4 and draw a text overlay on the picture. Video views exist for WPF, WinForms, MAUI, Avalonia and Uno Platform, and a Unity package brings the same engine to Unity 6. Installation starts with the VisioForge.DotNet.MediaPlayer NuGet package.
+
+[Compare Media Player SDK .NET with LibVLCSharp →](/compare/media-player-vs-libvlcsharp)
 
 ### Media playback pipeline
 
@@ -6088,7 +6098,7 @@ View Code
 //
 // Linux/Ubuntu (x64):
 //   - VisioForge.CrossPlatform.Core.Linux.x64
-//   - Requires GStreamer 1.22.0+ installed (apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad)
+//   - Requires GStreamer 1.20+ installed (1.22+ for some features, such as the OpenCV blocks and the ONVIF audio backchannel); apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad
 //
 // Android:
 //   - VisioForge.CrossPlatform.Core.Android
@@ -6208,7 +6218,11 @@ Flexible licensing options for every project
 
 Annual licenses include 12 months of updates. Lifetime·Team licenses include minor and major updates for the product lifetime.
 
-[Bundles from €700/year](https://www.visioforge.com/media-player-sdk-net#bundles)
+.NET Bundle Professional: from €700/year
+
+Media Player Professional with Media Blocks, Video Capture and Video Edit — all four SDKs in one bundle.
+
+[Compare .NET bundles](https://www.visioforge.com/media-player-sdk-net#bundles)
 
 Developer1 developerWorkgroupup to 3 developersLifetime·Team LicenseBest Valueunlimited developers · one location
 
@@ -6392,13 +6406,25 @@ Annual:€700
 
 vs €1,550 buying them separately
 
+Buy Now
+
+[💳Subscription — renews yearly](https://buy.stripe.com/eVacMR6wCa8CcdW5li?client_reference_id=src_md)[💶One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/aFa5kE60TgUv11vfSQg7e2d?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-professional&edition=license&period=annual)
+
 Workgroup (annual):€1,400
 
 vs €3,100 buying them separately
 
+Buy Now
+
+[💳Subscription — renews yearly](https://buy.stripe.com/28E14odtl47JbG9eOMg7e34?client_reference_id=src_md)[💶One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/8x29AU4WP0Vx39DfSQg7e35?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-professional&edition=license&period=annual3)
+
 Lifetime:€2,200
 
 vs €5,400 buying them separately
+
+Buy Now
+
+[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/fZubJ2expcEf11v8qog7e36?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-professional&edition=license&period=lifetime)
 
 Includes:
 
@@ -6413,13 +6439,25 @@ Annual:€1,000
 
 vs €2,000 buying them separately
 
+Buy Now
+
+[💳Subscription — renews yearly](https://buy.stripe.com/28ofZ3bQW6Wqb9S5lk?client_reference_id=src_md)[💶One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/cNi14oah9aw725z220g7e2e?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-premium&edition=license&period=annual)
+
 Workgroup (annual):€2,000
 
 vs €4,000 buying them separately
 
+Buy Now
+
+[💳Subscription — renews yearly](https://buy.stripe.com/eVq00k74X0Vx4dH6igg7e37?client_reference_id=src_md)[💶One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/eVqeVedtl47JeSlaywg7e38?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-premium&edition=license&period=annual3)
+
 Lifetime:€3,000
 
 vs €7,200 buying them separately
+
+Buy Now
+
+[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/eVq7sM3SLdIjcKdgWUg7e39?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-premium&edition=license&period=lifetime)
 
 Includes:
 
@@ -11723,7 +11761,7 @@ NDI on Windows covers x86 and x64; it is not available in a native Windows ARM64
 
 ## Media Blocks SDK .NET — Modular Video Pipelines in C#
 **URL:** https://www.visioforge.com/media-blocks-sdk-net
-**Description:** Build C#/.NET media pipelines with 200+ blocks, AI OCR/ANPR, object analytics, Whisper captions, Unity, and GPU acceleration.
+**Description:** Build typed C# media pipelines on GStreamer with 200+ blocks, AI OCR/ANPR, object analytics, Whisper captions, Unity, and GPU acceleration.
 
 # Media Blocks SDK .NET — Build Modular Media Pipelines in C#
 
@@ -11751,11 +11789,30 @@ Works on Windows, macOS, Linux, Android, and iOS with all major .NET UI framewor
 
 GPU-accelerated encoding/decoding with NVIDIA, Intel, and AMD support for maximum performance
 
-Media Blocks SDK .NET is the pipeline layer of the VisioForge .NET stack: instead of configuring one ready-made component, you assemble an application from individual blocks — a source, any number of processing blocks, and one or more sinks — and connect them with MediaBlocksPipeline.Connect.
+Media Blocks SDK .NET is the pipeline layer of the VisioForge .NET stack: instead of configuring one ready-made component, you assemble an application from typed C# blocks — a source, any number of processing blocks, and one or more sinks — and connect them with MediaBlocksPipeline.Connect.
 
 The 200+ blocks cover file and webcam sources, RTSP and ONVIF IP cameras with PTZ, Blackmagic DeckLink, Basler and FLIR industrial cameras, colour correction, deinterlacing, chroma key, overlays and audio processing, AI inference, recording to MP4, MKV, MOV, WebM, MPEG-TS and MXF, and streaming over HLS, RTMP, RTSP, SRT and NDI.
 
 A single pipeline can record, stream and preview at the same time by splitting the flow through a TeeBlock. The SDK installs from the VisioForge.DotNet.MediaBlocks NuGet package and runs on Windows, macOS, Linux, Android and iOS with WinForms, WPF, MAUI, Uno Platform, Avalonia and Unity.
+
+### Minimal pipeline: file → decoder → renderer
+
+C#
+
+Collapse
+
+Copy
+
+```csharp
+var pipeline = new MediaBlocksPipeline();
+var source = new UniversalSourceBlock(await UniversalSourceSettings.CreateAsync("video.mp4"));
+var renderer = new VideoRendererBlock(pipeline, videoView);
+pipeline.Connect(source, renderer);
+await pipeline.StartAsync();
+await pipeline.StopAsync();
+```
+
+[Simple Player](https://www.visioforge.com/media-blocks-sdk-net#simple-player)[RTSP Preview](https://www.visioforge.com/media-blocks-sdk-net#rtsp-preview)[Capture with Preview](https://www.visioforge.com/media-blocks-sdk-net#capture-with-preview)
 
 Create powerful multimedia applications easily and flexibly with Media Blocks SDK .NET — a modular toolkit that lets you build complex video workflows like a visual constructor (camera → codec → output).
 
@@ -11768,6 +11825,10 @@ The SDK works seamlessly with Unity, WinForms, WPF, MAUI, Uno Platform, and Aval
 ## Built on GStreamer
 
 Media Blocks SDK .NET is a commercial .NET SDK built on GStreamer. Its blocks wrap GStreamer elements in typed C# classes, so you connect sources, encoders and sinks instead of writing string pipelines, and CustomMediaBlock adds any GStreamer element the SDK does not cover. On Windows, macOS, Android and iOS the GStreamer libraries come in the NuGet packages, and on Android the app also references a Java bindings project; on Linux the SDK uses the system GStreamer.
+
+Use it when a pipeline needs an element that has no typed block yet: pass the element name and its properties, or a complete bin description, and connect it like any other block.
+
+[CustomMediaBlock guide →](https://www.visioforge.com/help/docs/dotnet/mediablocks/Guides/custom-mediablock-from-gstreamer-element/)[Build your first pipeline →](https://www.visioforge.com/help/docs/dotnet/mediablocks/GettingStarted/player/)[RTSP player in C# →](https://www.visioforge.com/help/docs/dotnet/mediablocks/Guides/rtsp-player-csharp/)[Full block reference →](/media-blocks-sdk-net/blocks)
 
 [GStreamer for .NET: how the SDK compares with the bindings →](/solutions/gstreamer-dotnet)
 
@@ -12051,7 +12112,11 @@ await _pipeline.StartAsync();
 
 Choose between an annual or a lifetime license
 
-[Bundles from €700/year](https://www.visioforge.com/media-blocks-sdk-net#bundles)
+Media Blocks SDK .NET alone: €500/year — Developer license · .NET Bundle Professional: from €700/year
+
+Professional adds Video Capture, Media Player and Video Edit to the same Media Blocks SDK.
+
+[Compare .NET bundles](https://www.visioforge.com/media-blocks-sdk-net#bundles)
 
 Media Blocks SDK .NET is licensed per developer in three forms.
 
@@ -12117,7 +12182,7 @@ All paid licenses include royalty-free distribution rights.
 
 ## 💰 Save More with Bundle Packages
 
-This product is included in our cost-effective bundle packages. Get more products for less than buying them separately.
+Media Blocks SDK .NET is the same in both bundles. What changes is the other three SDKs: Professional includes their Professional editions, Premium their Premium editions.
 
 ### .NET Bundle Professional
 
@@ -12125,13 +12190,25 @@ Annual:€700
 
 vs €1,550 buying them separately
 
+Buy Now
+
+[💳Subscription — renews yearly](https://buy.stripe.com/eVacMR6wCa8CcdW5li?client_reference_id=src_md)[💶One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/aFa5kE60TgUv11vfSQg7e2d?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-professional&edition=license&period=annual)
+
 Workgroup (annual):€1,400
 
 vs €3,100 buying them separately
 
+Buy Now
+
+[💳Subscription — renews yearly](https://buy.stripe.com/28E14odtl47JbG9eOMg7e34?client_reference_id=src_md)[💶One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/8x29AU4WP0Vx39DfSQg7e35?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-professional&edition=license&period=annual3)
+
 Lifetime:€2,200
 
 vs €5,400 buying them separately
+
+Buy Now
+
+[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/fZubJ2expcEf11v8qog7e36?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-professional&edition=license&period=lifetime)
 
 Includes:
 
@@ -12146,13 +12223,25 @@ Annual:€1,000
 
 vs €2,000 buying them separately
 
+Buy Now
+
+[💳Subscription — renews yearly](https://buy.stripe.com/28ofZ3bQW6Wqb9S5lk?client_reference_id=src_md)[💶One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/cNi14oah9aw725z220g7e2e?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-premium&edition=license&period=annual)
+
 Workgroup (annual):€2,000
 
 vs €4,000 buying them separately
 
+Buy Now
+
+[💳Subscription — renews yearly](https://buy.stripe.com/eVq00k74X0Vx4dH6igg7e37?client_reference_id=src_md)[💶One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/eVqeVedtl47JeSlaywg7e38?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-premium&edition=license&period=annual3)
+
 Lifetime:€3,000
 
 vs €7,200 buying them separately
+
+Buy Now
+
+[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/eVq7sM3SLdIjcKdgWUg7e39?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-premium&edition=license&period=lifetime)
 
 Includes:
 
@@ -12501,7 +12590,9 @@ Create a MediaBlocksPipeline instance, add source blocks (file, camera, RTSP, sc
 
 Yes. Media Blocks SDK .NET is a commercial .NET SDK built on GStreamer. You work with typed blocks rather than the raw GStreamer API, and CustomMediaBlock adds any GStreamer element or bin description to a pipeline. The GStreamer libraries ship in the VisioForge.CrossPlatform.Core.\* NuGet packages on Windows, macOS, Android and iOS.
 
-On Android the app also references a Java bindings project from the VisioForge samples repository. On Linux the SDK uses the distribution's GStreamer, version 1.22 or later (Ubuntu 24.04 ships 1.24), installed with the distribution's package manager, plus the VisioForge.CrossPlatform.Core.Linux.x64 or VisioForge.CrossPlatform.Core.Linux.arm64 package.
+On Android the app also references a Java bindings project from the VisioForge samples repository.
+
+On Linux the SDK uses the distribution's GStreamer: 1.20 or later for the base X and Pipeline scenarios, and 1.22 or later for the features that need it, such as the OpenCV blocks and the ONVIF audio backchannel (Ubuntu 22.04 ships 1.20; Ubuntu 24.04 ships 1.24). Install it with the distribution's package manager, plus the VisioForge.CrossPlatform.Core.Linux.x64 or VisioForge.CrossPlatform.Core.Linux.arm64 package.
 
 ### Does Media Blocks SDK work on macOS, Linux, and mobile platforms?
 

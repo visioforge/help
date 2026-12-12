@@ -33,7 +33,7 @@ video:
 
 El Media Player SDK para .NET es una API de reproductor de video en C# que le permite reproducir archivos de video y audio, streams de red (RTSP, HLS, MPEG-DASH) y contenido especial como videos de 360 grados en sus aplicaciones .NET. Reemplaza el código de reproducción DirectShow de bajo nivel y la integración con Windows Media Player SDK con una API async moderna — abra un archivo, inicie la reproducción y controle la búsqueda y el volumen en pocas líneas de C#.
 
-El SDK usa decodificación basada en GStreamer con aceleración por hardware y se ejecuta en Windows, macOS, Linux, Android e iOS. Ya sea que necesite construir un reproductor de video de escritorio, integrar reproducción de medios en una app de kiosko o transmitir feeds RTSP desde cámaras IP, la API lo cubre.
+El SDK tiene dos motores de reproducción. **MediaPlayerCoreX** es el motor multiplataforma: decodificación basada en GStreamer con aceleración por hardware en Windows, macOS, Linux, Android e iOS. **MediaPlayerCore** es el motor clásico, solo para Windows: reproducción DirectShow con filtros FFMPEG o VLC opcionales y compatibilidad con DVD. Ya sea que necesite construir un reproductor de vídeo de escritorio, integrar la reproducción multimedia en una aplicación de kiosco o transmitir flujos RTSP desde cámaras IP, la API lo cubre.
 
 ## Inicio rápido
 
@@ -72,6 +72,8 @@ await VisioForgeX.InitSDKAsync();
 ```
 
 ### 3. Reproducir video en C# (ejemplo mínimo)
+
+El ejemplo usa el motor multiplataforma **MediaPlayerCoreX** (la API X).
 
 ```csharp
 using VisioForge.Core;
@@ -274,6 +276,8 @@ Ver: [Modo Bucle y Reproducción por Rango de Posición](guides/loop-and-positio
 | Linux x64, ARM64 | Avalonia, Consola | Decodificación basada en GStreamer |
 | Android | MAUI | Via integración MAUI |
 | iOS | MAUI | Via integración MAUI |
+
+Todas las plataformas anteriores usan **MediaPlayerCoreX**; el motor **MediaPlayerCore**, solo para Windows, añade la reproducción DirectShow.
 
 Para implementaciones multiplataforma, consulte la [Guía del reproductor Avalonia](guides/avalonia-player.md) (escritorio, incluye Linux) o la [Guía del reproductor .NET MAUI](guides/maui-player.md) (móvil + escritorio).
 

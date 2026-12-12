@@ -28,6 +28,7 @@ Changes and updates for all .NET SDKs.
 
 ## 2026.12.12
 
+* [Core] Fixed: frames tagged RGB or RGBA came out of `BitmapHelper.VideoFrameToBitmap`, `ToBitmap`, `RAWVideoFrameToBitmap` and `RAWImageToBitmap` with red and blue swapped, as those methods copied such a frame into the BGR/BGRA layout GDI+ uses without reordering it; it is now reordered. A frame whose colour conversion is unavailable (VisioForge_VAP or VisioForge_MFPX missing or failing) now throws ArgumentOutOfRangeException naming the cause in those four methods and in the SkiaHelper snapshot converters (such as those of VideoCaptureCoreX and MediaPlayerCoreX), and the snapshot and frame-callback paths skip it with one error line, instead of producing a black or garbage bitmap.
 * [Media Blocks SDK .NET] Fixed: `UniversalSourceBlockV2` threw "No media info available" for settings created with `ignoreMediaInfoReader: true`; it now plays the first video, audio and subtitle stream of a file, and a requested stream the file lacks no longer stops playback.
 
 ## 2026.12.11

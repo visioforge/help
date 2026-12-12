@@ -595,9 +595,11 @@ Key properties and parameters for `UniversalSourceSettings`:
 - `StartPosition` (`TimeSpan?`): Sets the starting position for playback.
 - `StopPosition` (`TimeSpan?`): Sets the stopping position for playback.
 - `VideoCustomFrameRate` (`VideoFrameRate?`): If set, video frames will be dropped or duplicated to match this custom frame rate.
-- `UseAdvancedEngine` (bool): If `true` (default, except Android where it's `false`), uses an advanced engine with stream selection support. With `false` (the classic engine) `MediaPlayerCoreX.Audio_Stream_Select` still switches the audio track, on Android too; video stream selection needs the advanced engine.
+- `UseAdvancedEngine` (bool): If `true` (default, except Android where it's `false`), uses an advanced engine with stream selection support. With `false` (the classic engine) `MediaPlayerCoreX.Audio_Stream_Select` still switches the audio track, on Android too; video stream selection needs the advanced engine. `UniversalSourceBlockV2` ignores it.
 - `DisableHWDecoders` (bool): If `true` (default `false`, except Android where it's `true`), hardware-accelerated decoders will be disabled, forcing software decoding.
 - `MPEGTSProgramNumber` (int): For MPEG-TS streams, specifies the program number to select (default -1, meaning automatic selection or first program).
+- `PreferredAudioStreamIndex` (`int?`), `PreferredAudioLanguage` (string): the audio track an HLS or DASH stream with several tracks plays. Read by `UniversalSourceBlockV2` only, as described in [Universal Source Block V2](#universal-source-block-v2).
+- `SSLStrict` (bool, default `false`) and `TrustedCertificateSHA256` (string, default `null`): the certificate check of an `https` source when `UniversalSourceBlockV2` plays these settings, as described in [Universal Source Block V2](#universal-source-block-v2). By default any certificate is accepted, as `UniversalSourceBlock` plays: set `SSLStrict` to `true` to refuse one the system does not trust (`UniversalSourceSettingsV2` checks it by default). `ReadInfoAsync()` and `CreateAsync(System.Uri ...)` read the media information with the same check: pass `sslStrict: true` or `trustedCertificateSHA256` to the `CreateAsync` overload that takes it. `UniversalSourceBlock` ignores both.
 - `ReadInfoAsync()`: Asynchronously reads media file information (`MediaFileInfo`). This is called internally by `CreateAsync` unless `ignoreMediaInfoReader` is true.
 - `GetInfo()`: Gets the cached `MediaFileInfo`.
 
@@ -3823,6 +3825,13 @@ Name: UniversalSourceBlockV2.
 | `TrustedCertificateSHA256` | `string` | `null` | The SHA-256 fingerprint (64 hex digits; case, `:` and spaces ignored) of the one certificate an `https` file source accepts besides those the system trusts, such as a NAS's self-signed certificate the user chose to trust. When set, the certificate is always checked (`SSLStrict` is ignored), and a server showing any other certificate fails before a request is sent, so a password in the address never reaches it. `CreateAsync` reads the media information with the same pin: pass `trustedCertificateSHA256` to its overload. Needs GStreamer 1.24+ with libsoup 3; with an older one only system-trusted certificates pass |
 | `PreferredAudioStreamIndex` | `int?` | `null` | HLS/DASH with several audio tracks: the index in `GetInfo().AudioStreams` of the track to play on `AudioOutputs[0]`. Wins over `PreferredAudioLanguage` |
 | `PreferredAudioLanguage` | `string` | `null` | HLS/DASH with several audio tracks: the language of the track to play on `AudioOutputs[0]`, ISO 639-1 or 639-2 (`fr` = `fra`), case-insensitive; the first track in that language |
+
+The block also takes `UniversalSourceSettings`: `new UniversalSourceBlockV2(settings)` plays it as `UniversalSourceSettingsV2` with the same values. What only `UniversalSourceSettings` does works here too: a URL given as a string, an address `System.Uri` cannot parse (`srt://:8888` listens on port 8888), `ignoreMediaInfoReader`, a WebDAV path (`\\server@SSL\...`), and a pipeline document that saves the settings. The members `UniversalSourceSettingsV2` does not have are ignored: `UseAdvancedEngine`, `MPEGTSProgramNumber`, `AudioPassthrough` and `EnableSCTE35`. `UniversalSourceSettings.SSLStrict` is `false` by default, so an `https` source plays without the certificate check unless you set it to `true` or set `TrustedCertificateSHA256`. The block's `Settings` property is `null` when it is built from `UniversalSourceSettings`.
+
+```csharp
+var settings = await UniversalSourceSettings.CreateAsync("srt://:8888");
+var source = new UniversalSourceBlockV2(settings);
+```
 
 An NDI sender plays from an `ndi://` URI: `ndi://<host>:<port>/` connects to the sender's address (the port is required), and `ndi:///<MACHINE (Source)>` finds the sender by its full NDI name, URL-encoded. When the URI has both, the name is used.
 

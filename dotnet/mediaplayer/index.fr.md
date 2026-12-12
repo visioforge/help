@@ -33,7 +33,7 @@ video:
 
 Le Media Player SDK pour .NET est une API de lecteur vidéo en C# qui vous permet de lire des fichiers vidéo et audio, des flux réseau (RTSP, HLS, MPEG-DASH) et des contenus spéciaux comme les vidéos à 360 degrés dans vos applications .NET. Il remplace le code de lecture DirectShow bas niveau et l'intégration du SDK Windows Media Player par une API async moderne — ouvrez un fichier, démarrez la lecture, et contrôlez le positionnement et le volume en quelques lignes de C#.
 
-Le SDK utilise un décodage basé sur GStreamer avec accélération matérielle et s'exécute sur Windows, macOS, Linux, Android et iOS. Que vous deviez créer un lecteur vidéo de bureau, intégrer la lecture multimédia dans une application kiosque, ou diffuser des flux RTSP depuis des caméras IP, l'API couvre tout cela.
+Le SDK dispose de deux moteurs de lecture. **MediaPlayerCoreX** est le moteur multiplateforme : décodage basé sur GStreamer avec accélération matérielle sous Windows, macOS, Linux, Android et iOS. **MediaPlayerCore** est le moteur classique, réservé à Windows : lecture DirectShow avec filtres FFMPEG ou VLC en option et prise en charge des DVD. Que vous deviez créer un lecteur vidéo de bureau, intégrer la lecture multimédia dans une application kiosque ou diffuser des flux RTSP depuis des caméras IP, l'API couvre tout cela.
 
 ## Démarrage rapide
 
@@ -72,6 +72,8 @@ await VisioForgeX.InitSDKAsync();
 ```
 
 ### 3. Lire une vidéo en C# (exemple minimal)
+
+L'exemple utilise le moteur multiplateforme **MediaPlayerCoreX** (l'API X).
 
 ```csharp
 using VisioForge.Core;
@@ -274,6 +276,8 @@ Voir : [Mode boucle et lecture par plage de position](guides/loop-and-position-r
 | Linux x64, ARM64 | Avalonia, Console | Décodage basé sur GStreamer |
 | Android | MAUI | Via l'intégration MAUI |
 | iOS | MAUI | Via l'intégration MAUI |
+
+Toutes les plateformes ci-dessus utilisent **MediaPlayerCoreX** ; le moteur **MediaPlayerCore**, réservé à Windows, ajoute la lecture DirectShow.
 
 Pour les implémentations multiplateformes, consultez le [Guide du lecteur Avalonia](guides/avalonia-player.md) (bureau, inclut Linux) ou le [Guide du lecteur .NET MAUI](guides/maui-player.md) (mobile + bureau).
 

@@ -2,7 +2,7 @@
 
 > VisioForge provides enterprise-grade .NET SDKs for comprehensive video/audio processing, built on proven native libraries (FFmpeg, GStreamer) with managed wrappers. Cross-platform support for Windows, macOS, Linux, iOS, and Android.
 
-**Generated:** 2026-12-11 19:09:52 UTC (b7b5eb09b97)
+**Generated:** 2026-12-12 17:46:12 UTC (3f46d337ee9)
 
 ## MCP Server (for AI coding agents)
 
@@ -18,9 +18,9 @@ The MCP server returns surgical answers (single API class, single code example);
 ## Products
 
 - [Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net): Royalty-free .NET video capture SDK for Windows, macOS, Linux, Android, iOS. Record webcams, RTSP/ONVIF IP cameras and screens to MP4 in C#. Free 30-day trial.
-- [Media Player SDK .NET](https://www.visioforge.com/media-player-sdk-net): Video player SDK for C# / .NET: H.264, HEVC, AV1, RTSP, HLS, DASH with GPU decoding. MAUI, Avalonia and Unity apps on Windows, macOS, Android and iOS.
+- [Media Player SDK .NET](https://www.visioforge.com/media-player-sdk-net): Video player SDK for C# / .NET: MediaPlayerCoreX on GStreamer (Windows, macOS, Linux, Android, iOS) and MediaPlayerCore on DirectShow (Windows). H.264, HEVC, AV1, RTSP, HLS and MPEG-DASH with GPU decoding.
 - [Video Edit SDK .NET](https://www.visioforge.com/video-edit-sdk-net): C# video editor library for .NET: cut and merge clips on a timeline, add transitions, titles and effects, export MP4 with GPU encoding. Cross-platform.
-- [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net): Build C#/.NET media pipelines with 200+ blocks, AI OCR/ANPR, object analytics, Whisper captions, Unity, and GPU acceleration.
+- [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net): Build typed C# media pipelines on GStreamer with 200+ blocks, AI OCR/ANPR, object analytics, Whisper captions, Unity, and GPU acceleration.
 - [Virtual Camera SDK](https://www.visioforge.com/virtual-camera-sdk): Add a virtual webcam and microphone to your Windows app. Zoom, OBS and browser apps see them as real devices. C#, C++ and Delphi. Free trial.
 - [Video Encryption SDK](https://www.visioforge.com/video-encryption-sdk): Encrypt video/audio files with AES-256 and custom keys in C# / .NET. DRM-level protection for distributed and on-device content. Free 30-day trial.
 - [Video Fingerprinting SDK](https://www.visioforge.com/video-fingerprinting-sdk): On-premise video fingerprinting SDK. Detect duplicates, piracy, and content matches in live streams. .NET for Windows/macOS/Linux, C++ for Windows/Linux.
@@ -212,6 +212,7 @@ The following products from the old price list are no longer sold:
 - [Install VisioForge .NET SDKs in MAUI Apps via NuGet](https://www.visioforge.com/help/docs/dotnet/install/maui/): Add video capture, playback, and editing to .NET MAUI apps. NuGet setup for Windows, Android, iOS, and macOS with VisioForge VideoView controls.
 - [RTSP Stream Viewer and IP Camera Player in C# .NET](https://www.visioforge.com/help/docs/dotnet/mediablocks/Guides/rtsp-player-csharp/): Build an RTSP stream viewer and IP camera player in C# with VisioForge Media Blocks SDK — live preview, ONVIF discovery, and passthrough recording.
 - [.NET MAUI Video Player in C# — iOS, Android, Windows](https://www.visioforge.com/help/docs/dotnet/mediaplayer/guides/maui-player/): Build a .NET MAUI video player in C# that runs on iOS, Android, macOS, and Windows from one codebase using VisioForge Media Player SDK's VideoView control.
+- [C# Video Player for WinForms & WPF — Seek & Volume Controls](https://www.visioforge.com/help/docs/dotnet/mediaplayer/guides/video-player-csharp/): Build a C# video player for Windows WinForms or WPF desktop apps with VisioForge Media Player SDK .NET — seeking, volume, speed, and subtitle support.
 - [IP Camera Integration in C# .NET — RTSP/ONVIF Guides](https://www.visioforge.com/help/docs/dotnet/videocapture/video-sources/ip-cameras/): Connect IP cameras over RTSP and ONVIF in C# / .NET. Authentication, multi-stream, discovery, reconnect. Complete samples for all major brands.
 - [Record Webcam to MP4 in C# WPF with H.264 and AAC Audio](https://www.visioforge.com/help/docs/dotnet/videocapture/video-tutorials/video-capture-webcam-mp4-wpf/): Build a WPF window in XAML that previews a webcam and records it to MP4 with GPU H.264 and AAC, using VisioForge Video Capture SDK. C# code and video.
 
