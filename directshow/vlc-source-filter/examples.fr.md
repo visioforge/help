@@ -1229,10 +1229,11 @@ public partial class MainForm : Form
 
 ### Problème : erreur « Class not registered »
 
-**Solution** : enregistrez la version du filtre VLC Source correspondant à votre application (x86 ou x64) :
+**Solution** : enregistrez la version du filtre VLC Source correspondant à votre application (x86, x64 ou ARM64) :
 ```bash
 regsvr32 VisioForge_VLC_Source.ax
 regsvr32 VisioForge_VLC_Source_x64.ax
+regsvr32 VisioForge_VLC_Source_arm64.ax
 ```
 
 ### Problème : le nombre de pistes audio/sous-titres renvoie 0

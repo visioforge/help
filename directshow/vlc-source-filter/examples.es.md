@@ -1229,10 +1229,11 @@ public partial class MainForm : Form
 
 ### Problema: Error "Class not registered"
 
-**Solución**: Registre la compilación de VLC Source que corresponda a su aplicación (x86 o x64):
+**Solución**: Registre la compilación de VLC Source que corresponda a su aplicación (x86, x64 o ARM64):
 ```bash
 regsvr32 VisioForge_VLC_Source.ax
 regsvr32 VisioForge_VLC_Source_x64.ax
+regsvr32 VisioForge_VLC_Source_arm64.ax
 ```
 
 ### Problema: El Recuento de Pistas de Audio/Subtítulos Devuelve 0

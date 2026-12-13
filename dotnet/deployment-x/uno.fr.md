@@ -110,8 +110,8 @@ Ajoutez les paquets suivants à votre projet :
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.11]"/>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.13]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.13]"/>
 </ItemGroup>
 ```
 
@@ -217,8 +217,8 @@ Voici un exemple complet de fichier `.csproj` pour une application Uno Platform 
   
   <!-- Références principales VisioForge -->
   <ItemGroup>
-    <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.11]"/>
-    <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.11]"/>
+    <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.13]"/>
+    <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.13]"/>
   </ItemGroup>
   
   <!-- Plateforme Windows -->

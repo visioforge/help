@@ -46,7 +46,7 @@ Este filtro no es el que se describe en [Interfaz de FFmpeg Encoder (IVFFFMPEGEn
 
 ## Límites de plataforma y de uso
 
-- Solo Windows, como filtro DirectShow, en compilaciones x86 y x64. No hay compilación ARM64.
+- Solo Windows, como filtro DirectShow, en compilaciones x86, x64 y ARM64. La compilación ARM64, `VisioForge_FFMPEG_Encoder_ARM64.ax`, se instala con el setup Encoding Filters Pack ARM64. Su FFmpeg no tiene los codificadores NVENC, QuickSync ni AMF: en ARM64, use `H264_MF`, `HEVC_MF` u `OPENH264` para el video.
 - El filtro necesita a su lado las DLL de FFmpeg de su misma arquitectura; consulte [Archivos redistribuibles de FFMPEG Encoder](../../deployment/redistributable-files.md#codificador-ffmpeg).
 - Establezca la configuración del pin después de conectarlo y antes de ejecutar el grafo. Se lee al abrir la salida, en el paso de detenido a pausado o en ejecución; un cambio mientras el grafo se ejecuta se aplica en la siguiente ejecución.
 - Un ajuste que el codificador rechaza hace fallar esa apertura: `IMediaControl::Run` (o `Pause`) devuelve un HRESULT de error y no se escribe ningún archivo. El motivo se escribe en la salida de depuración (`OutputDebugString`, visible en DebugView), por ejemplo `Session open failed: libvorbis has no option 'no_such_option'`.

@@ -34,6 +34,7 @@ Avec le LVC, vous pouvez créer une application similaire à OBS Studio.
 Le guide [Studio de diffusion en direct en C#](../Guides/live-streaming-studio-csharp.md) en construit une pas à pas : sources, scènes en direct, enregistrement MP4 et diffusion sur YouTube et Facebook.
 Le guide [Habillage graphique et incrustations vidéo en direct en C#](../Guides/live-video-overlays-csharp.md) ajoute des bandeaux de titre, un défilant, un logo, une horloge et des transitions animées sur le mixage.
 Le guide [Incrustation chroma et plateau virtuel en C#](../Guides/chroma-key-virtual-set-csharp.md) incruste un clip sur fond vert au-dessus de l'écran ou d'une vidéo et règle la clé pendant le mixage.
+Le guide [Mélangeur multicaméra en C#](../Guides/multi-camera-switcher-csharp.md) commute en direct des caméras NDI, RTSP et DeckLink, l'audio suivant la coupe, vers le SDI et un fichier MP4 à la fois.
 
 Chaque source et chaque sortie possède un identifiant unique utilisable pour les ajouter et les retirer en temps réel.
 
@@ -309,6 +310,21 @@ else
 {
     src.Dispose();
 }
+```
+
+### Volume et sourdine par entrée
+
+`Input_AudioVolume_Set(input, volume)` règle le niveau d'une entrée dans le mixage audio (0.0 pour le silence, 1.0 par défaut, jusqu'à 10.0), et `Input_AudioMute_Set(input, mute)` la coupe ou la rétablit ; une entrée coupée garde son volume pour le moment où elle est rétablie. Les deux acceptent toute entrée avec de l'audio - `LVCAudioInput` ou `LVCVideoAudioInput` - avant `StartAsync` ou pendant le mixage, et conservent la valeur après un arrêt et un redémarrage ; elles renvoient `false` pour une entrée sans audio dans ce compositeur. La valeur est oubliée quand l'entrée est retirée.
+
+```csharp
+// L'audio suit la vidéo : seule la caméra à l'antenne est entendue.
+foreach (var camera in cameras)
+{
+    _compositor.Input_AudioMute_Set(camera, camera != programCamera);
+}
+
+// Ou garder le micro du présentateur dans le mixage à mi-niveau.
+_compositor.Input_AudioVolume_Set(microphoneInput, 0.5);
 ```
 
 ## Sortie vidéo LVC

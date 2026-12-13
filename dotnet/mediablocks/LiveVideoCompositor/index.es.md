@@ -34,6 +34,7 @@ Usando el LVC, puede crear una aplicación similar a OBS Studio.
 La guía [Estudio de streaming en vivo en C#](../Guides/live-streaming-studio-csharp.md) construye una paso a paso: fuentes, escenas en vivo, grabación MP4 y streaming a YouTube y Facebook.
 La guía [Gráficos de emisión y superposiciones de vídeo en vivo en C#](../Guides/live-video-overlays-csharp.md) añade rótulos, un ticker, un logotipo, un reloj y transiciones animadas sobre la mezcla.
 La guía [Clave de croma y un plató virtual en C#](../Guides/chroma-key-virtual-set-csharp.md) recorta un clip de pantalla verde sobre la pantalla o un vídeo y ajusta la clave mientras la mezcla se ejecuta.
+La guía [Conmutador multicámara en C#](../Guides/multi-camera-switcher-csharp.md) conmuta cámaras NDI, RTSP y DeckLink en directo, con el audio siguiendo al corte, hacia SDI y un archivo MP4 a la vez.
 
 Cada fuente y salida tiene su identificador único que puede usarse para agregar y eliminar fuentes y salidas en tiempo real.
 
@@ -309,6 +310,21 @@ else
 {
     src.Dispose();
 }
+```
+
+### Volumen y silencio por entrada
+
+`Input_AudioVolume_Set(input, volume)` fija el nivel de una entrada en la mezcla de audio (0.0 es silencio, 1.0 el valor predeterminado, hasta 10.0), e `Input_AudioMute_Set(input, mute)` la silencia o le devuelve el sonido; una entrada silenciada conserva su volumen para cuando se reactive. Ambos aceptan cualquier entrada con audio - `LVCAudioInput` o `LVCVideoAudioInput` - antes de `StartAsync` o con el compositor en marcha, y conservan el valor tras detener e iniciar de nuevo; devuelven `false` para una entrada sin audio en este compositor. El valor se descarta al quitar la entrada.
+
+```csharp
+// El audio sigue al vídeo: solo se oye la cámara en programa.
+foreach (var camera in cameras)
+{
+    _compositor.Input_AudioMute_Set(camera, camera != programCamera);
+}
+
+// O mantener el micrófono del presentador en la mezcla a la mitad de nivel.
+_compositor.Input_AudioVolume_Set(microphoneInput, 0.5);
 ```
 
 ## Salida de Video LVC

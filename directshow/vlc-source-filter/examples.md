@@ -1229,10 +1229,11 @@ public partial class MainForm : Form
 
 ### Issue: "Class not registered" Error
 
-**Solution**: Register the VLC Source build that matches your application (x86 or x64):
+**Solution**: Register the VLC Source build that matches your application (x86, x64 or ARM64):
 ```bash
 regsvr32 VisioForge_VLC_Source.ax
 regsvr32 VisioForge_VLC_Source_x64.ax
+regsvr32 VisioForge_VLC_Source_arm64.ax
 ```
 
 ### Issue: Audio/Subtitle Track Count Returns 0

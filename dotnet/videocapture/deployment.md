@@ -156,7 +156,7 @@ For complete control over the deployment process or in environments with specifi
 - VisioForge_FFMPEG_Source.ax / VisioForge_FFMPEG_Source_x64.ax; on Windows ARM64, VisioForge_FFMPEG_Source_ARM64.ax in the app's `arm64` folder
 - VisioForge_FFMPEG_Encoder.ax / VisioForge_FFMPEG_Encoder_x64.ax for file output through [`FFMPEGOutput`](../general/output-formats/ffmpeg.md), `WebMOutput`, `FLACOutput`, `OGGVorbisOutput` and `SpeexOutput`
 - Requires all files from Redist\FFMPEG folder (Redist\FFMPEG\arm64 for ARM64) and PATH variable updates
-- The SDK setup installs the x86 and x64 FFMPEG Source `.ax` files once for every VisioForge product, in `Program Files\Common Files\VisioForge\FFMPEG Source\x64` and `Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86` (`Program Files\Common Files\VisioForge\FFMPEG Source\x86` on 32-bit Windows), not in Redist\FFMPEG (the ARM64 one stays in Redist\FFMPEG\arm64): copy them from there, or take them from the `VisioForge.DotNet.Core.Redist.FFMPEG.<arch>` NuGet package
+- The SDK setup installs the x86 and x64 FFMPEG Source `.ax` files once for every VisioForge product, in `Program Files\Common Files\VisioForge\FFMPEG Source 2026.12\x64` and `Program Files (x86)\Common Files\VisioForge\FFMPEG Source 2026.12\x86` (`Program Files\Common Files\VisioForge\FFMPEG Source 2026.12\x86` on 32-bit Windows), not in Redist\FFMPEG (the ARM64 one stays in Redist\FFMPEG\arm64): copy them from there, or take them from the `VisioForge.DotNet.Core.Redist.FFMPEG.<arch>` NuGet package
 
 **RTSP/RTMP/HTTP Source Support:**
 

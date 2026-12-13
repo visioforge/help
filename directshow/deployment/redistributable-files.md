@@ -37,6 +37,7 @@ The same `.ax` file also contains the FFMPEG Video Decoder filter (CLSID `{934BB
 - `swscale-10.dll` - Video scaling and color conversion
 - `cacert.pem` - Root certificates; required for https://, rtmps:// and tls:// sources
 - `dav1d-license.txt` - dav1d license notice, shipped with the FFmpeg libraries
+- `libxml2-license.txt` - libxml2 license notice, shipped with the FFmpeg libraries
 **Visual C++ runtime** (next to the filter, see Dependencies):
 - `msvcp140.dll`
 - `vcruntime140.dll`
@@ -52,6 +53,7 @@ The same `.ax` file also contains the FFMPEG Video Decoder filter (CLSID `{934BB
 - `swscale-10.dll` - 64-bit version
 - `cacert.pem` - Root certificates; required for https://, rtmps:// and tls:// sources
 - `dav1d-license.txt` - dav1d license notice, shipped with the FFmpeg libraries
+- `libxml2-license.txt` - libxml2 license notice, shipped with the FFmpeg libraries
 **Visual C++ runtime** (next to the filter, see Dependencies):
 - `msvcp140.dll`
 - `vcruntime140.dll`
@@ -69,6 +71,7 @@ YourApp\
 │   ├── swscale-10.dll
 │   ├── cacert.pem
 │   ├── dav1d-license.txt
+│   ├── libxml2-license.txt
 │   ├── msvcp140.dll
 │   └── vcruntime140.dll
 └── x64\
@@ -80,6 +83,7 @@ YourApp\
     ├── swscale-10.dll
     ├── cacert.pem
     ├── dav1d-license.txt
+    ├── libxml2-license.txt
     ├── msvcp140.dll
     ├── vcruntime140.dll
     └── vcruntime140_1.dll
@@ -101,7 +105,7 @@ The x86 and x64 FFmpeg DLLs have the same names, so each architecture needs its 
 **Filter** (one per architecture):
 - `VisioForge_VLC_Source.ax` - Main DirectShow filter (x86)
 - `VisioForge_VLC_Source_x64.ax` - Main DirectShow filter (x64)
-- `VisioForge_VLC_Source_arm64.ax` - Main DirectShow filter (ARM64, from the `VisioForge.DotNet.Core.Redist.VLC.arm64` NuGet package; the installer ships x86 and x64)
+- `VisioForge_VLC_Source_arm64.ax` - Main DirectShow filter (ARM64, from the `VisioForge.DotNet.Core.Redist.VLC.arm64` NuGet package; the setup ships x86, x64 and ARM64, and the ARM64 setup is also a [standalone download](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup_arm64.exe))
 
 **VLC Libraries** (required):
 - `libvlc.dll` - VLC core library
@@ -198,10 +202,25 @@ YourApp\
 **Helper Libraries**:
 - `VisioForge_MFP64.dll`
 - `VisioForge_MFPX64.dll`
+#### ARM64
+**Video Processing**:
+- `VisioForge_Video_Effects_Pro_ARM64.ax`
+- `VisioForge_Video_Mixer_ARM64.ax`
+- `VisioForge_Screen_Capture_DD_ARM64.ax`
+**Audio Processing**:
+- `VisioForge_Audio_Enhancer_ARM64.ax`
+- `VisioForge_Audio_Mixer_ARM64.ax`
+**Base Filters** (required):
+- `VisioForge_BaseFilters_ARM64.ax`
+**Helper Libraries**:
+- `VisioForge_MFP_ARM64.dll`
+- `VisioForge_MFPX_ARM64.dll`
+
+The ARM64 builds are installed by the standalone ARM64 setup, `visioforge_processing_filters_pack_setup_arm64.exe`; AsyncEx and Audio Effects 4 are x86/x64 only.
 ### FFMPEG Source (replaces LAV Filters)
 Since version 2026.12.2 the Processing Filters Pack installs and registers the FFMPEG Source in place of LAV Filters. One `.ax` file holds three filters: FFMPEG Source (opens a file and outputs decoded video and audio), FFMPEG Video Decoder and FFMPEG Audio Decoder.
 
-On Windows on Arm, 64-bit processes use only the `arm64` module: the FFMPEG Source Filter (ARM64) setup installs and registers it, and the x64 copy is not installed there. The x86 module still installs and registers for 32-bit processes (see [Filter registration](filter-registration.md)).
+On Windows on Arm, 64-bit processes use only the `arm64` module: it is installed and registered by the FFMPEG Source Filter (ARM64) setup or by the Processing Filters Pack ARM64 setup (the same shared component), and the x64 copy is not installed there. The x86 module still installs and registers for 32-bit processes (see [Filter registration](filter-registration.md)).
 The FFMPEG Source is licensed separately from the Processing Filters Pack. Without your own FFMPEG Source license key it runs in trial mode: it draws a watermark on the video it outputs, and in splitter mode its compressed output connects only to the FFMPEG decoders and the VisioForge Encryptor.
 #### x86
 **Filter**:
@@ -217,6 +236,7 @@ The FFMPEG Source is licensed separately from the Processing Filters Pack. Witho
 - `msvcp140.dll`, `vcruntime140.dll` - Visual C++ runtime
 **License**:
 - `dav1d-license.txt` - dav1d license notice
+- `libxml2-license.txt` - libxml2 license notice
 #### x64
 Same files as x86 but 64-bit versions: `VisioForge_FFMPEG_Source_x64.ax` in place of `VisioForge_FFMPEG_Source.ax`, and `vcruntime140_1.dll` in addition.
 ### Installation Directory Structure
@@ -250,6 +270,7 @@ YourApp\
 - `VisioForge_AsyncEx_license.htm` - Async filter license
 - `VisioForge_Audio_Effects_4_note.txt` - Audio effects notes
 - `dav1d-license.txt` - dav1d license notice (in the FFMPEG directory)
+- `libxml2-license.txt` - libxml2 license notice (in the FFMPEG directory)
 ### Total Size
 - **Without the FFMPEG Source**: ~20-30 MB
 - **With the FFMPEG Source**: ~100-110 MB
@@ -345,6 +366,20 @@ YourApp\
 **Intel QuickSync** (optional):
 - `libmfxsw64.dll`
 
+#### ARM64
+
+The Encoding Filters Pack ARM64 setup (`visioforge_encoding_filters_pack_setup_arm64.exe`) installs a smaller set for native ARM64 applications on Windows on Arm:
+
+- `VisioForge_AAC_Encoder_v10_ARM64.ax`
+- `VisioForge_LAME_arm64.ax`
+- `VisioForge_MF_Mux_ARM64.ax`
+- `VisioForge_RTSP_Sink_ARM64.ax`
+- `VisioForge_RTSP_Source_Live555_ARM64.ax`
+- `VisioForge_BaseFilters_ARM64.ax`
+- `VisioForge_MFP_ARM64.dll`, `VisioForge_MFPX_ARM64.dll`, `VisioForge_MFT_ARM64.dll`
+
+The NVENC, H.264 (v9 and v10), MP4 muxer, WebM and RTSP Sink X filters have no ARM64 build. The ARM64 setup cannot be installed beside the x86/x64 pack: their x64 and ARM64 filters register the same CLSIDs. Uninstall one before installing the other. The ARM64 setup has no x86 filters, so on Windows on Arm an x86 application needs the x86/x64 pack instead.
+
 ### FFMPEG Encoder
 
 The FFMPEG Encoder has its own set of FFmpeg libraries:
@@ -370,6 +405,10 @@ The FFMPEG Encoder has its own set of FFmpeg libraries:
 #### x64
 
 Same files as x86 but 64-bit versions.
+
+#### ARM64
+
+`VisioForge_FFMPEG_Encoder_ARM64.ax` with the ARM64 builds of the same FFmpeg libraries (`avdevice-63.dll` is not needed), `cacert.pem`, and the Visual C++ runtime the FFmpeg libraries load, `msvcp140.dll` and `vcruntime140.dll` (ARM64). Keep all of them in the Encoder's folder. This FFmpeg has no NVENC, QuickSync or AMF encoders.
 
 ### Installation Directory Structure
 

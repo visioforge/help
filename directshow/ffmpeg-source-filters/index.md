@@ -44,8 +44,8 @@ Before using the code samples and integrating the filter into your application, 
 
 Our filter comes bundled with all necessary FFMPEG DLLs and provides a feature-rich DirectShow filter interface that supports:
 
-- **Extensive Format Compatibility**: Handle a wide range of video and audio formats including MP4, MKV, AVI, MOV, WMV, FLV, and many others without additional codec installations
-- **Network Stream Support**: Connect to RTSP, RTMP, HTTP, UDP, and TCP streams for live media integration
+- **Extensive Format Compatibility**: Handle a wide range of video and audio formats including MP4, MKV, AVI, MOV, WMV, FLV, and many others, with software AV1 decoding, without additional codec installations
+- **Network Stream Support**: Connect to RTSP, RTMP, HTTP, UDP, and TCP streams for live media integration, and play MPEG-DASH manifests (`.mpd`, a local file or an http/https URL) like any other input
 - **Multiple Stream Management**: Select between video and audio streams in multi-stream media files
 - **Advanced Seeking Capabilities**: Implement precise seeking functionality in your applications
 - **GPU Acceleration**: Utilize hardware acceleration for optimal performance

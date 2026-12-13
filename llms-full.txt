@@ -6,10 +6,10 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-12 17:46:12 UTC (3f46d337ee9)
+**Generated:** 2026-12-13 11:04:13 UTC (c21061a25a7)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 152 of 520 pages
-**Order:** Google Search clicks 2026-08..2026-11 (MARKETING/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)
+**Content:** 151 of 521 pages
+**Order:** Google Search clicks 2026-08..2026-11 (MARKETING/SEO/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)
 
 ---
 
@@ -7459,8 +7459,8 @@ Before using the code samples and integrating the filter into your application, 
 
 Our filter comes bundled with all necessary FFMPEG DLLs and provides a feature-rich DirectShow filter interface that supports:
 
-- **Extensive Format Compatibility**: Handle a wide range of video and audio formats including MP4, MKV, AVI, MOV, WMV, FLV, and many others without additional codec installations
-- **Network Stream Support**: Connect to RTSP, RTMP, HTTP, UDP, and TCP streams for live media integration
+- **Extensive Format Compatibility**: Handle a wide range of video and audio formats including MP4, MKV, AVI, MOV, WMV, FLV, and many others, with software AV1 decoding, without additional codec installations
+- **Network Stream Support**: Connect to RTSP, RTMP, HTTP, UDP, and TCP streams for live media integration, and play MPEG-DASH manifests (`.mpd`, a local file or an http/https URL) like any other input
 - **Multiple Stream Management**: Select between video and audio streams in multi-stream media files
 - **Advanced Seeking Capabilities**: Implement precise seeking functionality in your applications
 - **GPU Acceleration**: Utilize hardware acceleration for optimal performance
@@ -7967,7 +7967,7 @@ dotnet restore
 
 ```
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.13]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.9]"/>
 
   <!-- Optional: MongoDB integration -->
@@ -10794,6 +10794,8 @@ Before using the code samples and integrating the filters into your application,
 
 **Note**: All filters must be properly registered on the system before they can be used in your applications. The installer handles this automatically.
 
+**Windows on Arm**: for native ARM64 applications, install the Encoding Filters Pack ARM64 setup instead. It has the FFMPEG Encoder, AAC encoder (v10), MP3 encoder (LAME), MF Mux, RTSP Sink, RTSP Source and base filters; the other filters have no ARM64 build. It has no x86 filters and cannot be installed beside the x86/x64 pack, so an x86 application on Windows on Arm needs the x86/x64 pack instead. See [Redistributable Files](../deployment/redistributable-files/#encoding-filters-pack).
+
 ---
 
 ## Licensing
@@ -12715,8 +12717,8 @@ The Avalonia template uses central package management, so NuGet writes the versi
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.11" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.13" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.13" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.11" />
   <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.11" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.12.7" />
@@ -14891,7 +14893,7 @@ This technical specification document outlines the system requirements and compa
 
 ## Virtual Camera SDK — Virtual Webcam & Mic for Windows Apps
 **URL:** https://www.visioforge.com/virtual-camera-sdk
-**Description:** Add a virtual webcam and microphone to your Windows app. Zoom, OBS and browser apps see them as real devices. C#, C++ and Delphi. Free trial.
+**Description:** Add a virtual webcam and microphone to your Windows app. Zoom, OBS and browser apps see them as real devices. C#, C++ and Delphi; x86, x64 and ARM64 filters. Free trial.
 
 # Virtual Camera SDK — A Virtual Webcam and Microphone for Your Windows App
 
@@ -17527,6 +17529,8 @@ Before using the code samples and integrating the filters into your application,
 
 **Note**: All filters must be properly registered on the system before they can be used in your applications. The installer handles this automatically.
 
+**Windows on Arm**: an ARM64 setup is available — [visioforge\_processing\_filters\_pack\_setup\_arm64.exe](https://files.visioforge.com/trials/visioforge_processing_filters_pack_setup_arm64.exe). It installs and registers the ARM64 builds of Base Filters, Video Effects Pro, Video Mixer, Audio Mixer, Audio Enhancer and Screen Capture DD; AsyncEx and Audio Effects 4 are x86/x64 only. Install the x86/x64 setup first, then the ARM64 one, so the ARM64 filter registrations are written last. Repairing the x86/x64 pack re-registers its x64 filters, and uninstalling either pack deregisters the other's 64-bit filters, so repair the remaining pack afterwards.
+
 ---
 
 ## Licensing
@@ -17594,7 +17598,7 @@ The filters in this pack do not implement `IVFRegister` and ask for no license k
 
 ### Compatible Operating Systems
 
-- Windows 11, 10, 8.1, 8, and 7 (both 32-bit and 64-bit versions)
+- Windows 11, 10, 8.1, 8, and 7 (32-bit and 64-bit; ARM64 with the ARM64 setup)
 
 ### Development Environment Support
 
@@ -22561,7 +22565,7 @@ See [examples.md](examples/) for the canonical helper pattern reused across mult
 ### Version 2026.10.23
 
 - Updated to VLC v3.0.24 core (FFmpeg 8.1 decoders, upstream security fixes)
-- New native Windows ARM64 build, `VisioForge_VLC_Source_arm64.ax`, available in the `VisioForge.DotNet.Core.Redist.VLC.arm64` NuGet package (the installer remains x86/x64)
+- New native Windows ARM64 build, `VisioForge_VLC_Source_arm64.ax`, available in the `VisioForge.DotNet.Core.Redist.VLC.arm64` NuGet package (the ARM64 installer joined the setup zip in version 2026.11.23.0; a [standalone download](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup_arm64.exe) has been available since 2026.12.12)
 - libVLC 3.0.24 no longer includes the RealRTSP, Schroedinger (Dirac) and SDL\_image modules or the YouTube playlist script, so RealRTSP streams, Dirac video and YouTube page URLs no longer open
 
 ### Version 2026.3.4
@@ -22623,15 +22627,15 @@ See [examples.md](examples/) for the canonical helper pattern reused across mult
 
 
 
-## FFmpeg Source DirectShow Filter — MP4, HEVC, VP9, GPU Decode
+## FFmpeg Source DirectShow Filter — MP4, HEVC, AV1, GPU Decode
 **URL:** https://www.visioforge.com/ffmpeg-source-directshow-filter
-**Description:** Professional FFmpeg-based DirectShow source filter. Play MP4, HEVC, VP9, ProRes with NVIDIA/Intel/AMD GPU decoding. HLS, SRT streams supported.
+**Description:** Professional FFmpeg-based DirectShow source filter for Windows x86, x64 and ARM64. Play MP4, HEVC, AV1, VP9, ProRes with NVIDIA/Intel/AMD GPU decoding. HLS, DASH, SRT streams supported.
 
 # FFmpeg Source DirectShow Filter — Universal Media Decoder for DirectShow Apps
 
 FFmpeg Source DirectShow Filter is a DirectShow source filter that decodes media with FFmpeg in any Windows DirectShow app. It opens MP4, MKV, WebM, MPEG-TS and AVI files and RTSP, RTMP and HLS streams. GPU decoding runs on NVIDIA, Intel and AMD cards, and the filter has .NET, C++ and Delphi APIs.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_ffmpeg_source_filter_setup.exe?src=site)[View Pricing](https://www.visioforge.com/ffmpeg-source-directshow-filter#pricing)[Code Samples on GitHub](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_ffmpeg_source_filter_setup.exe?src=site)[Windows ARM64 trial](https://files.visioforge.com/trials/visioforge_ffmpeg_source_filter_setup_arm64.exe?src=site)[View Pricing](https://www.visioforge.com/ffmpeg-source-directshow-filter#pricing)[Code Samples on GitHub](https://github.com/visioforge/directshow-samples)
 
 From €250/year · Lifetime from €750 [Bundles from €750/year](https://www.visioforge.com/ffmpeg-source-directshow-filter#bundles)
 
@@ -22655,7 +22659,7 @@ Seamless integration with any DirectShow application for professional media play
 
 ### Comprehensive Format Support
 
--   Video Formats:MP4, AVI, MPEG, MPEG-TS, MKV, WebM, and many other formats
+-   Video Formats:MP4, AVI, MPEG, MPEG-TS, AV1, MKV, WebM, and many other formats
 -   Audio Formats:AAC/M4A, MP3, OGG, Speex, FLAC and more
 -   Codec Support:Internal video and audio decoders provided by FFmpeg
 -   Custom Processing:Video/audio FFmpeg filters support with advanced configuration
@@ -22664,7 +22668,7 @@ Seamless integration with any DirectShow application for professional media play
 
 -   GPU Acceleration:GPU-accelerated video decoding for optimal performance
 -   Multithreading:Efficient multithreaded processing for smooth playback
--   Platform Support:Both x86 and x64 versions available
+-   Platform Support:x86, x64 and ARM64 (Windows on ARM) versions available
 -   DirectShow Integration:Seamless integration with the DirectShow architecture
 
 ### Developer-Friendly SDK
@@ -22682,11 +22686,11 @@ Seamless integration with any DirectShow application for professional media play
 
 -   Windows:Windows 11, Windows 10
 -   Windows Server:Windows Server 2016 and later versions
--   Architecture:x86 and x64 support
+-   Architecture:x86, x64 and ARM64 support
 
 ### How to Install
 
-1.  Download the installer from the downloads section
+1.  Download the installer from the downloads section (on Windows on ARM, the ARM64 setup)
 2.  Run with administrator privileges for proper registration
 3.  The filter will be automatically registered with Windows
 4.  Add references to your project and start coding
@@ -22785,7 +22789,7 @@ Professional features for specialized media processing scenarios:
 
 Enable GPU-accelerated video decoding for optimal performance (enabled by default):
 
--   • **NVIDIA NVDEC:** Automatic detection and usage for H.264/H.265 decoding
+-   • **NVIDIA NVDEC:** Automatic detection and usage for H.264/H.265/AV1 decoding
 -   • **Intel Quick Sync Video:** Intel integrated GPU acceleration support
 -   • **AMD VCE:** AMD hardware video decoding acceleration
 -   • **Software Fallback:** Automatic fallback to CPU decoding when needed
@@ -23039,6 +23043,7 @@ Professional
 
 -   • ProRes (All variants)
 -   • DNxHD/DNxHR
+-   • AV1
 -   • HEVC/H.265
 -   • VP9
 -   • Cinema DNG
@@ -23075,6 +23080,7 @@ Professional
 -   • RTSP
 -   • RTMP/RTMPS
 -   • HLS (M3U8)
+-   • DASH
 -   • UDP/RTP
 -   • MMS
 -   • FTP
@@ -23094,7 +23100,7 @@ Professional
 
 Add support for 200+ media formats with hardware acceleration and professional features. Try the FFmpeg Source DirectShow Filter today!
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_ffmpeg_source_filter_setup.exe?src=site)[View Sample Projects](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_ffmpeg_source_filter_setup.exe?src=site)[Windows ARM64 trial](https://files.visioforge.com/trials/visioforge_ffmpeg_source_filter_setup_arm64.exe?src=site)[View Sample Projects](https://github.com/visioforge/directshow-samples)
 
 ## System Requirements
 
@@ -23104,7 +23110,7 @@ Windows 11, Windows 10, Windows Server 2016 and later
 
 ### Hardware Requirements
 
--   x86 or x64 processor
+-   x86, x64 or ARM64 processor
 -   Minimum 2GB RAM (4GB or more recommended)
 
 ### Optional (for hardware acceleration)
@@ -23117,11 +23123,11 @@ Windows 11, Windows 10, Windows Server 2016 and later
 
 ### What is the FFmpeg Source DirectShow Filter?
 
-The FFmpeg Source DirectShow Filter is a professional media decoder built on the FFmpeg library that integrates into any DirectShow application. It acts as a source filter in a DirectShow filter graph. It plays 200+ video and audio formats, including MP4, MKV, WebM, AVI, HEVC, VP9 and ProRes, without installing additional codec packs.
+The FFmpeg Source DirectShow Filter is a professional media decoder built on the FFmpeg library that integrates into any DirectShow application. It acts as a source filter in a DirectShow filter graph. It plays 200+ video and audio formats, including MP4, MKV, WebM, AVI, HEVC, AV1, VP9 and ProRes, without installing additional codec packs.
 
 ### What media formats and codecs are supported?
 
-The filter supports all formats provided by FFmpeg, including containers like MP4, AVI, MKV, WebM, MPEG-TS, MOV, FLV, and OGG. Video codecs include H.264, H.265/HEVC, VP8, VP9, MPEG-1/2/4, ProRes, and DNxHD. Audio codecs include AAC, MP3, FLAC, Vorbis, Opus, Speex, AC3, and DTS. Custom FFmpeg filters are also supported for advanced processing.
+The filter supports all formats provided by FFmpeg, including containers like MP4, AVI, MKV, WebM, MPEG-TS, MOV, FLV, and OGG. Video codecs include H.264, H.265/HEVC, VP8, VP9, AV1, MPEG-1/2/4, ProRes, and DNxHD. Audio codecs include AAC, MP3, FLAC, Vorbis, Opus, Speex, AC3, and DTS. Custom FFmpeg filters are also supported for advanced processing.
 
 ### Does it support hardware-accelerated GPU decoding?
 
@@ -23129,7 +23135,7 @@ Yes. The filter supports NVIDIA NVDEC, Intel Quick Sync Video, and AMD VCE hardw
 
 ### Can I play network streams and IP cameras?
 
-Yes. The filter supports HTTP, HTTPS, RTSP, RTMP, HLS, UDP/RTP, and SRT streaming protocols. You can play live streams from IP cameras, media servers, and streaming services by passing the stream URL to the filter's IFileSourceFilter::Load method. Configurable connection timeouts, buffering strategies, and RTSP transport options (TCP/UDP) are available.
+Yes. The filter supports HTTP, HTTPS, RTSP, RTMP, HLS, DASH, UDP/RTP, and SRT streaming protocols. You can play live streams from IP cameras, media servers, and streaming services by passing the stream URL to the filter's IFileSourceFilter::Load method. Configurable connection timeouts, buffering strategies, and RTSP transport options (TCP/UDP) are available.
 
 ### Which programming languages are supported?
 
@@ -23137,7 +23143,7 @@ The filter provides APIs for C# (.NET Framework 4.0+ and .NET 5+), VB.NET, C++, 
 
 ### Which Windows versions are compatible?
 
-The filter runs on Windows 10, Windows 11, and Windows Server 2016 and later. Both 32-bit (x86) and 64-bit (x64) architectures are supported. The filter integrates with any DirectShow-based application and is compatible with GraphEdit and GraphStudioNext for visual testing.
+The filter runs on Windows 10, Windows 11, and Windows Server 2016 and later. Both 32-bit (x86) and 64-bit (x64) architectures are supported. Windows on ARM uses the native ARM64 build from its own setup, which cannot be installed beside the x64 one. The filter integrates with any DirectShow-based application and is compatible with GraphEdit and GraphStudioNext for visual testing.
 
 ### How does it compare to the VLC Source DirectShow Filter?
 
@@ -23790,8 +23796,8 @@ The Uno template uses central package management, so NuGet writes the versions t
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.11" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.11" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.13" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.13" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.11" />
   <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.11" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.11" />
@@ -24049,13 +24055,13 @@ By following this comprehensive guide, you should be able to smoothly install an
 
 ## VLC Source DirectShow Filter — Play 100+ Formats in Any App
 **URL:** https://www.visioforge.com/vlc-source-directshow-filter
-**Description:** Use VLC engine as a DirectShow source filter. Play network streams, tricky codecs, and niche formats in any DirectShow app via VLC's proven decoders.
+**Description:** Use VLC engine as a DirectShow source filter on Windows x86, x64 and ARM64. Play network streams, tricky codecs, and niche formats in any DirectShow app via VLC's proven decoders.
 
 # VLC Source DirectShow Filter — Play 100+ Formats in DirectShow Applications
 
 VLC Source DirectShow Filter is a DirectShow source filter that plays media in Windows DirectShow apps through bundled libVLC. It opens MKV, MP4 and MPEG-TS files and RTSP, HLS, SRT and HTTP streams, decodes HEVC, VP9 and AV1 with DXVA2 or D3D11, and has C++, C# and Delphi APIs.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup.zip?src=site)[View Pricing](https://www.visioforge.com/vlc-source-directshow-filter#pricing)[Code Samples on GitHub](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup.zip?src=site)[Windows ARM64 trial](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup_arm64.exe?src=site)[View Pricing](https://www.visioforge.com/vlc-source-directshow-filter#pricing)[Code Samples on GitHub](https://github.com/visioforge/directshow-samples)
 
 From €250/year · Lifetime from €750 [Bundles from €750/year](https://www.visioforge.com/vlc-source-directshow-filter#bundles)
 
@@ -24129,7 +24135,7 @@ Native support for C++, C#, VB.NET, and Delphi with comprehensive sample applica
 
 ### High Performance
 
-Optimized multithreading support with hardware acceleration capabilities. Available in both x86 and x64 architectures.
+Optimized multithreading support with hardware acceleration capabilities. Available for x86, x64 and ARM64 architectures.
 
 ### Hardware-Accelerated GPU Decoding
 
@@ -24409,6 +24415,7 @@ This SDK incorporates libVLC library licensed under LGPL v2.1. Your applications
 
 -   x86 (32-bit)
 -   x64 (64-bit)
+-   ARM64 (Windows on ARM)
 -   Mixed-mode applications
 -   COM-compatible environments
 
@@ -24452,7 +24459,7 @@ Yes. The filter supports DXVA2 (Windows native), NVIDIA NVDEC, Intel Quick Sync 
 
 ### Which Windows versions are compatible?
 
-The filter runs on Windows 10, Windows 11, and Windows Server 2016 and later. Both 32-bit (x86) and 64-bit (x64) architectures are supported, including mixed-mode applications and COM-compatible environments.
+The filter runs on Windows 10, Windows 11, and Windows Server 2016 and later. Both 32-bit (x86) and 64-bit (x64) architectures are supported, including mixed-mode applications and COM-compatible environments. The trial zip holds x86, x64 and ARM64 setups, and the ARM64 setup for Windows on ARM is also a separate download. The ARM64 setup cannot be installed beside the x64 one.
 
 ### What are the differences between the trial and commercial versions?
 
@@ -24466,7 +24473,7 @@ Use the IVlcSrc COM interface to manage audio and subtitle tracks. Call GetAudio
 
 Join thousands of developers who use VLC Source DirectShow Filter to play any media format in their Windows applications. Try it free for 30 days.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup.zip?src=site)[View Sample Code](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup.zip?src=site)[Windows ARM64 trial](https://files.visioforge.com/trials/visioforge_vlc_source_filter_setup_arm64.exe?src=site)[View Sample Code](https://github.com/visioforge/directshow-samples)
 
 ---END OF PAGE---
 
@@ -25273,7 +25280,7 @@ Buy Now
 
 [FFmpeg Source DirectShow Filter](/ffmpeg-source-directshow-filter#pricing)
 
-MP4, HEVC, VP9, GPU Decode
+MP4, HEVC, AV1, GPU Decode
 
 LicenseDeveloper: €250 yearWorkgroup: €500 yearLifetime·Team: €750 lifetimeSource codeLifetime·Team: €1,500 lifetime
 
@@ -29224,7 +29231,7 @@ This guide walks you through building a full-featured video player application i
 ## Required NuGet Packages
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.13]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 ```
@@ -34020,7 +34027,7 @@ Its code: [video-player-short-wpf on GitHub](https://github.com/visioforge/.Net-
 - [VisioForge.CrossPlatform.Libav.Windows.x64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64/) — the FFmpeg (libav) codecs that many formats decode through
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.13]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
 ```
@@ -35066,8 +35073,8 @@ The main project, `SimplePlayerMVVM.csproj`, targets multiple platforms. Key pac
   <PackageReference Include="Avalonia.Android" Version="12.1.6" />
  </ItemGroup>
  <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.11]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.13]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.13]"/>
  </ItemGroup>
 </Project>
 ```
@@ -39014,7 +39021,7 @@ Video Capture SDK .NET relies on native libraries to access webcam devices and p
 Main SDK package:
 
 ```
-<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.13]"/>
 ```
 
 ### Platform-Specific Redist Packages
@@ -41625,7 +41632,7 @@ All cross-platform targets use a GStreamer-backed decoding pipeline with hardwar
 Main SDK package (always required):
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.13]"/>
 ```
 
 Windows x64 native runtime:
@@ -41666,8 +41673,8 @@ Android and iOS:
 Optional UI framework packages — add whichever you target:
 
 ```
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.11]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.13]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.13]"/>
 ```
 
 Full per-IDE install walkthrough: [install/index.md](../../install/).
@@ -41825,7 +41832,7 @@ Claude Code: `claude mcp add --transport http visioforge-sdk https://mcp.visiofo
 One package ships both engines — `VideoEditCoreX` and the legacy `VideoEditCore` live side by side in it, so the engine is a code-level choice, not a packaging one:
 
 ```
-<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.13]"/>
 ```
 
 It pulls in `VisioForge.DotNet.Core` as a dependency; you do not need to reference `Core` separately.
@@ -41986,7 +41993,7 @@ Claude Code: `claude mcp add --transport http visioforge-sdk https://mcp.visiofo
 Main SDK package (all platforms):
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.13]"/>
 ```
 
 Windows x64 runtime (pick x86 for 32-bit apps):
@@ -42028,8 +42035,8 @@ Android and iOS:
 UI integration packages (optional, per framework):
 
 ```
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.11]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.13]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.13]"/>
 ```
 
 Full install walkthrough: [install/index.md](../../install/).
@@ -42318,9 +42325,11 @@ The recommended method for end-users is to use the official installer.
 **Available Installers**:
 
 - `visioforge_ffmpeg_source_filter_setup.exe` - FFMPEG Source Filter
-- `visioforge_vlc_source_sdk_setup_x86.exe`, `visioforge_vlc_source_sdk_setup_x64.exe` - VLC Source Filter
+- `visioforge_vlc_source_sdk_setup_x86.exe`, `visioforge_vlc_source_sdk_setup_x64.exe`, `visioforge_vlc_source_sdk_setup_arm64.exe` - VLC Source Filter
 - `visioforge_processing_filters_pack_setup.exe` - Processing Filters Pack
-- `visioforge_encoding_filters_pack_setup.exe` - Encoding Filters Pack
+- `visioforge_processing_filters_pack_setup_arm64.exe` - Processing Filters Pack (Windows on Arm)
+- `visioforge_encoding_filters_pack_setup.exe` - Encoding Filters Pack (x86 and x64)
+- `visioforge_encoding_filters_pack_setup_arm64.exe` - Encoding Filters Pack ARM64, for native ARM64 applications on Windows on Arm
 - `visioforge_virtual_camera_sdk_setup.exe` - Virtual Camera SDK
 
 **Installation Steps**:
@@ -42358,13 +42367,15 @@ regsvr32 /u "C:\Path\To\Filter.ax"
 
 ```
 REM x86
-regsvr32 "C:\Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86\VisioForge_FFMPEG_Source.ax"
+regsvr32 "C:\Program Files (x86)\Common Files\VisioForge\FFMPEG Source 2026.12\x86\VisioForge_FFMPEG_Source.ax"
 
 REM x64
-regsvr32 "C:\Program Files\Common Files\VisioForge\FFMPEG Source\x64\VisioForge_FFMPEG_Source_x64.ax"
+regsvr32 "C:\Program Files\Common Files\VisioForge\FFMPEG Source 2026.12\x64\VisioForge_FFMPEG_Source_x64.ax"
 ```
 
 **Windows on Arm:** 64-bit processes use only the `arm64` module. The .NET SDK, Processing Filters Pack and Video Encryption SDK setups do not install or register the x64 copy on Arm, and an x64-emulated process has no FFMPEG Source (build the app for ARM64); the x86 module still installs and registers for 32-bit processes. Install the FFMPEG Source Filter (ARM64) setup; it registers `arm64\VisioForge_FFMPEG_Source_ARM64.ax`.
+
+The Processing Filters Pack has its own ARM64 setup, `visioforge_processing_filters_pack_setup_arm64.exe`; it installs and registers the ARM64 builds of Base Filters, Video Effects Pro, Video Mixer, Audio Mixer, Audio Enhancer and Screen Capture DD. Install the x86/x64 pack setup first, then the ARM64 setup, so the ARM64 filter registrations are written last. Repairing or reinstalling the x86/x64 pack registers its x64 filters again and hides the ARM64 ones from 64-bit processes; repair or reinstall the ARM64 setup afterwards. Uninstalling either pack also deregisters the other's 64-bit filters; repair the remaining pack afterwards.
 
 **VLC Source Filter**:
 
@@ -42374,6 +42385,9 @@ regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge VLC Source DirectShow SDK
 
 REM x64
 regsvr32 "C:\Program Files\VisioForge\VisioForge VLC Source DirectShow SDK x64\Redist\x64\VisioForge_VLC_Source_x64.ax"
+
+REM ARM64
+regsvr32 "C:\Program Files\VisioForge\VisioForge VLC Source DirectShow SDK ARM64\Redist\arm64\VisioForge_VLC_Source_arm64.ax"
 ```
 
 **Processing Filters Pack** (multiple filters):
@@ -42390,6 +42404,10 @@ regsvr32 "C:\Program Files\VisioForge\VisioForge Processing Filters Pack\Redist\
 REM Audio Enhancer
 regsvr32 "C:\Program Files\VisioForge\VisioForge Processing Filters Pack\Redist\Filters\VisioForge_Audio_Enhancer.ax"
 regsvr32 "C:\Program Files\VisioForge\VisioForge Processing Filters Pack\Redist\Filters\VisioForge_Audio_Enhancer_x64.ax"
+
+REM Windows on Arm (64-bit regsvr32 registers the ARM64 builds)
+regsvr32 "C:\Program Files\VisioForge\VisioForge Processing Filters Pack ARM64\Redist\Filters\VisioForge_Video_Effects_Pro_ARM64.ax"
+regsvr32 "C:\Program Files\VisioForge\VisioForge Processing Filters Pack ARM64\Redist\Filters\VisioForge_Video_Mixer_ARM64.ax"
 ```
 
 **Encoding Filters Pack** (multiple filters):
@@ -42410,6 +42428,13 @@ regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Red
 REM MP4 Muxer
 regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Redist\Filters\VisioForge_MP4_Muxer.ax"
 regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Redist\Filters\VisioForge_MP4_Muxer_x64.ax"
+```
+
+The Encoding Filters Pack ARM64 setup registers its filters with the 64-bit `regsvr32`, for example:
+
+```
+regsvr32 "C:\Program Files\VisioForge\VisioForge Encoding Filters Pack ARM64\Redist\Filters\VisioForge_AAC_Encoder_v10_ARM64.ax"
+regsvr32 "C:\Program Files\VisioForge\VisioForge Encoding Filters Pack ARM64\Redist\FFMPEG\VisioForge_FFMPEG_Encoder_ARM64.ax"
 ```
 
 **Virtual Camera SDK**:
@@ -42489,7 +42514,7 @@ HRESULT UnregisterFilter(const wchar_t* filterPath)
 // Usage
 int main()
 {
-    const wchar_t* filterPath = L"C:\\Program Files\\Common Files\\VisioForge\\FFMPEG Source\\x64\\VisioForge_FFMPEG_Source_x64.ax";
+    const wchar_t* filterPath = L"C:\\Program Files\\Common Files\\VisioForge\\FFMPEG Source 2026.12\\x64\\VisioForge_FFMPEG_Source_x64.ax";
     HRESULT hr = RegisterFilter(filterPath);
     if (SUCCEEDED(hr))
     {
@@ -42661,7 +42686,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        string filterPath = @"C:\Program Files\Common Files\VisioForge\FFMPEG Source\x64\VisioForge_FFMPEG_Source_x64.ax";
+        string filterPath = @"C:\Program Files\Common Files\VisioForge\FFMPEG Source 2026.12\x64\VisioForge_FFMPEG_Source_x64.ax";
 
         try
         {
@@ -42923,10 +42948,10 @@ if %errorLevel% neq 0 (
 )
 
 REM Folders where the VisioForge setups install the shared FFMPEG Source filter (x64, x86 and ARM64)
-set INSTALL_PATH_X64=%CommonProgramW6432%\VisioForge\FFMPEG Source\x64
-set INSTALL_PATH_ARM64=%CommonProgramW6432%\VisioForge\FFMPEG Source\arm64
-set INSTALL_PATH_X86=%CommonProgramFiles(x86)%\VisioForge\FFMPEG Source\x86
-if not defined CommonProgramW6432 set INSTALL_PATH_X86=%CommonProgramFiles%\VisioForge\FFMPEG Source\x86
+set INSTALL_PATH_X64=%CommonProgramW6432%\VisioForge\FFMPEG Source 2026.12\x64
+set INSTALL_PATH_ARM64=%CommonProgramW6432%\VisioForge\FFMPEG Source 2026.12\arm64
+set INSTALL_PATH_X86=%CommonProgramFiles(x86)%\VisioForge\FFMPEG Source 2026.12\x86
+if not defined CommonProgramW6432 set INSTALL_PATH_X86=%CommonProgramFiles%\VisioForge\FFMPEG Source 2026.12\x86
 set FAILED=
 set FOUND=
 
@@ -42987,10 +43012,10 @@ if %errorLevel% neq 0 (
     exit /b 1
 )
 
-set INSTALL_PATH_X64=%CommonProgramW6432%\VisioForge\FFMPEG Source\x64
-set INSTALL_PATH_ARM64=%CommonProgramW6432%\VisioForge\FFMPEG Source\arm64
-set INSTALL_PATH_X86=%CommonProgramFiles(x86)%\VisioForge\FFMPEG Source\x86
-if not defined CommonProgramW6432 set INSTALL_PATH_X86=%CommonProgramFiles%\VisioForge\FFMPEG Source\x86
+set INSTALL_PATH_X64=%CommonProgramW6432%\VisioForge\FFMPEG Source 2026.12\x64
+set INSTALL_PATH_ARM64=%CommonProgramW6432%\VisioForge\FFMPEG Source 2026.12\arm64
+set INSTALL_PATH_X86=%CommonProgramFiles(x86)%\VisioForge\FFMPEG Source 2026.12\x86
+if not defined CommonProgramW6432 set INSTALL_PATH_X86=%CommonProgramFiles%\VisioForge\FFMPEG Source 2026.12\x86
 set FAILED=
 set FOUND=
 
@@ -43754,7 +43779,7 @@ For complete control over the deployment process or in environments with specifi
 - VisioForge\_FFMPEG\_Source.ax / VisioForge\_FFMPEG\_Source\_x64.ax; on Windows ARM64, VisioForge\_FFMPEG\_Source\_ARM64.ax in the app's `arm64` folder
 - VisioForge\_FFMPEG\_Encoder.ax / VisioForge\_FFMPEG\_Encoder\_x64.ax for file output through [`FFMPEGOutput`](../../general/output-formats/ffmpeg/), `WebMOutput`, `FLACOutput`, `OGGVorbisOutput` and `SpeexOutput`
 - Requires all files from Redist\FFMPEG folder (Redist\FFMPEG\arm64 for ARM64) and PATH variable updates
-- The SDK setup installs the x86 and x64 FFMPEG Source `.ax` files once for every VisioForge product, in `Program Files\Common Files\VisioForge\FFMPEG Source\x64` and `Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86` (`Program Files\Common Files\VisioForge\FFMPEG Source\x86` on 32-bit Windows), not in Redist\FFMPEG (the ARM64 one stays in Redist\FFMPEG\arm64): copy them from there, or take them from the `VisioForge.DotNet.Core.Redist.FFMPEG.<arch>` NuGet package
+- The SDK setup installs the x86 and x64 FFMPEG Source `.ax` files once for every VisioForge product, in `Program Files\Common Files\VisioForge\FFMPEG Source 2026.12\x64` and `Program Files (x86)\Common Files\VisioForge\FFMPEG Source 2026.12\x86` (`Program Files\Common Files\VisioForge\FFMPEG Source 2026.12\x86` on 32-bit Windows), not in Redist\FFMPEG (the ARM64 one stays in Redist\FFMPEG\arm64): copy them from there, or take them from the `VisioForge.DotNet.Core.Redist.FFMPEG.<arch>` NuGet package
 
 **RTSP/RTMP/HTTP Source Support:**
 
@@ -44076,1196 +44101,6 @@ To simplify DirectShow filter registration, you can use the `reg_special.exe` ut
 ---
 
 For additional code samples and implementation examples, visit our [GitHub repository](https://github.com/visioforge/). If you encounter any difficulties with deployment, please contact [technical support](https://helpdesk.visioforge.com/helpdesk/my-tickets/new) for personalized assistance.
-
----END OF PAGE---
-
-
-
-## Deploy DirectShow Filters with WiX, NSIS, and Inno Setup
-**URL:** https://www.visioforge.com/help/docs/directshow/deployment/installer-integration/
-**Description:** Step-by-step installer integration for VisioForge DirectShow filters. WiX, NSIS, Inno Setup, and InstallShield examples with COM registration custom actions.
-**Tags:** DirectShow, C++, Windows
-
-# Installer Integration Guide
-
-## Overview
-
-This guide provides comprehensive instructions for integrating VisioForge DirectShow filters into Windows installers. It covers multiple installer technologies, custom actions for filter registration, dependency management, and best practices.
-
----
-
-## Prerequisites
-
-Before creating an installer, ensure you understand:
-
-- [Redistributable Files](../redistributable-files/) - Files to include in installer
-- [Filter Registration](../filter-registration/) - Registration mechanisms
-- Target platform architecture (x86/x64)
-- Visual C++ Redistributable requirements
-
----
-
-## Installer Technologies Overview
-
-### WiX Toolset
-
-**Best For**: Enterprise applications, MSI-based deployments, IT automation
-
-**Advantages**:
-
-- XML-based declarative syntax
-- Native MSI support
-- Excellent Windows Installer integration
-- Group Policy deployment support
-- Active development and community
-
-**Requirements**:
-
-- WiX Toolset 3.x or 4.x
-- Visual Studio integration (optional)
-- .wixproj project files
-
-[View WiX Examples →](#wix-toolset-examples)
-
----
-
-### NSIS (Nullsoft Scriptable Install System)
-
-**Best For**: Lightweight installers, custom UI, portable applications
-
-**Advantages**:
-
-- Small installer size
-- Highly customizable
-- Simple scripting language
-- No runtime dependencies
-- Fast execution
-
-**Requirements**:
-
-- NSIS 3.x compiler
-- .nsi script files
-
-[View NSIS Examples →](#nsis-examples)
-
----
-
-### InstallShield
-
-**Best For**: Commercial applications, complex installations, advanced features
-
-**Advantages**:
-
-- Professional GUI designer
-- Built-in prerequisites detection
-- Multi-platform support
-- Suite/bundle creation
-- Visual Studio integration
-
-**Requirements**:
-
-- InstallShield Limited Edition (Visual Studio) or Professional
-- .ism project files
-
-[View InstallShield Guide →](#installshield-integration)
-
----
-
-### Inno Setup
-
-**Best For**: Simple installers, small applications, freeware
-
-**Advantages**:
-
-- Free and open-source
-- Pascal scripting support
-- Unicode support
-- Good documentation
-- Active community
-
-**Requirements**:
-
-- Inno Setup 6.x compiler
-- .iss script files
-
-[View Inno Setup Examples →](#inno-setup-examples)
-
----
-
-## WiX Toolset Examples
-
-### Basic Filter Installation
-
-Create a complete WiX installer for a DirectShow filter with automatic registration.
-
-#### Product.wxs
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="*"
-           Name="MyApp with DirectShow Filters"
-           Language="1033"
-           Version="1.0.0.0"
-           Manufacturer="Your Company"
-           UpgradeCode="YOUR-GUID-HERE">
-
-    <Package InstallerVersion="200"
-             Compressed="yes"
-             InstallScope="perMachine"
-             Platform="x64" />
-
-    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
-
-    <MediaTemplate EmbedCab="yes" />
-
-    <!-- Installation directory structure -->
-    <Directory Id="TARGETDIR" Name="SourceDir">
-      <Directory Id="ProgramFiles64Folder">
-        <Directory Id="INSTALLFOLDER" Name="MyApp">
-          <Directory Id="FilterFolder" Name="Filters" />
-        </Directory>
-      </Directory>
-    </Directory>
-
-    <!-- Feature definition -->
-    <Feature Id="ProductFeature" Title="MyApp" Level="1">
-      <ComponentGroupRef Id="FilterComponents" />
-      <ComponentGroupRef Id="ApplicationComponents" />
-    </Feature>
-
-    <!-- Links VCRedist.wxs, so its runtime check runs -->
-    <PropertyRef Id="VCREDIST2022_X64" />
-
-    <!-- Custom actions for registration -->
-    <CustomAction Id="RegisterFilters"
-                  Directory="FilterFolder"
-                  ExeCommand="cmd.exe /c regsvr32 /s VisioForge_FFMPEG_Source_x64.ax"
-                  Execute="deferred"
-                  Impersonate="no"
-                  Return="check" />
-
-    <CustomAction Id="UnregisterFilters"
-                  Directory="FilterFolder"
-                  ExeCommand="cmd.exe /c regsvr32 /s /u VisioForge_FFMPEG_Source_x64.ax"
-                  Execute="deferred"
-                  Impersonate="no"
-                  Return="ignore" />
-
-    <!-- Rollback: unregister the filter if the install fails after RegisterFilters -->
-    <CustomAction Id="RegisterFiltersRollback"
-                  Directory="FilterFolder"
-                  ExeCommand="cmd.exe /c regsvr32 /s /u VisioForge_FFMPEG_Source_x64.ax"
-                  Execute="rollback"
-                  Impersonate="no"
-                  Return="ignore" />
-
-    <!-- Rollback of an uninstall: register the filter again -->
-    <CustomAction Id="UnregisterFiltersRollback"
-                  Directory="FilterFolder"
-                  ExeCommand="cmd.exe /c regsvr32 /s VisioForge_FFMPEG_Source_x64.ax"
-                  Execute="rollback"
-                  Impersonate="no"
-                  Return="ignore" />
-
-    <InstallExecuteSequence>
-      <Custom Action="RegisterFiltersRollback" Before="RegisterFilters">NOT Installed</Custom>
-      <Custom Action="RegisterFilters" After="InstallFiles">NOT Installed OR REINSTALL</Custom>
-      <Custom Action="UnregisterFiltersRollback" Before="UnregisterFilters">REMOVE="ALL"</Custom>
-      <Custom Action="UnregisterFilters" Before="RemoveFiles">REMOVE="ALL"</Custom>
-    </InstallExecuteSequence>
-
-  </Product>
-</Wix>
-```
-
-#### Filters.wxs (Component Definition)
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Fragment>
-    <ComponentGroup Id="FilterComponents" Directory="FilterFolder">
-
-      <!-- FFMPEG Source Filter -->
-      <Component Id="FFMPEGSourceFilter" Guid="YOUR-GUID-1">
-        <File Id="FFMPEGSourceAX"
-              Source="$(var.SourceDir)\VisioForge_FFMPEG_Source_x64.ax"
-              KeyPath="yes" />
-      </Component>
-
-      <!-- FFmpeg Dependencies (VCRedist.wxs checks for the VC++ 2015-2022 runtime) -->
-      <Component Id="FFMPEGLibraries" Guid="YOUR-GUID-2">
-        <File Id="avcodec63" Source="$(var.SourceDir)\avcodec-63.dll" />
-        <File Id="avformat63" Source="$(var.SourceDir)\avformat-63.dll" />
-        <File Id="avutil61" Source="$(var.SourceDir)\avutil-61.dll" />
-        <File Id="swresample7" Source="$(var.SourceDir)\swresample-7.dll" />
-        <File Id="swscale10" Source="$(var.SourceDir)\swscale-10.dll" />
-        <File Id="cacert" Source="$(var.SourceDir)\cacert.pem" />
-        <File Id="dav1dLicense" Source="$(var.SourceDir)\dav1d-license.txt" />
-      </Component>
-
-    </ComponentGroup>
-  </Fragment>
-</Wix>
-```
-
-#### VCRedist.wxs (Prerequisite Check)
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Fragment>
-
-    <!-- Detect Visual C++ Redistributable 2015-2022 -->
-    <Property Id="VCREDIST2022_X64">
-      <RegistrySearch Id="VCRedist2022x64"
-                      Root="HKLM"
-                      Key="SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64"
-                      Name="Installed"
-                      Type="raw"
-                      Win64="no" />
-    </Property>
-
-    <Condition Message="This application requires Visual C++ 2015-2022 Redistributable (x64). Please install it from https://aka.ms/vs/17/release/vc_redist.x64.exe">
-      <![CDATA[Installed OR VCREDIST2022_X64 = "#1"]]>
-    </Condition>
-
-  </Fragment>
-</Wix>
-```
-
-#### Building WiX Installer
-
-```
-# Using WiX 3.x command line
-candle.exe -arch x64 Product.wxs Filters.wxs VCRedist.wxs -ext WixUIExtension
-light.exe -out MyApp.msi Product.wixobj Filters.wixobj VCRedist.wixobj -ext WixUIExtension
-
-# Using WiX 4.x (newer syntax); convert the WiX 3 sources above first: wix convert *.wxs
-wix build -arch x64 Product.wxs Filters.wxs VCRedist.wxs -ext WixToolset.UI.wixext -out MyApp.msi
-```
-
----
-
-### Advanced WiX: Self-Extracting Bundle
-
-Create a bundle that includes Visual C++ Redistributable.
-
-#### Bundle.wxs
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
-     xmlns:bal="http://schemas.microsoft.com/wix/BalExtension"
-     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
-  <Bundle Name="MyApp Complete Setup"
-          Version="1.0.0.0"
-          Manufacturer="Your Company"
-          UpgradeCode="YOUR-BUNDLE-GUID">
-    <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.RtfLicense">
-      <bal:WixStandardBootstrapperApplication
-        LicenseFile="License.rtf"
-        LogoFile="Logo.png" />
-    </BootstrapperApplicationRef>
-    <Chain>
-      <!-- Install VC++ Redistributable first -->
-      <PackageGroupRef Id="VCRedist2022x64" />
-      <!-- Then install main application -->
-      <MsiPackage SourceFile="MyApp.msi"
-                  DisplayName="MyApp"
-                  Vital="yes" />
-    </Chain>
-  </Bundle>
-  <!-- VC++ Redistributable package group -->
-  <Fragment>
-    <PackageGroup Id="VCRedist2022x64">
-      <ExePackage Id="VCRedist2022x64"
-                  Cache="no"
-                  Compressed="yes"
-                  PerMachine="yes"
-                  Permanent="yes"
-                  Vital="yes"
-                  SourceFile="VC_redist.x64.exe"
-                  InstallCommand="/install /quiet /norestart"
-                  DetectCondition="VCREDIST2022_X64"
-                  InstallCondition="NOT VCREDIST2022_X64" />
-    </PackageGroup>
-  </Fragment>
-</Wix>
-```
-
-Build bundle:
-
-```
-# WiX 3.x
-candle.exe Bundle.wxs -ext WixBalExtension
-light.exe -out MyAppSetup.exe Bundle.wixobj -ext WixBalExtension
-# WiX 4.x
-wix build Bundle.wxs -ext WixToolset.Bal.wixext -out MyAppSetup.exe
-```
-
----
-
-### WiX: Custom C++ DLL for Registration
-
-For more control, create a custom action DLL.
-
-#### CustomActions.cpp
-
-```
-#include <windows.h>
-#include <msiquery.h>
-#include <strsafe.h>
-
-#pragma comment(lib, "msi.lib")
-
-// Build this DLL as x64: a custom action DLL runs in a process of its own bitness,
-// so only an x64 DLL can load the x64 filter
-
-// Forward declarations
-typedef HRESULT (STDAPICALLTYPE *LPFNDLLREGISTERSERVER)();
-typedef HRESULT (STDAPICALLTYPE *LPFNDLLUNREGISTERSERVER)();
-
-// Helper function to write to MSI log
-void LogMessage(MSIHANDLE hInstall, LPCTSTR message)
-{
-    PMSIHANDLE hRecord = MsiCreateRecord(1);
-    MsiRecordSetString(hRecord, 0, message);
-    MsiProcessMessage(hInstall, INSTALLMESSAGE_INFO, hRecord);
-}
-
-// Custom action: Register DirectShow filters
-extern "C" __declspec(dllexport) UINT __stdcall RegisterDirectShowFilters(MSIHANDLE hInstall)
-{
-    TCHAR filterDir[MAX_PATH];
-    DWORD filterDirSize = MAX_PATH;
-
-    // A deferred custom action reads only CustomActionData, set to [FilterFolder] in CustomActions.wxs
-    if (MsiGetProperty(hInstall, TEXT("CustomActionData"), filterDir, &filterDirSize) != ERROR_SUCCESS
-        || filterDirSize == 0)
-    {
-        LogMessage(hInstall, TEXT("CustomActionData (filter folder) is empty or longer than MAX_PATH"));
-        return ERROR_INSTALL_FAILURE;
-    }
-
-    LogMessage(hInstall, TEXT("Registering DirectShow filters..."));
-
-    // Build path to filter
-    TCHAR filterPath[MAX_PATH];
-    StringCchCopy(filterPath, MAX_PATH, filterDir);
-    StringCchCat(filterPath, MAX_PATH, TEXT("VisioForge_FFMPEG_Source_x64.ax"));
-
-    // Load filter DLL
-    HMODULE hModule = LoadLibraryEx(filterPath, NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
-    if (!hModule)
-    {
-        TCHAR errorMsg[512];
-        StringCchPrintf(errorMsg, 512, TEXT("Failed to load filter: %s (Error: %d)"),
-                       filterPath, GetLastError());
-        LogMessage(hInstall, errorMsg);
-        return ERROR_INSTALL_FAILURE;
-    }
-
-    // Get DllRegisterServer function
-    LPFNDLLREGISTERSERVER pfnRegister =
-        (LPFNDLLREGISTERSERVER)GetProcAddress(hModule, "DllRegisterServer");
-
-    if (!pfnRegister)
-    {
-        LogMessage(hInstall, TEXT("DllRegisterServer not found in filter"));
-        FreeLibrary(hModule);
-        return ERROR_INSTALL_FAILURE;
-    }
-
-    // Register filter
-    HRESULT hr = pfnRegister();
-    FreeLibrary(hModule);
-
-    if (SUCCEEDED(hr))
-    {
-        LogMessage(hInstall, TEXT("DirectShow filters registered successfully"));
-        return ERROR_SUCCESS;
-    }
-    else
-    {
-        TCHAR errorMsg[256];
-        StringCchPrintf(errorMsg, 256, TEXT("Filter registration failed: HRESULT 0x%08X"), hr);
-        LogMessage(hInstall, errorMsg);
-        return ERROR_INSTALL_FAILURE;
-    }
-}
-
-// Custom action: Unregister DirectShow filters
-extern "C" __declspec(dllexport) UINT __stdcall UnregisterDirectShowFilters(MSIHANDLE hInstall)
-{
-    TCHAR filterDir[MAX_PATH];
-    DWORD filterDirSize = MAX_PATH;
-
-    if (MsiGetProperty(hInstall, TEXT("CustomActionData"), filterDir, &filterDirSize) != ERROR_SUCCESS
-        || filterDirSize == 0)
-    {
-        // Don't fail uninstall if we can't get the path
-        LogMessage(hInstall, TEXT("CustomActionData (filter folder) is empty or longer than MAX_PATH, filter not unregistered"));
-        return ERROR_SUCCESS;
-    }
-
-    LogMessage(hInstall, TEXT("Unregistering DirectShow filters..."));
-
-    TCHAR filterPath[MAX_PATH];
-    StringCchCopy(filterPath, MAX_PATH, filterDir);
-    StringCchCat(filterPath, MAX_PATH, TEXT("VisioForge_FFMPEG_Source_x64.ax"));
-
-    HMODULE hModule = LoadLibraryEx(filterPath, NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
-    if (!hModule)
-    {
-        // Filter may already be deleted, don't fail, but log why it did not load
-        TCHAR errorMsg[512];
-        StringCchPrintf(errorMsg, 512, TEXT("Failed to load filter: %s (Error: %d)"),
-                       filterPath, GetLastError());
-        LogMessage(hInstall, errorMsg);
-        return ERROR_SUCCESS;
-    }
-
-    LPFNDLLUNREGISTERSERVER pfnUnregister =
-        (LPFNDLLUNREGISTERSERVER)GetProcAddress(hModule, "DllUnregisterServer");
-
-    HRESULT hr = pfnUnregister ? pfnUnregister() : E_NOTIMPL;
-    FreeLibrary(hModule);
-
-    TCHAR resultMsg[256];
-    StringCchPrintf(resultMsg, 256, TEXT("DirectShow filters unregistered: HRESULT 0x%08X"), hr);
-    LogMessage(hInstall, resultMsg);
-
-    return ERROR_SUCCESS;
-}
-
-// DLL entry point
-BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID reserved)
-{
-    return TRUE;
-}
-```
-
-#### CustomActions.wxs
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Fragment>
-
-    <!-- Binary for custom actions -->
-    <Binary Id="CustomActionsDLL" SourceFile="$(var.CustomActions.TargetPath)" />
-
-    <!-- A deferred action cannot read INSTALLFOLDER: pass the filter folder in CustomActionData -->
-    <CustomAction Id="SetRegisterFiltersCA" Property="RegisterFiltersCA" Value="[FilterFolder]" />
-    <CustomAction Id="SetUnregisterFiltersCA" Property="UnregisterFiltersCA" Value="[FilterFolder]" />
-
-    <!-- Define custom actions -->
-    <CustomAction Id="RegisterFiltersCA"
-                  BinaryKey="CustomActionsDLL"
-                  DllEntry="RegisterDirectShowFilters"
-                  Execute="deferred"
-                  Impersonate="no"
-                  Return="check" />
-
-    <CustomAction Id="UnregisterFiltersCA"
-                  BinaryKey="CustomActionsDLL"
-                  DllEntry="UnregisterDirectShowFilters"
-                  Execute="deferred"
-                  Impersonate="no"
-                  Return="ignore" />
-
-    <!-- Schedule custom actions -->
-    <InstallExecuteSequence>
-      <Custom Action="SetRegisterFiltersCA" Before="RegisterFiltersCA">
-        NOT Installed OR REINSTALL
-      </Custom>
-      <Custom Action="RegisterFiltersCA" After="InstallFiles">
-        NOT Installed OR REINSTALL
-      </Custom>
-      <Custom Action="SetUnregisterFiltersCA" Before="UnregisterFiltersCA">
-        REMOVE="ALL"
-      </Custom>
-      <Custom Action="UnregisterFiltersCA" Before="RemoveFiles">
-        REMOVE="ALL"
-      </Custom>
-    </InstallExecuteSequence>
-
-  </Fragment>
-</Wix>
-```
-
----
-
-## NSIS Examples
-
-### Basic NSIS Installer
-
-Create a complete NSIS installer script.
-
-#### Installer.nsi
-
-```
-; MyApp Installer with DirectShow Filters
-; NSIS 3.x script
-;--------------------------------
-; Includes
-!include "MUI2.nsh"
-!include "x64.nsh"
-;--------------------------------
-; General
-Name "MyApp"
-OutFile "MyAppSetup.exe"
-Unicode True
-; Default installation folder
-InstallDir "$PROGRAMFILES64\MyApp"
-; Get installation folder from registry if available
-InstallDirRegKey HKLM "Software\MyApp" "InstallDir"
-; Request application privileges
-RequestExecutionLevel admin
-;--------------------------------
-; Interface Settings
-!define MUI_ABORTWARNING
-!define MUI_ICON "installer.ico"
-!define MUI_UNICON "uninstaller.ico"
-;--------------------------------
-; Pages
-!insertmacro MUI_PAGE_LICENSE "License.txt"
-!insertmacro MUI_PAGE_COMPONENTS
-!insertmacro MUI_PAGE_DIRECTORY
-!insertmacro MUI_PAGE_INSTFILES
-!insertmacro MUI_PAGE_FINISH
-!insertmacro MUI_UNPAGE_CONFIRM
-!insertmacro MUI_UNPAGE_INSTFILES
-;--------------------------------
-; Languages
-!insertmacro MUI_LANGUAGE "English"
-;--------------------------------
-; Version Information
-VIProductVersion "1.0.0.0"
-VIAddVersionKey "ProductName" "MyApp"
-VIAddVersionKey "CompanyName" "Your Company"
-VIAddVersionKey "FileDescription" "MyApp Installer"
-VIAddVersionKey "FileVersion" "1.0.0.0"
-;--------------------------------
-; Installer Sections
-Section "MyApp (required)" SecMain
-  SectionIn RO
-  ; Set output path
-  SetOutPath "$INSTDIR"
-  ; Install main application files
-  File "MyApp.exe"
-  File "MyApp.exe.config"
-  ; Create Filters subdirectory
-  CreateDirectory "$INSTDIR\Filters"
-  SetOutPath "$INSTDIR\Filters"
-  ; Install FFMPEG Source Filter
-  File "Filters\VisioForge_FFMPEG_Source_x64.ax"
-  File "Filters\avcodec-63.dll"
-  File "Filters\avformat-63.dll"
-  File "Filters\avutil-61.dll"
-  File "Filters\swresample-7.dll"
-  File "Filters\swscale-10.dll"
-  File "Filters\cacert.pem"
-  File "Filters\dav1d-license.txt"
-  ; Register DirectShow filter
-  DetailPrint "Registering DirectShow filters..."
-  ; NSIS installers are 32-bit: $WINDIR\sysnative\regsvr32.exe runs the 64-bit regsvr32 directly for the x64 filter
-  ExecWait '"$WINDIR\sysnative\regsvr32.exe" /s "$INSTDIR\Filters\VisioForge_FFMPEG_Source_x64.ax"' $0
-  ${If} $0 != 0
-    MessageBox MB_OK|MB_ICONEXCLAMATION "Filter registration failed. Code: $0"
-  ${EndIf}
-  ; Store installation folder
-  WriteRegStr HKLM "Software\MyApp" "InstallDir" $INSTDIR
-  ; Create uninstaller
-  WriteUninstaller "$INSTDIR\Uninstall.exe"
-  ; Create Start Menu shortcuts
-  CreateDirectory "$SMPROGRAMS\MyApp"
-  CreateShortcut "$SMPROGRAMS\MyApp\MyApp.lnk" "$INSTDIR\MyApp.exe"
-  CreateShortcut "$SMPROGRAMS\MyApp\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
-  ; Add/Remove Programs entry
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyApp" "DisplayName" "MyApp"
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyApp" "UninstallString" "$INSTDIR\Uninstall.exe"
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyApp" "DisplayIcon" "$INSTDIR\MyApp.exe"
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyApp" "Publisher" "Your Company"
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyApp" "DisplayVersion" "1.0.0.0"
-  WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyApp" "NoModify" 1
-  WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyApp" "NoRepair" 1
-SectionEnd
-;--------------------------------
-; Optional Sections
-Section "VLC Source Filter" SecVLC
-  SetOutPath "$INSTDIR\Filters"
-  ; Install VLC Source filter
-  File "Filters\VisioForge_VLC_Source_x64.ax"
-  File "Filters\libvlc.dll"
-  File "Filters\libvlccore.dll"
-  ; Install VLC plugins directory
-  SetOutPath "$INSTDIR\Filters\plugins"
-  File /r "Filters\plugins\*.*"
-  ; Register VLC Source filter
-  DetailPrint "Registering VLC Source filter..."
-  ExecWait '"$WINDIR\sysnative\regsvr32.exe" /s "$INSTDIR\Filters\VisioForge_VLC_Source_x64.ax"' $0
-  ${If} $0 != 0
-    MessageBox MB_OK|MB_ICONEXCLAMATION "Filter registration failed. Code: $0"
-  ${EndIf}
-SectionEnd
-;--------------------------------
-; Section Descriptions
-!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecMain} "Main application files and FFMPEG Source filter (required)"
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecVLC} "VLC Source filter for additional format support (optional)"
-!insertmacro MUI_FUNCTION_DESCRIPTION_END
-;--------------------------------
-; Installer Functions
-Function .onInit
-  ; Check if 64-bit Windows
-  ${If} ${RunningX64}
-    ; OK
-  ${Else}
-    MessageBox MB_OK|MB_ICONSTOP "This application requires 64-bit Windows."
-    Abort
-  ${EndIf}
-  ; Check for Visual C++ Redistributable 2015-2022
-  ReadRegDWORD $0 HKLM "SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64" "Installed"
-  ${If} $0 != 1
-    MessageBox MB_YESNO|MB_ICONQUESTION "Visual C++ 2015-2022 Redistributable (x64) is required.$\n$\nDownload and install now?" IDYES download IDNO skip
-    download:
-      ExecShell "open" "https://aka.ms/vs/17/release/vc_redist.x64.exe"
-      Abort
-    skip:
-  ${EndIf}
-FunctionEnd
-;--------------------------------
-; Uninstaller Section
-Section "Uninstall"
-  ; Unregister filters
-  DetailPrint "Unregistering DirectShow filters..."
-  ExecWait '"$WINDIR\sysnative\regsvr32.exe" /s /u "$INSTDIR\Filters\VisioForge_FFMPEG_Source_x64.ax"'
-  ExecWait '"$WINDIR\sysnative\regsvr32.exe" /s /u "$INSTDIR\Filters\VisioForge_VLC_Source_x64.ax"'
-  ; Remove files
-  Delete "$INSTDIR\MyApp.exe"
-  Delete "$INSTDIR\MyApp.exe.config"
-  Delete "$INSTDIR\Uninstall.exe"
-  ; Remove Filters directory
-  Delete "$INSTDIR\Filters\*.ax"
-  Delete "$INSTDIR\Filters\*.dll"
-  Delete "$INSTDIR\Filters\cacert.pem"
-  Delete "$INSTDIR\Filters\dav1d-license.txt"
-  RMDir /r "$INSTDIR\Filters\plugins"
-  RMDir "$INSTDIR\Filters"
-  ; Remove installation directory
-  RMDir "$INSTDIR"
-  ; Remove Start Menu shortcuts
-  Delete "$SMPROGRAMS\MyApp\MyApp.lnk"
-  Delete "$SMPROGRAMS\MyApp\Uninstall.lnk"
-  RMDir "$SMPROGRAMS\MyApp"
-  ; Remove registry keys
-  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MyApp"
-  DeleteRegKey HKLM "Software\MyApp"
-SectionEnd
-```
-
-#### Building NSIS Installer
-
-## ``` # Compile with NSIS makensis.exe Installer.nsi # Or use NSIS compiler GUI # File > Load Script > Select Installer.nsi > Test Installer ```
-
-### NSIS: Silent Installation Support
-
-Add silent installation parameters.
-
-```
-; Add to .onInit function
-
-; Check for silent mode
-${GetParameters} $R0
-${GetOptions} $R0 "/S" $0
-${IfNot} ${Errors}
-  ; Silent mode - skip prerequisite checks
-  Goto silent_mode
-${EndIf}
-
-; Normal checks here...
-
-silent_mode:
-  ; Continue with installation
-
-; For silent uninstall, add to uninstaller:
-; Run with: Uninstall.exe /S
-```
-
----
-
-### NSIS: Custom Plugin for Registration
-
-Create a custom NSIS plugin for more control. NSIS installers and their plugins are 32-bit processes, so a plugin can load and register only the x86 filter (`VisioForge_FFMPEG_Source.ax`). Register the x64 filter with the 64-bit `regsvr32`, as in the basic script above. The x86 filter needs a folder of its own with the x86 FFmpeg DLLs, `cacert.pem`, `dav1d-license.txt` and the x86 VC++ runtime (`msvcp140.dll`, `vcruntime140.dll`); the usage below installs it to `$INSTDIR\Filters\x86`.
-
-#### FilterRegistration.cpp (NSIS Plugin)
-
-```
-#include <windows.h>
-#include "pluginapi.h"
-typedef HRESULT (STDAPICALLTYPE *LPFNDLLREGISTERSERVER)();
-// Register filter function
-extern "C" void __declspec(dllexport) RegisterFilter(
-    HWND hwndParent,
-    int string_size,
-    TCHAR *variables,
-    stack_t **stacktop,
-    extra_parameters *extra)
-{
-    EXDLL_INIT();
-    // Pop filter path from stack
-    TCHAR filterPath[MAX_PATH];
-    popstring(filterPath);
-    // Load DLL
-    HMODULE hModule = LoadLibraryEx(filterPath, NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
-    if (!hModule)
-    {
-        pushstring(_T("ERROR"));
-        return;
-    }
-    // Get registration function
-    LPFNDLLREGISTERSERVER pfnRegister =
-        (LPFNDLLREGISTERSERVER)GetProcAddress(hModule, "DllRegisterServer");
-    if (!pfnRegister)
-    {
-        FreeLibrary(hModule);
-        pushstring(_T("ERROR"));
-        return;
-    }
-    // Register
-    HRESULT hr = pfnRegister();
-    FreeLibrary(hModule);
-    pushstring(SUCCEEDED(hr) ? _T("OK") : _T("ERROR"));
-}
-BOOL WINAPI DllMain(HANDLE hInst, ULONG ul_reason_for_call, LPVOID lpReserved)
-{
-    return TRUE;
-}
-```
-
-Usage in NSIS script:
-
-```
-; In the install section: the x86 filter folder (the x86 .ax, FFmpeg DLLs, cacert.pem, dav1d-license.txt and VC++ runtime)
-SetOutPath "$INSTDIR\Filters\x86"
-File "Filters\x86\*.*"
-; Load plugin
-FilterRegistration::RegisterFilter "$INSTDIR\Filters\x86\VisioForge_FFMPEG_Source.ax"
-Pop $0
-${If} $0 == "ERROR"
-    MessageBox MB_OK "Filter registration failed"
-${EndIf}
-
-; In the Uninstall section, before the files are removed: NSIS is 32-bit, so $SYSDIR holds the 32-bit regsvr32
-ExecWait '"$SYSDIR\regsvr32.exe" /s /u "$INSTDIR\Filters\x86\VisioForge_FFMPEG_Source.ax"'
-RMDir /r "$INSTDIR\Filters\x86"
-```
-
----
-
-## InstallShield Integration
-
-### Basic InstallShield Project Setup
-
-1. **Create New Project**:
-2. File > New Project
-3. Select "Basic MSI Project"
-4. Set project name and location
-5. **Add Files**:
-6. Application Files view
-7. Add filter files to `[INSTALLDIR]\Filters`
-8. Add application executables
-9. **Add Custom Action**:
-
-#### Method 1: Using regsvr32
-
-1. Go to **Behavior and Logic** > **Custom Actions**
-2. Right-click **Install** > **New Custom Action**
-3. Set properties:
-4. Name: `Register DirectShow Filters`
-5. Type: `Stored in the Directory Table`
-6. Working Directory: `[INSTALLDIR]Filters`
-7. Filename: `[System64Folder]regsvr32.exe`
-8. Command Line: `/s VisioForge_FFMPEG_Source_x64.ax`
-9. Run: `Deferred Execution in System Context`
-10. Condition: `NOT Installed OR REINSTALL`
-11. For uninstall:
-12. Name: `Unregister DirectShow Filters`
-13. Type: `Stored in the Directory Table`
-14. Working Directory: `[INSTALLDIR]Filters`
-15. Filename: `[System64Folder]regsvr32.exe`
-16. Command Line: `/s /u VisioForge_FFMPEG_Source_x64.ax`
-17. Run: `Deferred Execution in System Context`
-18. Sequence: Before **RemoveFiles**
-19. Condition: `REMOVE="ALL"`
-
-#### Method 2: Using Custom DLL
-
-1. Create C++ DLL with registration code (similar to WiX example above), built as x64 for the x64 filter
-2. Add DLL to **Support Files** in InstallShield
-3. Create custom action:
-4. Type: `DLL from the installation`
-5. DLL Name: `CustomActions.dll`
-6. Function: `RegisterDirectShowFilters`
-
-### InstallShield: Prerequisite Configuration
-
-1. Go to **Redistributables** view
-2. Add **Microsoft Visual C++ 2015-2022 Redistributable (x64)**:
-3. Right-click > **Add Prerequisite**
-4. Browse to `VC_redist.x64.exe`
-5. Set: **Install Before This Application**
-
----
-
-## Inno Setup Examples
-
-### Basic Inno Setup Script
-
-#### Setup.iss
-
-```
-; MyApp Setup Script for Inno Setup 6.x
-[Setup]
-AppName=MyApp
-AppVersion=1.0
-DefaultDirName={autopf}\MyApp
-DefaultGroupName=MyApp
-UninstallDisplayIcon={app}\MyApp.exe
-Compression=lzma2
-SolidCompression=yes
-OutputDir=Output
-OutputBaseFilename=MyAppSetup
-ArchitecturesInstallIn64BitMode=x64
-PrivilegesRequired=admin
-MinVersion=10.0
-[Files]
-; Main application
-Source: "MyApp.exe"; DestDir: "{app}"; Flags: ignoreversion
-; FFMPEG Source Filter
-Source: "Filters\VisioForge_FFMPEG_Source_x64.ax"; DestDir: "{app}\Filters"; Flags: ignoreversion regserver restartreplace uninsrestartdelete
-Source: "Filters\avcodec-63.dll"; DestDir: "{app}\Filters"; Flags: ignoreversion
-Source: "Filters\avformat-63.dll"; DestDir: "{app}\Filters"; Flags: ignoreversion
-Source: "Filters\avutil-61.dll"; DestDir: "{app}\Filters"; Flags: ignoreversion
-Source: "Filters\swresample-7.dll"; DestDir: "{app}\Filters"; Flags: ignoreversion
-Source: "Filters\swscale-10.dll"; DestDir: "{app}\Filters"; Flags: ignoreversion
-Source: "Filters\cacert.pem"; DestDir: "{app}\Filters"; Flags: ignoreversion
-Source: "Filters\dav1d-license.txt"; DestDir: "{app}\Filters"; Flags: ignoreversion
-[Icons]
-Name: "{group}\MyApp"; Filename: "{app}\MyApp.exe"
-Name: "{group}\Uninstall MyApp"; Filename: "{uninstallexe}"
-[Run]
-; Optionally launch application after install
-Filename: "{app}\MyApp.exe"; Description: "Launch MyApp"; Flags: nowait postinstall skipifsilent
-[Registry]
-Root: HKLM; Subkey: "Software\MyApp"; ValueType: string; ValueName: "InstallDir"; ValueData: "{app}"; Flags: uninsdeletekey
-[Code]
-// Check for Visual C++ Redistributable
-function InitializeSetup(): Boolean;
-var
-  ResultCode: Integer;
-  VCInstalled: Cardinal;
-begin
-  Result := True;
-  // Check if VC++ 2015-2022 is installed
-  if not RegQueryDWordValue(HKLM, 'SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64',
-                            'Installed', VCInstalled) or (VCInstalled <> 1) then
-  begin
-    if MsgBox('Visual C++ 2015-2022 Redistributable (x64) is required.' + #13#10 +
-              'Download and install now?', mbConfirmation, MB_YESNO) = IDYES then
-    begin
-      ShellExec('open', 'https://aka.ms/vs/17/release/vc_redist.x64.exe', '', '', SW_SHOW, ewNoWait, ResultCode);
-      Result := False;  // Abort installation
-    end;
-  end;
-end;
-```
-
-#### Advanced Inno Setup: Custom Registration
-
-## ``` [Files] ; No regserver flag: the [Code] section registers the filter and reports a failure Source: "Filters\VisioForge_FFMPEG_Source_x64.ax"; DestDir: "{app}\Filters"; Flags: ignoreversion [Code] // RegisterServer and UnregisterServer run the regsvr32 of the bitness their first parameter names, // so the 32-bit Setup registers the x64 filter with the 64-bit regsvr32 procedure CurStepChanged(CurStep: TSetupStep); var FilterPath: String; begin if CurStep = ssPostInstall then begin FilterPath := ExpandConstant('{app}\Filters\VisioForge_FFMPEG_Source_x64.ax'); try RegisterServer(True, FilterPath, False); Log('Filter registered successfully'); except Log('Filter registration failed: ' + GetExceptionMessage); MsgBox('Warning: DirectShow filter registration failed.' + #13#10 + 'You may need to register it manually.', mbError, MB_OK); end; end; end; // Called before uninstallation procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep); var FilterPath: String; begin if CurUninstallStep = usUninstall then begin FilterPath := ExpandConstant('{app}\Filters\VisioForge_FFMPEG_Source_x64.ax'); if not UnregisterServer(True, FilterPath, False) then Log('Filter unregistration failed: ' + FilterPath); end; end; ```
-
-## Silent Installation
-
-### Silent Installation Parameters
-
-#### MSI (WiX, InstallShield MSI)
-
-```
-# Silent install
-msiexec /i MyApp.msi /quiet /norestart
-
-# Silent install with log
-msiexec /i MyApp.msi /quiet /norestart /l*v install.log
-
-# Silent uninstall
-msiexec /x MyApp.msi /quiet /norestart
-
-# Silent install with custom install directory
-msiexec /i MyApp.msi /quiet INSTALLFOLDER="C:\CustomPath\MyApp"
-```
-
-#### NSIS
-
-```
-# Silent install
-MyAppSetup.exe /S
-
-# Silent install with custom directory
-MyAppSetup.exe /S /D=C:\CustomPath\MyApp
-
-# Silent uninstall
-Uninstall.exe /S
-```
-
-#### Inno Setup
-
-```
-# Silent install
-MyAppSetup.exe /SILENT
-
-# Very silent (no progress)
-MyAppSetup.exe /VERYSILENT
-
-# Silent with custom directory
-MyAppSetup.exe /SILENT /DIR="C:\CustomPath\MyApp"
-
-# Silent uninstall
-unins000.exe /SILENT
-```
-
----
-
-## Bundling Dependencies
-
-### Visual C++ Redistributable
-
-#### Option 1: Download Bootstrapper
-
-```
-<!-- WiX Bundle.wxs -->
-<ExePackage Id="VCRedist2022"
-            DownloadUrl="https://aka.ms/vs/17/release/vc_redist.x64.exe"
-            InstallCommand="/install /quiet /norestart"
-            DetectCondition="VCREDIST2022_X64" />
-```
-
-#### Option 2: Include Redistributable
-
-```
-; NSIS
-Section "VC++ Redistributable"
-  File "Prerequisites\VC_redist.x64.exe"
-  ExecWait '"$INSTDIR\VC_redist.x64.exe" /install /quiet /norestart'
-  Delete "$INSTDIR\VC_redist.x64.exe"
-SectionEnd
-```
-
-#### Option 3: Merge Modules (WiX)
-
-## ``` <DirectoryRef Id="TARGETDIR"> <Merge Id="VCRedist" SourceFile="$(var.VCRedistMergeModule)" DiskId="1" Language="0"/> </DirectoryRef> <Feature Id="VCRedist" Title="Visual C++ Runtime" AllowAdvertise="no" Display="hidden" Level="1"> <MergeRef Id="VCRedist"/> </Feature> ```
-
-## Best Practices
-
-### Registration Timing
-
-1. **Install Sequence**:
-
-```
-InstallFiles
-↓
-Register Filters (Custom Action)
-↓
-InstallFinalize
-```
-
-1. **Uninstall Sequence**:
-
-```
-Unregister Filters (Custom Action)
-↓
-RemoveFiles
-↓
-UninstallFinalize
-```
-
-### Error Handling
-
-**Always**:
-
-- Log registration attempts
-- Check HRESULT values
-- Provide user feedback on failure
-- Don't fail entire installation if registration fails
-- Allow manual registration post-install
-
-**Example error handling**:
-
-```
-HRESULT hr = RegisterFilter(filterPath);
-if (FAILED(hr))
-{
-    if (hr == REGDB_E_CLASSNOTREG)
-        LogError("Class not registered - check dependencies");
-    else if (hr == E_ACCESSDENIED)
-        LogError("Access denied - requires admin privileges");
-    else
-        LogError("Registration failed with HRESULT: 0x%08X", hr);
-}
-```
-
-### Rollback Support
-
-Ensure proper rollback if installation fails:
-
-```
-<!-- WiX rollback example -->
-<CustomAction Id="RegisterFiltersRollback"
-              Directory="FilterFolder"
-              ExeCommand="cmd.exe /c regsvr32 /s /u VisioForge_FFMPEG_Source_x64.ax"
-              Execute="rollback"
-              Impersonate="no"
-              Return="ignore" />
-
-<InstallExecuteSequence>
-  <Custom Action="RegisterFiltersRollback" Before="RegisterFiltersCA">
-    NOT Installed
-  </Custom>
-  <Custom Action="RegisterFiltersCA" After="InstallFiles">
-    NOT Installed OR REINSTALL
-  </Custom>
-</InstallExecuteSequence>
-```
-
-### Admin Privileges
-
-**Always require** admin/elevated privileges:
-
-```
-<!-- WiX -->
-<Package InstallScope="perMachine" InstallPrivileges="elevated" />
-```
-
-```
-; NSIS
-RequestExecutionLevel admin
-```
-
-```
-{ Inno Setup }
-PrivilegesRequired=admin
-```
-
-### Architecture Considerations
-
-```
-<!-- WiX: Separate packages for x86/x64 -->
-<Product Platform="x64">
-  <!-- x64 content -->
-</Product>
-
-<Product Platform="x86">
-  <!-- x86 content -->
-</Product>
-```
-
-```
-; NSIS: Runtime architecture detection
-${If} ${RunningX64}
-  File "Filters\VisioForge_FFMPEG_Source_x64.ax"
-${Else}
-  File "Filters\VisioForge_FFMPEG_Source.ax"
-${EndIf}
-```
-
----
-
-## Testing Installation
-
-### Manual Testing Checklist
-
-- [ ] Install on clean Windows 10/11
-- [ ] Verify all files copied
-- [ ] Check filter registration (GraphEdit/GraphStudioNext)
-- [ ] Test application functionality
-- [ ] Uninstall completely
-- [ ] Verify no files remain
-- [ ] Check registry cleanup
-- [ ] Test upgrade scenario
-- [ ] Test repair functionality
-- [ ] Test silent installation
-- [ ] Test on different user accounts
-
-### Automated Testing
-
-## ``` # PowerShell test script $installerPath = ".\MyAppSetup.msi" $logPath = ".\install_test.log" # Install silently Start-Process msiexec.exe -ArgumentList "/i `"$installerPath`" /quiet /l*v `"$logPath`"" -Wait # Check if filter registered $filterCLSID = "{C5255DE3-50A7-4714-B763-D99E96E4CD52}" $regPath = "HKLM:\SOFTWARE\Classes\CLSID\$filterCLSID" if (Test-Path $regPath) { Write-Host "Filter registered successfully" -ForegroundColor Green } else { Write-Host "Filter registration failed" -ForegroundColor Red Exit 1 } # Uninstall Start-Process msiexec.exe -ArgumentList "/x `"$installerPath`" /quiet" -Wait # Verify cleanup if (Test-Path $regPath) { Write-Host "Filter not unregistered" -ForegroundColor Red Exit 1 } else { Write-Host "Uninstall successful" -ForegroundColor Green } ```
-
-## Troubleshooting
-
-### Common Issues
-
-#### Registration Fails with Access Denied
-
-**Cause**: Insufficient privileges
-
-**Solution**:
-
-```
-<!-- Ensure deferred execution with system context -->
-<CustomAction Execute="deferred" Impersonate="no" />
-```
-
-#### Filter Works in Development but not After Install
-
-**Cause**: Missing dependencies or incorrect paths
-
-**Solution**:
-
-- Use Dependency Walker to check all DLL dependencies
-- Ensure all DLLs in same directory as filter
-- Check PATH environment variable
-
-#### Silent Install Hangs
-
-**Cause**: User interaction required
-
-**Solution**:
-
-```
-# Add /norestart parameter
-msiexec /i MyApp.msi /quiet /norestart
-```
-
-#### Uninstall Leaves Registry Entries
-
-**Cause**: Unregistration custom action not running
-
-**Solution**:
-
-```
-<!-- Set Return="ignore" for unregistration -->
-<CustomAction Return="ignore" />
-```
-
----
-
-## See Also
-
-### Documentation
-
-- [Filter Registration](../filter-registration/) - Manual registration methods
-- [Redistributable Files](../redistributable-files/) - Files to include in installer
-- [Deployment Overview](../) - Complete deployment guide
-
-### External Resources
-
-- [WiX Toolset Documentation](https://docs.firegiant.com/wix/)
-- [NSIS Documentation](https://nsis.sourceforge.io/Docs/)
-- [Inno Setup Documentation](https://jrsoftware.org/ishelp/)
-- [Windows Installer (MSI) Documentation](https://learn.microsoft.com/en-us/windows/win32/Msi/windows-installer-portal)
 
 ---END OF PAGE---
 

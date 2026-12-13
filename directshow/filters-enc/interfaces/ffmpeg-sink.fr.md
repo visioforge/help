@@ -46,7 +46,7 @@ Ce filtre n'est pas celui décrit dans [Interface de FFmpeg Encoder (IVFFFMPEGEn
 
 ## Limites de plateforme et d'utilisation
 
-- Windows uniquement, comme filtre DirectShow, en versions x86 et x64. Il n'existe pas de version ARM64.
+- Windows uniquement, comme filtre DirectShow, en versions x86, x64 et ARM64. La version ARM64, `VisioForge_FFMPEG_Encoder_ARM64.ax`, est installée par le setup Encoding Filters Pack ARM64. Son FFmpeg n'a pas les encodeurs NVENC, QuickSync ni AMF : en ARM64, utilisez `H264_MF`, `HEVC_MF` ou `OPENH264` pour la vidéo.
 - Le filtre a besoin, à côté de lui, des DLL FFmpeg de la même architecture ; voir [Fichiers redistribuables de FFMPEG Encoder](../../deployment/redistributable-files.md#encodeur-ffmpeg).
 - Définissez les réglages de la broche après sa connexion et avant l'exécution du graphe. Ils sont lus à l'ouverture de la sortie, au passage de l'état arrêté à l'état en pause ou en cours d'exécution ; une modification pendant l'exécution du graphe s'applique à l'exécution suivante.
 - Un réglage refusé par l'encodeur fait échouer cette ouverture : `IMediaControl::Run` (ou `Pause`) renvoie un HRESULT d'échec et aucun fichier n'est écrit. La raison est écrite dans la sortie de débogage (`OutputDebugString`, visible dans DebugView), par exemple `Session open failed: libvorbis has no option 'no_such_option'`.

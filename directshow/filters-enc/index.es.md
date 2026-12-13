@@ -32,6 +32,8 @@ Antes de usar los ejemplos de código e integrar los filtros en su aplicación, 
 
 **Nota**: Todos los filtros deben estar correctamente registrados en el sistema antes de poder usarlos en sus aplicaciones. El instalador maneja esto automáticamente.
 
+**Windows on Arm**: para aplicaciones ARM64 nativas, instale en su lugar el setup Encoding Filters Pack ARM64. Incluye el FFMPEG Encoder, el codificador AAC (v10), el codificador MP3 (LAME), MF Mux, RTSP Sink, RTSP Source y los filtros base; los demás filtros no tienen compilación ARM64. No tiene filtros x86 y no se puede instalar junto al pack x86/x64, por lo que una aplicación x86 en Windows on Arm necesita el pack x86/x64. Consulte [Archivos redistribuibles](../deployment/redistributable-files.md#encoding-filters-pack).
+
 ---
 
 ## Licencias

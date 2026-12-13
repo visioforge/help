@@ -31,9 +31,11 @@ The recommended method for end-users is to use the official installer.
 **Available Installers**:
 
 - `visioforge_ffmpeg_source_filter_setup.exe` - FFMPEG Source Filter
-- `visioforge_vlc_source_sdk_setup_x86.exe`, `visioforge_vlc_source_sdk_setup_x64.exe` - VLC Source Filter
+- `visioforge_vlc_source_sdk_setup_x86.exe`, `visioforge_vlc_source_sdk_setup_x64.exe`, `visioforge_vlc_source_sdk_setup_arm64.exe` - VLC Source Filter
 - `visioforge_processing_filters_pack_setup.exe` - Processing Filters Pack
-- `visioforge_encoding_filters_pack_setup.exe` - Encoding Filters Pack
+- `visioforge_processing_filters_pack_setup_arm64.exe` - Processing Filters Pack (Windows on Arm)
+- `visioforge_encoding_filters_pack_setup.exe` - Encoding Filters Pack (x86 and x64)
+- `visioforge_encoding_filters_pack_setup_arm64.exe` - Encoding Filters Pack ARM64, for native ARM64 applications on Windows on Arm
 - `visioforge_virtual_camera_sdk_setup.exe` - Virtual Camera SDK
 
 **Installation Steps**:
@@ -70,13 +72,15 @@ regsvr32 /u "C:\Path\To\Filter.ax"
 **FFMPEG Source Filter**:
 ```batch
 REM x86
-regsvr32 "C:\Program Files (x86)\Common Files\VisioForge\FFMPEG Source\x86\VisioForge_FFMPEG_Source.ax"
+regsvr32 "C:\Program Files (x86)\Common Files\VisioForge\FFMPEG Source 2026.12\x86\VisioForge_FFMPEG_Source.ax"
 
 REM x64
-regsvr32 "C:\Program Files\Common Files\VisioForge\FFMPEG Source\x64\VisioForge_FFMPEG_Source_x64.ax"
+regsvr32 "C:\Program Files\Common Files\VisioForge\FFMPEG Source 2026.12\x64\VisioForge_FFMPEG_Source_x64.ax"
 ```
 
 **Windows on Arm:** 64-bit processes use only the `arm64` module. The .NET SDK, Processing Filters Pack and Video Encryption SDK setups do not install or register the x64 copy on Arm, and an x64-emulated process has no FFMPEG Source (build the app for ARM64); the x86 module still installs and registers for 32-bit processes. Install the FFMPEG Source Filter (ARM64) setup; it registers `arm64\VisioForge_FFMPEG_Source_ARM64.ax`.
+
+The Processing Filters Pack has its own ARM64 setup, `visioforge_processing_filters_pack_setup_arm64.exe`; it installs and registers the ARM64 builds of Base Filters, Video Effects Pro, Video Mixer, Audio Mixer, Audio Enhancer and Screen Capture DD. Install the x86/x64 pack setup first, then the ARM64 setup, so the ARM64 filter registrations are written last. Repairing or reinstalling the x86/x64 pack registers its x64 filters again and hides the ARM64 ones from 64-bit processes; repair or reinstall the ARM64 setup afterwards. Uninstalling either pack also deregisters the other's 64-bit filters; repair the remaining pack afterwards.
 
 **VLC Source Filter**:
 ```batch
@@ -85,6 +89,9 @@ regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge VLC Source DirectShow SDK
 
 REM x64
 regsvr32 "C:\Program Files\VisioForge\VisioForge VLC Source DirectShow SDK x64\Redist\x64\VisioForge_VLC_Source_x64.ax"
+
+REM ARM64
+regsvr32 "C:\Program Files\VisioForge\VisioForge VLC Source DirectShow SDK ARM64\Redist\arm64\VisioForge_VLC_Source_arm64.ax"
 ```
 
 **Processing Filters Pack** (multiple filters):
@@ -100,6 +107,10 @@ regsvr32 "C:\Program Files\VisioForge\VisioForge Processing Filters Pack\Redist\
 REM Audio Enhancer
 regsvr32 "C:\Program Files\VisioForge\VisioForge Processing Filters Pack\Redist\Filters\VisioForge_Audio_Enhancer.ax"
 regsvr32 "C:\Program Files\VisioForge\VisioForge Processing Filters Pack\Redist\Filters\VisioForge_Audio_Enhancer_x64.ax"
+
+REM Windows on Arm (64-bit regsvr32 registers the ARM64 builds)
+regsvr32 "C:\Program Files\VisioForge\VisioForge Processing Filters Pack ARM64\Redist\Filters\VisioForge_Video_Effects_Pro_ARM64.ax"
+regsvr32 "C:\Program Files\VisioForge\VisioForge Processing Filters Pack ARM64\Redist\Filters\VisioForge_Video_Mixer_ARM64.ax"
 ```
 
 **Encoding Filters Pack** (multiple filters):
@@ -119,6 +130,12 @@ regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Red
 REM MP4 Muxer
 regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Redist\Filters\VisioForge_MP4_Muxer.ax"
 regsvr32 "C:\Program Files (x86)\VisioForge\VisioForge Encoding Filters Pack\Redist\Filters\VisioForge_MP4_Muxer_x64.ax"
+```
+
+The Encoding Filters Pack ARM64 setup registers its filters with the 64-bit `regsvr32`, for example:
+```batch
+regsvr32 "C:\Program Files\VisioForge\VisioForge Encoding Filters Pack ARM64\Redist\Filters\VisioForge_AAC_Encoder_v10_ARM64.ax"
+regsvr32 "C:\Program Files\VisioForge\VisioForge Encoding Filters Pack ARM64\Redist\FFMPEG\VisioForge_FFMPEG_Encoder_ARM64.ax"
 ```
 
 **Virtual Camera SDK**:
@@ -193,7 +210,7 @@ HRESULT UnregisterFilter(const wchar_t* filterPath)
 // Usage
 int main()
 {
-    const wchar_t* filterPath = L"C:\\Program Files\\Common Files\\VisioForge\\FFMPEG Source\\x64\\VisioForge_FFMPEG_Source_x64.ax";
+    const wchar_t* filterPath = L"C:\\Program Files\\Common Files\\VisioForge\\FFMPEG Source 2026.12\\x64\\VisioForge_FFMPEG_Source_x64.ax";
     HRESULT hr = RegisterFilter(filterPath);
     if (SUCCEEDED(hr))
     {
@@ -362,7 +379,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        string filterPath = @"C:\Program Files\Common Files\VisioForge\FFMPEG Source\x64\VisioForge_FFMPEG_Source_x64.ax";
+        string filterPath = @"C:\Program Files\Common Files\VisioForge\FFMPEG Source 2026.12\x64\VisioForge_FFMPEG_Source_x64.ax";
 
         try
         {
@@ -641,10 +658,10 @@ if %errorLevel% neq 0 (
 )
 
 REM Folders where the VisioForge setups install the shared FFMPEG Source filter (x64, x86 and ARM64)
-set INSTALL_PATH_X64=%CommonProgramW6432%\VisioForge\FFMPEG Source\x64
-set INSTALL_PATH_ARM64=%CommonProgramW6432%\VisioForge\FFMPEG Source\arm64
-set INSTALL_PATH_X86=%CommonProgramFiles(x86)%\VisioForge\FFMPEG Source\x86
-if not defined CommonProgramW6432 set INSTALL_PATH_X86=%CommonProgramFiles%\VisioForge\FFMPEG Source\x86
+set INSTALL_PATH_X64=%CommonProgramW6432%\VisioForge\FFMPEG Source 2026.12\x64
+set INSTALL_PATH_ARM64=%CommonProgramW6432%\VisioForge\FFMPEG Source 2026.12\arm64
+set INSTALL_PATH_X86=%CommonProgramFiles(x86)%\VisioForge\FFMPEG Source 2026.12\x86
+if not defined CommonProgramW6432 set INSTALL_PATH_X86=%CommonProgramFiles%\VisioForge\FFMPEG Source 2026.12\x86
 set FAILED=
 set FOUND=
 
@@ -705,10 +722,10 @@ if %errorLevel% neq 0 (
     exit /b 1
 )
 
-set INSTALL_PATH_X64=%CommonProgramW6432%\VisioForge\FFMPEG Source\x64
-set INSTALL_PATH_ARM64=%CommonProgramW6432%\VisioForge\FFMPEG Source\arm64
-set INSTALL_PATH_X86=%CommonProgramFiles(x86)%\VisioForge\FFMPEG Source\x86
-if not defined CommonProgramW6432 set INSTALL_PATH_X86=%CommonProgramFiles%\VisioForge\FFMPEG Source\x86
+set INSTALL_PATH_X64=%CommonProgramW6432%\VisioForge\FFMPEG Source 2026.12\x64
+set INSTALL_PATH_ARM64=%CommonProgramW6432%\VisioForge\FFMPEG Source 2026.12\arm64
+set INSTALL_PATH_X86=%CommonProgramFiles(x86)%\VisioForge\FFMPEG Source 2026.12\x86
+if not defined CommonProgramW6432 set INSTALL_PATH_X86=%CommonProgramFiles%\VisioForge\FFMPEG Source 2026.12\x86
 set FAILED=
 set FOUND=
 

@@ -34,6 +34,7 @@ Using the LVC, you can create an application similar to OBS Studio.
 The [Live Streaming Studio in C#](../Guides/live-streaming-studio-csharp.md) guide builds one step by step: sources, live scenes, MP4 recording and YouTube and Facebook streaming.
 The [Broadcast Graphics and Live Video Overlays in C#](../Guides/live-video-overlays-csharp.md) guide adds lower thirds, a ticker, a logo, a clock and animated transitions on top of the mix.
 The [Chroma Key and a Virtual Set in C#](../Guides/chroma-key-virtual-set-csharp.md) guide keys a green screen clip over the screen or a video and tunes the key while the mix runs.
+The [Multi-Camera Switcher in C#](../Guides/multi-camera-switcher-csharp.md) guide switches NDI, RTSP and DeckLink cameras live, with the audio following the cut, to SDI and an MP4 file at once.
 
 Each source and output has its unique identifier that can be used to add and remove sources and outputs in real time.  
 
@@ -309,6 +310,21 @@ else
 {
     src.Dispose();
 }
+```
+
+### Volume and mute per input
+
+`Input_AudioVolume_Set(input, volume)` sets one input's level in the audio mix (0.0 is silence, 1.0 the default, up to 10.0), and `Input_AudioMute_Set(input, mute)` mutes or unmutes it; a muted input keeps its volume for when it is unmuted. Both take any input with an audio leg - `LVCAudioInput` or `LVCVideoAudioInput` - before `StartAsync` or while the compositor runs, and keep the value across a stop and a start; they return `false` for an input without audio in this compositor. The value is dropped when the input is removed.
+
+```csharp
+// Audio follows video: only the camera on program is heard.
+foreach (var camera in cameras)
+{
+    _compositor.Input_AudioMute_Set(camera, camera != programCamera);
+}
+
+// Or keep a presenter's microphone in the mix at half level.
+_compositor.Input_AudioVolume_Set(microphoneInput, 0.5);
 ```
 
 ## LVC Video Output

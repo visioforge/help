@@ -26,10 +26,16 @@ primary_api_classes:
 
 Changes and updates for all .NET SDKs.
 
-## 2026.12.12
+## 2026.12.14
 
-* [Core] Fixed: frames tagged RGB or RGBA came out of `BitmapHelper.VideoFrameToBitmap`, `ToBitmap`, `RAWVideoFrameToBitmap` and `RAWImageToBitmap` with red and blue swapped, as those methods copied such a frame into the BGR/BGRA layout GDI+ uses without reordering it; it is now reordered. A frame whose colour conversion is unavailable (VisioForge_VAP or VisioForge_MFPX missing or failing) now throws ArgumentOutOfRangeException naming the cause in those four methods and in the SkiaHelper snapshot converters (such as those of VideoCaptureCoreX and MediaPlayerCoreX), and the snapshot and frame-callback paths skip it with one error line, instead of producing a black or garbage bitmap.
-* [Media Blocks SDK .NET] Fixed: `UniversalSourceBlockV2` threw "No media info available" for settings created with `ignoreMediaInfoReader: true`; it now plays the first video, audio and subtitle stream of a file, and a requested stream the file lacks no longer stops playback.
+* [Core] [Windows] Fixed: `MediaInfoReaderX.GetFileSnapshotBitmap` (file and stream overloads) returned a bitmap with red and blue swapped; the snapshot keeps its own colours now.
+
+## 2026.12.13
+
+* [Media Blocks SDK .NET] New: `LiveVideoCompositor.Input_AudioVolume_Set(input, volume)` and `Input_AudioMute_Set(input, mute)` set the volume (0.0-10.0, default 1.0) and mute of one input in the compositor's audio mix, before or during playback, so the audio of a multi-camera switch follows the cut.
+* [Media Blocks SDK .NET] New: `UniversalSourceBlockV2` also accepts `UniversalSourceSettings`, so one settings object works with both universal source blocks; `UniversalSourceSettings` gains `PreferredAudioStreamIndex`, `PreferredAudioLanguage`, `SSLStrict` and `TrustedCertificateSHA256`.
+* [Media Blocks SDK .NET] Fixed: `UniversalSourceBlockV2` threw "No media info available" with `ignoreMediaInfoReader: true`; it now plays the file's first video, audio and subtitle streams, and a requested stream the file lacks no longer stops playback.
+* [Windows] New: the FFMPEG Source DirectShow filter opens MPEG-DASH manifests (`.mpd`, a local path or an http/https URL); needs the updated `VisioForge.DotNet.Core.Redist.FFMPEG` x86, x64 and arm64.
 
 ## 2026.12.11
 

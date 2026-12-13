@@ -225,6 +225,7 @@ Créez un installeur WiX complet pour un filtre DirectShow avec enregistrement a
         <File Id="swscale10" Source="$(var.SourceDir)\swscale-10.dll" />
         <File Id="cacert" Source="$(var.SourceDir)\cacert.pem" />
         <File Id="dav1dLicense" Source="$(var.SourceDir)\dav1d-license.txt" />
+        <File Id="libxml2License" Source="$(var.SourceDir)\libxml2-license.txt" />
       </Component>
 
     </ComponentGroup>
@@ -584,6 +585,7 @@ Section "MyApp (required)" SecMain
   File "Filters\swscale-10.dll"
   File "Filters\cacert.pem"
   File "Filters\dav1d-license.txt"
+  File "Filters\libxml2-license.txt"
   ; Enregistrer le filtre DirectShow
   DetailPrint "Registering DirectShow filters..."
   ; Les installateurs NSIS sont 32 bits : $WINDIR\sysnative\regsvr32.exe lance directement le regsvr32 64 bits pour le filtre x64
@@ -668,6 +670,7 @@ Section "Uninstall"
   Delete "$INSTDIR\Filters\*.dll"
   Delete "$INSTDIR\Filters\cacert.pem"
   Delete "$INSTDIR\Filters\dav1d-license.txt"
+  Delete "$INSTDIR\Filters\libxml2-license.txt"
   RMDir /r "$INSTDIR\Filters\plugins"
   RMDir "$INSTDIR\Filters"
   ; Supprimer le repertoire d'installation
@@ -718,7 +721,7 @@ silent_mode:
 
 ### NSIS : plugin personnalisé pour l'enregistrement
 
-Créez un plugin NSIS personnalisé pour plus de contrôle. Les installateurs NSIS et leurs plugins sont des processus 32 bits : un plugin ne peut donc charger et enregistrer que le filtre x86 (`VisioForge_FFMPEG_Source.ax`). Enregistrez le filtre x64 avec le `regsvr32` 64 bits, comme dans le script de base ci-dessus. Le filtre x86 a besoin de son propre dossier avec les DLL FFmpeg x86, `cacert.pem`, `dav1d-license.txt` et le runtime VC++ x86 (`msvcp140.dll`, `vcruntime140.dll`) ; l'utilisation ci-dessous l'installe dans `$INSTDIR\Filters\x86`.
+Créez un plugin NSIS personnalisé pour plus de contrôle. Les installateurs NSIS et leurs plugins sont des processus 32 bits : un plugin ne peut donc charger et enregistrer que le filtre x86 (`VisioForge_FFMPEG_Source.ax`). Enregistrez le filtre x64 avec le `regsvr32` 64 bits, comme dans le script de base ci-dessus. Le filtre x86 a besoin de son propre dossier avec les DLL FFmpeg x86, `cacert.pem`, `dav1d-license.txt`, `libxml2-license.txt` et le runtime VC++ x86 (`msvcp140.dll`, `vcruntime140.dll`) ; l'utilisation ci-dessous l'installe dans `$INSTDIR\Filters\x86`.
 #### FilterRegistration.cpp (plugin NSIS)
 ```cpp
 #include <windows.h>
@@ -764,7 +767,7 @@ BOOL WINAPI DllMain(HANDLE hInst, ULONG ul_reason_for_call, LPVOID lpReserved)
 ```
 Utilisation dans un script NSIS :
 ```nsis
-; Dans la section d'installation : le dossier du filtre x86 (le .ax x86, les DLL FFmpeg, cacert.pem, dav1d-license.txt et le runtime VC++)
+; Dans la section d'installation : le dossier du filtre x86 (le .ax x86, les DLL FFmpeg, cacert.pem, dav1d-license.txt, libxml2-license.txt et le runtime VC++)
 SetOutPath "$INSTDIR\Filters\x86"
 File "Filters\x86\*.*"
 ; Charger le plugin
@@ -870,6 +873,7 @@ Source: "Filters\swresample-7.dll"; DestDir: "{app}\Filters"; Flags: ignoreversi
 Source: "Filters\swscale-10.dll"; DestDir: "{app}\Filters"; Flags: ignoreversion
 Source: "Filters\cacert.pem"; DestDir: "{app}\Filters"; Flags: ignoreversion
 Source: "Filters\dav1d-license.txt"; DestDir: "{app}\Filters"; Flags: ignoreversion
+Source: "Filters\libxml2-license.txt"; DestDir: "{app}\Filters"; Flags: ignoreversion
 [Icons]
 Name: "{group}\MyApp"; Filename: "{app}\MyApp.exe"
 Name: "{group}\Uninstall MyApp"; Filename: "{uninstallexe}"

@@ -44,8 +44,8 @@ Antes de usar los ejemplos de código e integrar el filtro en su aplicación, pr
 
 Nuestro filtro viene incluido con todas las DLLs FFMPEG necesarias y proporciona una interfaz de filtro DirectShow rica en características que soporta:
 
-- **Amplia Compatibilidad de Formatos**: Maneje una amplia gama de formatos de video y audio incluyendo MP4, MKV, AVI, MOV, WMV, FLV, y muchos otros sin instalaciones adicionales de códecs
-- **Soporte de Streams de Red**: Conecte a streams RTSP, RTMP, HTTP, UDP y TCP para integración de medios en vivo
+- **Amplia Compatibilidad de Formatos**: Maneje una amplia gama de formatos de video y audio incluyendo MP4, MKV, AVI, MOV, WMV, FLV, y muchos otros, con decodificación AV1 por software, sin instalaciones adicionales de códecs
+- **Soporte de Streams de Red**: Conecte a streams RTSP, RTMP, HTTP, UDP y TCP para integración de medios en vivo, y reproduzca manifiestos MPEG-DASH (`.mpd`, un archivo local o una URL http/https) como cualquier otra entrada
 - **Gestión de Múltiples Streams**: Seleccione entre streams de video y audio en archivos multimedia multi-stream
 - **Capacidades Avanzadas de Búsqueda**: Implemente funcionalidad de búsqueda precisa en sus aplicaciones
 - **Aceleración GPU**: Utilice aceleración por hardware para rendimiento óptimo

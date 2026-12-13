@@ -33,6 +33,8 @@ Avant d'utiliser les exemples de code et d'intégrer les filtres dans votre appl
 
 **Remarque** : tous les filtres doivent être correctement enregistrés sur le système avant de pouvoir être utilisés dans vos applications. L'installeur s'en charge automatiquement.
 
+**Windows on Arm** : un installeur ARM64 est disponible — [visioforge_processing_filters_pack_setup_arm64.exe](https://files.visioforge.com/trials/visioforge_processing_filters_pack_setup_arm64.exe). Il installe et enregistre les versions ARM64 de Base Filters, Video Effects Pro, Video Mixer, Audio Mixer, Audio Enhancer et Screen Capture DD ; AsyncEx et Audio Effects 4 sont uniquement x86/x64. Installez d'abord l'installeur x86/x64, puis celui ARM64, pour que les enregistrements ARM64 soient écrits en dernier. Réparer le pack x86/x64 réenregistre ses filtres x64, et désinstaller l'un ou l'autre pack désenregistre les filtres 64 bits de l'autre : réparez le pack restant ensuite.
+
 ---
 
 ## Licences
@@ -100,7 +102,7 @@ Les filtres de ce pack n'implémentent pas `IVFRegister` et ne demandent aucune 
 
 ### Systèmes d'exploitation compatibles
 
-- Windows 11, 10, 8.1, 8 et 7 (versions 32 bits et 64 bits)
+- Windows 11, 10, 8.1, 8 et 7 (32 bits et 64 bits ; ARM64 avec l'installeur ARM64)
 
 ### Prise en charge de l'environnement de développement
 

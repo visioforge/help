@@ -44,8 +44,8 @@ Avant d'utiliser les exemples de code et d'intégrer le filtre dans votre applic
 
 Notre filtre est livré avec toutes les DLL FFMPEG nécessaires et fournit une interface de filtre DirectShow riche en fonctionnalités prenant en charge :
 
-- **Vaste compatibilité de formats** : prise en charge d'un large éventail de formats vidéo et audio, dont MP4, MKV, AVI, MOV, WMV, FLV et bien d'autres, sans installation supplémentaire de codecs
-- **Prise en charge des flux réseau** : connexion aux flux RTSP, RTMP, HTTP, UDP et TCP pour l'intégration de médias en direct
+- **Vaste compatibilité de formats** : prise en charge d'un large éventail de formats vidéo et audio, dont MP4, MKV, AVI, MOV, WMV, FLV et bien d'autres, avec décodage AV1 logiciel, sans installation supplémentaire de codecs
+- **Prise en charge des flux réseau** : connexion aux flux RTSP, RTMP, HTTP, UDP et TCP pour l'intégration de médias en direct, et lecture des manifestes MPEG-DASH (`.mpd`, un fichier local ou une URL http/https) comme toute autre entrée
 - **Gestion de plusieurs flux** : sélection entre les flux vidéo et audio dans les fichiers multimédias multi-flux
 - **Capacités de positionnement avancées** : implémentez des fonctionnalités de positionnement précises dans vos applications
 - **Accélération GPU** : utilisez l'accélération matérielle pour des performances optimales

@@ -46,7 +46,7 @@ This filter is not the one described in [FFmpeg Encoder Interface (IVFFFMPEGEnco
 
 ## Platform and Usage Limits
 
-- Windows only, as a DirectShow filter, in x86 and x64 builds. There is no ARM64 build.
+- Windows only, as a DirectShow filter, in x86, x64 and ARM64 builds. The ARM64 build, `VisioForge_FFMPEG_Encoder_ARM64.ax`, comes with the Encoding Filters Pack ARM64 setup. Its FFmpeg has no NVENC, QuickSync or AMF encoders: on ARM64, use `H264_MF`, `HEVC_MF` or `OPENH264` for video.
 - The filter needs the FFmpeg DLLs of its own architecture beside it; see [FFMPEG Encoder redistributable files](../../deployment/redistributable-files.md#ffmpeg-encoder).
 - Set the pin settings after the pin is connected and before the graph runs. They are read when the output opens, on the move from stopped to paused or running; a change while the graph runs takes effect on the next run.
 - A setting the encoder refuses fails that open: `IMediaControl::Run` (or `Pause`) returns a failure HRESULT and no file is written. The reason is written to the debug output (`OutputDebugString`, visible in DebugView), for example `Session open failed: libvorbis has no option 'no_such_option'`.

@@ -362,7 +362,7 @@ core.TriggerPreEventRecording(0, "/recordings/event_001.mkv");
 Paquet principal du SDK (managé) :
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.13]"/>
 ```
 
 Dépendances natives pour Windows x64 :
