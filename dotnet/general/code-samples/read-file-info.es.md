@@ -226,7 +226,7 @@ if (await reader.OpenAsync(filename))
 }
 ```
 
-Cada capítulo lleva su título y su hora de inicio, y su hora de fin cuando el archivo la proporciona. Los capítulos de MP4 aún no se leen: el demultiplexor de MP4 no expone ninguna tabla de contenido para la pista de capítulos ni para el átomo `chpl` (issue #6719).
+Cada capítulo lleva su título y su hora de inicio, y su hora de fin cuando el archivo la proporciona. Los capítulos de MP4 y MOV se leen en Windows, macOS, Mac Catalyst, iOS, tvOS y Android, desde la pista de capítulos de QuickTime o, si el archivo no la tiene, desde la caja `chpl` de Nero, donde un capítulo termina al empezar el siguiente y el último al final del archivo. En Linux el SDK usa el GStreamer de la distribución, que no expone los capítulos de MP4, así que allí la lista queda vacía.
 
 ## Mejores prácticas para análisis de archivos de medios
 

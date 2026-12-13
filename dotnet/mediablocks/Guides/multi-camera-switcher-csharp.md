@@ -30,7 +30,7 @@ speakers and an MP4 file at the same time, and a camera that drops off the netwo
 flashing black. It is the multiview and program of a hardware switcher, or of OBS Studio's studio mode, inside your
 own C# application.
 
-![The Multi-Camera Switcher Demo: four camera tiles on the left, camera 1 on program on the right with a red tally border; camera 4 is a DeckLink Duo 2 input reading the program back from the card's own SDI output](multi-camera-switcher-csharp.webp)
+![The Multi-Camera Switcher Demo: four RTSP camera tiles on the left - an aerial view of a carpark and freeway, the main concourse of Grand Central, traffic on a rainy night and a busy street junction - and camera 2 on program on the right with a red tally border; the SDI program out is set to DeckLink Duo (2)](multi-camera-switcher-csharp.webp)
 
 ```mermaid
 graph LR;
@@ -314,10 +314,11 @@ switcher.
 - **[Live Video Compositor Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/Live%20Video%20Compositor%20Demo)** (WPF) - every LVC source and output type.
 - **[Live Streaming Studio Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/Live%20Streaming%20Studio%20Demo)** (WPF) - sources, scenes, recording and streaming.
 
-Video in the screenshots: [*Big Buck Bunny*](https://peach.blender.org/) © Blender Foundation,
-[*Sintel*](https://durian.blender.org/) © Blender Foundation and
-[*Tears of Steel*](https://mango.blender.org/) © Blender Foundation,
-all [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Video in the screenshots: [*Carpark and freeway traffic*](https://mixkit.co/free-stock-video/carpark-and-freeway-traffic-2037/),
+[*Commuters at New York's Grand Central station*](https://mixkit.co/free-stock-video/commuters-at-new-yorks-grand-central-station-4180/),
+[*Traffic on a rainy night*](https://mixkit.co/free-stock-video/traffic-on-a-rainy-night-4331/) and
+[*Crowds of people cross a street junction*](https://mixkit.co/free-stock-video/crowds-of-people-cross-a-street-junction-4401/),
+all from Mixkit, [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree).
 
 ## FAQ
 

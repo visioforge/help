@@ -30,7 +30,7 @@ coupe. Le programme part en même temps vers une sortie SDI DeckLink, les haut-p
 qui disparaît du réseau garde sa dernière image au lieu de clignoter en noir. C'est le multiview et le programme d'un
 mélangeur matériel, ou du mode studio d'OBS Studio, dans votre propre application C#.
 
-![La Multi-Camera Switcher Demo : quatre vignettes de caméra à gauche et la caméra 1 à l'antenne à droite, avec un cadre rouge de tally ; la caméra 4 est une entrée de la DeckLink Duo 2 qui relit le programme depuis la sortie SDI de la carte elle-même](multi-camera-switcher-csharp.webp)
+![La Multi-Camera Switcher Demo : quatre vignettes de caméras RTSP à gauche - une vue aérienne d'un parking et d'une autoroute, le hall principal de Grand Central, la circulation par une nuit de pluie et une intersection animée - et la caméra 2 à l'antenne à droite, avec un cadre rouge de tally ; la sortie programme SDI est réglée sur DeckLink Duo (2)](multi-camera-switcher-csharp.webp)
 
 ```mermaid
 graph LR;
@@ -318,10 +318,11 @@ avant de l'utiliser dans un mélangeur.
 - **[Live Video Compositor Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/Live%20Video%20Compositor%20Demo)** (WPF) - tous les types de sources et de sorties du LVC.
 - **[Live Streaming Studio Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/Live%20Streaming%20Studio%20Demo)** (WPF) - sources, scènes, enregistrement et diffusion.
 
-Vidéo des captures d'écran : [*Big Buck Bunny*](https://peach.blender.org/) © Blender Foundation,
-[*Sintel*](https://durian.blender.org/) © Blender Foundation et
-[*Tears of Steel*](https://mango.blender.org/) © Blender Foundation,
-tous sous licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Vidéo des captures d'écran : [*Carpark and freeway traffic*](https://mixkit.co/free-stock-video/carpark-and-freeway-traffic-2037/),
+[*Commuters at New York's Grand Central station*](https://mixkit.co/free-stock-video/commuters-at-new-yorks-grand-central-station-4180/),
+[*Traffic on a rainy night*](https://mixkit.co/free-stock-video/traffic-on-a-rainy-night-4331/) et
+[*Crowds of people cross a street junction*](https://mixkit.co/free-stock-video/crowds-of-people-cross-a-street-junction-4401/),
+tous de Mixkit, [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree).
 
 ## FAQ
 

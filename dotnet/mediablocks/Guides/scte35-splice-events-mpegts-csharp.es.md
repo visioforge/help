@@ -95,6 +95,8 @@ var source = new UniversalSourceBlock(settings);
 source.OnSpliceEvent += (sender, e) => Console.WriteLine($"{e.CommandType} {e.EventId} at {e.RunningTime}");
 ```
 
+`UniversalSourceBlockV2` creado a partir de la misma `UniversalSourceSettings` genera el mismo `OnSpliceEvent`.
+
 Se leen las secciones SCTE-35 dentro de los segmentos TS. Las etiquetas de la lista de reproducción
 (`#EXT-X-CUE-OUT`, `#EXT-X-DATERANGE`) no.
 

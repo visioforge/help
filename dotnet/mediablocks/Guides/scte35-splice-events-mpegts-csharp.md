@@ -95,6 +95,8 @@ var source = new UniversalSourceBlock(settings);
 source.OnSpliceEvent += (sender, e) => Console.WriteLine($"{e.CommandType} {e.EventId} at {e.RunningTime}");
 ```
 
+`UniversalSourceBlockV2` built from the same `UniversalSourceSettings` raises the same `OnSpliceEvent`.
+
 The SCTE-35 sections inside the TS segments are what is read. Playlist cue tags (`#EXT-X-CUE-OUT`,
 `#EXT-X-DATERANGE`) are not.
 

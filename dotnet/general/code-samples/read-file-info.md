@@ -227,7 +227,7 @@ if (await reader.OpenAsync(filename))
 }
 ```
 
-Each chapter carries its title and start time, and its end time when the file provides one. MP4 chapters are not read yet: the MP4 demuxer exposes no table of contents for the chapter track or the `chpl` atom (issue #6719).
+Each chapter carries its title and start time, and its end time when the file provides one. MP4 and MOV chapters are read on Windows, macOS, Mac Catalyst, iOS, tvOS and Android, from the QuickTime chapter track or, when the file has none, from the Nero `chpl` box, where a chapter ends at the start of the next one and the last one at the end of the file. On Linux the SDK uses the distribution's GStreamer, which does not expose MP4 chapters, so the list is empty there.
 
 ## Best Practices for Media File Analysis
 

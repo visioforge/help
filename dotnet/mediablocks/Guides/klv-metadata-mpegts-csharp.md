@@ -32,6 +32,8 @@ SDK .NET lets you:
 2. **Parse** MISB ST 0601 elements (or read raw key/value items).
 3. **Embed** a KLV payload into an MPEG-TS output.
 
+![The KLV Demo from the Media Blocks SDK .NET: the Viewer tab shows the KLV file extracted from a mission MPEG-TS file and the parsed MISB ST 0601 elements — precision time stamp, platform heading, sensor latitude, sensor longitude and sensor true altitude](klv-metadata-mpegts-csharp.webp)
+
 ```mermaid
 graph LR;
     BasicFileSourceBlock-->MPEGTSDemuxBlock;
@@ -164,6 +166,8 @@ packets as they arrive. See the `ip-camera-klv-mpegts-recorder` code snippet und
 
 - **KLV Demo** (WPF) — [KLV Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/KLV%20Demo) — extract KLV from an MPEG-TS file and parse MISB 0601 elements in a viewer.
 - **ip-camera-klv-mpegts-recorder** (code snippet) — [ip-camera-klv-mpegts-recorder](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Video%20Capture%20SDK/_CodeSnippets/ip-camera-klv-mpegts-recorder) — capture a MISB IP camera and record/restream KLV in MPEG-TS.
+
+The mission stream used in this guide is built from a free stock clip from [Pexels](https://www.pexels.com/video/4281405/) (Pexels License).
 
 ## See also
 

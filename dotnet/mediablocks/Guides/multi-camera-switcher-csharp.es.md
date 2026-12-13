@@ -30,7 +30,7 @@ vez por una salida SDI DeckLink, por los altavoces y a un archivo MP4, y una cá
 último fotograma en lugar de parpadear en negro. Es el multiview y el programa de un mezclador por hardware, o del modo
 estudio de OBS Studio, dentro de su propia aplicación C#.
 
-![La Multi-Camera Switcher Demo: cuatro mosaicos de cámara a la izquierda y la cámara 1 en programa a la derecha, con un borde rojo de tally; la cámara 4 es una entrada de la DeckLink Duo 2 que recibe de vuelta el programa desde la salida SDI de la propia tarjeta](multi-camera-switcher-csharp.webp)
+![La Multi-Camera Switcher Demo: cuatro mosaicos de cámaras RTSP a la izquierda - una vista aérea de un aparcamiento y una autopista, la sala principal de Grand Central, el tráfico en una noche de lluvia y un cruce de calle concurrido - y la cámara 2 en programa a la derecha, con un borde rojo de tally; la salida de programa SDI está configurada en DeckLink Duo (2)](multi-camera-switcher-csharp.webp)
 
 ```mermaid
 graph LR;
@@ -317,10 +317,11 @@ antes de llevarla a un conmutador.
 - **[Live Video Compositor Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/Live%20Video%20Compositor%20Demo)** (WPF) - todos los tipos de fuente y salida del LVC.
 - **[Live Streaming Studio Demo](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/Live%20Streaming%20Studio%20Demo)** (WPF) - fuentes, escenas, grabación y emisión.
 
-Vídeo de las capturas: [*Big Buck Bunny*](https://peach.blender.org/) © Blender Foundation,
-[*Sintel*](https://durian.blender.org/) © Blender Foundation y
-[*Tears of Steel*](https://mango.blender.org/) © Blender Foundation,
-todos con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Vídeo de las capturas: [*Carpark and freeway traffic*](https://mixkit.co/free-stock-video/carpark-and-freeway-traffic-2037/),
+[*Commuters at New York's Grand Central station*](https://mixkit.co/free-stock-video/commuters-at-new-yorks-grand-central-station-4180/),
+[*Traffic on a rainy night*](https://mixkit.co/free-stock-video/traffic-on-a-rainy-night-4331/) y
+[*Crowds of people cross a street junction*](https://mixkit.co/free-stock-video/crowds-of-people-cross-a-street-junction-4401/),
+todos de Mixkit, [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree).
 
 ## Preguntas frecuentes
 

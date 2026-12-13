@@ -393,10 +393,12 @@ public class AudioRecorderWithTags
         var pipeline = new MediaBlocksPipeline();
         var audioSource = new SystemAudioSourceBlock();
         
-        // Connecting the same source pad to multiple sinks auto-inserts a tee
-        pipeline.Connect(audioSource.Output, mp3Output.Input);
-        pipeline.Connect(audioSource.Output, oggOutput.Input);
-        pipeline.Connect(audioSource.Output, m4aOutput.Input);
+        // A pad carries one connection: a tee feeds the three outputs.
+        var tee = new TeeBlock(3, MediaBlockPadMediaType.Audio);
+        pipeline.Connect(audioSource.Output, tee.Input);
+        pipeline.Connect(tee.Outputs[0], mp3Output.Input);
+        pipeline.Connect(tee.Outputs[1], oggOutput.Input);
+        pipeline.Connect(tee.Outputs[2], m4aOutput.Input);
         
         Console.WriteLine("Starting recording with metadata...");
         await pipeline.StartAsync();

@@ -1940,6 +1940,8 @@ The `VST3AudioBlock` runs a VST® 3 audio effect plug-in (a `.vst3` bundle) in t
 
 No plug-in comes with the SDK: point the block at one installed on the machine. The usual folders are `C:\Program Files\Common Files\VST3` on Windows, `/Library/Audio/Plug-Ins/VST3` on macOS and `~/.vst3` or `/usr/lib/vst3` on Linux.
 
+For a guided walkthrough — loading a plug-in, parameters, presets, chaining effects and a complete sample — see [VST 3 Audio Plug-ins in a .NET Pipeline](../Guides/vst3-audio-plugins-csharp.md).
+
 The plug-in loads on the first call that needs it, or when the pipeline starts, so its parameters and presets can be read and set before playback. Parameter values are normalized, 0.0 to 1.0; `VST3ParameterInfo.Text` and `Units` give the value as the plug-in shows it. On Windows the plug-in's own editor window can be shown with `ShowEditor()`; what the user changes there reaches the audio, and `GetParameter` reads it back. On macOS and Linux, control the plug-in through its parameters.
 
 #### Block info

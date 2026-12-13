@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-13 11:04:13 UTC (c21061a25a7)
+**Generated:** 2026-12-13 17:15:55 UTC (78020afd7a2)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 151 of 521 pages
+**Content:** 151 of 522 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/SEO/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (2 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261205T093247Z.csv.gz)
 
 ---
@@ -23474,7 +23474,7 @@ Following this installation guide will ensure that you have a properly configure
 
 DirectShow Processing Filters Pack is a set of DirectShow video and audio processing filters for Windows apps. It adds text and image overlays, color adjustment, deinterlacing, denoising, chroma key, motion detection, resize, crop and rotation, plus an audio equalizer and volume booster, with .NET, C++ and Delphi APIs.
 
-[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_processing_filters_pack_setup.exe?src=site)[View Pricing](https://www.visioforge.com/processing-filters-pack#pricing)[Samples on GitHub](https://github.com/visioforge/directshow-samples)
+[Download 30-Day Free Trial](https://files.visioforge.com/trials/visioforge_processing_filters_pack_setup.exe?src=site)[Windows ARM64 trial](https://files.visioforge.com/trials/visioforge_processing_filters_pack_setup_arm64.exe?src=site)[View Pricing](https://www.visioforge.com/processing-filters-pack#pricing)[Samples on GitHub](https://github.com/visioforge/directshow-samples)
 
 From €250/year · Lifetime from €750 [Bundles from €750/year](https://www.visioforge.com/processing-filters-pack#bundles)
 
@@ -36710,7 +36710,7 @@ if (await reader.OpenAsync(filename))
 }
 ```
 
-Each chapter carries its title and start time, and its end time when the file provides one. MP4 chapters are not read yet: the MP4 demuxer exposes no table of contents for the chapter track or the `chpl` atom (issue #6719).
+Each chapter carries its title and start time, and its end time when the file provides one. MP4 and MOV chapters are read on Windows, macOS, Mac Catalyst, iOS, tvOS and Android, from the QuickTime chapter track or, when the file has none, from the Nero `chpl` box, where a chapter ends at the start of the next one and the last one at the end of the file. On Linux the SDK uses the distribution's GStreamer, which does not expose MP4 chapters, so the list is empty there.
 
 ## Best Practices for Media File Analysis
 

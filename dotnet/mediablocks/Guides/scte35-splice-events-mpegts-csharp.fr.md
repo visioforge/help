@@ -96,6 +96,8 @@ var source = new UniversalSourceBlock(settings);
 source.OnSpliceEvent += (sender, e) => Console.WriteLine($"{e.CommandType} {e.EventId} at {e.RunningTime}");
 ```
 
+`UniversalSourceBlockV2` créé à partir des mêmes `UniversalSourceSettings` déclenche le même `OnSpliceEvent`.
+
 Ce sont les sections SCTE-35 à l'intérieur des segments TS qui sont lues. Les balises de la liste de lecture
 (`#EXT-X-CUE-OUT`, `#EXT-X-DATERANGE`) ne le sont pas.
 
