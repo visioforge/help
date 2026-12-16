@@ -220,3 +220,4 @@ Results can be exported with:
 - `vfp_search`: Command-line fragment search
 - `MMT Live`: Real-time monitoring version
 - `DVS`: Find duplicate complete videos
+- [Video Piracy Detection with Video Fingerprinting in C#](../reupload-detection.md): the same catalog-and-search loop with a complete console program

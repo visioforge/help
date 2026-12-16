@@ -294,7 +294,7 @@ Windows, macOS, Linux, iOS, Android.
 
 ## Encryptor Block
 
-The Encryptor block encrypts a media stream using AES encryption in real-time. It can be used to protect video, audio, or any other data stream before writing to storage or sending over the network.
+The Encryptor block encrypts a media stream using AES encryption in real-time. It can be used to protect video, audio, or any other data stream before writing to storage or sending over the network. For a complete walkthrough that encrypts an MP4 with AES-256 and plays it on the fly in WPF, see [Encrypt MP4 Video with AES-256 and Play It in Your WPF App](../../general/guides/encrypt-mp4-video-aes-256-wpf.md).
 
 ### Block info
 
@@ -440,14 +440,18 @@ graph LR;
 ```csharp
 DecryptorPlayerBlock(MediaBlocksPipeline pipeline, string filename, string key, string iv,
     bool renderVideo = true, bool renderAudio = true, bool renderSubtitle = false)
+
+DecryptorPlayerBlock(MediaBlocksPipeline pipeline, string filename, string key, string iv,
+    AESCipher cipher, bool renderVideo = true, bool renderAudio = true, bool renderSubtitle = false)
 ```
 
 Parameters:
 
 - `pipeline` - The parent pipeline instance.
 - `filename` - Path to the AES-encrypted media file.
-- `key` - Encryption key as a hexadecimal string (32 chars for AES-128, 64 for AES-256).
+- `key` - Encryption key as a hexadecimal string (32 chars for AES-128, 64 for AES-256). An invalid key or IV fails the pipeline start with an error naming the expected length.
 - `iv` - Initialization vector as a hexadecimal string (always 32 hex characters / 16 bytes).
+- `cipher` - The AES cipher the file was encrypted with (second overload). Use `AESCipher.AES_256` for a 64-hex-character key; the first overload is AES-128.
 - `renderVideo` - Whether to expose the video output pad. Default: `true`.
 - `renderAudio` - Whether to expose the audio output pad. Default: `true`.
 - `renderSubtitle` - Whether to expose the subtitle output pad. Default: `false`.
@@ -480,6 +484,17 @@ pipeline.Connect(decryptorPlayer.VideoOutput, videoRenderer.Input);
 pipeline.Connect(decryptorPlayer.AudioOutput, audioRenderer.Input);
 
 await pipeline.StartAsync();
+```
+
+The constructor without a cipher uses AES-128; to play an AES-256 file, pass `cipher: AESCipher.AES_256` to the overload:
+
+```csharp
+var decryptorPlayerAes256 = new DecryptorPlayerBlock(
+    pipeline,
+    filename: "encrypted.bin",
+    key: "0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF",
+    iv: "e9aa8e834d8d70b7e0d254ff670dd718",
+    cipher: AESCipher.AES_256);
 ```
 
 The block decodes with GStreamer's `decodebin3`. Set `UseLegacyDecodeBin = true` before starting the pipeline to use the legacy `decodebin` instead.

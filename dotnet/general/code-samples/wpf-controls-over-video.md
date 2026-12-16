@@ -61,7 +61,7 @@ VideoView1.UseD3D11ComposableRenderer();
 
 _player = new MediaPlayerCoreX(VideoView1);
 
-var source = await UniversalSourceSettingsV2.CreateAsync(new Uri(filename));
+var source = await UniversalSourceSettings.CreateAsync(new Uri(filename));
 await _player.OpenAsync(source);
 await _player.PlayAsync();
 ```

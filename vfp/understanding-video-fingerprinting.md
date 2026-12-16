@@ -305,6 +305,7 @@ The SDK's architecture, built on proven techniques like DCT, perceptual hashing,
 
 - [.NET API Reference](dotnet/api.md)
 - [C++ API Reference](cpp/api.md)
+- [Video Piracy Detection with Video Fingerprinting in C#](dotnet/reupload-detection.md) — index your titles, scan uploads, read matches
 - [How to Compare Two Video Files](dotnet/samples/how-to-compare-two-video-files.md)
 - [How to Search Video Fragments](dotnet/samples/how-to-search-one-video-fragment-in-another.md)
 - [.NET Sample Applications](dotnet/samples/index.md)

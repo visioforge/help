@@ -50,6 +50,8 @@ Video fingerprinting enables automated copyright detection at scale, identifying
 - Embedded in compilations
 - Mirrored or rotated
 
+The [re-upload detection guide](dotnet/reupload-detection.md) implements this copyright case end to end in C#: fingerprint every title once, scan user uploads and read the match positions.
+
 ### Implementation Example: Copyright Detection System
 
 <!-- vf-compile -->

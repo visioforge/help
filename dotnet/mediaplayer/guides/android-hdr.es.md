@@ -1,6 +1,6 @@
 ---
 title: Reproducción de vídeo HDR10 y HLG en Android con C# .NET
-description: Reproduzca vídeo HDR10 y HLG como HDR, con subtítulos, en teléfonos, televisores y cajas Android con Media Blocks SDK .NET y el decodificador de hardware.
+description: Reproduzca vídeo HDR10 y HLG como HDR en dispositivos Android con Media Blocks SDK .NET y conviértalo a SDR por mapeo de tonos donde no se muestra HDR.
 sidebar_label: Reproducción HDR en Android
 order: 7
 tags:
@@ -26,7 +26,7 @@ primary_api_classes:
 
 # Reproducción HDR10 y HLG en Android
 
-En Android, un `VideoRendererBlock` sobre un `VideoView` muestra una secuencia HDR10 o HLG como HDR cuando la pantalla puede mostrarla: el decodificador de hardware del dispositivo dibuja directamente en la vista y la pantalla compone la imagen en su modo HDR. Todo lo demás se reproduce como SDR, igual que antes.
+En Android, un `VideoRendererBlock` sobre un `VideoView` muestra una secuencia HDR10 o HLG como HDR cuando la pantalla puede mostrarla: el decodificador de hardware del dispositivo dibuja directamente en la vista y la pantalla compone la imagen en su modo HDR. Donde no se muestra HDR, el `VideoView` convierte la secuencia a SDR por mapeo de tonos.
 
 ## Cómo funciona
 
@@ -36,19 +36,33 @@ El renderizador decide al iniciarse la canalización. La salida HDR se usa cuand
 - La vista es el `VisioForge.Core.UI.Android.VideoView` nativo, o `VideoViewXSurface` en una aplicación .NET MAUI, en Android 10 (API 29) o posterior.
 - La secuencia es HDR10 (SMPTE ST 2084, PQ) o HLG (ARIB STD-B67), según sus etiquetas de color, y la pantalla informa de ese formato.
 - Un decodificador de hardware del dispositivo acepta la secuencia (por ejemplo HEVC Main 10 o VP9 Profile 2), y la aplicación incluye el redist `VisioForge.CrossPlatform.Core.Android` de esta versión o posterior.
-- La entrada del renderizador procede directamente de un `UniversalSourceBlock`, como mucho a través de bloques `QueueBlock`.
+- La entrada del renderizador procede directamente de la primera salida de vídeo de un `UniversalSourceBlock`, como mucho a través de bloques `QueueBlock`.
 - No se ha elegido un programa MPEG-TS: con `UniversalSourceSettings.MPEGTSProgramNumber` establecido, la secuencia se reproduce como SDR, porque la información del medio describe solo el primer programa del archivo (`HDRInfo.StreamFormat` es entonces `None`).
-- Nada necesita los propios fotogramas: sin rotación ni volteo, sin velocidad de fotogramas personalizada, sin `KeepLastFrame`, y con el SDK licenciado (la marca de prueba se dibuja en los fotogramas). Los subtítulos no cuentan: mantienen la salida HDR.
+- Nada necesita los propios fotogramas: sin rotación ni volteo, sin velocidad de fotogramas personalizada, sin `KeepLastFrame`, y una licencia de pago (una licencia de prueba o comunitaria dibuja la marca de agua de prueba sobre la imagen). Los subtítulos no cuentan: mantienen la salida HDR.
 
-Si alguna no se cumple, la secuencia se reproduce como SDR y el registro indica cuál. Con `Letterbox` activado (el valor predeterminado), la imagen conserva su relación de aspecto y se recoloca cuando la vista cambia de tamaño o gira; sin él, la imagen llena la vista.
+Si alguna no se cumple, la secuencia se reproduce como SDR (consulte [Mapeo de tonos a SDR](#mapeo-de-tonos-a-sdr)) y el registro indica cuál. Con `Letterbox` activado (el valor predeterminado), la imagen conserva su relación de aspecto y se recoloca cuando la vista cambia de tamaño o gira; sin él, la imagen llena la vista.
 
 Si el decodificador por hardware no puede iniciarse al comenzar la reproducción, por ejemplo porque otra aplicación usa todas sus instancias, el renderizador pasa a la salida SDR antes del primer fotograma. La secuencia se reproduce entonces como SDR con un decodificador por software, `HDRInfo.IsHDROutput` pasa a `false` y el registro anota una advertencia (`OnError` la entrega cuando `Debug_Mode` está activado).
 
 En la salida HDR ningún fotograma pasa por la canalización, por lo que `Snapshot_Get` devuelve `null`; establezca `HDRMode` en `SDR` donde necesite capturas. `MediaPlayerCoreX` reproduce las secuencias HDR como SDR: su cadena de vídeo siempre contiene bloques de efectos y superposiciones.
 
+## Mapeo de tonos a SDR
+
+Cuando una secuencia HDR10 o HLG se reproduce como SDR en un `VideoView` (o en un `VideoViewXSurface` de una aplicación .NET MAUI), el renderizador la convierte a SDR por mapeo de tonos en la GPU, de modo que la imagen conserva su contraste y sus colores en lugar de verse gris y desvaída. Esto abarca `HDRMode` en `SDR`, una pantalla que no indica el formato de la secuencia (una caja de TV SDR, un teléfono antiguo), un decodificador de hardware que no se puede iniciar y los demás motivos anteriores. `HDRInfo.IsHDROutput` es `false` y el registro dice `The HDR10 stream is tone-mapped to SDR.`
+
+- El mapeo de tonos sigue la norma ITU-R BT.2390, como en Apple y Windows: las altas luces se comprimen hacia el blanco de referencia SDR de 203 cd/m² y los colores BT.2020 se convierten a BT.709.
+- El brillo máximo se toma de los metadatos de la pantalla de masterización de la secuencia y, si no los hay, de su nivel de luz del contenido (MaxCLL); una secuencia sin ninguno de los dos, y toda secuencia HLG, se toma como 1000 cd/m².
+- La fuente debe poder indicar el formato de la secuencia: la entrada del renderizador procede de un `UniversalSourceBlock` a través de bloques de una sola entrada de vídeo (colas, efectos, superposiciones, un tee, como los que construye `MediaPlayerCoreX`), y no se elige ningún programa MPEG-TS. Otras cadenas muestran la secuencia como SDR sin mapeo de tonos.
+- Solo `VideoView` aplica el mapeo de tonos. `VideoViewGL`, `VideoViewTX` y el `VideoViewX` de MAUI muestran la secuencia HDR sin él, y el registro lo indica.
+- La imagen atraviesa la GPU como RGB de 8 bits, por lo que un degradado suave, como un cielo, puede mostrar bandas leves.
+- Las GPU OpenGL ES 2.0 de gama baja sin sombreadores de fragmentos de alta precisión, como las Mali-400 y Mali-450 de muchas cajas Android TV, muestran la secuencia HDR sin mapeo de tonos, y el registro lo indica: en ellas el vídeo bajaría a unos pocos fotogramas por segundo.
+- Las cajas Android TV con Android 9 y chip Amlogic, como la Xiaomi Mi Box S, convierten en cambio la secuencia a SDR en su propio hardware de vídeo, a la velocidad de fotogramas completa: con `HDRMode` en `Auto`, el decodificador por hardware dibuja directamente en el `VideoView`. La imagen ocupa toda la vista, así que este camino solo se usa cuando la relación de aspecto de la vista coincide con la de la imagen o `Letterbox` está desactivado, y un cambio posterior de `Letterbox` o del tamaño de la vista se aplica desde el siguiente inicio; los subtítulos mantienen el camino de la GPU. Ahí `Snapshot_Get` devuelve `null`, `HDRInfo.IsHDROutput` sigue en `false` y, mientras se reproduce una secuencia HDR10, la propia caja atenúa el resto de la pantalla de la aplicación.
+- Los subtítulos y la marca de agua de la versión de prueba pasan por el mapeo de tonos junto con la imagen, por lo que los estilos de subtítulos grises o de color y los bordes suaves del texto se ven más claros; el texto blanco o amarillo con contorno negro se ve correctamente.
+- `Snapshot_Get` devuelve el fotograma ya convertido, sin los subtítulos ni la marca de agua de prueba, que la vista dibuja encima. Una licencia comunitaria mantiene la marca de agua de prueba y el logotipo en el fotograma, y una rotación, un volteo o una transformación GL mantiene en él los subtítulos y la marca de agua de prueba. Las secuencias SDR siguen su camino habitual.
+
 ## Subtítulos sobre HDR
 
-Los subtítulos mantienen la salida HDR. El renderizador los dibuja en una capa propia sobre la imagen, en SDR, de modo que el texto conserva un brillo normal sobre el vídeo HDR y se mueve con la imagen. Funcionan las pistas incrustadas y los archivos externos (`SubtitleExternalFile`) en estos formatos: texto como SRT, ASS/SSA con su propio estilo y mapas de bits de DVD, Blu-ray (PGS) y DVB. Las pistas incrustadas en otros formatos, como WebVTT en MP4, SAMI, teletexto y subtítulos opcionales (closed captions), no se muestran sobre el vídeo HDR. `UpdateSubtitleOverlay` cambia el desfase, la fuente del texto sin formato y la visibilidad durante la reproducción.
+Los subtítulos mantienen la salida HDR. El renderizador los dibuja en una capa propia sobre la imagen, en SDR, de modo que el texto conserva un brillo normal sobre el vídeo HDR y se mueve con la imagen. Funcionan las pistas incrustadas y los archivos externos (`SubtitleExternalFile`) en estos formatos: texto como SRT, ASS/SSA con su propio estilo y mapas de bits de DVD, Blu-ray (PGS) y DVB. Una pista incrustada que necesita un analizador que la capa no tiene, como WebVTT en MP4, funciona de otra manera: con esa pista seleccionada, el vídeo se reproduce en SDR, con mapeo de tonos, para que se vean los subtítulos, y el registro indica el motivo. Si se cambia a una pista así durante la reproducción, no se muestra y se escribe una advertencia en el registro. El teletexto y los subtítulos opcionales (closed captions) no se muestran en Android. `UpdateSubtitleOverlay` cambia el desfase, la fuente del texto sin formato y la visibilidad durante la reproducción.
 
 ```csharp
 var settings = await UniversalSourceSettings.CreateAsync(filename, renderAudio: false, renderSubtitle: true);

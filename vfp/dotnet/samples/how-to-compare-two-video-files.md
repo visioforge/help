@@ -108,4 +108,6 @@ Video fingerprinting technology offers numerous practical applications:
 
 ## Additional Resources
 
-[Product page](https://www.visioforge.com/video-fingerprinting-sdk)
+- [Video Piracy Detection with Video Fingerprinting in C#](../reupload-detection.md) — index your titles, scan uploads, read matches
+- [Understanding Video Fingerprinting](../../understanding-video-fingerprinting.md) — how the fingerprints and comparison work
+- [Product page](https://www.visioforge.com/video-fingerprinting-sdk)

@@ -66,6 +66,8 @@ video:
 
 Esta guía demuestra cómo guardar un stream RTSP a un archivo MP4 capturando el stream de video original desde una cámara RTSP IP sin re-codificar el video. Este enfoque es altamente beneficioso para preservar la calidad de video original de las cámaras y minimizar el uso de CPU cuando necesita grabar metraje. El stream de audio puede pasarse a través o, opcionalmente, re-codificarse para mejor compatibilidad, permitiendo guardar los datos completos del streaming. Herramientas como FFmpeg y VLC ofrecen métodos de línea de comandos o UI para grabar un stream RTSP; sin embargo, esta guía se enfoca en un enfoque programático usando Media Blocks SDK .NET, para desarrolladores que necesitan crear aplicaciones que se conecten y graben video desde cámaras RTSP.
 
+![La aplicación de ejemplo para guardar RTSP: la ventana titulada Recording… con la URL de cámara rtsp://127.0.0.1:8554/cam1 y una línea de estado que muestra 00:00:14, 3.4 MB y CPU 2.0%](rtsp-save-original-stream.webp)
+
 ## Tutorial en video: guardar una cámara RTSP en MP4 en C# WinForms
 
 El tutorial crea una aplicación WinForms que guarda una cámara IP RTSP en MP4 exactamente como la cámara la envía: `RTSPRAWSourceBlock` pasa el H.264 o H.265 de la cámara directamente a `MP4SinkBlock`, sin decodificador ni codificador. El sonido AAC entra tal cual, y G.711 o cualquier otro códec de audio se codifica a AAC. El video compara la carga de CPU con una grabación que decodifica y vuelve a codificar, comprueba con ffprobe que el archivo tiene los códecs de la cámara y muestra por qué la fuente se configura en TCP.
@@ -140,14 +142,14 @@ La idea principal es tomar el stream de video raw desde la fuente RTSP y enviarl
 Necesitará el Media Blocks SDK .NET. Puede agregarlo a su proyecto .NET vía NuGet:
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.13]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.15]"/>
 ```
 
 Dependiendo de su plataforma objetivo (Windows, macOS, Linux, incluyendo sistemas embebidos como Jetson Nano para aplicaciones de cámara embebida), también necesitará los paquetes de runtime nativos correspondientes. Por ejemplo, en Windows para grabar video:
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
 ```
 
 Para información detallada sobre requisitos de deployment, y dependencias específicas de plataforma, por favor refiérase a nuestra [Guía de Deployment](../../deployment-x/index.md). Es importante verificar estos detalles para asegurar que su aplicación de captura de video stream funcione correctamente.
@@ -495,6 +497,8 @@ Para una aplicación de consola completa y ejecutable demostrando estos concepto
 - **[Muestra de Captura RTSP Original en GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original)**
 
 Esta muestra proporciona un ejemplo más completo y muestra características adicionales.
+
+El flujo RTSP grabado en esta guía es un clip de stock gratuito de [Pexels](https://www.pexels.com/video/31825531/) (licencia de Pexels).
 
 ## Mejores Prácticas
 

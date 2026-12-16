@@ -92,6 +92,7 @@ The .NET SDK provides a managed code solution with rich features and rapid devel
 - [Getting Started with .NET](dotnet/getting-started.md) - Complete installation and setup
 - [.NET API Reference](dotnet/api.md) - Comprehensive managed API documentation
 - [Database Integration](dotnet/database-integration.md) - Built-in MongoDB support
+- [Find Re-Uploads](dotnet/reupload-detection.md) - Index your titles and scan uploads for matches in C#
 - [Sample Applications](dotnet/samples/index.md) - GUI and CLI tools
 
 ### C++ SDK Documentation  

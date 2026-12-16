@@ -28,6 +28,8 @@ Des journaux correctement collectés offrent plusieurs avantages clés :
 
 Nos applications de démonstration incluent des capacités de débogage intégrées qui facilitent la collecte de journaux pour le dépannage. Suivez ces étapes pour activer et partager les journaux :
 
+Pour un rapport unique avec la liste des appareils, les formats, un test de 5 secondes et le journal du SDK, utilisez l'outil [Diagnostic des appareils](device-diagnostics.md).
+
 ### Guide étape par étape pour la journalisation dans les applications de démonstration
 
 1. **Lancez l'application de démonstration**

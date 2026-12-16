@@ -79,6 +79,8 @@ pipeline.Connect(source.AudioOutput, audioRenderer.Input);
 await pipeline.StartAsync();
 ```
 
+`UniversalSourceBlock` tiene una salida de audio por pista; cuando el dispositivo informa de un formato de passthrough, cada una lleva su pista comprimida o decodificada, sin conversión: conecte cada salida de audio que use a un `AudioRendererBlock` con `Passthrough` activado.
+
 Un bloque entre la fuente y el renderizador que procese audio sin comprimir (un conversor, un efecto, un mezclador) no puede recibir una pista comprimida, así que deje ahí solo bloques `QueueBlock`.
 
 ## Comprobar qué admite el dispositivo

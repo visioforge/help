@@ -85,6 +85,19 @@ pipeline.OnError += (sender, args) =>
 };
 ```
 
+Cuando el error procede de un elemento de GStreamer, `args.ElementFactory`, `args.ErrorDomain` y `args.ErrorCode` indican la fábrica del elemento (por ejemplo `filesrc`) y el dominio y el código del error de GLib, de modo que su aplicación puede distinguir los errores sin analizar `Message`, cuyo texto puede cambiar entre versiones de GStreamer. Para cualquier otro error, los tres son `null`.
+
+```csharp
+pipeline.OnError += (sender, args) =>
+{
+    // GST_RESOURCE_ERROR_NOT_FOUND (3): el archivo o dispositivo de origen no existe
+    if (args.ErrorDomain == "gst-resource-error-quark" && args.ErrorCode == 3)
+    {
+        Debug.WriteLine($"{args.ElementFactory} could not find its resource: {args.Message}");
+    }
+};
+```
+
 ## Gestionando Temporización y Navegación de Medios
 
 ### Recuperando Información de Duración y Posición

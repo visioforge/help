@@ -20,7 +20,7 @@ tags:
 primary_api_classes:
   - VisioForgeX
   - MediaPlayerCoreX
-  - UniversalSourceBlockV2
+  - UniversalSourceBlock
   - UniversalDecoderBlock
 
 ---
@@ -28,6 +28,8 @@ primary_api_classes:
 # Dolby and DTS Audio Only Through the Device
 
 With `VisioForgeX.DolbyDtsDeviceDecodeOnly` on, Dolby/DTS tracks are decoded only by the device or passed through. The SDK's own software decoders for AC-3, E-AC-3, TrueHD and DTS are never used. The mode is off by default; with it off, these tracks are decoded as before.
+
+The mode also overrides any rank your application gives a software Dolby/DTS decoder: even when one is ranked higher, it is not used.
 
 ## Turning it on
 
@@ -42,7 +44,8 @@ VisioForgeX.InitSDK();
 
 - **Android:** an AC-3 or E-AC-3 track is decoded by the device's own MediaCodec decoder when the device has one. Many Android TV boxes and some phones do; the SDK uses only what the device reports. Android has no MediaCodec path in the SDK for DTS or TrueHD.
 - **Passthrough:** with [audio passthrough](android-audio-passthrough.md) on, a track the receiver accepts is sent to it undecoded, as before.
-- **Windows, macOS, iOS and Linux:** the SDK has no system decoder path for these formats yet, so every Dolby and DTS track is unsupported there.
+- **macOS, Mac Catalyst, iOS and tvOS:** an AC-3 or E-AC-3 track in mono, stereo or 5.1 is decoded by the system's AudioToolbox decoder. With `UniversalSourceBlock` (and `MediaPlayerCoreX`), a track with another channel layout, such as 5.0, is not played and is reported as described below. A 7.1 E-AC-3 track plays its 5.1 core in MP4 and MPEG-TS files and is not played in MKV files; AC-3 itself has no 7.1. TrueHD and DTS tracks are unsupported there.
+- **Windows and Linux:** the SDK has no system decoder path for these formats yet, so every Dolby and DTS track is unsupported there.
 - **Otherwise the track is not played.** Other tracks of the file, such as video or an AAC track, play as usual.
 
 ## How an unsupported track is reported
@@ -53,9 +56,9 @@ The message names the format and the reason:
 AC-3 audio track is not played: VisioForgeX.DolbyDtsDeviceDecodeOnly is on and this device has no system decoder for it (caps: audio/x-ac3, ...)
 ```
 
-- `UniversalSourceBlockV2`, `UniversalDemuxDecoderBlock` and `UniversalDecoderBlock` raise it through the pipeline's `OnError` event and leave the track out.
-- When the file has no other audio or video stream, its media information still lists the track with its format; a raw AC-3 or DTS file and an AVI give no channels or sample rate for it, and a live stream is not covered. `UniversalSourceBlockV2` reports the message and the playback ends, because there is nothing left to play.
-- `MediaPlayerCoreX` and `UniversalSourceBlock` leave the track out, as they do for any track without a decoder.
+- `UniversalSourceBlock` (which `MediaPlayerCoreX` plays through), `UniversalDemuxDecoderBlock` and `UniversalDecoderBlock` raise it through the pipeline's `OnError` event and leave the track out.
+- When the file has no other audio or video stream, its media information still lists the track with its format; a raw AC-3 or DTS file and an AVI give no channels or sample rate for it, and a live stream is not covered. `UniversalSourceBlock` reports the message and the playback ends, because there is nothing left to play.
+- `UniversalSourceBlockMini` leaves the track out, as it does for any track without a decoder.
 
 ## What the mode does not cover
 

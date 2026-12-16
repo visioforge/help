@@ -28,6 +28,8 @@ Properly collected logs offer several key benefits:
 
 Our demo applications include built-in debugging capabilities that make it easy to collect logs for troubleshooting. Follow these steps to enable and share logs:
 
+For a single report with the device list, formats, a 5-second probe and the SDK log, use the [Device Diagnostics](device-diagnostics.md) tool.
+
 ### Step-by-Step Guide for Demo Application Logging
 
 1. **Launch the Demo Application**

@@ -49,6 +49,7 @@ Our step-by-step tutorials guide you through the integration process with popula
 
 - [FFMPEG Streaming Integration](ffmpeg-streaming.md) - Learn how to use FFMPEG with the SDK for powerful streaming capabilities
 - [OBS Streaming Setup](obs-streaming.md) - Detailed guide for integrating with Open Broadcaster Software
+- [Send Frames from Your C# App to Teams, Zoom and Browsers as a Virtual Webcam](../../general/guides/virtual-webcam-csharp.md) - Push frames your own code renders with the .NET Push API, without the Video Capture SDK
   
 ## Development Resources
 

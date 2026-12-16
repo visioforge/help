@@ -155,3 +155,5 @@ The fingerprinting technology uses sophisticated algorithms that balance accurac
 ## Additional Resources
 
 For complete documentation, implementation examples in other languages, and licensing information, visit the [product page](https://www.visioforge.com/video-fingerprinting-sdk).
+
+- [Video Piracy Detection with Video Fingerprinting in C#](../reupload-detection.md) — index your titles, scan uploads, read matches, with a complete console program

@@ -29,6 +29,8 @@ primary_api_classes:
 
 The VisioForge Media Blocks SDK provides 70+ video processing blocks for real-time effects, GPU-accelerated OpenGL shaders, professional LUT color grading, and animated pan/zoom transformations. Effects are applied by inserting processing blocks into the pipeline between a video source and a renderer or encoder.
 
+![The Gaussian Blur shader demo from the Media Blocks SDK .NET: the preview shows the clip blurred with the Two-Pass (Standard) mode at Blur Radius 2.3, paused at 00:00:05 of 00:00:20](custom-video-effects-csharp.webp)
+
 ## Built-in Video Effects
 
 [MediaBlocksPipeline](#){ .md-button }
@@ -541,6 +543,8 @@ Use `PanZoomBlock` with `SetDynamicZoom()` to animate a smooth zoom transition o
 ### What platforms support OpenGL video effects?
 
 OpenGL effects are supported on Windows, Linux, macOS, and Android — any platform with OpenGL ES 2.0 or higher support. On iOS and macOS, the SDK also provides Metal-accelerated equivalents (`MetalVideoFilterBlock`) for native GPU performance. CPU-based effects (`GaussianBlurBlock`, `SmoothBlock`, `ColorEffectsBlock`, etc.) work on all platforms including iOS.
+
+The clip shown in this guide is a free stock clip from [Pexels](https://www.pexels.com/video/31825531/) (Pexels License).
 
 ## See Also
 

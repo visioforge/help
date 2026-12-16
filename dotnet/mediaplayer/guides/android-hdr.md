@@ -1,6 +1,6 @@
 ---
 title: HDR10 and HLG Video Playback on Android in C# .NET
-description: Play HDR10 and HLG video as HDR on Android phones, TVs and boxes with VisioForge Media Blocks SDK .NET, through the hardware decoder, with subtitles.
+description: Play HDR10 and HLG video as HDR on Android phones, TVs and boxes with VisioForge Media Blocks SDK .NET, and tone-map it to SDR where HDR is not shown.
 sidebar_label: Android HDR Playback
 order: 7
 tags:
@@ -26,7 +26,7 @@ primary_api_classes:
 
 # HDR10 and HLG Playback on Android
 
-On Android, a `VideoRendererBlock` on a `VideoView` shows an HDR10 or HLG stream as HDR when the display can show it: the device's hardware decoder renders straight into the view, and the display composes the picture in its HDR mode. Everything else plays as SDR, as before.
+On Android, a `VideoRendererBlock` on a `VideoView` shows an HDR10 or HLG stream as HDR when the display can show it: the device's hardware decoder renders straight into the view, and the display composes the picture in its HDR mode. Where HDR is not shown, the `VideoView` tone-maps the stream to SDR.
 
 ## How it works
 
@@ -36,19 +36,33 @@ The renderer decides when the pipeline starts. The HDR output is used when all o
 - The view is the native `VisioForge.Core.UI.Android.VideoView`, or `VideoViewXSurface` in a .NET MAUI app, on Android 10 (API 29) or later.
 - The stream is HDR10 (SMPTE ST 2084, PQ) or HLG (ARIB STD-B67), as its colour tags say, and the display reports that format.
 - A hardware decoder of the device takes the stream (for example HEVC Main 10 or VP9 Profile 2), and the app ships the `VisioForge.CrossPlatform.Core.Android` redist of this release or later.
-- The renderer's input comes straight from a `UniversalSourceBlock`, through `QueueBlock`s at most.
+- The renderer's input comes straight from the first video output of a `UniversalSourceBlock`, through `QueueBlock`s at most.
 - No MPEG-TS program is chosen: with `UniversalSourceSettings.MPEGTSProgramNumber` set, the stream plays as SDR, because the media information describes only the first program of the file (`HDRInfo.StreamFormat` is then `None`).
-- Nothing needs the frames themselves: no rotation or flip, no custom frame rate, no `KeepLastFrame`, and a licensed SDK (the trial mark is drawn into the frames). Subtitles do not count: they keep the HDR output.
+- Nothing needs the frames themselves: no rotation or flip, no custom frame rate, no `KeepLastFrame`, and a paid license (a trial or community license draws the trial watermark over the picture). Subtitles do not count: they keep the HDR output.
 
-When one of them does not hold, the stream plays as SDR, and the log says which one. With `Letterbox` set (the default) the picture keeps its aspect ratio and moves when the view is resized or rotated; with it off, the picture fills the view.
+When one of them does not hold, the stream plays as SDR (see [Tone mapping to SDR](#tone-mapping-to-sdr)), and the log says which one. With `Letterbox` set (the default) the picture keeps its aspect ratio and moves when the view is resized or rotated; with it off, the picture fills the view.
 
 If the hardware decoder cannot be started when playback begins, for example because another app is using all of its instances, the renderer switches to the SDR output before the first frame. The stream then plays as SDR on a software decoder, `HDRInfo.IsHDROutput` turns `false`, and the log records one warning (`OnError` delivers it when `Debug_Mode` is on).
 
 On the HDR output no frame passes through the pipeline, so `Snapshot_Get` returns `null`; set `HDRMode` to `SDR` where snapshots are needed. `MediaPlayerCoreX` plays HDR streams as SDR: its video chain always holds effect and overlay blocks.
 
+## Tone mapping to SDR
+
+When an HDR10 or HLG stream plays as SDR on a `VideoView` (or a `VideoViewXSurface` in a .NET MAUI app), the renderer tone-maps it on the GPU, so the picture keeps its contrast and colours instead of looking grey and washed out. That covers `HDRMode` set to `SDR`, a display that does not report the stream's format (an SDR TV box, an older phone), a hardware decoder that cannot be started, and the other reasons above. `HDRInfo.IsHDROutput` is `false`, and the log says `The HDR10 stream is tone-mapped to SDR.`
+
+- The tone mapping follows ITU-R BT.2390, as on Apple and Windows: highlights are compressed towards the SDR reference white of 203 cd/m², and the BT.2020 colours are converted to BT.709.
+- The peak brightness comes from the stream's mastering display metadata, then from its content light level (MaxCLL); a stream with neither, and every HLG stream, is taken as 1000 cd/m².
+- The source must be able to tell the stream's format: the renderer's input comes from a `UniversalSourceBlock` through blocks of one video input each (queues, effects, overlays, a tee, as `MediaPlayerCoreX` builds), and no MPEG-TS program is chosen. Other chains show the stream as SDR without tone mapping.
+- Only `VideoView` tone-maps. `VideoViewGL`, `VideoViewTX` and the MAUI `VideoViewX` show the HDR stream without it, and the log says so.
+- The picture passes the GPU as 8-bit RGB, so a smooth gradient, such as a sky, may show faint bands.
+- Low-end OpenGL ES 2.0 GPUs without high-precision fragment shaders, such as the Mali-400 and Mali-450 of many Android TV boxes, show the HDR stream without tone mapping, and the log says so: there it would slow the video to a few frames a second.
+- Android 9 TV boxes with an Amlogic chip, such as the Xiaomi Mi Box S, convert the stream to SDR in their own video hardware instead, at full frame rate: with `HDRMode` set to `Auto`, the hardware decoder draws straight into the `VideoView`. The picture fills the view, so this is used only when the view's aspect ratio matches the picture's or `Letterbox` is off, and a later change of `Letterbox` or of the view's size applies from the next start; subtitles keep the GPU path. `Snapshot_Get` returns `null` there, `HDRInfo.IsHDROutput` stays `false`, and while an HDR10 stream plays the box itself dims the rest of the app's screen.
+- Subtitles and the trial watermark are tone-mapped together with the picture, so grey or coloured subtitle styles and soft text edges come out brighter; white or yellow text with a black outline looks right.
+- `Snapshot_Get` returns the tone-mapped frame, without the subtitles and the trial watermark, which the view draws over it. A community license keeps the trial watermark and the logo in the frame, and a rotation, flip or GL transformation keeps the subtitles and the trial watermark there. SDR streams keep their usual path.
+
 ## Subtitles over HDR
 
-Subtitles keep the HDR output. The renderer draws them on a layer of their own above the picture, in SDR, so the text stays at normal brightness over the HDR video and moves with the picture. Embedded tracks and external files (`SubtitleExternalFile`) work in these formats: text such as SRT, ASS/SSA with its own styling, and DVD, Blu-ray (PGS) and DVB bitmaps. Embedded tracks in other formats, such as WebVTT in MP4, SAMI, teletext and closed captions, are not shown over HDR video. `UpdateSubtitleOverlay` changes the offset, the font of plain text and the visibility while the video plays.
+Subtitles keep the HDR output. The renderer draws them on a layer of their own above the picture, in SDR, so the text stays at normal brightness over the HDR video and moves with the picture. Embedded tracks and external files (`SubtitleExternalFile`) work in these formats: text such as SRT, ASS/SSA with its own styling, and DVD, Blu-ray (PGS) and DVB bitmaps. An embedded track that needs a parser the layer does not have, such as WebVTT in MP4, works differently: with such a track selected the video plays as SDR, tone-mapped, so the subtitles show, and the log names the reason. Switching to such a track while the video plays leaves it unshown, with a warning in the log. Teletext and closed captions are not shown on Android. `UpdateSubtitleOverlay` changes the offset, the font of plain text and the visibility while the video plays.
 
 ```csharp
 var settings = await UniversalSourceSettings.CreateAsync(filename, renderAudio: false, renderSubtitle: true);

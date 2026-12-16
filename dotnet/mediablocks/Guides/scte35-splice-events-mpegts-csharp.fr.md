@@ -43,6 +43,10 @@ de flux 0x86). Media Blocks SDK .NET vous permet de :
 
 SCTE-35 est désactivé par défaut : sans `EnableSCTE35`, le démultiplexeur ignore le PID SCTE-35.
 
+![Les événements SCTE-35 lus dans channel.ts : une coupure commence à 00:00:04.29 pour une durée de 00:00:04 et une coupure se termine à 00:00:07.68](scte35-splice-events-mpegts-csharp.webp)
+
+Le flux d'exemple de ce guide est construit à partir d'un clip stock gratuit de [Pexels](https://www.pexels.com/video/4281405/) (licence Pexels).
+
 ## Lire les événements de raccord depuis MPEG-TS
 
 ```csharp
@@ -95,8 +99,6 @@ settings.EnableSCTE35 = true;
 var source = new UniversalSourceBlock(settings);
 source.OnSpliceEvent += (sender, e) => Console.WriteLine($"{e.CommandType} {e.EventId} at {e.RunningTime}");
 ```
-
-`UniversalSourceBlockV2` créé à partir des mêmes `UniversalSourceSettings` déclenche le même `OnSpliceEvent`.
 
 Ce sont les sections SCTE-35 à l'intérieur des segments TS qui sont lues. Les balises de la liste de lecture
 (`#EXT-X-CUE-OUT`, `#EXT-X-DATERANGE`) ne le sont pas.

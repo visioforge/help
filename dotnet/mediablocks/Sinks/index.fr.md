@@ -350,6 +350,9 @@ Nom : MOVSinkBlock.
 | | video/x-dv | |
 | | video/x-huffyuv | |
 | | image/png | |
+| Sous-titres en entrée | text/x-raw | un ou plusieurs |
+
+Les pistes de sous-titres, SRT comme ASS/SSA, sont écrites en texte brut tx3g : les styles ASS sont supprimés, les dessins vectoriels ASS sont écrits sous forme de leurs commandes de dessin et, parmi les sous-titres qui se chevauchent dans le temps, un seul est conservé.
 
 #### Exemple de pipeline
 
@@ -415,6 +418,9 @@ Nom : MP4SinkBlock.
 | | video/x-dv | |
 | | video/x-huffyuv | |
 | | image/png | |
+| Sous-titres en entrée | text/x-raw | un ou plusieurs |
+
+Les pistes de sous-titres, SRT comme ASS/SSA, sont écrites en texte brut tx3g : les styles ASS sont supprimés, les dessins vectoriels ASS sont écrits sous forme de leurs commandes de dessin et, parmi les sous-titres qui se chevauchent dans le temps, un seul est conservé.
 
 #### Exemple de pipeline
 

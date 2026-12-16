@@ -97,7 +97,7 @@ dotnet restore
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.13]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.15]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.9]"/>
   
   <!-- Optional: MongoDB integration -->
@@ -1005,3 +1005,5 @@ You've now learned how to:
 The Video Fingerprinting SDK provides a powerful foundation for content identification, duplicate detection, and media monitoring applications. Start with the simple examples and gradually incorporate more advanced features as your needs grow.
 
 Congratulations! You're now ready to build powerful video fingerprinting applications with the VisioForge SDK.
+
+Next: [Video Piracy Detection with Video Fingerprinting in C#](reupload-detection.md) builds the full catalog-and-upload check with a complete console program.

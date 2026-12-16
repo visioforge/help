@@ -59,6 +59,7 @@ Transform and enhance video content with our processing filters that enable rota
 Create and integrate virtual camera devices into your applications with our specialized SDK. The virtual camera seamlessly interfaces with any DirectShow-compatible application, including popular video conferencing software.
 
 - [Learn about Virtual Camera SDK](virtual-camera-sdk/index.md)
+- [Send Frames from Your C# App to Teams, Zoom and Browsers as a Virtual Webcam](../dotnet/general/guides/virtual-webcam-csharp.md) — push your own rendered frames with the .NET Push API, with a complete C# console sample
 
 ## Secure Video Solutions
 

@@ -20,7 +20,8 @@ primary_api_classes:
 The `VisioForge.DotNet.VirtualCamera` NuGet package sends video frames and audio samples from your .NET application
 straight to the VisioForge Virtual Camera and Virtual Audio Card. Zoom, OBS Studio and browsers see the camera as an
 ordinary webcam, and DirectShow applications also see the Virtual Audio Card as a microphone. No DirectShow graph is
-needed on your side.
+needed on your side. For a step-by-step walkthrough with a complete console program and a measured table of which
+applications see the camera, see [Send Frames from Your C# App to Teams, Zoom and Browsers as a Virtual Webcam](../../dotnet/general/guides/virtual-webcam-csharp.md).
 
 The package has no dependency on the rest of the VisioForge SDK. It targets .NET Framework 4.7.2, .NET 8 and .NET 10
 on Windows. Its types live in the `VisioForge.VirtualCamera` namespace, so it can be referenced next to
@@ -31,9 +32,9 @@ imports `VisioForge.Core.VirtualCamera.Push` qualifies `VirtualVideoWriter` and 
 ## Install
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.13]" />
+<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.15]" />
 <!-- The virtual camera and virtual audio card filters -->
-<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.13]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.15]" />
 ```
 
 `Redist.VirtualCamera.x64` carries the filters Zoom, OBS and browsers load: the consumer application loads the filter,
@@ -177,3 +178,4 @@ registers the filters from a button.
 
 * [Virtual Camera SDK](index.md)
 * [Examples](examples.md)
+* [Send Frames from Your C# App to Teams, Zoom and Browsers as a Virtual Webcam](../../dotnet/general/guides/virtual-webcam-csharp.md) — step-by-step guide with a complete console sample

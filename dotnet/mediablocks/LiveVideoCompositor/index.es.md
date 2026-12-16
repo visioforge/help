@@ -35,6 +35,7 @@ La guía [Estudio de streaming en vivo en C#](../Guides/live-streaming-studio-cs
 La guía [Gráficos de emisión y superposiciones de vídeo en vivo en C#](../Guides/live-video-overlays-csharp.md) añade rótulos, un ticker, un logotipo, un reloj y transiciones animadas sobre la mezcla.
 La guía [Clave de croma y un plató virtual en C#](../Guides/chroma-key-virtual-set-csharp.md) recorta un clip de pantalla verde sobre la pantalla o un vídeo y ajusta la clave mientras la mezcla se ejecuta.
 La guía [Conmutador multicámara en C#](../Guides/multi-camera-switcher-csharp.md) conmuta cámaras NDI, RTSP y DeckLink en directo, con el audio siguiendo al corte, hacia SDI y un archivo MP4 a la vez.
+La guía [Live Video Compositor en .NET MAUI](../Guides/live-video-compositor-maui-csharp.md) mezcla la cámara de un teléfono, un clip en imagen en imagen y un logotipo, y graba y transmite el resultado por RTMP a la vez en Android e iOS.
 
 Cada fuente y salida tiene su identificador único que puede usarse para agregar y eliminar fuentes y salidas en tiempo real.
 
@@ -54,7 +55,7 @@ El `LiveVideoCompositor` es la clase principal que permite agregar y eliminar fu
 
 `LiveVideoCompositorSettings` le permite configurar los parámetros de video y audio. Las propiedades clave incluyen:
 
-- `MixerType`: Especifica el tipo de mezclador de video (ej., `LVCMixerType.OpenGL`, `LVCMixerType.D3D11` (solo Windows), o `LVCMixerType.CPU`). El mezclador OpenGL necesita una GPU con soporte de shaders: en una máquina virtual con un adaptador de pantalla básico o en un servidor sin GPU, `StartAsync` devuelve `false` y `OnError` indica el motivo; use `LVCMixerType.CPU` en ese caso.
+- `MixerType`: Especifica el tipo de mezclador de video (ej., `LVCMixerType.OpenGL`, `LVCMixerType.D3D11` (solo Windows), `LVCMixerType.Metal` (Apple: iOS, iPadOS, macOS, Mac Catalyst), o `LVCMixerType.CPU`). El valor predeterminado es `LVCMixerType.Metal` en iOS, iPadOS, macOS y Mac Catalyst, y `LVCMixerType.OpenGL` en el resto, tvOS incluido. En iOS OpenGL funciona sobre una capa de compatibilidad encima de Metal y lee cada fotograma mezclado de vuelta desde la GPU, así que a 720x1280 grabando y transmitiendo cae a 8-20 fps, mientras que el mezclador Metal mantiene 30 fps. El mezclador OpenGL necesita una GPU con soporte de shaders: en una máquina virtual con un adaptador de pantalla básico o en un servidor sin GPU, `StartAsync` devuelve `false` y `OnError` indica el motivo; use `LVCMixerType.CPU` en ese caso. Donde el runtime no incluye el plugin de Metal, como en el simulador de iOS, `LVCMixerType.Metal` mezcla con el mezclador de CPU y registra una advertencia.
 - `AudioEnabled`: Un booleano que indica si el flujo de audio está habilitado.
 - `VideoWidth`, `VideoHeight`, `VideoFrameRate`: Definen la resolución de video de salida y tasa de frames.
 - `AudioFormat`, `AudioSampleRate`, `AudioChannels`: Definen los parámetros de audio de salida.
@@ -495,7 +496,7 @@ compositor.OnRenderStatistics += (sender, e) =>
 - `FramesDelivered` – conteo monotónico de cuadros producidos desde el inicio del compositor.
 - `LastFrameTimestamp` – PTS del cuadro más reciente (`TimeSpan.Zero` si aún no hay ninguno).
 
-Si `ActualFps` se mantiene por debajo de `ConfiguredFps` durante varios ticks consecutivos, el pipeline no alcanza la velocidad configurada — causas típicas son demasiadas entradas, resoluciones de origen excesivas, un mixer por software sobrecargado o un codificador lento aguas abajo. Cambiar `LVCMixerType` a `OpenGL` o `D3D11`, reducir entradas o bajar la resolución de origen normalmente restaura la velocidad configurada.
+Si `ActualFps` se mantiene por debajo de `ConfiguredFps` durante varios ticks consecutivos, el pipeline no alcanza la velocidad configurada — causas típicas son demasiadas entradas, resoluciones de origen excesivas, un mixer por software sobrecargado o un codificador lento aguas abajo. Cambiar `LVCMixerType` a `OpenGL`, `D3D11` o, en plataformas Apple, `Metal`, reducir entradas o bajar la resolución de origen normalmente restaura la velocidad configurada.
 
 Serialice al hilo de UI antes de actualizar controles: el evento se dispara en un hilo del threadpool.
 

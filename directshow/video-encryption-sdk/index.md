@@ -51,6 +51,8 @@ The [Video Encryption SDK](https://www.visioforge.com/video-encryption-sdk) prov
 
 The SDK integrates seamlessly with any DirectShow application through a complete set of filters. These filters come with extensive interfaces allowing developers to fine-tune settings according to specific security requirements and implementation needs.
 
+For a .NET app that wants AES-256 encryption and on-the-fly playback with Media Blocks SDK .NET instead of DirectShow filters, see [Encrypt MP4 Video with AES-256 and Play It in Your WPF App](../../dotnet/general/guides/encrypt-mp4-video-aes-256-wpf.md).
+
 
 ## Video tutorial
 
@@ -544,4 +546,6 @@ The demos are on GitHub, and the docs are at visioforge.com/help, with a referen
 
 - [Interface Reference](interface-reference.md) - Complete API documentation
 - [Examples](examples.md) - Comprehensive code examples for encryption and decryption
+- [.NET: Encrypt MP4 Video with AES-256 and Play It in a WPF App](../../dotnet/general/guides/encrypt-mp4-video-aes-256-wpf.md) - AES-256 encryption and on-the-fly playback in C# with Media Blocks SDK .NET, and the classic .NET engines
 - [DirectShow Encoding Filters Pack](../filters-enc/index.md) - Compatible video encoders (H.264, H.265, AAC)
+- [Protect Paid H.264 Video Courses in C# .NET](../../dotnet/mediablocks/Guides/protect-paid-video-courses-csharp.md) - Encrypt lessons, play them only in your own app and watermark each buyer

@@ -28,6 +28,8 @@ Los registros recopilados correctamente ofrecen varios beneficios clave:
 
 Nuestras aplicaciones de demostración incluyen capacidades de depuración integradas que facilitan la recopilación de registros para la solución de problemas. Siga estos pasos para habilitar y compartir registros:
 
+Para un único informe con la lista de dispositivos, los formatos, una prueba de 5 segundos y el registro del SDK, use la herramienta [Diagnóstico de dispositivos](device-diagnostics.md).
+
 ### Guía paso a paso para el registro en aplicaciones de demostración
 
 1. **Iniciar la aplicación de demostración**

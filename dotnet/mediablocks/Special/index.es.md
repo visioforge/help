@@ -439,14 +439,18 @@ graph LR;
 ```csharp
 DecryptorPlayerBlock(MediaBlocksPipeline pipeline, string filename, string key, string iv,
     bool renderVideo = true, bool renderAudio = true, bool renderSubtitle = false)
+
+DecryptorPlayerBlock(MediaBlocksPipeline pipeline, string filename, string key, string iv,
+    AESCipher cipher, bool renderVideo = true, bool renderAudio = true, bool renderSubtitle = false)
 ```
 
 Parámetros:
 
 - `pipeline` - La instancia del pipeline padre.
 - `filename` - Ruta al archivo de medios cifrado con AES.
-- `key` - Clave de encriptación como cadena hexadecimal (32 caracteres para AES-128, 64 para AES-256).
+- `key` - Clave de encriptación como cadena hexadecimal (32 caracteres para AES-128, 64 para AES-256). Una clave o un IV no válido hace fallar el inicio del pipeline con un error que nombra la longitud esperada.
 - `iv` - Vector de inicialización como cadena hexadecimal (siempre 32 caracteres hex / 16 bytes).
+- `cipher` - El cifrado AES con el que se cifró el archivo (segunda sobrecarga). Use `AESCipher.AES_256` para una clave de 64 caracteres hexadecimales; la primera sobrecarga usa AES-128.
 - `renderVideo` - Si exponer el pad de salida de video. Predeterminado: `true`.
 - `renderAudio` - Si exponer el pad de salida de audio. Predeterminado: `true`.
 - `renderSubtitle` - Si exponer el pad de salida de subtítulos. Predeterminado: `false`.
@@ -479,6 +483,17 @@ pipeline.Connect(decryptorPlayer.VideoOutput, videoRenderer.Input);
 pipeline.Connect(decryptorPlayer.AudioOutput, audioRenderer.Input);
 
 await pipeline.StartAsync();
+```
+
+El constructor sin cifrado usa AES-128; para reproducir un archivo AES-256, pase `cipher: AESCipher.AES_256` a la sobrecarga:
+
+```csharp
+var decryptorPlayerAes256 = new DecryptorPlayerBlock(
+    pipeline,
+    filename: "encrypted.bin",
+    key: "0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF",
+    iv: "e9aa8e834d8d70b7e0d254ff670dd718",
+    cipher: AESCipher.AES_256);
 ```
 
 El bloque decodifica con el elemento `decodebin3` de GStreamer. Establezca `UseLegacyDecodeBin = true` antes de iniciar el pipeline para usar el `decodebin` heredado.

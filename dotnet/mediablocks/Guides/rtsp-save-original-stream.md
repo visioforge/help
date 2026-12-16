@@ -66,6 +66,8 @@ video:
 
 This guide demonstrates how to save an RTSP stream to an MP4 file by capturing the original video stream from an RTSP IP camera without re-encoding the video. This approach is highly beneficial for preserving the original video quality from cameras and minimizing CPU usage when you need to record footage. The audio stream can be passed through or, optionally, re-encoded for better compatibility, allowing you to save the complete streaming data. Tools like FFmpeg and VLC offer command-line or UI-based methods to record an RTSP stream; however, this guide focuses on a programmatic approach using the VisioForge Media Blocks SDK for .NET developers who need to create applications that connect to and record video from RTSP cameras.
 
+![The RTSP save sample: the window titled Recording… with the camera URL rtsp://127.0.0.1:8554/cam1 and a status line showing 00:00:14, 3.4 MB and CPU 2.0%](rtsp-save-original-stream.webp)
+
 ## Video Tutorial: Save an RTSP Camera to MP4 in C# WinForms
 
 The tutorial builds a WinForms app that saves an RTSP IP camera to MP4 exactly as the camera sends it: `RTSPRAWSourceBlock` passes the camera's H.264 or H.265 straight to `MP4SinkBlock`, with no decoder and no encoder. AAC sound goes in as it is, and G.711 or any other audio codec is encoded to AAC. The video compares the CPU load with a recording that decodes and encodes again, checks with ffprobe that the file has the camera's codecs, and shows why the source is set to TCP.
@@ -141,14 +143,14 @@ The main idea is to take the raw video stream from the RTSP source and directly 
 You'll need the VisioForge Media Blocks SDK. You can add it to your .NET project via NuGet:
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.13]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.15]"/>
 ```
 
 Depending on your target platform (Windows, macOS, Linux, including ARM-based systems like Jetson Nano for embedded camera applications), you will also need the corresponding native runtime packages. For example, on Windows to record video:
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
 ```
 
 For detailed information about deployment requirements, and platform-specific dependencies, please refer to our [Deployment Guide](../../deployment-x/index.md). It's important to check these details to ensure your video stream capture application works correctly.
@@ -497,6 +499,8 @@ For a complete, runnable console application demonstrating these concepts, inclu
 - **[RTSP Capture Original Stream Sample on GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original)**
 
 This sample provides a more comprehensive example and showcases additional features.
+
+The RTSP stream recorded in this guide is a free stock clip from [Pexels](https://www.pexels.com/video/31825531/) (Pexels License).
 
 ## Best Practices
 

@@ -26,6 +26,8 @@ Cuando se desarrollan aplicaciones que requieren grabación desde múltiples fue
 
 Esta guía explica cómo sincronizar correctamente múltiples objetos de captura de video en aplicaciones .NET, eliminando las discrepancias de tiempo entre diferentes cámaras o fuentes de entrada.
 
+![La muestra de grabación sincronizada: dos vistas previas de cámara con escenas distintas una al lado de la otra y la línea de estado Synchronized recording in progress: camera1.mp4 and camera2.mp4](start-in-sync.webp)
+
 ## Entender el desafío de la sincronización de video
 
 Sin una sincronización adecuada, múltiples grabaciones de video iniciadas secuencialmente tendrán desfases de tiempo. Incluso diferencias de milisegundos pueden causar problemas en aplicaciones donde se requiere una alineación de tiempo precisa, tales como:
@@ -221,6 +223,8 @@ Para maximizar la precisión de sincronización:
 - Cierre aplicaciones innecesarias para liberar recursos del sistema
 - Use SSDs para las salidas de grabación para minimizar cuellos de botella de I/O
 - Considere tarjetas gráficas dedicadas con soporte de codificación por hardware
+
+Los dos flujos RTSP mostrados en esta guía son clips de stock gratuitos de [Pexels](https://www.pexels.com/video/31825531/) y [Pexels](https://www.pexels.com/video/5972218/) (licencia de Pexels).
 
 ## Conclusión
 

@@ -44,6 +44,8 @@ video:
 
 Esta guía le muestra cómo construir un lector de códigos de barras y escáner de códigos QR multiplataforma en C# que funciona en Windows, Android, iOS, macOS y Linux usando .NET MAUI, Avalonia o WPF.
 
+![La demo Barcode Detection del Media Blocks SDK .NET: la pestaña Barcodes enumera las detecciones de códigos QR con sus valores y marcas de tiempo, junto a la vista previa de la cámara](barcode-qr-reader-guide.webp)
+
 ## Video tutorial: escáner de códigos QR y de barras con webcam en unas pocas líneas de C\#
 
 Una aplicación de consola que lee códigos QR y códigos de barras desde la primera webcam: `SystemVideoSourceBlock` captura la cámara, `BarcodeDetectorBlock` en modo `InputOnly` lee cada fotograma y `OnBarcodeDetected` entrega el tipo y el texto de cada código, que se imprime una sola vez hasta que se pulsa Enter.
@@ -702,6 +704,8 @@ Estos ejemplos demuestran:
 - Compatibilidad multiplataforma
 
 El código del video tutorial de arriba es una aplicación de consola sin interfaz: [barcode-webcam-short-console](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/_VideoTutorials/barcode-webcam-short-console).
+
+La señal de cámara de esta guía es un clip de stock gratuito de [Pexels](https://www.pexels.com/video/qr-code-on-a-smartphone-8384432/) (licencia de Pexels).
 
 ## Preguntas Frecuentes
 

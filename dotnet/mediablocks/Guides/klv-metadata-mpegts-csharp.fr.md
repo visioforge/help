@@ -49,6 +49,8 @@ Windows, Linux et macOS.
 
 Installez le paquet NuGet Media Blocks SDK et le paquet de runtime de la plateforme (par exemple
 `VisioForge.CrossPlatform.Core.Windows.x64`). Appelez `VisioForgeX.InitSDKAsync()` une fois au démarrage.
+Un projet Windows doit cibler `net10.0-windows` ; une cible `net10.0` simple correspond à la variante
+Linux/macOS et échoue dans `InitSDKAsync` avec `DllNotFoundException` pour `libgstreamer-1.0.so.0`.
 
 ## Extraire le KLV d'un fichier MPEG-TS
 

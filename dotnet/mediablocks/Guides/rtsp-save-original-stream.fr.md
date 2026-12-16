@@ -66,6 +66,8 @@ video:
 
 Ce guide montre comment enregistrer un flux RTSP dans un fichier MP4 en capturant le flux vidéo d'origine d'une caméra IP RTSP sans réencodage de la vidéo. Cette approche est très avantageuse pour préserver la qualité vidéo d'origine des caméras et minimiser la consommation CPU lorsque vous devez enregistrer des séquences. Le flux audio peut être transmis ou, en option, réencodé pour une meilleure compatibilité, permettant de sauvegarder toutes les données du streaming. Des outils comme FFmpeg et VLC offrent des méthodes en ligne de commande ou avec interface graphique pour enregistrer un flux RTSP ; toutefois, ce guide se concentre sur une approche programmatique avec le VisioForge Media Blocks SDK pour les développeurs .NET qui doivent créer des applications se connectant à des caméras RTSP et enregistrant leur vidéo.
 
+![L'application d'exemple d'enregistrement RTSP : la fenêtre intitulée Recording… avec l'URL de caméra rtsp://127.0.0.1:8554/cam1 et une ligne d'état affichant 00:00:14, 3.4 MB et CPU 2.0 %](rtsp-save-original-stream.webp)
+
 ## Tutoriel vidéo : enregistrer une caméra RTSP en MP4 en C# WinForms
 
 Le tutoriel crée une application WinForms qui enregistre une caméra IP RTSP en MP4 exactement comme la caméra l'envoie : `RTSPRAWSourceBlock` transmet le H.264 ou H.265 de la caméra directement à `MP4SinkBlock`, sans décodeur ni encodeur. Le son AAC entre tel quel, et le G.711 ou tout autre codec audio est encodé en AAC. La vidéo compare la charge CPU avec un enregistrement qui décode puis réencode, vérifie avec ffprobe que le fichier contient les codecs de la caméra et montre pourquoi la source est réglée sur TCP.
@@ -140,14 +142,14 @@ L'idée principale est de prendre le flux vidéo brut de la source RTSP et de l'
 Vous aurez besoin du VisioForge Media Blocks SDK. Vous pouvez l'ajouter à votre projet .NET via NuGet :
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.13]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.15]"/>
 ```
 
 Selon votre plateforme cible (Windows, macOS, Linux, y compris les systèmes ARM comme Jetson Nano pour les applications de caméras embarquées), vous aurez également besoin des paquets de runtime natifs correspondants. Par exemple, sous Windows pour enregistrer la vidéo :
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
 ```
 
 Pour des informations détaillées sur les exigences de déploiement et les dépendances spécifiques aux plateformes, consultez notre [guide de déploiement](../../deployment-x/index.md). Il est important de vérifier ces détails pour que votre application de capture de flux vidéo fonctionne correctement.
@@ -496,6 +498,8 @@ Pour une application console complète et exécutable illustrant ces concepts, y
 - **[Exemple RTSP Capture Original Stream sur GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/RTSP%20Capture%20Original)**
 
 Cet exemple fournit un exemple plus complet et présente des fonctionnalités supplémentaires.
+
+Le flux RTSP enregistré dans ce guide est un clip stock gratuit de [Pexels](https://www.pexels.com/video/31825531/) (licence Pexels).
 
 ## Bonnes pratiques
 

@@ -449,7 +449,7 @@ await VisioForgeX.InitSDKAsync();  // Una sola vez al inicio de la aplicación
 MediaPlayerCoreX _player;
 _player = new MediaPlayerCoreX(VideoView1);
 
-var source = await UniversalSourceSettingsV2.CreateAsync("video.mp4");
+var source = await UniversalSourceSettings.CreateAsync("video.mp4");
 await _player.OpenAsync(source);
 await _player.PlayAsync();
 ```
@@ -458,7 +458,7 @@ await _player.PlayAsync();
 
 | Característica | v15 (DirectShow) | v2026 (X-Engine) |
 |---------|-------------------|-------------------|
-| Configuración de fuente | `Playlist_Add("file.mp4")` | `OpenAsync(UniversalSourceSettingsV2)` |
+| Configuración de fuente | `Playlist_Add("file.mp4")` | `OpenAsync(UniversalSourceSettings)` |
 | Posición | `_player.Position_Get_Time()` (método, ms) | `await _player.Position_GetAsync()` |
 | Duración | `_player.Duration_Time()` (método, ms) | `await _player.DurationAsync()` |
 | Versión | `_player.SDK_Version()` (instancia) | `MediaPlayerCoreX.SDK_Version` (estático) |

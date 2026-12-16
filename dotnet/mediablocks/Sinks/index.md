@@ -350,6 +350,9 @@ Name: MOVSinkBlock.
 | | video/x-dv | |
 | | video/x-huffyuv | |
 | | image/png | |
+| Input subtitle | text/x-raw | one or more |
+
+Subtitle tracks, SRT and ASS/SSA alike, are written as tx3g plain text: ASS styles are dropped, ASS vector drawings are written as their drawing commands, and of cues that overlap in time one is kept.
 
 #### The sample pipeline
 
@@ -415,6 +418,9 @@ Name: MP4SinkBlock.
 | | video/x-dv | |
 | | video/x-huffyuv | |
 | | image/png | |
+| Input subtitle | text/x-raw | one or more |
+
+Subtitle tracks, SRT and ASS/SSA alike, are written as tx3g plain text: ASS styles are dropped, ASS vector drawings are written as their drawing commands, and of cues that overlap in time one is kept.
 
 #### The sample pipeline
 

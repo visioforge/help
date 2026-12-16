@@ -44,6 +44,8 @@ Vous devez lire des codes-barres ou scanner des QR codes depuis un flux caméra 
 
 Ce guide vous accompagne dans la création d'un lecteur de codes-barres et de QR codes C# multiplateforme fonctionnant sous Windows, Android, iOS, macOS et Linux avec .NET MAUI, Avalonia ou WPF.
 
+![La démo Barcode Detection du Media Blocks SDK .NET : l'onglet Barcodes liste les détections de QR codes avec leurs valeurs et horodatages, à côté de l'aperçu de la caméra](barcode-qr-reader-guide.webp)
+
 ## Tutoriel vidéo : scanner de QR codes et codes-barres par webcam en quelques lignes de C\#
 
 Une application console qui lit les QR codes et les codes-barres depuis la première webcam : `SystemVideoSourceBlock` capture la caméra, `BarcodeDetectorBlock` en mode `InputOnly` lit chaque image, et `OnBarcodeDetected` fournit le type et le texte de chaque code, affiché une seule fois jusqu'à l'appui sur Entrée.
@@ -702,6 +704,8 @@ Ces exemples illustrent :
 - La compatibilité multiplateforme
 
 Le code du tutoriel vidéo ci-dessus est une application console sans interface : [barcode-webcam-short-console](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/_VideoTutorials/barcode-webcam-short-console).
+
+Le flux caméra de ce guide est un clip stock gratuit de [Pexels](https://www.pexels.com/video/qr-code-on-a-smartphone-8384432/) (licence Pexels).
 
 ## Foire aux questions
 

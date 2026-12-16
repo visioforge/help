@@ -191,8 +191,8 @@ For MAUI projects targeting macOS (through MacCatalyst), add these packages:
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.13]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.15]"/>
   <!-- Only for the OpenCV blocks -->
   <PackageReference Include="VisioForge.CrossPlatform.OpenCV.macOS" Version="[2026.12.9]"/>
 </ItemGroup>

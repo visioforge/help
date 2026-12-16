@@ -43,6 +43,10 @@ red para una pausa publicitaria y vuelve a ella. Viajan en el flujo de transport
 
 SCTE-35 está desactivado por defecto: sin `EnableSCTE35`, el demultiplexor descarta el PID SCTE-35.
 
+![Los eventos SCTE-35 leídos de channel.ts: un corte empieza a las 00:00:04.29 con una duración de 00:00:04 y un corte termina a las 00:00:07.68](scte35-splice-events-mpegts-csharp.webp)
+
+El flujo de ejemplo de esta guía se construye a partir de un clip de stock gratuito de [Pexels](https://www.pexels.com/video/4281405/) (licencia de Pexels).
+
 ## Leer eventos de empalme de MPEG-TS
 
 ```csharp
@@ -94,8 +98,6 @@ settings.EnableSCTE35 = true;
 var source = new UniversalSourceBlock(settings);
 source.OnSpliceEvent += (sender, e) => Console.WriteLine($"{e.CommandType} {e.EventId} at {e.RunningTime}");
 ```
-
-`UniversalSourceBlockV2` creado a partir de la misma `UniversalSourceSettings` genera el mismo `OnSpliceEvent`.
 
 Se leen las secciones SCTE-35 dentro de los segmentos TS. Las etiquetas de la lista de reproducción
 (`#EXT-X-CUE-OUT`, `#EXT-X-DATERANGE`) no.

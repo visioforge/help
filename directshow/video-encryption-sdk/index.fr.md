@@ -545,3 +545,4 @@ Les démos sont sur GitHub, et la documentation sur visioforge.com/help, avec un
 - [Référence des interfaces](interface-reference.md) — documentation API complète
 - [Exemples](examples.md) — exemples de code complets pour le chiffrement et le déchiffrement
 - [Pack de filtres d'encodage DirectShow](../filters-enc/index.md) — encodeurs vidéo compatibles (H.264, H.265, AAC)
+- [Protéger des cours vidéo H.264 payants en C# .NET](../../dotnet/mediablocks/Guides/protect-paid-video-courses-csharp.md) — chiffrer les leçons, ne les lire que dans votre propre application et ajouter un filigrane par acheteur

@@ -26,6 +26,8 @@ Lors du développement d'applications nécessitant l'enregistrement depuis plusi
 
 Ce guide explique comment synchroniser correctement plusieurs objets de capture vidéo dans les applications .NET, en éliminant les décalages temporels entre différentes caméras ou sources d'entrée.
 
+![L'exemple d'enregistrement synchronisé : deux aperçus de caméra avec des scènes différentes côte à côte et la ligne d'état Synchronized recording in progress: camera1.mp4 and camera2.mp4](start-in-sync.webp)
+
 ## Comprendre le défi de la synchronisation vidéo
 
 Sans synchronisation appropriée, plusieurs enregistrements vidéo démarrés séquentiellement présenteront des décalages temporels. Même des différences de l'ordre de la milliseconde peuvent causer des problèmes dans les applications où un alignement temporel précis est requis, comme :
@@ -221,6 +223,8 @@ Pour maximiser la précision de la synchronisation :
 - Fermez les applications inutiles pour libérer les ressources système
 - Utilisez des SSD pour les sorties d'enregistrement afin de minimiser les goulots d'étranglement E/S
 - Envisagez des cartes graphiques dédiées avec prise en charge de l'encodage matériel
+
+Les deux flux RTSP présentés dans ce guide sont des clips stock gratuits de [Pexels](https://www.pexels.com/video/31825531/) et de [Pexels](https://www.pexels.com/video/5972218/) (licence Pexels).
 
 ## Conclusion
 

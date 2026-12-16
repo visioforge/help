@@ -43,6 +43,10 @@ Media Blocks SDK .NET lets you:
 
 SCTE-35 is off by default: without `EnableSCTE35` the demuxer drops the SCTE-35 PID.
 
+![The SCTE-35 events read from channel.ts: a break starts at 00:00:04.29 with a duration of 00:00:04, and a break ends at 00:00:07.68](scte35-splice-events-mpegts-csharp.webp)
+
+The sample stream in this guide is built from a free stock clip from [Pexels](https://www.pexels.com/video/4281405/) (Pexels License).
+
 ## Read splice events from MPEG-TS
 
 ```csharp
@@ -94,8 +98,6 @@ settings.EnableSCTE35 = true;
 var source = new UniversalSourceBlock(settings);
 source.OnSpliceEvent += (sender, e) => Console.WriteLine($"{e.CommandType} {e.EventId} at {e.RunningTime}");
 ```
-
-`UniversalSourceBlockV2` built from the same `UniversalSourceSettings` raises the same `OnSpliceEvent`.
 
 The SCTE-35 sections inside the TS segments are what is read. Playlist cue tags (`#EXT-X-CUE-OUT`,
 `#EXT-X-DATERANGE`) are not.

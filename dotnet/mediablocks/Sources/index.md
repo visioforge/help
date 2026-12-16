@@ -578,33 +578,64 @@ For information about Decklink sources, see [Decklink](../Decklink/index.md).
 
 ### Universal Source Block
 
-A universal source that decodes video and audio files/network streams and provides uncompressed data to the connected blocks.
+A universal source that reads a media file or network stream, demuxes it and decodes every track it renders into an output of its own, providing uncompressed data to the connected blocks.
 
-Block supports MP4, WebM, AVI, TS, MKV, MP3, AAC, M4A, and many other formats. If FFMPEG redist is available, all decoders available in FFMPEG will also be supported.
+The block supports MP4, WebM, AVI, TS, MKV, MP3, AAC, M4A and many other formats, from local files and from HTTP(S), HLS, DASH, RTSP, RTMP, SRT, UDP, NDI and WebDAV sources. If the FFMPEG redist is available, every decoder in FFMPEG is also supported.
 
 #### Settings
 
-The `UniversalSourceBlock` is configured through `UniversalSourceSettings`. It's recommended to create settings using the static factory method `await UniversalSourceSettings.CreateAsync(...)`.
-
-Key properties and parameters for `UniversalSourceSettings`:
+The `UniversalSourceBlock` is configured through `UniversalSourceSettings`. Create the settings with the static factory method `await UniversalSourceSettings.CreateAsync(...)`, which also reads the media information, then build the block: `new UniversalSourceBlock(settings)`.
 
 - **URI/Filename**:
-  - `UniversalSourceSettings.CreateAsync(string filename, bool renderVideo = true, bool renderAudio = true, bool renderSubtitle = false)`: Creates settings from a local file path or a URI string (`scheme://` or `data:`).
-  - `UniversalSourceSettings.CreateAsync(System.Uri uri, bool renderVideo = true, bool renderAudio = true, bool renderSubtitle = false)`: Creates settings from a `System.Uri` (can be a file URI or network URI like HTTP, RTSP - though dedicated blocks are often preferred for network streams). For iOS, an `Foundation.NSUrl` is used.
-  - The `renderVideo`, `renderAudio`, `renderSubtitle` booleans control which streams are processed. The `CreateAsync` method may update these based on actual stream availability in the media file/stream if `ignoreMediaInfoReader` is `false` (default).
+  - `UniversalSourceSettings.CreateAsync(string filename, bool renderVideo = true, bool renderAudio = true, bool renderSubtitle = false)`: Creates settings from a local file path or a URI string (`scheme://` or `data:`). A URL given as a string skips the media information; an address `System.Uri` cannot parse (`srt://:8888` listens on port 8888) and a WebDAV path (`\\server@SSL\...`) work too.
+  - `UniversalSourceSettings.CreateAsync(System.Uri uri, bool renderVideo = true, bool renderAudio = true, bool renderSubtitle = false)`: Creates settings from a `System.Uri` (a file URI or a network URI). For iOS, a `Foundation.NSUrl` is used.
+  - The `renderVideo`, `renderAudio`, `renderSubtitle` booleans control which streams are processed. The `CreateAsync` method may update these based on actual stream availability in the media file/stream if `ignoreMediaInfoReader` is `false` (default); with `ignoreMediaInfoReader: true` the block plays the first video, audio and subtitle streams the flags ask for.
 - `StartPosition` (`TimeSpan?`): Sets the starting position for playback.
 - `StopPosition` (`TimeSpan?`): Sets the stopping position for playback.
 - `VideoCustomFrameRate` (`VideoFrameRate?`): If set, video frames will be dropped or duplicated to match this custom frame rate.
-- `UseAdvancedEngine` (bool): If `true` (default, except Android where it's `false`), uses an advanced engine with stream selection support. With `false` (the classic engine) `MediaPlayerCoreX.Audio_Stream_Select` still switches the audio track, on Android too; video stream selection needs the advanced engine. `UniversalSourceBlockV2` ignores it.
-- `DisableHWDecoders` (bool): If `true` (default `false`, except Android where it's `true`), hardware-accelerated decoders will be disabled, forcing software decoding.
+- `DisableHWDecoders` (bool, default `false`; `CreateAsync` sets `true` on Android): Decode video in software only. Otherwise a hardware decoder (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) goes first when the container names a profile it takes: H.264 Baseline/Main/High and HEVC Main/Main 10 in MP4, MOV, MKV and RTSP streams, AV1 Main, VP9 profiles 0 and 2; AV1 without a named profile (IVF, MPEG-TS) also goes to hardware first. Set `false` on Android to use MediaCodec.
 - `MPEGTSProgramNumber` (int): For MPEG-TS streams, specifies the program number to select (default -1, meaning automatic selection or first program).
-- `PreferredAudioStreamIndex` (`int?`), `PreferredAudioLanguage` (string): the audio track an HLS or DASH stream with several tracks plays. Read by `UniversalSourceBlockV2` only, as described in [Universal Source Block V2](#universal-source-block-v2).
-- `SSLStrict` (bool, default `false`) and `TrustedCertificateSHA256` (string, default `null`): the certificate check of an `https` source when `UniversalSourceBlockV2` plays these settings, as described in [Universal Source Block V2](#universal-source-block-v2). By default any certificate is accepted, as `UniversalSourceBlock` plays: set `SSLStrict` to `true` to refuse one the system does not trust (`UniversalSourceSettingsV2` checks it by default). `ReadInfoAsync()` and `CreateAsync(System.Uri ...)` read the media information with the same check: pass `sslStrict: true` or `trustedCertificateSHA256` to the `CreateAsync` overload that takes it. `UniversalSourceBlock` ignores both.
+- `EnableSCTE35` (bool): raises the block's `OnSpliceEvent` for each SCTE-35 splice section of an MPEG-TS stream.
+- `AudioPassthrough` (bool): on Android, hands AC-3, E-AC-3 and DTS tracks to the HDMI receiver undecoded when the device reports the format.
+- `PreferredAudioStreamIndex` (`int?`), `PreferredAudioLanguage` (string): the audio track an HLS or DASH stream with several tracks plays, as described in [Choose the audio track of an HLS or DASH stream](#choose-the-audio-track-of-an-hls-or-dash-stream).
+- `SSLStrict` (bool, default `false`): when `true`, an `https` file source must present a certificate the system trusts for its host name (HLS and DASH streams always check it). By default any certificate is accepted, so an `https` source plays without the check unless you set it to `true` or set `TrustedCertificateSHA256`. `ReadInfoAsync()` and `CreateAsync(System.Uri ...)` read the media information with the same check: pass `sslStrict: true` to the `CreateAsync` overload that takes it.
+- `TrustedCertificateSHA256` (string, default `null`): the SHA-256 fingerprint (64 hex digits; case, `:` and spaces ignored) of the one certificate an `https` file source accepts besides those the system trusts, such as a NAS's self-signed certificate the user chose to trust. When set, the certificate is always checked (`SSLStrict` is ignored), and a server showing any other certificate fails before a request is sent, so a password in the address never reaches it. `CreateAsync` reads the media information with the same pin: pass `trustedCertificateSHA256` to its overload. Needs GStreamer 1.24+ with libsoup 3; with an older one only system-trusted certificates pass.
+- `UseAdvancedEngine` (bool): read by `UniversalSourceBlockMini` only; `UniversalSourceBlock` ignores it.
 - `ReadInfoAsync()`: Asynchronously reads media file information (`MediaFileInfo`). This is called internally by `CreateAsync` unless `ignoreMediaInfoReader` is true.
 - `GetInfo()`: Gets the cached `MediaFileInfo`.
 
-The `UniversalSourceBlock` itself is then instantiated with these settings: `new UniversalSourceBlock(settings)`.
-The `Filename` property on `UniversalSourceBlock` instance (as seen in older examples) is a shortcut that internally creates basic `UniversalSourceSettings`. Using `UniversalSourceSettings.CreateAsync` provides more control.
+```csharp
+var settings = await UniversalSourceSettings.CreateAsync("srt://:8888");
+var source = new UniversalSourceBlock(settings);
+```
+
+An NDI sender plays from an `ndi://` URI: `ndi://<host>:<port>/` connects to the sender's address (the port is required), and `ndi:///<MACHINE (Source)>` finds the sender by its full NDI name, URL-encoded. When the URI has both, the name is used.
+
+```csharp
+var settings = await UniversalSourceSettings.CreateAsync(new Uri("ndi://192.168.1.45:5961/"));
+var source = new UniversalSourceBlock(settings);
+```
+
+#### Choose the audio track of an HLS or DASH stream
+
+An HLS or DASH stream with several audio tracks (languages) plays its default track on `AudioOutputs[0]`, and only that track is downloaded. To play another one, set `PreferredAudioStreamIndex` (its index in `GetInfo().AudioStreams`) or `PreferredAudioLanguage` (an ISO 639-1 or 639-2 code) before creating the block; when both are set, the index wins. The chosen track plays on `AudioOutputs[0]`, and the other audio outputs end with no data. A track the stream does not have plays the default track and logs a warning. A language with a region (`pt-BR`) prefers the track tagged so, then any track in that language. The index counts the tracks of `GetInfo().AudioStreams`; when the stream's demuxer lists another number of audio tracks, the index is not used and the default track plays. The choice needs the GStreamer adaptivedemux2 demuxers (hlsdemux2, dashdemux2, GStreamer 1.22 or later); with the older ones the default track plays. Files ignore both properties: every audio track of a file has its own output, `AudioOutputs[n]` playing `AudioStreams[n]`.
+
+```csharp
+var settings = await UniversalSourceSettings.CreateAsync(new Uri("https://example.com/movie/master.m3u8"));
+
+// List the audio tracks
+var audio = settings.GetInfo().AudioStreams;
+for (var i = 0; i < audio.Count; i++)
+{
+    Console.WriteLine($"{i}: {audio[i].Codec}, {audio[i].Channels} channels");
+}
+
+settings.PreferredAudioStreamIndex = 1;         // the second track
+// settings.PreferredAudioLanguage = "fr";      // or by language
+
+var source = new UniversalSourceBlock(settings);
+pipeline.Connect(source.AudioOutputs[0], new AudioRendererBlock().Input);
+```
 
 #### Block info
 
@@ -612,9 +643,24 @@ Name: UniversalSourceBlock.
 
 | Pin direction | Media type | Pins count |
 | --- | :---: | :---: |
-| Output audio | depends from decoder | one or more |
-| Output video | depends from decoder | one or more |
-| Output subtitle | depends from decoder | one or more |
+| Output video | Uncompressed video | 0…N |
+| Output audio | Uncompressed audio | 0…N |
+| Output subtitle | Subtitle | 0…N |
+| Output metadata | Metadata | 0…N |
+
+`VideoOutput`, `AudioOutput` and `SubtitleOutput` are the first output of each type; `VideoOutputs`, `AudioOutputs` and `SubtitleOutputs` list one output per track.
+
+#### Changes in this release
+
+`UniversalSourceBlock` is now the block that was `UniversalSourceBlockV2`, with the `UniversalSourceSettings` it always took. What changes for code written for the former `UniversalSourceBlock`:
+
+- `GetElement()` returns the source element (for example `filesrc` or `souphttpsrc`), not a decodebin.
+- `Output` of an audio-only source is the audio output.
+- Each track has its own output (`VideoOutputs`, `AudioOutputs`, `SubtitleOutputs`); `VideoOutput` and `AudioOutput` are the first ones.
+- `null` settings throw `ArgumentNullException`.
+- `UseAdvancedEngine` is ignored, and the classic engine the settings picked for MPEG-TS sources and on Android is no longer used.
+
+`UniversalSourceBlockV2`, `UniversalSourceSettingsV2` and `MediaBlockType.UniversalSourceBlockV2` remain as obsolete aliases and will be removed in March 2027. `UniversalSourceSettingsV2` keeps its own defaults: `SSLStrict` is `true`, and on Android `DisableHWDecoders` is `true`.
 
 #### The sample pipeline
 
@@ -3796,105 +3842,7 @@ Windows, macOS, Linux, Android, iOS.
 
 ### Universal Source Block V2
 
-The `UniversalSourceBlockV2` is an advanced multi-stream media source that exposes separate output pad lists for video, audio, subtitle, and metadata streams. It is suited for complex media files with multiple tracks and scenarios requiring per-stream decoder control.
-
-#### Block info
-
-Name: UniversalSourceBlockV2.
-
-| Pin direction | Media type | Pins count |
-| --- | :---: | :---: |
-| Output video | Uncompressed video | 0…N |
-| Output audio | Uncompressed audio | 0…N |
-| Output subtitle | Subtitle | 0…N |
-| Output metadata | Metadata | 0…N |
-
-#### Settings (UniversalSourceSettingsV2)
-
-| Property | Type | Default | Description |
-| --- | --- | :---: | --- |
-| `URI` | `Uri` | required | Media source URI |
-| `RenderVideo` | `bool` | `true` | Enable video output pads |
-| `RenderAudio` | `bool` | `true` | Enable audio output pads |
-| `RenderSubtitle` | `bool` | `false` | Enable subtitle output pads |
-| `StartPosition` | `TimeSpan?` | `null` | Playback start position |
-| `StopPosition` | `TimeSpan?` | `null` | Playback stop position |
-| `VideoCustomFrameRate` | `VideoFrameRate?` | `null` | Override output frame rate |
-| `DisableHWDecoders` | `bool` | `false` (`true` on Android) | Decode video in software only. Otherwise a hardware decoder (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) goes first when the container names a profile it takes: H.264 Baseline/Main/High and HEVC Main/Main 10 in MP4, MOV, MKV and RTSP streams, AV1 Main, VP9 profiles 0 and 2; AV1 without a named profile (IVF, MPEG-TS) also goes to hardware first. Set `false` on Android to use MediaCodec |
-| `SSLStrict` | `bool` | `true` | An `https` file source must present a certificate the system trusts for its host name (HLS and DASH streams always check it). Set `false` only for a server whose certificate you checked yourself, such as a NAS with a self-signed certificate the user chose to trust (compare its SHA-256 fingerprint first): the source then accepts any certificate from that server. `CreateAsync` reads the media information with the same check: pass `sslStrict: false` to its overload for such a server |
-| `TrustedCertificateSHA256` | `string` | `null` | The SHA-256 fingerprint (64 hex digits; case, `:` and spaces ignored) of the one certificate an `https` file source accepts besides those the system trusts, such as a NAS's self-signed certificate the user chose to trust. When set, the certificate is always checked (`SSLStrict` is ignored), and a server showing any other certificate fails before a request is sent, so a password in the address never reaches it. `CreateAsync` reads the media information with the same pin: pass `trustedCertificateSHA256` to its overload. Needs GStreamer 1.24+ with libsoup 3; with an older one only system-trusted certificates pass |
-| `PreferredAudioStreamIndex` | `int?` | `null` | HLS/DASH with several audio tracks: the index in `GetInfo().AudioStreams` of the track to play on `AudioOutputs[0]`. Wins over `PreferredAudioLanguage` |
-| `PreferredAudioLanguage` | `string` | `null` | HLS/DASH with several audio tracks: the language of the track to play on `AudioOutputs[0]`, ISO 639-1 or 639-2 (`fr` = `fra`), case-insensitive; the first track in that language |
-
-The block also takes `UniversalSourceSettings`: `new UniversalSourceBlockV2(settings)` plays it as `UniversalSourceSettingsV2` with the same values. What only `UniversalSourceSettings` does works here too: a URL given as a string, an address `System.Uri` cannot parse (`srt://:8888` listens on port 8888), `ignoreMediaInfoReader`, a WebDAV path (`\\server@SSL\...`), and a pipeline document that saves the settings. The members `UniversalSourceSettingsV2` does not have are ignored: `UseAdvancedEngine` and `AudioPassthrough`. `MPEGTSProgramNumber` selects the MPEG-TS program, and `EnableSCTE35` raises the block's `OnSpliceEvent` for each SCTE-35 splice section, as on `UniversalSourceBlock`. `UniversalSourceSettings.SSLStrict` is `false` by default, so an `https` source plays without the certificate check unless you set it to `true` or set `TrustedCertificateSHA256`. The block's `Settings` property is `null` when it is built from `UniversalSourceSettings`.
-
-```csharp
-var settings = await UniversalSourceSettings.CreateAsync("srt://:8888");
-var source = new UniversalSourceBlockV2(settings);
-```
-
-An NDI sender plays from an `ndi://` URI: `ndi://<host>:<port>/` connects to the sender's address (the port is required), and `ndi:///<MACHINE (Source)>` finds the sender by its full NDI name, URL-encoded. When the URI has both, the name is used.
-
-```csharp
-var settings = await UniversalSourceSettingsV2.CreateAsync(new Uri("ndi://192.168.1.45:5961/"));
-var source = new UniversalSourceBlockV2(settings);
-```
-
-#### Choose the audio track of an HLS or DASH stream
-
-An HLS or DASH stream with several audio tracks (languages) plays its default track on `AudioOutputs[0]`, and only that track is downloaded. To play another one, set `PreferredAudioStreamIndex` (its index in `GetInfo().AudioStreams`) or `PreferredAudioLanguage` (an ISO 639-1 or 639-2 code) before creating the block; when both are set, the index wins. The chosen track plays on `AudioOutputs[0]`, and the other audio outputs end with no data. A track the stream does not have plays the default track and logs a warning. A language with a region (`pt-BR`) prefers the track tagged so, then any track in that language. The index counts the tracks of `GetInfo().AudioStreams`; when the stream's demuxer lists another number of audio tracks, the index is not used and the default track plays. The choice needs the GStreamer adaptivedemux2 demuxers (hlsdemux2, dashdemux2, GStreamer 1.22 or later); with the older ones the default track plays. Files ignore both properties: every audio track of a file has its own output, `AudioOutputs[n]` playing `AudioStreams[n]`.
-
-```csharp
-var settings = await UniversalSourceSettingsV2.CreateAsync(new Uri("https://example.com/movie/master.m3u8"));
-
-// List the audio tracks
-var audio = settings.GetInfo().AudioStreams;
-for (var i = 0; i < audio.Count; i++)
-{
-    Console.WriteLine($"{i}: {audio[i].Codec}, {audio[i].Channels} channels");
-}
-
-settings.PreferredAudioStreamIndex = 1;         // the second track
-// settings.PreferredAudioLanguage = "fr";      // or by language
-
-var source = new UniversalSourceBlockV2(settings);
-pipeline.Connect(source.AudioOutputs[0], new AudioRendererBlock().Input);
-```
-
-#### The sample pipeline
-
-```mermaid
-graph LR;
-    UniversalSourceBlockV2 -- Video --> VideoRendererBlock;
-    UniversalSourceBlockV2 -- Audio --> AudioRendererBlock;
-```
-
-#### Sample code
-
-```csharp
-var pipeline = new MediaBlocksPipeline();
-
-var settings = new UniversalSourceSettingsV2(new Uri("file:///multi_track.mkv"))
-{
-    RenderVideo = true,
-    RenderAudio = true
-};
-
-var source = new UniversalSourceBlockV2(settings);
-
-// Access first video and audio streams
-var videoRenderer = new VideoRendererBlock(pipeline, VideoView1);
-pipeline.Connect(source.VideoOutput, videoRenderer.Input);
-
-var audioRenderer = new AudioRendererBlock();
-pipeline.Connect(source.AudioOutput, audioRenderer.Input);
-
-await pipeline.StartAsync();
-```
-
-#### Platforms
-
-Windows, macOS, Linux, Android, iOS.
+`UniversalSourceBlockV2` and `UniversalSourceSettingsV2` are obsolete aliases of the [Universal Source Block](#universal-source-block) and `UniversalSourceSettings`, and will be removed in March 2027. Replace `UniversalSourceBlockV2` with `UniversalSourceBlock` and `UniversalSourceSettingsV2` with `UniversalSourceSettings`; pass `sslStrict: true` to `UniversalSourceSettings.CreateAsync` to keep the certificate check `UniversalSourceSettingsV2` makes by default: setting the `SSLStrict` property afterwards leaves the media information read without it.
 
 ## Android Platform Source Blocks
 

@@ -56,6 +56,8 @@ Apprenez à implémenter Media Player SDK .NET sur différentes plateformes et f
 
 * [**Implémentation du lecteur Android**](android-player.md) — Guide étape par étape pour intégrer la lecture multimédia dans des applications Android avec MediaPlayerCoreX. Apprenez à configurer le rendu vidéo, à gérer les événements de cycle de vie Android, à gérer les permissions et à implémenter les contrôles du lecteur dans des applications Android natives et MAUI.
 
+* [**Picture in Picture sous iOS, tvOS et Mac Catalyst**](apple-picture-in-picture.md) — Gardez un `MediaBlocksPipeline` en lecture dans la fenêtre flottante du système avec `VideoViewSampleBuffer`, dont les boutons lecture, pause et saut pilotent le pipeline ; HDR10 et HLG compris.
+
 ## Ressources supplémentaires
 
 Au-delà des guides spécifiques énumérés ci-dessus, nous offrons une multitude de matériels complémentaires pour soutenir votre parcours de développement avec le Media Player SDK .NET.

@@ -28,6 +28,8 @@ ffprobe is a superb command-line tool for a quick look at a media file. But the 
 
 The [Media Blocks SDK .NET](https://www.visioforge.com/media-blocks-sdk-net) `TSAnalyzerBlock` is built for exactly that job. It is an **in-process, live, broadcast-grade MPEG-TS monitor** that reports strongly-typed results continuously, with full ETSI **TR 101 290** Priority 1/2/3 compliance — something ffprobe simply does not provide.
 
+![The TS Analyzer CLI analysing a live MPEG-TS stream: the report shows the service name and provider, the PID table with per-PID bitrate and peak, PCR interval statistics, null padding at 45.0% of the total and the TR 101 290 result](mpeg-ts-analysis-vs-ffprobe.webp)
+
 ## What sets the TS Analyzer apart
 
 ### 1. In-process, strongly-typed — no CLI, no text parsing
@@ -90,6 +92,8 @@ A few honest notes so the table stays trustworthy. Codec coverage is per-attribu
 - **Reach for the `TSAnalyzerBlock`** when transport-stream analysis needs to live **inside your .NET app** — continuous monitoring, TR 101 290 compliance gating, live dashboards/alerts, or analyzing a feed while you simultaneously record or relay it.
 
 They are not mutually exclusive: many teams use ffprobe at the desk and ship VisioForge in the product.
+
+The MPEG-TS stream analysed in this guide is built from a free stock clip from [Pexels](https://www.pexels.com/video/4281405/) (Pexels License).
 
 ## Next steps
 

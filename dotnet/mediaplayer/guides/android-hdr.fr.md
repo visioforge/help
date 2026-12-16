@@ -1,6 +1,6 @@
 ---
 title: Lecture vidéo HDR10 et HLG sous Android en C# .NET
-description: Lisez la vidéo HDR10 et HLG en HDR, sous-titres compris, sur téléphones, téléviseurs et boîtiers Android avec Media Blocks SDK .NET et le décodeur matériel.
+description: Lisez la vidéo HDR10 et HLG en HDR sur Android avec Media Blocks SDK .NET et convertissez-la en SDR par mappage des tons là où le HDR n'est pas affiché.
 sidebar_label: Lecture HDR sous Android
 order: 7
 tags:
@@ -26,7 +26,7 @@ primary_api_classes:
 
 # Lecture HDR10 et HLG sous Android
 
-Sous Android, un `VideoRendererBlock` sur un `VideoView` affiche un flux HDR10 ou HLG en HDR lorsque l'écran peut le montrer : le décodeur matériel de l'appareil dessine directement dans la vue, et l'écran compose l'image dans son mode HDR. Tout le reste est lu en SDR, comme auparavant.
+Sous Android, un `VideoRendererBlock` sur un `VideoView` affiche un flux HDR10 ou HLG en HDR lorsque l'écran peut le montrer : le décodeur matériel de l'appareil dessine directement dans la vue, et l'écran compose l'image dans son mode HDR. Là où le HDR n'est pas affiché, le `VideoView` convertit le flux en SDR par mappage des tons.
 
 ## Fonctionnement
 
@@ -36,19 +36,33 @@ Le moteur de rendu décide au démarrage du pipeline. La sortie HDR est utilisé
 - La vue est le `VisioForge.Core.UI.Android.VideoView` natif, ou `VideoViewXSurface` dans une application .NET MAUI, sous Android 10 (API 29) ou ultérieur.
 - Le flux est HDR10 (SMPTE ST 2084, PQ) ou HLG (ARIB STD-B67), d'après ses balises de couleur, et l'écran annonce ce format.
 - Un décodeur matériel de l'appareil accepte le flux (par exemple HEVC Main 10 ou VP9 Profile 2), et l'application embarque le redist `VisioForge.CrossPlatform.Core.Android` de cette version ou ultérieure.
-- L'entrée du moteur de rendu vient directement d'un `UniversalSourceBlock`, au plus à travers des blocs `QueueBlock`.
+- L'entrée du moteur de rendu vient directement de la première sortie vidéo d'un `UniversalSourceBlock`, au plus à travers des blocs `QueueBlock`.
 - Aucun programme MPEG-TS n'est choisi : avec `UniversalSourceSettings.MPEGTSProgramNumber` défini, le flux est lu en SDR, car les informations du média ne décrivent que le premier programme du fichier (`HDRInfo.StreamFormat` vaut alors `None`).
-- Rien n'a besoin des images elles-mêmes : pas de rotation ni de retournement, pas de fréquence d'images personnalisée, pas de `KeepLastFrame`, et un SDK sous licence (la mention d'essai est dessinée dans les images). Les sous-titres ne comptent pas : ils conservent la sortie HDR.
+- Rien n'a besoin des images elles-mêmes : pas de rotation ni de retournement, pas de fréquence d'images personnalisée, pas de `KeepLastFrame`, et une licence payante (une licence d'essai ou communautaire dessine le filigrane d'essai par-dessus l'image). Les sous-titres ne comptent pas : ils conservent la sortie HDR.
 
-Si l'une d'elles n'est pas remplie, le flux est lu en SDR, et le journal indique laquelle. Avec `Letterbox` activé (la valeur par défaut), l'image garde ses proportions et se replace lorsque la vue est redimensionnée ou pivotée ; sans lui, l'image remplit la vue.
+Si l'une d'elles n'est pas remplie, le flux est lu en SDR (voir [Mappage des tons en SDR](#mappage-des-tons-en-sdr)), et le journal indique laquelle. Avec `Letterbox` activé (la valeur par défaut), l'image garde ses proportions et se replace lorsque la vue est redimensionnée ou pivotée ; sans lui, l'image remplit la vue.
 
 Si le décodeur matériel ne peut pas démarrer au début de la lecture, par exemple parce qu'une autre application utilise toutes ses instances, le moteur de rendu passe à la sortie SDR avant la première image. Le flux est alors lu en SDR avec un décodeur logiciel, `HDRInfo.IsHDROutput` passe à `false` et le journal consigne un avertissement (`OnError` le transmet lorsque `Debug_Mode` est activé).
 
 Sur la sortie HDR, aucune image ne traverse le pipeline : `Snapshot_Get` renvoie donc `null` ; réglez `HDRMode` sur `SDR` là où des captures sont nécessaires. `MediaPlayerCoreX` lit les flux HDR en SDR : sa chaîne vidéo contient toujours des blocs d'effets et de superpositions.
 
+## Mappage des tons en SDR
+
+Lorsqu'un flux HDR10 ou HLG est lu en SDR dans un `VideoView` (ou un `VideoViewXSurface` dans une application .NET MAUI), le moteur de rendu le convertit en SDR par mappage des tons sur le GPU : l'image garde son contraste et ses couleurs au lieu de paraître grise et délavée. Cela couvre `HDRMode` réglé sur `SDR`, un écran qui n'annonce pas le format du flux (un boîtier TV SDR, un ancien téléphone), un décodeur matériel qui ne peut pas démarrer et les autres raisons ci-dessus. `HDRInfo.IsHDROutput` vaut `false`, et le journal indique `The HDR10 stream is tone-mapped to SDR.`
+
+- Le mappage des tons suit la norme ITU-R BT.2390, comme sur Apple et Windows : les hautes lumières sont compressées vers le blanc de référence SDR de 203 cd/m², et les couleurs BT.2020 sont converties en BT.709.
+- La luminance de crête vient des métadonnées de l'écran de mastering du flux, puis de son niveau de lumière du contenu (MaxCLL) ; un flux sans l'un ni l'autre, et tout flux HLG, est pris à 1000 cd/m².
+- La source doit pouvoir indiquer le format du flux : l'entrée du moteur de rendu vient d'un `UniversalSourceBlock` à travers des blocs à une seule entrée vidéo (files d'attente, effets, incrustations, un tee, comme ceux que construit `MediaPlayerCoreX`), et aucun programme MPEG-TS n'est choisi. Les autres chaînes affichent le flux en SDR sans mappage des tons.
+- Seul `VideoView` applique le mappage des tons. `VideoViewGL`, `VideoViewTX` et le `VideoViewX` de MAUI affichent le flux HDR sans lui, et le journal le signale.
+- L'image traverse le GPU en RGB 8 bits : un dégradé doux, comme un ciel, peut montrer de légères bandes.
+- Les GPU OpenGL ES 2.0 d'entrée de gamme sans shaders de fragments haute précision, comme les Mali-400 et Mali-450 de nombreux boîtiers Android TV, affichent le flux HDR sans mappage des tons, et le journal le signale : la vidéo y tomberait à quelques images par seconde.
+- Les boîtiers Android TV sous Android 9 à puce Amlogic, comme le Xiaomi Mi Box S, convertissent en revanche le flux en SDR dans leur propre matériel vidéo, à pleine fréquence d'images : avec `HDRMode` sur `Auto`, le décodeur matériel dessine directement dans la `VideoView`. L'image remplit la vue : ce chemin n'est donc pris que lorsque le rapport d'aspect de la vue est celui de l'image ou que `Letterbox` est désactivé, et un changement ultérieur de `Letterbox` ou de la taille de la vue s'applique au démarrage suivant ; les sous-titres conservent le chemin GPU. `Snapshot_Get` y renvoie `null`, `HDRInfo.IsHDROutput` reste à `false` et, pendant la lecture d'un flux HDR10, le boîtier lui-même assombrit le reste de l'écran de l'application.
+- Les sous-titres et le filigrane de la version d'essai passent par le mappage des tons avec l'image : les styles de sous-titres gris ou colorés et les bords adoucis du texte ressortent plus clairs ; un texte blanc ou jaune à contour noir s'affiche correctement.
+- `Snapshot_Get` renvoie l'image déjà convertie, sans les sous-titres ni le filigrane d'essai, que la vue dessine par-dessus. Une licence communautaire conserve le filigrane d'essai et le logo dans l'image, et une rotation, un retournement ou une transformation GL y conserve les sous-titres et le filigrane d'essai. Les flux SDR gardent leur chemin habituel.
+
 ## Sous-titres sur la vidéo HDR
 
-Les sous-titres conservent la sortie HDR. Le moteur de rendu les dessine sur un calque à part au-dessus de l'image, en SDR : le texte garde une luminosité normale sur la vidéo HDR et suit l'image. Les pistes intégrées et les fichiers externes (`SubtitleExternalFile`) sont pris en charge dans ces formats : texte comme SRT, ASS/SSA avec son propre style, et images DVD, Blu-ray (PGS) et DVB. Les pistes intégrées dans d'autres formats, comme WebVTT en MP4, SAMI, le télétexte et les sous-titres codés (closed captions), ne s'affichent pas sur la vidéo HDR. `UpdateSubtitleOverlay` modifie le décalage, la police du texte brut et la visibilité pendant la lecture.
+Les sous-titres conservent la sortie HDR. Le moteur de rendu les dessine sur un calque à part au-dessus de l'image, en SDR : le texte garde une luminosité normale sur la vidéo HDR et suit l'image. Les pistes intégrées et les fichiers externes (`SubtitleExternalFile`) sont pris en charge dans ces formats : texte comme SRT, ASS/SSA avec son propre style, et images DVD, Blu-ray (PGS) et DVB. Une piste intégrée qui a besoin d'un analyseur que le calque n'a pas, comme WebVTT en MP4, se comporte autrement : avec une telle piste sélectionnée, la vidéo est lue en SDR, avec mappage des tons, pour que les sous-titres s'affichent, et le journal en indique la raison. Passer à une telle piste pendant la lecture la laisse invisible, avec un avertissement dans le journal. Le télétexte et les sous-titres codés (closed captions) ne s'affichent pas sur Android. `UpdateSubtitleOverlay` modifie le décalage, la police du texte brut et la visibilité pendant la lecture.
 
 ```csharp
 var settings = await UniversalSourceSettings.CreateAsync(filename, renderAudio: false, renderSubtitle: true);

@@ -2090,6 +2090,7 @@ Cloud-based video fingerprinting offers unprecedented scalability and cost-effec
 - **Plan for scale**: Design for distributed processing from the start
 ## Next Steps
 - Explore [Database Integration](database-integration.md) for storing fingerprints
+- [Video Piracy Detection with Video Fingerprinting in C#](reupload-detection.md) — index your titles, scan uploads, read matches
 ## Additional Resources
 - [Azure Functions Documentation](https://learn.microsoft.com/en-us/azure/azure-functions/)
 - [AWS Lambda Documentation](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)

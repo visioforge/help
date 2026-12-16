@@ -297,8 +297,8 @@ Obtener código de configuración específico de plataforma para copia de archiv
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.13]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.15]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.14]"/>
   <ProjectReference Include="..\AndroidDependency\VisioForge.Core.Android.X10.csproj" />
 </ItemGroup>
 ```

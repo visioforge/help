@@ -7,12 +7,12 @@ description: Integrate VisioForge Media Player SDK X (cross-platform edition) in
 
 This skill helps you add **VisioForge Media Player SDK X** — the cross-platform "X" edition of the player SDK — to a Windows WPF application. The X SDK shares its runtime with Media Blocks and Video Capture X (GStreamer-backed under the hood) and exposes a high-level playback god-object (`MediaPlayerCoreX`) that mirrors the legacy `MediaPlayerCore` API but runs on the cross-platform engine. Same C# code targets Windows / macOS / Linux / iOS / Android — the only thing that changes between platforms is the UI host (WPF here, MAUI / Avalonia / Uno / native elsewhere) and the per-OS native redist NuGet package.
 
-Pinned NuGet versions: wrapper **`2026.12.13`**, native redists at the versions shown in the csproj below (matches the [official Simple Player Demo X sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/WPF)). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
+Pinned NuGet versions: wrapper **`2026.12.15`**, native redists at the versions shown in the csproj below (matches the [official Simple Player Demo X sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/WPF)). Keep the wrapper pinned to one version and pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
 
 ## When to use this skill
 
 - Adding video / audio file or network-stream playback to a Windows WPF app **with an API that ports unchanged to other platforms** (MAUI, Avalonia, Uno, Android, iOS, macOS).
-- Playing local media (MP4, MKV, MOV, AVI, WebM, MPEG-TS, MP3, FLAC, AAC, WAV, OGG, …) and network streams (HTTP, HTTPS, HLS, DASH, RTSP, RTMP, UDP, SRT) via the `UniversalSourceSettingsV2` URI source.
+- Playing local media (MP4, MKV, MOV, AVI, WebM, MPEG-TS, MP3, FLAC, AAC, WAV, OGG, …) and network streams (HTTP, HTTPS, HLS, DASH, RTSP, RTMP, UDP, SRT) via the `UniversalSourceSettings` URI source.
 - External subtitles (SRT/SSA/ASS) via `Subtitles_ExternalFile` + `SubtitleOverlaySettings`.
 - Multi-stream titles: enumerate via `Video_Streams` / `Audio_Streams`, switch live with `Video_Stream_Select` / `Audio_Stream_Select`.
 - Sharing playback code between a Windows WPF "main" app and one or more cross-platform companion apps.
@@ -36,11 +36,11 @@ Three packages are required for a Windows WPF playback scenario — the .NET wra
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.13]"/>
+  <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.15]"/>
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.11]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.11]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
 </ItemGroup>
 ```
 
@@ -154,7 +154,7 @@ namespace YourApp
             // codec missing for the file.
             try
             {
-                var source = await UniversalSourceSettingsV2.CreateAsync(
+                var source = await UniversalSourceSettings.CreateAsync(
                     new Uri(@"C:\samples\!video.mp4"));
                 await _player.OpenAsync(source);
                 await _player.PlayAsync();
@@ -168,7 +168,7 @@ namespace YourApp
 }
 ```
 
-`UniversalSourceSettingsV2.CreateAsync(Uri)` accepts both local paths (`new Uri(@"C:\path\file.mp4")`) and network URIs (`new Uri("https://…/stream.m3u8")`, `new Uri("rtsp://…")`). It probes the source up-front so codec / container detection happens before `OpenAsync` returns.
+`UniversalSourceSettings.CreateAsync(Uri)` accepts both local paths (`new Uri(@"C:\path\file.mp4")`) and network URIs (`new Uri("https://…/stream.m3u8")`, `new Uri("rtsp://…")`). It probes the source up-front so codec / container detection happens before `OpenAsync` returns.
 
 `references/MainWindow.xaml.cs` (paired with `references/MainWindow.xaml`) ships the full pattern with file picker, subtitle file picker, audio output device selection, volume slider, video / audio stream selection, loop checkbox, position-and-duration timer + seek slider, debug-mode toggle, and `OnError` / `OnStop` wiring.
 
@@ -196,7 +196,7 @@ These are the four most common production issues — flag any of them on first r
 
 ### 4. Playback shows black video / freezes on first frame
 
-**Cause**: `OpenAsync` was called before the WPF `VideoView1` element had a valid HWND, **or** `MediaPlayerCoreX` was constructed before `await VisioForgeX.InitSDKAsync()` returned, **or** the URI passed to `UniversalSourceSettingsV2.CreateAsync` does not resolve / the source is video-less (audio-only file with no video track) and the app expects a frame.
+**Cause**: `OpenAsync` was called before the WPF `VideoView1` element had a valid HWND, **or** `MediaPlayerCoreX` was constructed before `await VisioForgeX.InitSDKAsync()` returned, **or** the URI passed to `UniversalSourceSettings.CreateAsync` does not resolve / the source is video-less (audio-only file with no video track) and the app expects a frame.
 
 **Fix**: defer construction and `OpenAsync` to `Window_Loaded` (or later — `ContentRendered` / a button click is also fine). The bundled sample uses `Window_Loaded` for `InitSDKAsync` + `CreateEngine` and an explicit "Start" button for `OpenAsync` + `PlayAsync` — copy that pattern. For audio-only files, this is expected (there is no video frame to render); the audio track plays normally.
 
@@ -218,7 +218,7 @@ The `references/` folder is self-contained — copy all of it into a fresh proje
 - `references/Sample.csproj` — minimal working WPF csproj, version-pinned to the same NuGet release as the prose (see the "Pinned NuGet versions" line in the intro paragraph).
 - `references/App.xaml` + `references/App.xaml.cs` — WPF Application entry point (`StartupUri="MainWindow.xaml"`).
 - `references/MainWindow.xaml` — XAML for the main window. Declares `xmlns:WPF="clr-namespace:VisioForge.Core.UI.WPF;assembly=VisioForge.Core"` and hosts `<WPF:VideoView x:Name="VideoView1" />` along with file / subtitle pickers, transport buttons (Start/Resume/Pause/Stop), a seek slider, audio output device combo, volume slider, video / audio stream combos, and a loop checkbox.
-- `references/MainWindow.xaml.cs` — full code-behind with `InitSDKAsync` boot, `MediaPlayerCoreX` lifecycle (`CreateEngine` / `DestroyEngineAsync`), `UniversalSourceSettingsV2` source creation, external subtitles via `Subtitles_ExternalFile`, audio output device selection, video / audio stream enumeration via `OnStreamsInfoAvailable` and live switching via `Video_Stream_Select` / `Audio_Stream_Select`, position / duration timer with seek slider, loop, debug-mode toggle, and `OnError` / `OnStop` wiring. Use as a copy-paste starting template. (Runs in trial mode by design; add a `SetLicenseCertificateAsync` call yourself when integrating a purchased licence.)
+- `references/MainWindow.xaml.cs` — full code-behind with `InitSDKAsync` boot, `MediaPlayerCoreX` lifecycle (`CreateEngine` / `DestroyEngineAsync`), `UniversalSourceSettings` source creation, external subtitles via `Subtitles_ExternalFile`, audio output device selection, video / audio stream enumeration via `OnStreamsInfoAvailable` and live switching via `Video_Stream_Select` / `Audio_Stream_Select`, position / duration timer with seek slider, loop, debug-mode toggle, and `OnError` / `OnStop` wiring. Use as a copy-paste starting template. (Runs in trial mode by design; add a `SetLicenseCertificateAsync` call yourself when integrating a purchased licence.)
 
 ## Related
 

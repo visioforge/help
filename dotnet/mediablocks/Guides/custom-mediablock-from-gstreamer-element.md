@@ -42,6 +42,8 @@ into a `MediaBlocksPipeline` as a first-class block.
     one property, sink/src pads. Once you understand it, you can wrap any
     GStreamer element the same way.
 
+![The CustomGrayscaleBlock console sample output: the Path A CustomMediaBlock line, the Path B typed-subclass line and the final message telling the reader to open the two MP4s and compare](custom-mediablock-from-gstreamer-element.webp)
+
 ## Two approaches
 
 | Approach | When to use it |

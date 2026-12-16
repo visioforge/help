@@ -56,6 +56,8 @@ Aprende cómo implementar Media Player SDK .NET a través de diferentes platafor
 
 * [**Implementación de Reproductor Android**](android-player.md) - Guía paso a paso para integrar reproducción de medios en aplicaciones Android usando MediaPlayerCoreX. Aprende cómo configurar renderizado de video, manejar eventos del ciclo de vida de Android, gestionar permisos e implementar controles de reproductor en aplicaciones nativas Android y MAUI.
 
+* [**Picture in Picture en iOS, tvOS y Mac Catalyst**](apple-picture-in-picture.md) - Mantenga un `MediaBlocksPipeline` reproduciéndose en la ventana flotante del sistema con `VideoViewSampleBuffer`, cuyos botones de reproducir, pausar y saltar controlan el pipeline; HDR10 y HLG incluidos.
+
 ## Recursos adicionales
 
 Más allá de las guías específicas listadas arriba, ofrecemos una gran cantidad de materiales suplementarios para apoyar su jornada de desarrollo con el Media Player SDK .NET.

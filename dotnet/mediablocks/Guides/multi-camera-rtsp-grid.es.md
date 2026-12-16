@@ -37,7 +37,9 @@ primary_api_classes:
 !!! info "Soporte multiplataforma"
     El Media Blocks SDK funciona en **Windows, macOS, Linux, Android e iOS** vía GStreamer — los ejemplos WPF y MAUI a continuación cubren toda la historia multiplataforma. Consulte la [matriz de soporte de plataformas](../../platform-matrix.md) para códecs y detalles de aceleración por hardware, y la [guía de despliegue en Linux](../../deployment-x/Ubuntu.md) para configuración en Ubuntu / NVIDIA Jetson / Raspberry Pi.
 
-Esta guía muestra cómo construir un grid de vista previa en vivo 4×4 (16 cámaras RTSP simultáneas) usando VisioForge Media Blocks SDK — el clásico layout NVR / muro de video / dashboard de vigilancia. Obtendrás una clase helper `RTSPPlayEngine` reutilizable más ejemplos completos de XAML + código para WPF y MAUI, incluyendo el patrón de inicio sincronizado que mantiene los 16 streams alineados cuadro a cuadro en pantalla.
+Esta guía muestra cómo construir un grid de vista previa en vivo 4×4 (16 cámaras RTSP simultáneas) usando VisioForge Media Blocks SDK — el clásico layout NVR / muro de video / dashboard de vigilancia. Obtendrá una clase helper `RTSPPlayEngine` reutilizable más ejemplos completos de XAML + código para WPF y MAUI, incluyendo el patrón de inicio sincronizado que mantiene los 16 streams alineados cuadro a cuadro en pantalla.
+
+![La demo RTSP Camera Wall 4×4 del Media Blocks SDK .NET: dieciséis cámaras RTSP en una cuadrícula de 4×4, todos los mosaicos en Playing, con la lista de URLs y los botones Start all y Stop all](multi-camera-rtsp-grid.webp)
 
 ## Arquitectura — un pipeline por cámara
 
@@ -601,6 +603,8 @@ Asignar solo `rtspSettings.FallbackSwitch` **no basta** en un pipeline de Media 
 - [RTSP Camera Wall Demo (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/RTSP%20Camera%20Wall%20Demo) — el muro 4×4 de 16 cámaras de esta guía: lista de URL, iniciar/detener todo, inicio sincronizado, estado por celda
 - [RTSP MultiViewSync Demo (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/RTSP%20MultiViewSync%20Demo) — demo de sincronización de 3 cámaras en la que se basa esta guía
 - [RTSP MultiView Demo (WinForms)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WinForms/CSharp/RTSP%20MultiView%20Demo) — equivalente 3×3 en WinForms (sin sincronización)
+
+Los dieciséis flujos de cámara mostrados en esta guía son clips de stock gratuitos de Pexels (licencia de Pexels) — IDs de los clips 30935166, 31825531, 37252000, 5631418, 4095209, 2881980, 28125710, 5972218, 5587732, 5607778, 6079431, 4281405, 4294434, 7147176, 5981597 y 29846459.
 
 ---
 Visite nuestra página de [GitHub](https://github.com/visioforge/.Net-SDK-s-samples) para más ejemplos de código Media Blocks SDK. ¿Necesita la URL RTSP para su cámara? Consulte nuestro [directorio de marcas de cámaras IP](../../camera-brands/index.md) cubriendo más de 60 fabricantes.

@@ -26,6 +26,8 @@ When developing applications that require recording from multiple video sources 
 
 This guide explains how to properly synchronize multiple video capture objects in .NET applications, eliminating timing discrepancies between different cameras or input sources.
 
+![The synchronized recording sample: two camera previews with different scenes side by side and the status line Synchronized recording in progress: camera1.mp4 and camera2.mp4](start-in-sync.webp)
+
 ## Understanding the Challenge of Video Synchronization
 
 Without proper synchronization, multiple video recordings started sequentially will have timing offsets. Even millisecond differences can cause problems in applications where precise timing alignment is required, such as:
@@ -221,6 +223,8 @@ To maximize synchronization precision:
 - Close unnecessary applications to free system resources
 - Use SSDs for recording outputs to minimize I/O bottlenecks
 - Consider dedicated graphics cards with hardware encoding support
+
+The two RTSP feeds shown in this guide are free stock clips from [Pexels](https://www.pexels.com/video/31825531/) and [Pexels](https://www.pexels.com/video/5972218/) (Pexels License).
 
 ## Conclusion
 

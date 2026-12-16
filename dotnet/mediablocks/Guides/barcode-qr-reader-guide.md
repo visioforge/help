@@ -44,6 +44,8 @@ Need to read barcodes or scan QR codes from a live camera feed in C#? Unlike ima
 
 This guide walks you through building a cross-platform C# barcode reader and QR code scanner that runs on Windows, Android, iOS, macOS, and Linux using .NET MAUI, Avalonia, or WPF.
 
+![The Barcode Detection Demo from the Media Blocks SDK .NET: the Barcodes tab lists live QR Code detections with their values and timestamps, next to the camera preview](barcode-qr-reader-guide.webp)
+
 ## Video Tutorial: Webcam QR Code & Barcode Scanner in a Few Lines of C\#
 
 A console app that reads QR codes and barcodes from the first webcam: `SystemVideoSourceBlock` captures the camera, `BarcodeDetectorBlock` in `InputOnly` mode reads every frame, and `OnBarcodeDetected` gives the type and the text of each code, printed once per code until Enter is pressed.
@@ -702,6 +704,8 @@ These samples demonstrate:
 - Cross-platform compatibility
 
 The code of the video tutorial above is a console app without a UI: [barcode-webcam-short-console](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/_VideoTutorials/barcode-webcam-short-console).
+
+The camera feed in this guide is a free stock clip from [Pexels](https://www.pexels.com/video/qr-code-on-a-smartphone-8384432/) (Pexels License).
 
 ## Frequently Asked Questions
 

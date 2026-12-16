@@ -138,6 +138,22 @@ xmlns:vf="clr-namespace:VisioForge.Core.UI.MAUI;assembly=VisioForge.Core.UI.MAUI
 
 El control VideoView se adapta a las capacidades de renderizado nativas de cada plataforma mientras proporciona una API consistente para el código de su aplicación.
 
+### Espere al VideoView antes de iniciar
+
+`videoView.GetVideoView()` devuelve `null` hasta que MAUI ha creado el handler de la vista, y en Android e iOS eso puede ocurrir todavía en el evento `Appearing` de la página. Un pipeline creado con ese `null` no muestra video: registra una advertencia de que el renderizador no tiene vista de video o, si el GStreamer de la aplicación no incluye `glimagesink`, no se inicia y muestra un error que lo indica. Use `await GetVideoViewAsync()` en su lugar: devuelve la vista de inmediato si ya está lista y, si no, en cuanto lo esté.
+
+```csharp
+protected override async void OnAppearing()
+{
+    base.OnAppearing();
+
+    var vv = await videoView.GetVideoViewAsync();
+    _pipeline = new MediaBlocksPipeline();
+    var renderer = new VideoRendererBlock(_pipeline, vv);
+    // ...connect a source to renderer.Input, then await _pipeline.StartAsync()
+}
+```
+
 ## Configuración específica de plataforma
 
 En iOS y Mac Catalyst, no establezca `PublishTrimmed`: el SDK de .NET decide cuándo se recortan esos destinos, y un proyecto que tiene como destino `net11.0-ios` o `net11.0-maccatalyst` no compila si la propiedad está establecida (salvo con `PublishAot` habilitado); controle el recorte con `MtouchLink` en su lugar. Si la añadió siguiendo una versión anterior de esta página, elimínela.
@@ -192,7 +208,7 @@ Agregue el paquete específico de iOS a su proyecto:
   <!-- La versión del redistribuable de iOS va por detrás de la versión del SDK a propósito - sigue
        el ciclo de reconstrucción de GStreamer-iOS, no el lanzamiento del wrapper. No subirla para
        igualar VisioForge.DotNet.*; no existe una versión 2026.x en nuget.org. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.9]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.14]"/>
 </ItemGroup>
 ```
 
@@ -243,7 +259,7 @@ Agregue el paquete redistribuible de macOS - el mismo que usan las aplicaciones 
 ```xml
 <!-- Custom NuGet package and target code for maccatalyst to copy NuGet redist files to app file -->
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]" />
 </ItemGroup>
 ```
 

@@ -281,3 +281,4 @@ Configure actions for detections:
 - `MMT`: Post-recording analysis version
 - `vfp_search`: Command-line fragment search
 - `DVS`: Duplicate video detection
+- [Video Piracy Detection with Video Fingerprinting in C#](../reupload-detection.md): the batch catalog-and-upload check with a complete console program

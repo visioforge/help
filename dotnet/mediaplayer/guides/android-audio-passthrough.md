@@ -79,6 +79,8 @@ pipeline.Connect(source.AudioOutput, audioRenderer.Input);
 await pipeline.StartAsync();
 ```
 
+`UniversalSourceBlock` has an audio output per track; when the device reports a passthrough format, each carries its track compressed or as decoded, with no conversion: connect every audio output you use to an `AudioRendererBlock` with `Passthrough` set.
+
 A block between the source and the renderer that processes raw audio (a converter, an effect, a mixer) cannot take a compressed track, so keep only `QueueBlock`s there.
 
 ## Checking what the device supports

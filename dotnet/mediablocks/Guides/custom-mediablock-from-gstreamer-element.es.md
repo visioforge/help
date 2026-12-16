@@ -44,6 +44,8 @@ como un bloque de primera clase.
     que entienda esto, podrá envolver cualquier elemento GStreamer de la
     misma forma.
 
+![La salida de la muestra de consola CustomGrayscaleBlock: la línea de Path A CustomMediaBlock, la línea de Path B con la subclase tipada y el mensaje final que invita a abrir los dos MP4 y compararlos](custom-mediablock-from-gstreamer-element.webp)
+
 ## Dos enfoques
 
 | Enfoque | Cuándo usarlo |

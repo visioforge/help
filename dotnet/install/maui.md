@@ -138,6 +138,22 @@ xmlns:vf="clr-namespace:VisioForge.Core.UI.MAUI;assembly=VisioForge.Core.UI.MAUI
 
 The VideoView control adapts to the native rendering capabilities of each platform while providing a consistent API for your application code.
 
+### Wait for the VideoView before starting
+
+`videoView.GetVideoView()` returns `null` until MAUI has created the view's handler, and on Android and iOS that can still be the case in the page's `Appearing` event. A pipeline built with that `null` shows no video: it logs a warning that the renderer has no video view, or, where the app's GStreamer has no `glimagesink`, fails to start with an error saying so. Await `GetVideoViewAsync()` instead: it returns at once when the view is ready, otherwise as soon as it is.
+
+```csharp
+protected override async void OnAppearing()
+{
+    base.OnAppearing();
+
+    var vv = await videoView.GetVideoViewAsync();
+    _pipeline = new MediaBlocksPipeline();
+    var renderer = new VideoRendererBlock(_pipeline, vv);
+    // ...connect a source to renderer.Input, then await _pipeline.StartAsync()
+}
+```
+
 ## Platform-Specific Configuration
 
 On iOS and Mac Catalyst, leave `PublishTrimmed` unset: the .NET SDK decides when those targets are trimmed, and a project that targets `net11.0-ios` or `net11.0-maccatalyst` fails to build when the property is set (unless `PublishAot` is enabled); control trimming with `MtouchLink` instead. If you added it following an earlier version of this page, remove it.
@@ -192,7 +208,7 @@ Add the iOS-specific package to your project:
   <!-- The iOS redist version trails the SDK version on purpose - it tracks the
        GStreamer-iOS rebuild cadence, not the wrapper release. Do not bump it to
        match VisioForge.DotNet.*; there is no 2026.x on nuget.org. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.9]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.14]"/>
 </ItemGroup>
 ```
 
@@ -243,7 +259,7 @@ Add the macOS redistributable package - the same package macOS applications use.
 ```xml
 <!-- Custom NuGet package and target code for maccatalyst to copy NuGet redist files to app file -->
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.7]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]" />
 </ItemGroup>
 ```
 

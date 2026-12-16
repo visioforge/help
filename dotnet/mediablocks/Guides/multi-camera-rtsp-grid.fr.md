@@ -39,6 +39,8 @@ primary_api_classes:
 
 Ce guide montre comment construire une grille d'aperçu en direct 4×4 (16 caméras RTSP simultanées) avec le VisioForge Media Blocks SDK — la disposition classique d'un NVR / mur vidéo / tableau de vidéosurveillance. Vous obtiendrez une classe d'aide réutilisable `RTSPPlayEngine` ainsi que des exemples XAML + code-behind complets pour WPF et MAUI, y compris le schéma de démarrage synchronisé qui maintient les 16 flux alignés à l'image près à l'écran.
 
+![La démo RTSP Camera Wall 4×4 du Media Blocks SDK .NET : seize caméras RTSP dans une grille 4×4, chaque tuile en Playing, avec la liste des URL et les boutons Start all et Stop all](multi-camera-rtsp-grid.webp)
+
 ## Architecture — un pipeline par caméra
 
 Le Media Blocks SDK prend en charge deux manières d'afficher plusieurs vidéos simultanément, et il est important de choisir la bonne :
@@ -601,6 +603,8 @@ Définir uniquement `rtspSettings.FallbackSwitch` **ne suffit pas** dans un pipe
 - [Démo RTSP Camera Wall (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/RTSP%20Camera%20Wall%20Demo) — le mur 4×4 de 16 caméras de ce guide : liste d'URL, démarrer/arrêter tout, démarrage synchronisé, état par cellule
 - [Démo RTSP MultiViewSync (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/RTSP%20MultiViewSync%20Demo) — démo de synchro 3 caméras sur laquelle ce guide est basé
 - [Démo RTSP MultiView (WinForms)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WinForms/CSharp/RTSP%20MultiView%20Demo) — équivalent WinForms 3×3 (sans synchro)
+
+Les seize flux caméra présentés dans ce guide sont des clips stock gratuits de Pexels (licence Pexels) — ID des clips 30935166, 31825531, 37252000, 5631418, 4095209, 2881980, 28125710, 5972218, 5587732, 5607778, 6079431, 4281405, 4294434, 7147176, 5981597 et 29846459.
 
 ---
 Visitez notre page [GitHub](https://github.com/visioforge/.Net-SDK-s-samples) pour davantage d'exemples de code Media Blocks SDK. Besoin de l'URL RTSP de votre caméra ? Parcourez notre [répertoire de marques de caméras IP](../../camera-brands/index.md) couvrant plus de 60 fabricants.

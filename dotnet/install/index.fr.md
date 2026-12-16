@@ -303,7 +303,7 @@ public Form1()
 
 ### Vidéo HDR10 et HLG sous Windows
 
-Un fichier ou un flux HDR10 ou HLG lu avec `MediaPlayerCoreX`, ou via un `UniversalSourceBlock` ou `UniversalSourceBlockV2` dans un pipeline Media Blocks, est converti en SDR (BT.709) par mappage des tons sur le GPU partout où la vue ne peut pas l'afficher en HDR, afin de garder son contraste et ses couleurs au lieu de paraître délavé :
+Un fichier ou un flux HDR10 ou HLG lu avec `MediaPlayerCoreX`, ou via un `UniversalSourceBlock` dans un pipeline Media Blocks, est converti en SDR (BT.709) par mappage des tons sur le GPU partout où la vue ne peut pas l'afficher en HDR, afin de garder son contraste et ses couleurs au lieu de paraître délavé :
 
 - Le `VideoView` WinForms et WPF avec le moteur de rendu Direct3D 11 par défaut affiche le HDR10 en HDR lorsque le HDR de Windows est activé sur l'écran où se trouve la fenêtre, et applique le mappage des tons sur tout autre écran ; le HLG passe toujours par le mappage des tons. Définissez `VideoRendererSettingsX.HDRMode` sur `VideoHDRMode.SDR` pour appliquer le mappage des tons aussi sur un écran HDR.
 - Les vues que le SDK remplit d'images (WinUI, MAUI, Uno, la vue WPF qui dessine dans un bitmap, Avalonia en mode logiciel, `CallbackVideoView`) et le moteur de rendu OpenGL appliquent toujours le mappage des tons. Un `CallbackVideoView` dont le `Format` dépasse 8 bits, comme `P01010LE`, reçoit les images HDR telles quelles, sauf si `HDRMode` vaut `VideoHDRMode.SDR`.

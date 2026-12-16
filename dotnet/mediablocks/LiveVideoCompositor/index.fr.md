@@ -35,6 +35,7 @@ Le guide [Studio de diffusion en direct en C#](../Guides/live-streaming-studio-c
 Le guide [Habillage graphique et incrustations vidéo en direct en C#](../Guides/live-video-overlays-csharp.md) ajoute des bandeaux de titre, un défilant, un logo, une horloge et des transitions animées sur le mixage.
 Le guide [Incrustation chroma et plateau virtuel en C#](../Guides/chroma-key-virtual-set-csharp.md) incruste un clip sur fond vert au-dessus de l'écran ou d'une vidéo et règle la clé pendant le mixage.
 Le guide [Mélangeur multicaméra en C#](../Guides/multi-camera-switcher-csharp.md) commute en direct des caméras NDI, RTSP et DeckLink, l'audio suivant la coupe, vers le SDI et un fichier MP4 à la fois.
+Le guide [Live Video Compositor dans .NET MAUI](../Guides/live-video-compositor-maui-csharp.md) mélange la caméra d'un téléphone, un clip en image dans l'image et un logo, puis enregistre et diffuse le résultat en RTMP à la fois sur Android et iOS.
 
 Chaque source et chaque sortie possède un identifiant unique utilisable pour les ajouter et les retirer en temps réel.
 
@@ -54,7 +55,7 @@ La classe `LiveVideoCompositor` est la classe principale qui permet l'ajout et l
 
 `LiveVideoCompositorSettings` permet de définir les paramètres vidéo et audio. Propriétés clés :
 
-- `MixerType` : spécifie le type de mélangeur vidéo (par ex. `LVCMixerType.OpenGL`, `LVCMixerType.D3D11` (Windows uniquement) ou `LVCMixerType.CPU`). Le mélangeur OpenGL nécessite un GPU prenant en charge les shaders : sur une machine virtuelle dotée d'une carte graphique de base ou sur un serveur sans GPU, `StartAsync` renvoie `false` et `OnError` en indique la raison ; utilisez alors `LVCMixerType.CPU`.
+- `MixerType` : spécifie le type de mélangeur vidéo (par ex. `LVCMixerType.OpenGL`, `LVCMixerType.D3D11` (Windows uniquement), `LVCMixerType.Metal` (Apple : iOS, iPadOS, macOS, Mac Catalyst) ou `LVCMixerType.CPU`). La valeur par défaut est `LVCMixerType.Metal` sur iOS, iPadOS, macOS et Mac Catalyst, et `LVCMixerType.OpenGL` partout ailleurs, tvOS compris. Sur iOS, OpenGL tourne sur une couche de compatibilité au-dessus de Metal et relit chaque image mixée depuis le GPU, si bien qu'en 720x1280 avec enregistrement et diffusion il tombe à 8-20 fps, alors que le mélangeur Metal garde 30 fps. Le mélangeur OpenGL nécessite un GPU prenant en charge les shaders : sur une machine virtuelle dotée d'une carte graphique de base ou sur un serveur sans GPU, `StartAsync` renvoie `false` et `OnError` en indique la raison ; utilisez alors `LVCMixerType.CPU`. Là où le runtime ne contient pas le plugin Metal, comme dans le simulateur iOS, `LVCMixerType.Metal` mélange sur le mélangeur CPU et consigne un avertissement.
 - `AudioEnabled` : booléen indiquant si le flux audio est activé.
 - `VideoWidth`, `VideoHeight`, `VideoFrameRate` : définissent la résolution et la fréquence d'images de sortie.
 - `AudioFormat`, `AudioSampleRate`, `AudioChannels` : définissent les paramètres audio de sortie.
@@ -497,7 +498,7 @@ compositor.OnRenderStatistics += (sender, e) =>
 - `FramesDelivered` – compteur monotone d'images produites depuis le démarrage du compositeur.
 - `LastFrameTimestamp` – PTS de l'image la plus récente (`TimeSpan.Zero` s'il n'y en a pas encore).
 
-Si `ActualFps` reste sensiblement inférieur à `ConfiguredFps` pendant plusieurs ticks consécutifs, le pipeline ne suit pas — causes typiques : trop d'entrées, résolutions sources surdimensionnées, mélangeur purement logiciel sur un CPU fortement chargé, ou encodeur aval lent. Basculer `LVCMixerType` sur `OpenGL` ou `D3D11`, réduire le nombre d'entrées ou abaisser la résolution source restaure habituellement la fréquence configurée.
+Si `ActualFps` reste sensiblement inférieur à `ConfiguredFps` pendant plusieurs ticks consécutifs, le pipeline ne suit pas — causes typiques : trop d'entrées, résolutions sources surdimensionnées, mélangeur purement logiciel sur un CPU fortement chargé, ou encodeur aval lent. Basculer `LVCMixerType` sur `OpenGL`, `D3D11` ou, sur les plateformes Apple, `Metal`, réduire le nombre d'entrées ou abaisser la résolution source restaure habituellement la fréquence configurée.
 
 Repassez sur le thread d'interface utilisateur avant de mettre à jour les contrôles, l'événement étant déclenché sur un thread du pool de threads.
 

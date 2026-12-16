@@ -440,14 +440,18 @@ graph LR;
 ```csharp
 DecryptorPlayerBlock(MediaBlocksPipeline pipeline, string filename, string key, string iv,
     bool renderVideo = true, bool renderAudio = true, bool renderSubtitle = false)
+
+DecryptorPlayerBlock(MediaBlocksPipeline pipeline, string filename, string key, string iv,
+    AESCipher cipher, bool renderVideo = true, bool renderAudio = true, bool renderSubtitle = false)
 ```
 
 Paramètres :
 
 - `pipeline` - Instance du pipeline parent.
 - `filename` - Chemin du fichier multimédia chiffré AES.
-- `key` - Clé de chiffrement sous forme de chaîne hexadécimale (32 caractères pour AES-128, 64 pour AES-256).
+- `key` - Clé de chiffrement sous forme de chaîne hexadécimale (32 caractères pour AES-128, 64 pour AES-256). Une clé ou un IV non valide fait échouer le démarrage du pipeline avec une erreur qui nomme la longueur attendue.
 - `iv` - Vecteur d'initialisation sous forme de chaîne hexadécimale (toujours 32 caractères hex / 16 octets).
+- `cipher` - Le chiffrement AES utilisé pour chiffrer le fichier (deuxième surcharge). Utilisez `AESCipher.AES_256` pour une clé de 64 caractères hexadécimaux ; la première surcharge utilise AES-128.
 - `renderVideo` - Indique si le pad de sortie vidéo est exposé. Par défaut : `true`.
 - `renderAudio` - Indique si le pad de sortie audio est exposé. Par défaut : `true`.
 - `renderSubtitle` - Indique si le pad de sortie des sous-titres est exposé. Par défaut : `false`.
@@ -480,6 +484,17 @@ pipeline.Connect(decryptorPlayer.VideoOutput, videoRenderer.Input);
 pipeline.Connect(decryptorPlayer.AudioOutput, audioRenderer.Input);
 
 await pipeline.StartAsync();
+```
+
+Le constructeur sans chiffrement utilise AES-128 ; pour lire un fichier AES-256, passez `cipher: AESCipher.AES_256` à la surcharge :
+
+```csharp
+var decryptorPlayerAes256 = new DecryptorPlayerBlock(
+    pipeline,
+    filename: "encrypted.bin",
+    key: "0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF",
+    iv: "e9aa8e834d8d70b7e0d254ff670dd718",
+    cipher: AESCipher.AES_256);
 ```
 
 Le bloc décode avec l'élément GStreamer `decodebin3`. Définissez `UseLegacyDecodeBin = true` avant de démarrer le pipeline pour utiliser l'ancien `decodebin`.

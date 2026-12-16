@@ -35,6 +35,7 @@ The [Live Streaming Studio in C#](../Guides/live-streaming-studio-csharp.md) gui
 The [Broadcast Graphics and Live Video Overlays in C#](../Guides/live-video-overlays-csharp.md) guide adds lower thirds, a ticker, a logo, a clock and animated transitions on top of the mix.
 The [Chroma Key and a Virtual Set in C#](../Guides/chroma-key-virtual-set-csharp.md) guide keys a green screen clip over the screen or a video and tunes the key while the mix runs.
 The [Multi-Camera Switcher in C#](../Guides/multi-camera-switcher-csharp.md) guide switches NDI, RTSP and DeckLink cameras live, with the audio following the cut, to SDI and an MP4 file at once.
+The [Live Video Compositor in .NET MAUI](../Guides/live-video-compositor-maui-csharp.md) guide mixes a phone camera, a picture-in-picture clip and a logo, and records and streams the result over RTMP at once on Android and iOS.
 
 Each source and output has its unique identifier that can be used to add and remove sources and outputs in real time.  
 
@@ -54,7 +55,7 @@ The `LiveVideoCompositor` is the main class that allows the addition and removal
 
 `LiveVideoCompositorSettings` allows you to set the video and audio parameters. Key properties include:
 
-- `MixerType`: Specifies the video mixer type (e.g., `LVCMixerType.OpenGL`, `LVCMixerType.D3D11` (Windows only), or `LVCMixerType.CPU`). The OpenGL mixer needs a GPU with shader support: on a virtual machine with a basic display adapter or a server without a GPU, `StartAsync` returns `false` and `OnError` gives the reason; use `LVCMixerType.CPU` there.
+- `MixerType`: Specifies the video mixer type (e.g., `LVCMixerType.OpenGL`, `LVCMixerType.D3D11` (Windows only), `LVCMixerType.Metal` (Apple: iOS, iPadOS, macOS, Mac Catalyst), or `LVCMixerType.CPU`). The default is `LVCMixerType.Metal` on iOS, iPadOS, macOS and Mac Catalyst and `LVCMixerType.OpenGL` everywhere else, tvOS included. On iOS OpenGL runs on a compatibility layer over Metal and reads every mixed frame back from the GPU, so at 720x1280 with recording and streaming it falls to 8-20 fps, while the Metal mixer keeps 30 fps. The OpenGL mixer needs a GPU with shader support: on a virtual machine with a basic display adapter or a server without a GPU, `StartAsync` returns `false` and `OnError` gives the reason; use `LVCMixerType.CPU` there. Where the Metal plugin is not in the runtime, as in the iOS Simulator, `LVCMixerType.Metal` mixes on the CPU mixer and logs a warning.
 - `AudioEnabled`: A boolean indicating whether the audio stream is enabled.
 - `VideoWidth`, `VideoHeight`, `VideoFrameRate`: Define the output video resolution and frame rate.
 - `AudioFormat`, `AudioSampleRate`, `AudioChannels`: Define the output audio parameters.
@@ -497,7 +498,7 @@ compositor.OnRenderStatistics += (sender, e) =>
 - `FramesDelivered` – monotonic count of frames produced since the compositor started.
 - `LastFrameTimestamp` – PTS of the most recent frame (`TimeSpan.Zero` if none yet).
 
-If `ActualFps` sits noticeably below `ConfiguredFps` for several consecutive ticks, the pipeline is not keeping up — typical causes are too many inputs, oversized source resolutions, a software-only mixer on a heavily loaded CPU, or a slow downstream encoder. Switching `LVCMixerType` to `OpenGL` or `D3D11`, reducing inputs, or dropping source resolution usually restores the configured rate.
+If `ActualFps` sits noticeably below `ConfiguredFps` for several consecutive ticks, the pipeline is not keeping up — typical causes are too many inputs, oversized source resolutions, a software-only mixer on a heavily loaded CPU, or a slow downstream encoder. Switching `LVCMixerType` to `OpenGL`, `D3D11` or, on Apple platforms, `Metal`, reducing inputs, or dropping source resolution usually restores the configured rate.
 
 Marshal to the UI thread before updating controls, since the event fires on a threadpool thread.
 

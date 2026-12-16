@@ -39,6 +39,8 @@ primary_api_classes:
 
 This guide shows how to build a 4×4 live preview grid (16 RTSP cameras at once) using the VisioForge Media Blocks SDK — the classic NVR / video wall / surveillance dashboard layout. You'll get a reusable `RTSPPlayEngine` helper class plus full XAML + code-behind examples for WPF and MAUI, including the synchronized-start pattern that keeps all 16 streams frame-aligned on screen.
 
+![The RTSP Camera Wall 4×4 Demo from the Media Blocks SDK .NET: sixteen RTSP cameras in a 4×4 grid, every tile Playing, with the camera URL list and the Start all and Stop all buttons](multi-camera-rtsp-grid.webp)
+
 ## Architecture — One Pipeline per Camera
 
 The Media Blocks SDK supports two ways to show multiple videos at once, and picking the right one matters:
@@ -602,6 +604,8 @@ Setting `rtspSettings.FallbackSwitch` alone is **not enough** in a Media Blocks 
 - [RTSP Camera Wall Demo (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/RTSP%20Camera%20Wall%20Demo) — the 4×4, 16-camera wall from this guide: URL list, start/stop all, synchronized start, per-tile status
 - [RTSP MultiViewSync Demo (WPF)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WPF/CSharp/RTSP%20MultiViewSync%20Demo) — 3-camera sync demo this guide is based on
 - [RTSP MultiView Demo (WinForms)](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/WinForms/CSharp/RTSP%20MultiView%20Demo) — 3×3 WinForms equivalent (no sync)
+
+The sixteen camera feeds shown in this guide are free stock clips from Pexels (Pexels License) — clip IDs 30935166, 31825531, 37252000, 5631418, 4095209, 2881980, 28125710, 5972218, 5587732, 5607778, 6079431, 4281405, 4294434, 7147176, 5981597 and 29846459.
 
 ---
 Visit our [GitHub](https://github.com/visioforge/.Net-SDK-s-samples) page for more Media Blocks SDK code samples. Need the RTSP URL for your camera? Browse our [IP camera brands directory](../../camera-brands/index.md) covering 60+ manufacturers.
