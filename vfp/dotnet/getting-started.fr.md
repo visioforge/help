@@ -1004,3 +1004,5 @@ Vous avez maintenant appris à :
 Le Video Fingerprinting SDK fournit une base puissante pour les applications d'identification de contenu, de détection de doublons et de surveillance des médias. Commencez par les exemples simples et incorporez progressivement des fonctionnalités plus avancées à mesure que vos besoins évoluent.
 
 Félicitations ! Vous êtes maintenant prêt à construire des applications d'empreinte vidéo puissantes avec le SDK VisioForge.
+
+Suivant : [Détection de piratage vidéo avec l'empreinte vidéo en C#](reupload-detection.md) construit la vérification complète catalogue et téléversements avec un programme console complet.

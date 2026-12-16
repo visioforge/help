@@ -281,3 +281,4 @@ Configurer des actions pour les détections :
 - `MMT` : version d'analyse post-enregistrement
 - `vfp_search` : recherche de fragments en ligne de commande
 - `DVS` : détection de vidéos en doublon
+- [Détection de piratage vidéo avec l'empreinte vidéo en C#](../reupload-detection.md) : la vérification par lots catalogue et téléversements avec un programme console complet

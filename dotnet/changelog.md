@@ -28,6 +28,8 @@ Changes and updates for all .NET SDKs.
 
 ## 2026.12.16
 
+* [Media Blocks SDK .NET] Fixed: stopping a pipeline in which a `PushSourceBlock` feeds a queue and a `TeeBlock` with a renderer and a split `MP4SinkBlock` that has an input with no stream took about 10 seconds; it now takes about 2 seconds, and the stop's error names the other outputs of that source it did not wait for.
+
 * [Media Blocks SDK .NET] Fixed: `EncryptorBlock`, `DecryptorBlock` and `DecryptorPlayerBlock` encrypted or decrypted with a padded, truncated or all-zero key or IV when the key or IV was missing, not hexadecimal, or the wrong length for the cipher. They now fail to start with an error naming the expected length: 32 hexadecimal characters (16 bytes) for an AES-128 key, 64 (32 bytes) for AES-256, and 32 (16 bytes) for the IV. Files encrypted earlier with a key that did not follow this rule are not lost: decrypt them with the valid key that was actually used: take the key's hexadecimal characters up to the first non-hex character (all of them if there is none), drop the last one if their number is odd, then cut the result to 32 characters (AES-128) or 64 (AES-256), or pad it with zeros to that length (all zeros if the first character is not hexadecimal). Re-encrypt only if you want a proper key.
 
 * [Media Blocks SDK .NET] Added: `DecryptorPlayerBlock` constructor overload taking an `AESCipher` parameter, so a file encrypted with an AES-256 key (64 hexadecimal characters) can be played; the existing constructor remains AES-128.
@@ -59,6 +61,8 @@ Changes and updates for all .NET SDKs.
 * [Media Blocks SDK .NET] Fixed: restarting a pipeline with `BridgeBufferSinkBlock`, `BridgeBufferSourceBlock`, `InterPipeSinkBlock`, `InterPipeSourceBlock`, `RSInterSinkBlock`, `RSInterSourceBlock`, `DVBSourceBlock` or `VideoPaddingChangerBlock` leaked memory on every restart; after a restart of the receiving pipeline a `BridgeBufferSourceBlock` showed its own test pattern instead of the frames sent to it, and now receives them again.
 
 * [Media Blocks SDK .NET] Fixed: clearing `StartPosition`/`StopPosition` in a source block's settings (`UniversalSourceBlock`, `UniversalSourceBlockV2` or `UniversalSourceBlockMini`), or removing the block, before starting the same pipeline again kept the old range; with no range in a source block's settings, a start after a stop now plays the whole file again, while a range set directly on `MediaBlocksPipeline` still survives a restart. (#6576, #6618)
+
+* [Video Fingerprinting SDK .NET] [macOS] [Linux] Fixed: an `IgnoredAreas` rectangle extending past the frame edge, or with a negative origin, wrote past the frame buffer during fingerprint generation; the rectangle is now clipped to the frame and only its part inside the frame is masked.
 
 ## 2026.12.15
 

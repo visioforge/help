@@ -49,6 +49,7 @@ Nos tutoriels pas à pas vous guident dans le processus d'intégration avec les 
 
 - [Intégration streaming FFMPEG](ffmpeg-streaming.md) — apprenez à utiliser FFMPEG avec le SDK pour de puissantes capacités de streaming
 - [Configuration streaming OBS](obs-streaming.md) — guide détaillé pour l'intégration avec Open Broadcaster Software
+- [Envoyez des images depuis votre application C# vers Teams, Zoom et les navigateurs comme webcam virtuelle](../../general/guides/virtual-webcam-csharp.md) - Envoyez des images que votre propre code rend avec l'API push .NET, sans le Video Capture SDK
   
 ## Ressources de développement
 

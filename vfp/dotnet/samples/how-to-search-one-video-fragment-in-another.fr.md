@@ -154,3 +154,5 @@ La technologie d'empreinte utilise des algorithmes sophistiqués qui équilibren
 ## Ressources supplémentaires
 
 Pour la documentation complète, les exemples d'implémentation dans d'autres langages et les informations de licence, consultez la [page produit](https://www.visioforge.com/video-fingerprinting-sdk).
+
+- [Détection de piratage vidéo avec l'empreinte vidéo en C#](../reupload-detection.md) : indexez vos titres, analysez les téléversements et lisez les correspondances, avec un programme console complet

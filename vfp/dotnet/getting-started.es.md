@@ -1004,3 +1004,5 @@ Ahora ha aprendido cómo:
 El Video Fingerprinting SDK proporciona una base poderosa para aplicaciones de identificación de contenido, detección de duplicados y monitoreo de medios. Comience con los ejemplos simples e incorpore gradualmente características más avanzadas a medida que crezcan sus necesidades.
 
 ¡Felicitaciones! Ahora está listo para construir poderosas aplicaciones de huella digital de video con el SDK de VisioForge.
+
+Siguiente: [Detección de piratería de video con huellas digitales en C#](reupload-detection.md) construye la comprobación completa de catálogo y subidas con un programa de consola completo.

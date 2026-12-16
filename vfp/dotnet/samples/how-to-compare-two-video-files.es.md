@@ -108,4 +108,6 @@ La tecnología de huellas de video ofrece numerosas aplicaciones prácticas:
 
 ## Recursos adicionales
 
-[Página del producto](https://www.visioforge.com/video-fingerprinting-sdk)
+- [Detección de piratería de video con huellas digitales en C#](../reupload-detection.md): indexe sus títulos, escanee subidas y lea las coincidencias
+- [Entendiendo la huella digital de video](../../understanding-video-fingerprinting.md): cómo funcionan las huellas digitales y la comparación
+- [Página del producto](https://www.visioforge.com/video-fingerprinting-sdk)

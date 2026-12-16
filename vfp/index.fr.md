@@ -92,6 +92,7 @@ Le SDK .NET fournit une solution en code managé avec des fonctionnalités riche
 - [Prise en main de .NET](dotnet/getting-started.md) — installation et configuration complètes
 - [Référence de l'API .NET](dotnet/api.md) — documentation complète de l'API managée
 - [Intégration de base de données](dotnet/database-integration.md) — prise en charge MongoDB intégrée
+- [Trouver les re-téléversements](dotnet/reupload-detection.md) — indexez vos titres et analysez les téléversements pour trouver des correspondances en C#
 - [Applications d'exemple](dotnet/samples/index.md) — outils GUI et CLI
 
 ### Documentation du SDK C++ { #c-sdk-documentation }

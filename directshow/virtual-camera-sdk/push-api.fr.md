@@ -20,7 +20,8 @@ primary_api_classes:
 Le paquet NuGet `VisioForge.DotNet.VirtualCamera` envoie des images vidéo et des échantillons audio depuis votre
 application .NET directement vers VisioForge Virtual Camera et Virtual Audio Card. Zoom, OBS Studio et les navigateurs
 voient la caméra comme une webcam ordinaire, et les applications DirectShow voient aussi la Virtual Audio Card comme un
-microphone. Aucun graphe DirectShow n'est nécessaire de votre côté.
+microphone. Aucun graphe DirectShow n'est nécessaire de votre côté. Pour une présentation pas à pas avec un programme
+console complet et un tableau mesuré des applications qui voient la caméra, voir [Envoyez des images depuis votre application C# vers Teams, Zoom et les navigateurs comme webcam virtuelle](../../dotnet/general/guides/virtual-webcam-csharp.md).
 
 Le paquet ne dépend pas du reste du SDK VisioForge. Il cible .NET Framework 4.7.2, .NET 8 et .NET 10 sous Windows.
 Ses types se trouvent dans l'espace de noms `VisioForge.VirtualCamera` : il peut donc être référencé à côté de
@@ -184,3 +185,4 @@ enregistre les filtres à l'aide d'un bouton.
 
 * [Virtual Camera SDK](index.md)
 * [Exemples](examples.md)
+* [Envoyez des images depuis votre application C# vers Teams, Zoom et les navigateurs comme webcam virtuelle](../../dotnet/general/guides/virtual-webcam-csharp.md) — guide pas à pas avec un exemple console complet

@@ -154,3 +154,5 @@ La tecnología de huellas usa algoritmos sofisticados que equilibran precisión 
 ## Recursos adicionales
 
 Para documentación completa, ejemplos de implementación en otros lenguajes e información de licencias, visite la [página del producto](https://www.visioforge.com/video-fingerprinting-sdk).
+
+- [Detección de piratería de video con huellas digitales en C#](../reupload-detection.md): indexe sus títulos, escanee subidas y lea las coincidencias, con un programa de consola completo

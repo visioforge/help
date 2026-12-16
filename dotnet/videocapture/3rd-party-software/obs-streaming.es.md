@@ -24,6 +24,8 @@ primary_api_classes:
 
 Open Broadcaster Software (OBS) se ha convertido en el estándar de la industria para el streaming en vivo y la grabación de video. El Video Capture SDK .NET proporciona capacidades robustas para transmitir video y audio desde múltiples fuentes directamente a OBS, creando un pipeline poderoso para la creación de contenido de calidad broadcast.
 
+Para que OBS vea los fotogramas que su propio código C# renderiza, sin capturar a través de Video Capture SDK, consulte [Envíe fotogramas desde su aplicación C# a Teams, Zoom y los navegadores como webcam virtual](../../general/guides/virtual-webcam-csharp.md) (la guía de la API push .NET).
+
 Esta integración permite a los desarrolladores crear aplicaciones que pueden:
 
 - Capturar desde múltiples dispositivos de cámara simultáneamente

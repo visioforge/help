@@ -281,3 +281,4 @@ Configura acciones para detecciones:
 - `MMT`: Versión de análisis post-grabación
 - `vfp_search`: Búsqueda de fragmentos por línea de comandos
 - `DVS`: Detección de videos duplicados
+- [Detección de piratería de video con huellas digitales en C#](../reupload-detection.md): la comprobación por lotes de catálogo y subidas con un programa de consola completo

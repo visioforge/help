@@ -293,7 +293,7 @@ Windows, macOS, Linux, iOS, Android.
 
 ## Bloque Encriptador
 
-El bloque Encriptador cifra un stream de medios usando encriptación AES en tiempo real. Puede usarse para proteger video, audio o cualquier otro stream de datos antes de escribirlo en almacenamiento o enviarlo por la red.
+El bloque Encriptador cifra un stream de medios usando encriptación AES en tiempo real. Puede usarse para proteger video, audio o cualquier otro stream de datos antes de escribirlo en almacenamiento o enviarlo por la red. Para ver un tutorial completo que cifra un MP4 con AES-256 y lo reproduce al vuelo en WPF, consulte [Cifrar video MP4 con AES-256 y reproducirlo en su aplicación WPF](../../general/guides/encrypt-mp4-video-aes-256-wpf.md).
 
 ### Información del bloque
 

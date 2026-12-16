@@ -50,6 +50,8 @@ Las huellas digitales de video permiten la detección automatizada de derechos d
 - Incrustado en compilaciones
 - Reflejado o rotado
 
+La [guía de detección de resubidas](dotnet/reupload-detection.md) implementa este caso de derechos de autor de principio a fin en C#: genere la huella digital de cada título una sola vez, escanee las subidas de los usuarios y lea las posiciones de coincidencia.
+
 ### Ejemplo de Implementación: Sistema de Detección de Derechos de Autor
 
 ```csharp

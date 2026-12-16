@@ -306,6 +306,7 @@ La arquitectura del SDK, construida en técnicas probadas como DCT, hashing perc
 
 - [Referencia de API .NET](dotnet/api.md)
 - [Referencia de API C++](cpp/api.md)
+- [Detección de piratería de video con huellas digitales en C#](dotnet/reupload-detection.md): indexe sus títulos, escanee subidas y lea las coincidencias
 - [Cómo Comparar Dos Archivos de Video](dotnet/samples/how-to-compare-two-video-files.md)
 - [Cómo Buscar Fragmentos de Video](dotnet/samples/how-to-search-one-video-fragment-in-another.md)
 - [Aplicaciones de Muestra .NET](dotnet/samples/index.md)

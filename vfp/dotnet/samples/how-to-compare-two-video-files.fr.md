@@ -108,4 +108,6 @@ La technologie d'empreinte vidéo offre de nombreuses applications pratiques :
 
 ## Ressources supplémentaires
 
-[Page produit](https://www.visioforge.com/video-fingerprinting-sdk)
+- [Détection de piratage vidéo avec l'empreinte vidéo en C#](../reupload-detection.md) : indexez vos titres, analysez les téléversements et lisez les correspondances
+- [Comprendre l'empreinte vidéo](../../understanding-video-fingerprinting.md) : comment fonctionnent les empreintes et la comparaison
+- [Page produit](https://www.visioforge.com/video-fingerprinting-sdk)

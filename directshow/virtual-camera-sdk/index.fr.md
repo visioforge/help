@@ -55,7 +55,7 @@ Avant d'utiliser les exemples de code et d'intégrer le SDK dans votre applicati
 * **Intégration SDK** : intégration transparente avec d'autres outils de développement
 * **Prise en charge audio** : capacités complètes de diffusion audio
 * **Applications professionnelles** : idéal pour la téléconférence, le streaming et les applications vidéo professionnelles
-* **API push .NET** : envoyez vos propres images et votre audio depuis C# avec le paquet NuGet `VisioForge.DotNet.VirtualCamera` — voir [API push .NET](push-api.md)
+* **API push .NET** : envoyez vos propres images et votre audio depuis C# avec le paquet NuGet `VisioForge.DotNet.VirtualCamera` — voir [API push .NET](push-api.md) et le guide [Envoyez des images depuis votre application C# vers Teams, Zoom et les navigateurs comme webcam virtuelle](../../dotnet/general/guides/virtual-webcam-csharp.md)
 
 ## Implémentation technique
 

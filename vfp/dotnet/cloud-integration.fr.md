@@ -2090,6 +2090,7 @@ L'empreinte vidéo basée sur le cloud offre une évolutivité et une rentabilit
 - **Planifier pour l'échelle** : concevoir pour le traitement distribué dès le départ
 ## Étapes suivantes
 - Explorer l'[intégration de base de données](database-integration.md) pour stocker les empreintes
+- [Détection de piratage vidéo avec l'empreinte vidéo en C#](reupload-detection.md) : indexez vos titres, analysez les téléversements et lisez les correspondances
 ## Ressources supplémentaires
 - [Documentation Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/)
 - [Documentation AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)

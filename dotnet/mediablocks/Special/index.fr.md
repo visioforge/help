@@ -294,7 +294,7 @@ Windows, macOS, Linux, iOS, Android.
 
 ## Bloc Encryptor
 
-Le bloc Encryptor chiffre un flux multimédia à l'aide du chiffrement AES en temps réel. Il peut servir à protéger des flux vidéo, audio ou de données avant l'écriture sur stockage ou l'envoi sur le réseau.
+Le bloc Encryptor chiffre un flux multimédia à l'aide du chiffrement AES en temps réel. Il peut servir à protéger des flux vidéo, audio ou de données avant l'écriture sur stockage ou l'envoi sur le réseau. Pour un tutoriel complet qui chiffre un MP4 en AES-256 et le lit à la volée dans WPF, consultez [Chiffrer une vidéo MP4 en AES-256 et la lire dans votre application WPF](../../general/guides/encrypt-mp4-video-aes-256-wpf.md).
 
 ### Informations sur le bloc
 

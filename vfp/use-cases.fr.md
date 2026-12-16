@@ -50,6 +50,8 @@ L'empreinte vidéo permet une détection automatisée des droits d'auteur à gra
 - Intégré dans des compilations
 - Mis en miroir ou pivoté
 
+Le [guide de détection des re-téléversements](dotnet/reupload-detection.md) implémente ce cas de droits d'auteur de bout en bout en C# : générez une empreinte de chaque titre une seule fois, analysez les téléversements des utilisateurs et lisez les positions des correspondances.
+
 ### Exemple d'implémentation : système de détection des droits d'auteur
 
 ```csharp

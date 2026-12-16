@@ -306,6 +306,7 @@ L'architecture du SDK, construite sur des techniques éprouvées telles que la D
 
 - [Référence de l'API .NET](dotnet/api.md)
 - [Référence de l'API C++](cpp/api.md)
+- [Détection de piratage vidéo avec l'empreinte vidéo en C#](dotnet/reupload-detection.md) : indexez vos titres, analysez les téléversements et lisez les correspondances
 - [Comment comparer deux fichiers vidéo](dotnet/samples/how-to-compare-two-video-files.md)
 - [Comment rechercher des fragments vidéo](dotnet/samples/how-to-search-one-video-fragment-in-another.md)
 - [Applications d'exemple .NET](dotnet/samples/index.md)

@@ -2083,6 +2083,7 @@ El video fingerprinting basado en la nube ofrece una escalabilidad y rentabilida
 - **Planifique para la escala**: Diseñe para procesamiento distribuido desde el inicio
 ## Próximos Pasos
 - Explore [Integración de Base de Datos](database-integration.md) para almacenar huellas digitales
+- [Detección de piratería de video con huellas digitales en C#](reupload-detection.md): indexe sus títulos, escanee subidas y lea las coincidencias
 ## Recursos Adicionales
 - [Documentación de Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/)
 - [Documentación de AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)

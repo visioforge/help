@@ -603,4 +603,5 @@ var demuxerFilter = (IBaseFilter)Activator.CreateInstance(
 ## Vea También
 - [Descripción General del Video Encryption SDK](index.md) - Características y capacidades del producto
 - [Ejemplos](examples.md) - Ejemplos de código completos
+- [.NET: Cifrar video MP4 con AES-256 y reproducirlo en una aplicación WPF](../../dotnet/general/guides/encrypt-mp4-video-aes-256-wpf.md) - Cifrado AES-256 y reproducción al vuelo en C# con Media Blocks SDK .NET
 - [DirectShow Encoding Filters Pack](../filters-enc/index.md) - Codificadores compatibles
