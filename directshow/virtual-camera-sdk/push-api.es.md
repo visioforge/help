@@ -76,8 +76,8 @@ using (var process = Process.Start(info))
 }
 ```
 
-La aplicación consumidora carga la versión del filtro que coincide con su propia arquitectura y ve los fotogramas de una
-aplicación emisora de la misma arquitectura: una aplicación x64 o ARM64 alimenta a los consumidores de 64 bits, y una x86
+La aplicación consumidora carga la versión del filtro que coincide con su propio número de bits y ve los fotogramas de una
+aplicación emisora del mismo número de bits: una aplicación x64 o ARM64 alimenta a los consumidores de 64 bits, y una x86
 a los de 32 bits. Los filtros x64 anteriores sirven a Zoom, OBS y los navegadores de 64 bits.
 Para consumidores de 32 bits, registre también `VisioForge_Virtual_Camera.ax` y `VisioForge_Virtual_Audio_Card.ax` del
 redist `.x86`; para consumidores ARM64 nativos, `VisioForge_Virtual_Camera_arm64.ax` y
@@ -160,7 +160,7 @@ El paquete es solo para .NET, pero la cámara lee sus fotogramas de una memoria 
 aplicación C++ puede escribirlos directamente. El ejemplo de consola **PushDemo** del
 [repositorio de ejemplos DirectShow](https://github.com/visioforge/directshow-samples/tree/main/Virtual%20Camera%20SDK/cpp/PushDemo)
 lo hace en un único `main.cpp`, sin más dependencias que el Windows SDK: envía barras de color YUY2 de 1280x720 a
-30 fps y recibe la clave de licencia como argumento. La arquitectura del emisor determina el flujo: una compilación de
+30 fps y recibe la clave de licencia como argumento. El número de bits del emisor determina el flujo: una compilación de
 64 bits alimenta a los consumidores de 64 bits, como Zoom, OBS y los navegadores, y una de 32 bits solo a los de
 32 bits.
 

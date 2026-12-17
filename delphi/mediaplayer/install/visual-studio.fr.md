@@ -148,7 +148,7 @@ L'approche ActiveX, bien que fonctionnelle, comporte plusieurs inconvénients si
 2. **Performances :** le COM Interop peut introduire une surcharge de performance par rapport au code .NET natif.
 3. **Déploiement :** nécessite un enregistrement approprié du contrôle ActiveX (x86 et éventuellement x64) sur la machine de l'utilisateur final via `regsvr32`, ce qui peut compliquer le déploiement et nécessiter des privilèges d'administrateur. Les bibliothèques .NET natives sont généralement déployées simplement en copiant des fichiers (déploiement XCopy) ou via NuGet.
 4. **Intégration limitée :** les contrôles ActiveX ne s'intègrent pas aussi naturellement avec les frameworks d'interface utilisateur .NET modernes tels que WPF ou MAUI. Bien qu'ils puissent parfois être hébergés, cela reste souvent maladroit et limité par rapport aux contrôles natifs.
-5. **Incompatibilités d'architecture :** gérer les versions x86/x64 et s'assurer que la bonne est utilisée par l'application et le concepteur de VS peut être source d'erreurs.
+5. **Incompatibilités de nombre de bits :** gérer les versions x86/x64 et s'assurer que la bonne est utilisée par l'application et le concepteur de VS peut être source d'erreurs.
 6. **Ancienneté de la technologie :** ActiveX est une technologie héritée dont l'évolution est limitée comparée à la plateforme .NET en pleine expansion.
 
 **Avantages du SDK .NET natif :**
@@ -166,7 +166,7 @@ Vous pouvez trouver la [version .NET native du SDK ici](https://www.visioforge.c
 
 * **Le contrôle n'apparaît pas dans « COM Components » :** assurez-vous que le contrôle ActiveX `TVFMediaPlayer` est correctement installé et enregistré. Essayez d'exécuter la commande d'enregistrement (`regsvr32 <path_to_control.ocx>`) manuellement en tant qu'administrateur. N'oubliez pas d'enregistrer à la fois les versions x86 et x64 si elles sont disponibles et nécessaires.
 * **Erreur lors de l'ajout du contrôle au formulaire :** cela indique souvent une incompatibilité entre le processus du concepteur Visual Studio (généralement x86) et la version du contrôle enregistrée. Assurez-vous que la version x86 est enregistrée.
-* **Erreurs d'exécution (fichier introuvable, classe non enregistrée) :** vérifiez que le contrôle (avec la bonne architecture pour la cible de votre application) est enregistré sur la machine cible où l'application s'exécute. Vérifiez les références du projet pour vous assurer que les assemblys Interop sont correctement inclus.
+* **Erreurs d'exécution (fichier introuvable, classe non enregistrée) :** vérifiez que le contrôle (avec le bon nombre de bits pour la cible de votre application) est enregistré sur la machine cible où l'application s'exécute. Vérifiez les références du projet pour vous assurer que les assemblys Interop sont correctement inclus.
 * **Les événements ne se déclenchent pas :** vérifiez que les gestionnaires d'événements sont correctement attachés aux événements du contrôle dans votre code.
 
 ## Conclusion

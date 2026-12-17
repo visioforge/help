@@ -338,7 +338,7 @@ Pour plus de contrôle, créez une DLL d'action personnalisée.
 
 #pragma comment(lib, "msi.lib")
 
-// Compilez cette DLL en x64 : une DLL d'action personnalisée s'exécute dans un processus de sa propre architecture,
+// Compilez cette DLL en x64 : une DLL d'action personnalisée s'exécute dans un processus de son propre nombre de bits,
 // donc seule une DLL x64 peut charger le filtre x64
 
 // Declarations anticipees
@@ -909,7 +909,7 @@ end;
 ; Pas de flag regserver : la section [Code] enregistre le filtre et signale un échec
 Source: "Filters\VisioForge_FFMPEG_Source_x64.ax"; DestDir: "{app}\Filters"; Flags: ignoreversion
 [Code]
-// RegisterServer et UnregisterServer lancent le regsvr32 de l'architecture indiquée par leur premier paramètre,
+// RegisterServer et UnregisterServer lancent le regsvr32 du nombre de bits indiqué par leur premier paramètre,
 // donc le Setup 32 bits enregistre le filtre x64 avec le regsvr32 64 bits
 procedure CurStepChanged(CurStep: TSetupStep);
 var

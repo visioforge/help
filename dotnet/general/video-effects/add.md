@@ -84,6 +84,7 @@ For proper functionality, ensure you enable effects processing before starting v
 * Set the `Video_Effects_Enabled` property to `true` before calling any `Play()` or `Start()` methods
 * Effects will not be applied if this property is not enabled
 * Changing effect parameters during playback will update the visual output in real-time
+* In `VideoCaptureCoreX`, effects you add stay registered after `Stop()` or `StopAsync()` and apply again on the next start, until you remove or clear them or dispose the engine
 
 ## System Requirements
 

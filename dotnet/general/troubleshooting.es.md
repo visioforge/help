@@ -41,7 +41,7 @@ La solución es desplegar los redistribuibles:
 1. **NuGet (recomendado):** añada los paquetes `VisioForge.DotNet.Core.Redist.*` que necesiten sus funciones: el paquete base, el paquete de su SDK y los paquetes de funciones (MP4, FFMPEG, VLC, etc.). Sus archivos se copian a la carpeta de salida al compilar y se cargan desde allí sin registro.
 2. **Instalador o despliegue manual:** ejecute el instalador de redistribuibles, o copie y registre los filtros como se describe en la guía de despliegue.
 
-La arquitectura del paquete debe coincidir con la del proceso: un proceso x64 no puede cargar filtros x86. Si funciona en el equipo de desarrollo pero no en uno limpio, compare las carpetas de salida: la causa habitual es un paquete instalado solo en el equipo de desarrollo.
+El número de bits del paquete debe coincidir con el del proceso: un proceso x64 no puede cargar filtros x86. Si funciona en el equipo de desarrollo pero no en uno limpio, compare las carpetas de salida: la causa habitual es un paquete instalado solo en el equipo de desarrollo.
 
 Las listas completas de paquetes están en las guías de despliegue: [Video Capture SDK](../videocapture/deployment.md), [Media Player SDK](../mediaplayer/deployment.md), [Video Edit SDK](../videoedit/deployment.md).
 
@@ -51,7 +51,7 @@ Las salidas Media Foundation de `VideoCaptureCore` — `MP4HWOutput`, `MPEGTSOut
 
 ### DllNotFoundException: Unable to load DLL 'VisioForge_MFP64.dll'
 
-`VisioForge_MFP64.dll` (y `VisioForge_MFP.dll` para x86) es una biblioteca nativa del SDK. Se incluye en los paquetes `VisioForge.DotNet.Core.Redist.Base` para los motores de Windows y en los paquetes `VisioForge.CrossPlatform.Core.Windows` para los motores X y Media Blocks SDK .NET. La excepción significa que no está en la carpeta de la aplicación o que su arquitectura no coincide con la del proceso:
+`VisioForge_MFP64.dll` (y `VisioForge_MFP.dll` para x86) es una biblioteca nativa del SDK. Se incluye en los paquetes `VisioForge.DotNet.Core.Redist.Base` para los motores de Windows y en los paquetes `VisioForge.CrossPlatform.Core.Windows` para los motores X y Media Blocks SDK .NET. La excepción significa que no está en la carpeta de la aplicación o que su número de bits no coincide con el del proceso:
 
 - Añada el paquete redistribuible (por ejemplo `VisioForge.DotNet.Core.Redist.Base.x64`) al propio proyecto de la aplicación, no solo a una biblioteca de clases a la que hace referencia.
 - Compile para una plataforma explícita (`x64` o `x86`) en lugar de AnyCPU cuando despliegue un solo conjunto de redistribuibles.

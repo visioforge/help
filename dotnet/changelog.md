@@ -26,7 +26,19 @@ primary_api_classes:
 
 Changes and updates for all .NET SDKs.
 
+## 2026.12.17
+
+* [Video Capture SDK .NET] Fixed: `VideoCaptureCoreX` dropped every video and audio effect on `Stop`, `StopAsync` or a failed start, so the next start ran without them and `Video_Effects_Get` returned `null`. Effects now stay registered until they are removed, cleared or the engine is disposed, as in `LiveVideoCompositor`. A crop, resize or box effect refused while the capture runs is kept as well and applies from the next start.
+
 ## 2026.12.16
+
+* [Media Blocks SDK .NET] [Video Capture SDK .NET] [Media Player SDK .NET] [Video Edit SDK .NET] Improved: stopping returns sooner. `StopAsync` on a simple `MediaBlocksPipeline` took about 100 ms and now takes 1 to 3 ms; a `VideoMixerBlock` with 60 image inputs stops in about 95 ms, down from 210 ms. `VideoCaptureCoreX` and `LiveVideoCompositor` gain the same 100 ms, `MediaPlayerCoreX` and `VideoEditCoreX` about 50 ms. A stop that waits for a recording to be finalized now returns as soon as the End-Of-Stream arrives.
+
+* [Video Edit SDK .NET] Fixed: in `VideoEditCoreX`, `Output_VideoCrop` on an anamorphic video (non-square pixels, such as DVD or HDV) cut fewer pixels than set, and the picture came out squeezed by about 7% across the cropped side. With a 90-degree `Output_VideoRotateFlip` as well, a 1-pixel black column was also left at the right edge. The crop now removes the pixels set, and the picture fills the frame.
+
+* [Media Blocks SDK .NET] Fixed: after a source error, a retry with `StartAsync`, `Start` or `ResumeAsync` left `VideoRendererBlock.Snapshot_Get` and `VideoSampleGrabberBlock.GetLastFrame` returning the frame from before the error until the first frame of the new run. They now return `null` until then, as on a fresh start, and as on a fresh start `GetLastFrame` also reports "No last frame available." through `OnError` while it has no frame.
+
+* [Demos] New: Web NVR (Blazor Server, Windows) - IP cameras live in the browser over WebRTC, motion detection on each camera, an MP4 clip with sound for each motion event that starts seconds before the motion, and playback in the page, behind HTTPS and a login; guide: [Web NVR in Blazor](https://www.visioforge.com/help/docs/dotnet/mediablocks/Guides/web-nvr-blazor/).
 
 * [Media Blocks SDK .NET] Fixed: stopping a pipeline in which a `PushSourceBlock` feeds a queue and a `TeeBlock` with a renderer and a split `MP4SinkBlock` that has an input with no stream took about 10 seconds; it now takes about 2 seconds, and the stop's error names the other outputs of that source it did not wait for.
 
@@ -63,6 +75,8 @@ Changes and updates for all .NET SDKs.
 * [Media Blocks SDK .NET] Fixed: clearing `StartPosition`/`StopPosition` in a source block's settings (`UniversalSourceBlock`, `UniversalSourceBlockV2` or `UniversalSourceBlockMini`), or removing the block, before starting the same pipeline again kept the old range; with no range in a source block's settings, a start after a stop now plays the whole file again, while a range set directly on `MediaBlocksPipeline` still survives a restart. (#6576, #6618)
 
 * [Video Fingerprinting SDK .NET] [macOS] [Linux] Fixed: an `IgnoredAreas` rectangle extending past the frame edge, or with a negative origin, wrote past the frame buffer during fingerprint generation; the rectangle is now clipped to the frame and only its part inside the frame is masked.
+
+* [Video Fingerprinting SDK .NET] [Windows] Fixed: an `IgnoredAreas` rectangle extending past the frame edge, or with a negative origin, wrote past the frame buffer during fingerprint generation; the rectangle is now clipped to the frame and only its part inside the frame is masked. Needs the updated `VisioForge.DotNet.Core.Redist.Shared` package.
 
 ## 2026.12.15
 

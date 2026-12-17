@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-16 19:48:49 UTC (7d776701d52)
+**Generated:** 2026-12-17 11:00:04 UTC (d77405ddf63)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 138 of 529 pages
+**Content:** 138 of 530 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/SEO/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (3 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261216T062135Z.csv.gz)
 
 ---
@@ -17451,6 +17451,7 @@ Additional getting started tutorials:
 - [Save RTSP Stream to File](Guides/rtsp-save-original-stream/)
 - [RTSP Stream Viewer and IP Camera Player](Guides/rtsp-player-csharp/)
 - [RTSP IP Cameras in a Web Browser (WHEP)](Guides/rtsp-cameras-in-browser-whep/)
+- [Web NVR in Blazor: Motion Detection and Pre-Event Recording](Guides/web-nvr-blazor/)
 - [ONVIF Capture with Post-Processing](Guides/onvif-capture-with-postprocessing/)
 - [Barcode & QR Code Reader](Guides/barcode-qr-reader-guide/)
 - [Pre-Event Recording](Guides/pre-event-recording/)

@@ -84,6 +84,7 @@ Para funcionamiento apropiado, asegúrese de habilitar el procesamiento de efect
 * Establezca la propiedad `Video_Effects_Enabled` a `true` antes de llamar a cualquier método `Play()` o `Start()`
 * Los efectos no se aplicarán si esta propiedad no está habilitada
 * Cambiar parámetros de efectos durante la reproducción actualizará la salida visual en tiempo real
+* En `VideoCaptureCoreX`, los efectos agregados siguen registrados después de `Stop()` o `StopAsync()` y se aplican de nuevo en el siguiente inicio, hasta que los elimine, los borre o libere el motor
 
 ## Requisitos del sistema
 

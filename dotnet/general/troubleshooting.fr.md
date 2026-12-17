@@ -41,7 +41,7 @@ La solution consiste à déployer les redistribuables :
 1. **NuGet (recommandé) :** ajoutez les paquets `VisioForge.DotNet.Core.Redist.*` dont vos fonctions ont besoin : le paquet de base, le paquet de votre SDK et les paquets de fonctions (MP4, FFMPEG, VLC, etc.). Leurs fichiers sont copiés dans le dossier de sortie à la compilation et chargés depuis cet emplacement sans enregistrement.
 2. **Programme d'installation ou déploiement manuel :** exécutez le programme d'installation des redistribuables, ou copiez et enregistrez les filtres comme décrit dans le guide de déploiement.
 
-L'architecture du paquet doit correspondre à celle du processus : un processus x64 ne peut pas charger de filtres x86. Si l'application fonctionne sur le poste de développement mais pas sur un ordinateur vierge, comparez les dossiers de sortie : la cause habituelle est un paquet installé uniquement sur le poste de développement.
+Le nombre de bits du paquet doit correspondre à celui du processus : un processus x64 ne peut pas charger de filtres x86. Si l'application fonctionne sur le poste de développement mais pas sur un ordinateur vierge, comparez les dossiers de sortie : la cause habituelle est un paquet installé uniquement sur le poste de développement.
 
 Les listes complètes de paquets se trouvent dans les guides de déploiement : [Video Capture SDK](../videocapture/deployment.md), [Media Player SDK](../mediaplayer/deployment.md), [Video Edit SDK](../videoedit/deployment.md).
 
@@ -51,7 +51,7 @@ Les sorties Media Foundation de `VideoCaptureCore` — `MP4HWOutput`, `MPEGTSOut
 
 ### DllNotFoundException: Unable to load DLL 'VisioForge_MFP64.dll'
 
-`VisioForge_MFP64.dll` (et `VisioForge_MFP.dll` pour x86) est une bibliothèque native du SDK. Elle est fournie avec les paquets `VisioForge.DotNet.Core.Redist.Base` pour les moteurs Windows et avec les paquets `VisioForge.CrossPlatform.Core.Windows` pour les moteurs X et Media Blocks SDK .NET. L'exception signifie qu'elle n'est pas dans le dossier de l'application ou que son architecture ne correspond pas à celle du processus :
+`VisioForge_MFP64.dll` (et `VisioForge_MFP.dll` pour x86) est une bibliothèque native du SDK. Elle est fournie avec les paquets `VisioForge.DotNet.Core.Redist.Base` pour les moteurs Windows et avec les paquets `VisioForge.CrossPlatform.Core.Windows` pour les moteurs X et Media Blocks SDK .NET. L'exception signifie qu'elle n'est pas dans le dossier de l'application ou que son nombre de bits ne correspond pas à celui du processus :
 
 - Ajoutez le paquet redistribuable (par exemple `VisioForge.DotNet.Core.Redist.Base.x64`) au projet de l'application lui-même, et pas seulement à une bibliothèque de classes qu'il référence.
 - Compilez pour une plateforme explicite (`x64` ou `x86`) plutôt qu'AnyCPU lorsque vous déployez un seul jeu de redistribuables.

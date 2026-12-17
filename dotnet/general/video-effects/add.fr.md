@@ -84,6 +84,7 @@ Pour un fonctionnement correct, assurez-vous d'activer le traitement des effets 
 * Définissez la propriété `Video_Effects_Enabled` sur `true` avant d'appeler toute méthode `Play()` ou `Start()`
 * Les effets ne seront pas appliqués si cette propriété n'est pas activée
 * La modification des paramètres d'effet pendant la lecture mettra à jour la sortie visuelle en temps réel
+* Dans `VideoCaptureCoreX`, les effets ajoutés restent enregistrés après `Stop()` ou `StopAsync()` et s'appliquent de nouveau au démarrage suivant, jusqu'à ce que vous les supprimiez, les effaciez ou libériez le moteur
 
 ## Configuration système requise
 
