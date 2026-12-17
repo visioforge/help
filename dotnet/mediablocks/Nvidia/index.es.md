@@ -25,6 +25,8 @@ sidebar_label: Nvidia
 
 Los bloques Nvidia aprovechan las capacidades de GPU Nvidia para tareas de procesamiento de medios aceleradas como transferencia de datos, conversión de video y redimensionamiento.
 
+Para el escalado, la eliminación de ruido y de desenfoque con IA en GPU RTX, consulte [NVIDIA Video Super Resolution](video-super-resolution.md).
+
 ## NVDataDownloadBlock
 
 Bloque de descarga de datos Nvidia. Descarga datos desde GPU Nvidia a memoria del sistema.

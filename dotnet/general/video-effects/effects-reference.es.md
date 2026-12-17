@@ -177,6 +177,7 @@ Las siguientes secciones enumeran todos los efectos disponibles. Cada efecto inc
 | CropVideoEffect | 🌍 Multiplataforma | Recorte de video multiplataforma a dimensiones específicas. |
 | AspectRatioCropVideoEffect | 🌍 Multiplataforma | Recorta automáticamente el video a la relación de aspecto objetivo. |
 | BoxVideoEffect | 🌍 Multiplataforma | Añade letterboxing/pillarboxing con color de relleno personalizado. |
+| NvidiaVideoSuperResolutionVideoEffect | 🌍 Multiplataforma (Windows x64, NVIDIA RTX) | Escalado, eliminación de ruido o de desenfoque con IA en la GPU. Consulte [NVIDIA Video Super Resolution](../../mediablocks/Nvidia/video-super-resolution.md). |
 
 ### Efectos Artísticos y Estilísticos
 

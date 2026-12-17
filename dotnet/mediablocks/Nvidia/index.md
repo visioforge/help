@@ -25,6 +25,8 @@ primary_api_classes:
 
 Nvidia blocks leverage Nvidia GPU capabilities for accelerated media processing tasks such as data transfer, video conversion, and resizing.
 
+For AI upscaling, denoising and deblurring on RTX GPUs, see [NVIDIA Video Super Resolution](video-super-resolution.md).
+
 ## NVDataDownloadBlock
 
 Nvidia data download block. Downloads data from Nvidia GPU to system memory.

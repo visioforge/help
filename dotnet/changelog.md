@@ -28,7 +28,11 @@ Changes and updates for all .NET SDKs.
 
 ## 2026.12.17
 
+* [Media Blocks SDK .NET] Fixed: `EncryptorDecryptorSettings.SerializeIV = true` did nothing: `EncryptorBlock` never wrote the IV into the encrypted output and `DecryptorBlock` never read it from there. Now `EncryptorBlock` writes the 16-byte IV at the start of the encrypted file (16 bytes longer), and `DecryptorBlock` with the same setting decrypts that file with no IV supplied. `SerializeIV` stays `false` by default, so apps that never turned it on are unaffected. If your app already set `SerializeIV = true`, new files are now 16 bytes longer and neither `DecryptorPlayerBlock` nor SDK builds before this version can read them; files encrypted before this version have no IV stored, so decrypt them with `SerializeIV = false` and the original IV.
+
 * [Video Capture SDK .NET] Fixed: `VideoCaptureCoreX` dropped every video and audio effect on `Stop`, `StopAsync` or a failed start, so the next start ran without them and `Video_Effects_Get` returned `null`. Effects now stay registered until they are removed, cleared or the engine is disposed, as in `LiveVideoCompositor`. A crop, resize or box effect refused while the capture runs is kept as well and applies from the next start.
+
+* [Media Blocks SDK .NET] Fixed: an `MP4SinkBlock` recording lost its file on stop when one of its inputs had been cut off with `DisconnectLive` before the encoder in front of it put out its first frame (the first second or so with a VP9 encoder that has `LagInFrames` set), and the stop reported that an input of the muxer never received a stream. The file is now finalized and includes that track.
 
 ## 2026.12.16
 
@@ -39,6 +43,8 @@ Changes and updates for all .NET SDKs.
 * [Media Blocks SDK .NET] Fixed: after a source error, a retry with `StartAsync`, `Start` or `ResumeAsync` left `VideoRendererBlock.Snapshot_Get` and `VideoSampleGrabberBlock.GetLastFrame` returning the frame from before the error until the first frame of the new run. They now return `null` until then, as on a fresh start, and as on a fresh start `GetLastFrame` also reports "No last frame available." through `OnError` while it has no frame.
 
 * [Demos] New: Web NVR (Blazor Server, Windows) - IP cameras live in the browser over WebRTC, motion detection on each camera, an MP4 clip with sound for each motion event that starts seconds before the motion, and playback in the page, behind HTTPS and a login; guide: [Web NVR in Blazor](https://www.visioforge.com/help/docs/dotnet/mediablocks/Guides/web-nvr-blazor/).
+
+* [Media Blocks SDK .NET] [Media Player SDK .NET] [Video Capture SDK .NET] Added: NVIDIA Video Super Resolution on Windows x64. `NvidiaVideoSuperResolutionBlock` in Media Blocks and `NvidiaVideoSuperResolutionVideoEffect` in `MediaPlayerCoreX` and `VideoCaptureCoreX` upscale, denoise or deblur 8-bit and 10-bit video on NVIDIA RTX GPUs. `CheckAvailability` tells a missing NVIDIA runtime, a missing model, an unsupported GPU and an old driver apart. The NVIDIA VFX runtime is installed separately.
 
 * [Media Blocks SDK .NET] Fixed: stopping a pipeline in which a `PushSourceBlock` feeds a queue and a `TeeBlock` with a renderer and a split `MP4SinkBlock` that has an input with no stream took about 10 seconds; it now takes about 2 seconds, and the stop's error names the other outputs of that source it did not wait for.
 

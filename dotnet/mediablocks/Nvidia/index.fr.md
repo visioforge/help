@@ -25,6 +25,8 @@ primary_api_classes:
 
 Les blocs Nvidia exploitent les capacités du GPU Nvidia pour accélérer les tâches de traitement multimédia telles que le transfert de données, la conversion vidéo et le redimensionnement.
 
+Pour l'agrandissement, le débruitage et le défloutage par IA sur GPU RTX, consultez [NVIDIA Video Super Resolution](video-super-resolution.md).
+
 ## NVDataDownloadBlock
 
 Bloc de téléchargement de données Nvidia. Récupère les données depuis le GPU Nvidia vers la mémoire système.

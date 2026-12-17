@@ -287,8 +287,7 @@ the OpenGL and CPU mixers both held 30 fps with the camera, a picture-in-picture
 an RTMP stream all running.
 
 On iOS, `Metal`, the default there. On an iPhone 12 Pro Max with the same 720x1280 frame, the Metal mixer held
-30 fps with the camera, the clip, the logo, an MP4 recording and an RTMP stream all running; the OpenGL mixer gave
-8-20 fps. On an iPhone 16 Pro the Metal and the CPU mixers both held 30 fps with everything running.
+30 fps with the camera, the clip, the logo, an MP4 recording and an RTMP stream all running. On an iPhone 16 Pro the Metal and the CPU mixers both held 30 fps with everything running.
 
 On macOS, any of them; `Metal` is the default. On a MacBook Pro with an M4 Pro (macOS 27) with a 1280x720 frame,
 the Metal, CPU and OpenGL mixers all held 30 fps with the camera, the logo, the clip, an MP4 recording and an RTMP

@@ -290,8 +290,7 @@ cuadro vertical de 720x1280, los mezcladores OpenGL y CPU mantuvieron 30 fps con
 imagen, el logotipo, una grabación MP4 y una transmisión RTMP en marcha.
 
 En iOS, `Metal`, el predeterminado allí. En un iPhone 12 Pro Max con el mismo cuadro de 720x1280, el mezclador Metal
-mantuvo 30 fps con la cámara, el clip, el logotipo, una grabación MP4 y una transmisión RTMP en marcha; el mezclador
-OpenGL dio 8-20 fps. En un iPhone 16 Pro, los mezcladores Metal y CPU mantuvieron 30 fps con todo en marcha.
+mantuvo 30 fps con la cámara, el clip, el logotipo, una grabación MP4 y una transmisión RTMP en marcha. En un iPhone 16 Pro, los mezcladores Metal y CPU mantuvieron 30 fps con todo en marcha.
 
 En macOS, cualquiera de ellos; `Metal` es el predeterminado. En un MacBook Pro con M4 Pro (macOS 27) y un cuadro de
 1280x720, los mezcladores Metal, CPU y OpenGL mantuvieron 30 fps con la cámara, el logotipo, el clip, una grabación

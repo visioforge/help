@@ -292,8 +292,7 @@ une image portrait de 720x1280, les mélangeurs OpenGL et CPU ont tenu 30 i/s av
 l'image, le logo, un enregistrement MP4 et une diffusion RTMP en cours.
 
 Sous iOS, `Metal`, le mélangeur par défaut. Sur un iPhone 12 Pro Max avec la même image de 720x1280, le mélangeur
-Metal a tenu 30 i/s avec la caméra, le clip, le logo, un enregistrement MP4 et une diffusion RTMP en cours ; le
-mélangeur OpenGL a donné 8 à 20 i/s. Sur un iPhone 16 Pro, les mélangeurs Metal et CPU ont tenu 30 i/s avec tout en
+Metal a tenu 30 i/s avec la caméra, le clip, le logo, un enregistrement MP4 et une diffusion RTMP en cours. Sur un iPhone 16 Pro, les mélangeurs Metal et CPU ont tenu 30 i/s avec tout en
 marche.
 
 Sous macOS, n'importe lequel ; `Metal` est le mélangeur par défaut. Sur un MacBook Pro M4 Pro (macOS 27) avec une

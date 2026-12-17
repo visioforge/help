@@ -239,7 +239,7 @@ public partial class MainWindow : Window
 
 ## Deuxième option : VideoCaptureCore
 
-Le moteur Windows classique, `VideoCaptureCore`, enregistre l'écran en MP4 dans une application WinForms, avec ou sans microphone.
+Le moteur Windows classique, `VideoCaptureCore`, enregistre l'écran en MP4 dans une application WinForms, avec ou sans microphone. Le [tutoriel webcam vers MP4 en WPF](video-capture-webcam-mp4-wpf.md) utilise le même moteur pour enregistrer une webcam en MP4 dans une fenêtre WPF.
 
 [Code source sur GitHub](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Video%20Capture%20SDK/_CodeSnippets/screen-capture-mp4)
 

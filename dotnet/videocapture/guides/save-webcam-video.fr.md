@@ -32,7 +32,7 @@ primary_api_classes:
 
 # Enregistrer la vidéo de la webcam avec .NET : guide complet pour capturer la webcam
 
-Capturer et enregistrer la vidéo des webcams est une exigence courante dans de nombreuses applications modernes, des outils de visioconférence aux systèmes de surveillance. Que vous ayez besoin d'enregistrer la vidéo de la webcam, d'afficher le flux de la webcam ou de capturer des images, implémenter une fonctionnalité de webcam fiable en .NET (DotNet) peut être un défi. Ce tutoriel fournit un guide simple étape par étape pour enregistrer la vidéo de la webcam à l'aide de C# (C Sharp) avec un minimum de code.
+Capturer et enregistrer la vidéo des webcams est une exigence courante dans de nombreuses applications modernes, des outils de visioconférence aux systèmes de surveillance. Que vous ayez besoin d'enregistrer la vidéo de la webcam, d'afficher le flux de la webcam ou de capturer des images, implémenter une fonctionnalité de webcam fiable en .NET (DotNet) peut être un défi. Ce tutoriel fournit un guide simple étape par étape pour enregistrer la vidéo de la webcam à l'aide de C# (C Sharp) avec un minimum de code. Pour une application de bureau Windows avec un aperçu en direct, le [tutoriel webcam vers MP4 en WPF](../video-tutorials/video-capture-webcam-mp4-wpf.md) enregistre une webcam en MP4 dans une fenêtre WPF.
 
 ## Fonctionnalités clés de Video Capture SDK .NET
 

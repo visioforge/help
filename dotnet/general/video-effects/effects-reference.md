@@ -177,6 +177,7 @@ The following sections list all available effects. Each effect includes SDK avai
 | CropVideoEffect | 🌍 Cross-platform | Cross-platform video cropping to specific dimensions. |
 | AspectRatioCropVideoEffect | 🌍 Cross-platform | Automatically crops video to target aspect ratio. |
 | BoxVideoEffect | 🌍 Cross-platform | Adds letterboxing/pillarboxing with custom fill color. |
+| NvidiaVideoSuperResolutionVideoEffect | 🌍 Cross-platform (Windows x64, NVIDIA RTX) | AI upscaling, denoising or deblurring on the GPU. See [NVIDIA Video Super Resolution](../../mediablocks/Nvidia/video-super-resolution.md). |
 
 ### Artistic and Stylistic Effects
 

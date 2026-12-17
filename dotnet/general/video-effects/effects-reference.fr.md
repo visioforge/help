@@ -177,6 +177,7 @@ Les sections suivantes listent tous les effets disponibles. Chaque effet inclut 
 | CropVideoEffect | 🌍 Multiplateforme | Rognage vidéo multiplateforme à des dimensions spécifiques. |
 | AspectRatioCropVideoEffect | 🌍 Multiplateforme | Rogne automatiquement la vidéo selon un rapport hauteur/largeur cible. |
 | BoxVideoEffect | 🌍 Multiplateforme | Ajoute du letterboxing/pillarboxing avec couleur de remplissage personnalisée. |
+| NvidiaVideoSuperResolutionVideoEffect | 🌍 Multiplateforme (Windows x64, NVIDIA RTX) | Agrandissement, débruitage ou défloutage par IA sur le GPU. Voir [NVIDIA Video Super Resolution](../../mediablocks/Nvidia/video-super-resolution.md). |
 
 ### Effets artistiques et stylistiques
 

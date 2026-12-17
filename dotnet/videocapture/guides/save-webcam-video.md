@@ -32,7 +32,7 @@ primary_api_classes:
 
 # Save Webcam Video Using .NET: A Complete Guide to Record and Capture Webcam
 
-Capturing and saving video from webcams is a common requirement in many modern applications, from video conferencing tools to surveillance systems. Whether you need to record webcam footage, display the webcam feed, or capture images, implementing reliable webcam functionality in .NET (DotNet) can be challenging. This tutorial provides a simple step-by-step guide to save webcam video using C# (C Sharp) with minimal code.
+Capturing and saving video from webcams is a common requirement in many modern applications, from video conferencing tools to surveillance systems. Whether you need to record webcam footage, display the webcam feed, or capture images, implementing reliable webcam functionality in .NET (DotNet) can be challenging. This tutorial provides a simple step-by-step guide to save webcam video using C# (C Sharp) with minimal code. For a Windows desktop app with a live preview, the [Webcam to MP4 in WPF tutorial](../video-tutorials/video-capture-webcam-mp4-wpf.md) records a webcam to MP4 in a WPF window.
 
 ## Key Features of Video Capture SDK .NET
 
