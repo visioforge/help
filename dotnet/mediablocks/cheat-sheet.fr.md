@@ -62,34 +62,34 @@ Media Blocks SDK est le SDK .NET le plus flexible de VisioForge — construisez 
 Paquet SDK principal (toutes les plateformes) :
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.15]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.22]"/>
 ```
 
 Runtime Windows x64 (choisissez x86 pour les applications 32 bits) :
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
 <!-- Optionnel : décodeurs/encodeurs supplémentaires via Libav -->
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
 ```
 
 Windows x86 :
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.14]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.17]"/>
 ```
 
 macOS (natif et MAUI / macCatalyst) :
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
 ```
 
 Linux x64 (nécessite également GStreamer 1.20+ installé sur le système) :
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.12.22]"/>
 ```
 
 Sous Linux ARM64, `VisioForge.CrossPlatform.Core.Linux.arm64` remplace le paquet `.Linux.x64` ; voir le [déploiement sous Ubuntu](../deployment-x/Ubuntu.md) pour un fragment de projet qui choisit l'un ou l'autre selon l'identifiant de runtime.
@@ -97,15 +97,15 @@ Sous Linux ARM64, `VisioForge.CrossPlatform.Core.Linux.arm64` remplace le paquet
 Android et iOS :
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.14]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
 ```
 
 Paquets d'intégration UI (optionnels, par framework) :
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.15]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.15]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.22]"/>
 ```
 
 Procédure d'installation complète : [install/index.md](../install/index.md).

@@ -72,14 +72,14 @@ graph LR
 - NuGet package [`VisioForge.DotNet.MediaBlocks`](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks):
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.15]" />
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.22]" />
 ```
 
 On Windows also the native runtime packages:
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]" />
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]" />
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]" />
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]" />
 ```
 
 For other platforms see the [deployment guide](../../deployment-x/index.md). [Download the free trial](https://www.visioforge.com/media-blocks-sdk-net?from=protect-paid-video-courses-guide#download) to run the demos without a license.

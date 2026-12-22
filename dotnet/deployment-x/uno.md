@@ -110,8 +110,8 @@ Add the following packages to your project:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.15]"/>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.15]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.22]"/>
 </ItemGroup>
 ```
 
@@ -123,8 +123,8 @@ Add platform-specific redistributable packages to your project:
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
 </ItemGroup>
 ```
 
@@ -132,7 +132,7 @@ Add platform-specific redistributable packages to your project:
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]"/>
 </ItemGroup>
 ```
 
@@ -148,7 +148,7 @@ Additionally, you'll need to add the Java Bindings Library. Clone it from our [G
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
 </ItemGroup>
 ```
 
@@ -156,7 +156,7 @@ Additionally, you'll need to add the Java Bindings Library. Clone it from our [G
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-desktop')) and $([MSBuild]::IsOSPlatform('osx'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
 </ItemGroup>
 ```
 
@@ -179,7 +179,7 @@ Then add the core package for the target architecture. It carries the SDK's own 
 ```xml
 <ItemGroup Condition="$([MSBuild]::IsOSPlatform('linux')) or $(RuntimeIdentifier.StartsWith('linux-'))">
   <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.arm64" Version="[2026.10.26]" Condition="$(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64')))"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]" Condition="!($(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64'))))"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.12.22]" Condition="!($(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64'))))"/>
 </ItemGroup>
 ```
 
@@ -217,36 +217,36 @@ Here is a complete example `.csproj` file for an Uno Platform application with V
   
   <!-- VisioForge Core References -->
   <ItemGroup>
-    <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.15]"/>
-    <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.15]"/>
+    <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.22]"/>
+    <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.22]"/>
   </ItemGroup>
   
   <!-- Windows Platform -->
   <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
-    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
   </ItemGroup>
   
   <!-- Android Platform -->
   <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.14]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]"/>
     <ProjectReference Include="..\AndroidDependency\VisioForge.Core.Android.X10.csproj" />
   </ItemGroup>
   
   <!-- iOS Platform -->
   <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.14]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
   </ItemGroup>
   
   <!-- macOS Desktop Platform -->
   <ItemGroup Condition="$(TargetFramework.Contains('-desktop')) and $([MSBuild]::IsOSPlatform('osx'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
   </ItemGroup>
   
   <!-- Linux Desktop Platform -->
   <ItemGroup Condition="$([MSBuild]::IsOSPlatform('linux')) or $(RuntimeIdentifier.StartsWith('linux-'))">
     <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.arm64" Version="[2026.10.26]" Condition="$(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64')))"/>
-    <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]" Condition="!($(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64'))))"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.12.22]" Condition="!($(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64'))))"/>
   </ItemGroup>
 </Project>
 ```

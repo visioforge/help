@@ -188,7 +188,9 @@ Las huellas digitales de búsqueda usan un algoritmo diferente optimizado para d
 
 !!! warning "Las huellas de búsqueda son multiplataforma en el SDK .NET desde 2026.10.29"
 
-    Con el paquete `VisioForge.DotNet.Core.Redist.VideoFingerprinting` 2026.10.29 o posterior, una huella de búsqueda es idéntica en Windows, macOS y Linux, por lo que `VFPSearch.Search` encuentra en cualquiera de ellos una huella creada en otro. Las huellas de búsqueda creadas en macOS o Linux con una versión anterior de ese paquete usan otro formato: la versión actual las lee de forma incorrecta, lo que produce tanto coincidencias perdidas como falsas, así que no busque con ellas y vuelva a generarlas. Las huellas creadas en Windows y todas las huellas de comparación siguen funcionando sin cambios.
+    Con el paquete `VisioForge.DotNet.Core.Redist.VideoFingerprinting` 2026.10.29 o posterior, una huella de búsqueda es idéntica en Windows, macOS y Linux, por lo que `VFPSearch.Search` encuentra en cualquiera de ellos una huella creada en otro. Las huellas de búsqueda creadas en macOS o Linux con una versión anterior de ese paquete usan otro formato: la versión actual las lee de forma incorrecta, lo que produce tanto coincidencias perdidas como falsas, así que no busque con ellas y vuelva a generarlas. Este cambio de formato solo afecta a las huellas de búsqueda creadas en macOS o Linux con una versión anterior del paquete; las huellas creadas en Windows y todas las huellas de comparación siguen funcionando sin cambios.
+
+    Las huellas creadas antes de 2026.12.22, o sin una clave de licencia válida, se calcularon a partir de fotogramas con la marca de agua de prueba. Vuelva a generarlas una vez configurada una clave válida; consulte [Activación de clave de licencia](dotnet/getting-started.md#activacion-de-clave-de-licencia).
 
 ### Características de Rendimiento
 

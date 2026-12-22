@@ -25,7 +25,9 @@ primary_api_classes:
 
 Nvidia blocks leverage Nvidia GPU capabilities for accelerated media processing tasks such as data transfer, video conversion, and resizing.
 
-For AI upscaling, denoising and deblurring on RTX GPUs, see [NVIDIA Video Super Resolution](video-super-resolution.md).
+For AI upscaling, denoising and deblurring on RTX GPUs, see [NVIDIA Video Super Resolution](video-super-resolution.md). To double or quadruple the frame rate on RTX 40 series and newer GPUs, see [NVIDIA Video Frame Generation](video-frame-generation.md). To convert SDR video to HDR10, see [NVIDIA TrueHDR](truehdr.md).
+
+For AI speech enhancement on RTX GPUs, see [NVIDIA Studio Voice](studio-voice.md). To turn the eyes toward the camera or measure where people look, see [NVIDIA Eye Contact](eye-contact.md). To track people and get the 77 joints of each body in 2D or 3D, see [NVIDIA Body Pose](body-pose.md). To light people with an HDRI panorama and replace the background, see [NVIDIA Relighting](relighting.md). To find who is speaking and which audio belongs to which face, see [NVIDIA Active Speaker Detection](active-speaker-detection.md).
 
 ## NVDataDownloadBlock
 

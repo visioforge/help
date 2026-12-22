@@ -188,7 +188,9 @@ Search fingerprints use a different algorithm optimized for fragment detection:
 
 !!! warning "Search fingerprints are cross-platform in the .NET SDK since 2026.10.29"
 
-    With the `VisioForge.DotNet.Core.Redist.VideoFingerprinting` package 2026.10.29 or later, a search fingerprint is the same on Windows, macOS and Linux, so one made on any of them is found by `VFPSearch.Search` on the others. Search fingerprints created on macOS or Linux with an older version of that package use a different layout: the current version reads them incorrectly, which gives missed matches as well as false ones, so do not search against them and generate them again. Fingerprints created on Windows and all compare fingerprints keep working unchanged.
+    With the `VisioForge.DotNet.Core.Redist.VideoFingerprinting` package 2026.10.29 or later, a search fingerprint is the same on Windows, macOS and Linux, so one made on any of them is found by `VFPSearch.Search` on the others. Search fingerprints created on macOS or Linux with an older version of that package use a different layout: the current version reads them incorrectly, which gives missed matches as well as false ones, so do not search against them and generate them again. This layout change affects only those search fingerprints; fingerprints created on Windows and all compare fingerprints keep working unchanged.
+
+    Fingerprints created before 2026.12.22, or without a valid license key, were built from frames with the trial watermark. Generate them again once a valid key is set; see [License Key Activation](dotnet/getting-started.md#license-key-activation).
 
 ### Performance Characteristics
 

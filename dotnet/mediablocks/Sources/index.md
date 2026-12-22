@@ -593,7 +593,7 @@ The `UniversalSourceBlock` is configured through `UniversalSourceSettings`. Crea
 - `StartPosition` (`TimeSpan?`): Sets the starting position for playback.
 - `StopPosition` (`TimeSpan?`): Sets the stopping position for playback.
 - `VideoCustomFrameRate` (`VideoFrameRate?`): If set, video frames will be dropped or duplicated to match this custom frame rate.
-- `DisableHWDecoders` (bool, default `false`; `CreateAsync` sets `true` on Android): Decode video in software only. Otherwise a hardware decoder (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) goes first when the container names a profile it takes: H.264 Baseline/Main/High and HEVC Main/Main 10 in MP4, MOV, MKV and RTSP streams, AV1 Main, VP9 profiles 0 and 2; AV1 without a named profile (IVF, MPEG-TS) also goes to hardware first. Set `false` on Android to use MediaCodec.
+- `DisableHWDecoders` (bool, default `false`; `CreateAsync` sets `true` on Android): Decode video in software only. Otherwise a hardware decoder (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) goes first when the container names a profile it takes, or the media info read for the source names it for VP9 in MKV and WebM (without media info, VP9 there stays in software): H.264 Baseline/Main/High and HEVC Main/Main 10 in MP4, MOV, MKV and RTSP streams, AV1 Main, VP9 profiles 0 and 2; VP8 has no profile and goes to hardware first as well; AV1 without a named profile (IVF, MPEG-TS) also goes to hardware first. Set `false` on Android to use MediaCodec.
 - `MPEGTSProgramNumber` (int): For MPEG-TS streams, specifies the program number to select (default -1, meaning automatic selection or first program).
 - `EnableSCTE35` (bool): raises the block's `OnSpliceEvent` for each SCTE-35 splice section of an MPEG-TS stream.
 - `AudioPassthrough` (bool): on Android, hands AC-3, E-AC-3 and DTS tracks to the HDMI receiver undecoded when the device reports the format.
@@ -2717,7 +2717,7 @@ Name: WebView2SourceBlock.
 | `JavaScript` | `string` | `null` | JavaScript to run when navigation completes. |
 | `Adapter` | `int` | `-1` | DXGI adapter index (`-1` for any device). |
 | `ProcessingDeadline` | `ulong` | `20000000` | Maximum processing time for a buffer, in nanoseconds. |
-| `UserDataFolder` | `string` | `null` | Absolute path to the WebView2 user data folder. |
+| `UserDataFolder` | `string` | `null` | Absolute path to the WebView2 user data folder. `null`: `<exe>.WebView2` next to the application's executable or, if that folder can't be written (an app under Program Files), a folder under `%LocalAppData%\VisioForge\WebView2`. A packaged (MSIX) app uses its package's `LocalState` folder. |
 
 #### The sample pipeline
 

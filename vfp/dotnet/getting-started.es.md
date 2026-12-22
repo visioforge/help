@@ -97,8 +97,8 @@ dotnet restore
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.15]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.9]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.22]"/>
   
   <!-- Opcional: Integración con MongoDB -->
   <PackageReference Include="VisioForge.DotNet.VideoFingerprinting.MongoDB" Version="[2025.8.6]"/>
@@ -214,6 +214,12 @@ public static void InitializeSDK()
     VFPAnalyzer.SetLicenseKey("YOUR-LICENSE-KEY-HERE");    
 }
 ```
+
+Con una clave de licencia válida configurada con `SetLicenseKey`, las huellas se calculan a partir de los fotogramas decodificados tal como son, sin la marca de agua de prueba. Sin una clave válida, la marca de agua de prueba forma parte de los fotogramas con los que se calculan las huellas.
+
+Para crear huellas sin la marca de agua se requiere la versión 2026.12.22 o posterior de `VisioForge.DotNet.Core` y de `VisioForge.DotNet.Core.Redist.VideoFingerprinting`. Una versión anterior de cualquiera de los dos paquetes deja la marca de agua de prueba en los fotogramas aunque haya una clave válida configurada.
+
+Las huellas creadas con una versión anterior, o sin una clave válida, se calcularon a partir de fotogramas con marca de agua. Vuelva a generarlas una vez configurada una clave válida: una huella sin marca comparada con una con marca obtiene una puntuación mucho peor y puede no encontrar la coincidencia.
 
 ### Validación de licencia
 

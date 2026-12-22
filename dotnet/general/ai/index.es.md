@@ -134,8 +134,9 @@ los momentos que aparecen para confirmarlos o etiquetarlos.
 - **¿Necesita anonimizar vídeo por privacidad o cumplimiento** (difuminar
   rostros, matrículas o texto en pantalla)? Use
   [`PIIRedactionBlock`](pii-redaction.md) — detecta y oculta las tres categorías
-  de PII en el propio fotograma, en el dispositivo, y nunca identifica ni
-  exporta el contenido.
+  de PII en el propio fotograma, en el dispositivo, y nunca identifica a nadie.
+  Solo informa de los números de matrícula si usted indica matrículas que deben
+  quedar visibles.
 - **¿Necesita cuadros y etiquetas para objetos, fotograma a fotograma**? Use
   [`YOLOObjectDetectorBlock`](object-detection.md).
 - **¿Necesita detectar objetos que solo puede describir con palabras** (no

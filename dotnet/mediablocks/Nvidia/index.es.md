@@ -25,7 +25,9 @@ sidebar_label: Nvidia
 
 Los bloques Nvidia aprovechan las capacidades de GPU Nvidia para tareas de procesamiento de medios aceleradas como transferencia de datos, conversión de video y redimensionamiento.
 
-Para el escalado, la eliminación de ruido y de desenfoque con IA en GPU RTX, consulte [NVIDIA Video Super Resolution](video-super-resolution.md).
+Para el escalado, la eliminación de ruido y de desenfoque con IA en GPU RTX, consulte [NVIDIA Video Super Resolution](video-super-resolution.md). Para duplicar o cuadruplicar la frecuencia de fotogramas en GPU RTX serie 40 y posteriores, consulte [NVIDIA Video Frame Generation](video-frame-generation.md). Para convertir vídeo SDR a HDR10, consulte [NVIDIA TrueHDR](truehdr.md).
+
+Para mejorar la voz con IA en GPU RTX, consulte [NVIDIA Studio Voice](studio-voice.md). Para orientar la mirada hacia la cámara o medir hacia dónde miran las personas, consulte [NVIDIA Eye Contact](eye-contact.md). Para seguir a las personas y obtener las 77 articulaciones de cada cuerpo en 2D o 3D, consulte [NVIDIA Body Pose](body-pose.md). Para iluminar a las personas con un panorama HDRI y cambiar el fondo, consulte [NVIDIA Relighting](relighting.md). Para saber quién habla y qué audio pertenece a qué rostro, consulte [NVIDIA Active Speaker Detection](active-speaker-detection.md).
 
 ## NVDataDownloadBlock
 

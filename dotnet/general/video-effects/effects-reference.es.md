@@ -177,7 +177,12 @@ Las siguientes secciones enumeran todos los efectos disponibles. Cada efecto inc
 | CropVideoEffect | 🌍 Multiplataforma | Recorte de video multiplataforma a dimensiones específicas. |
 | AspectRatioCropVideoEffect | 🌍 Multiplataforma | Recorta automáticamente el video a la relación de aspecto objetivo. |
 | BoxVideoEffect | 🌍 Multiplataforma | Añade letterboxing/pillarboxing con color de relleno personalizado. |
-| NvidiaVideoSuperResolutionVideoEffect | 🌍 Multiplataforma (Windows x64, NVIDIA RTX) | Escalado, eliminación de ruido o de desenfoque con IA en la GPU. Consulte [NVIDIA Video Super Resolution](../../mediablocks/Nvidia/video-super-resolution.md). |
+| NvidiaVideoSuperResolutionVideoEffect | 🌍 Multiplataforma (Windows x64, Linux x64, NVIDIA RTX) | Escalado, eliminación de ruido o de desenfoque con IA en la GPU. Consulte [NVIDIA Video Super Resolution](../../mediablocks/Nvidia/video-super-resolution.md). |
+| NvidiaVideoFrameGenerationVideoEffect | 🌍 Multiplataforma (Windows x64, Linux x64, NVIDIA RTX 40+) | Generación de fotogramas con IA: 2x o 4x la frecuencia de fotogramas en la GPU. Consulte [NVIDIA Video Frame Generation](../../mediablocks/Nvidia/video-frame-generation.md). |
+| NvidiaTrueHdrVideoEffect | 🌍 Multiplataforma (Windows x64, Linux x64, NVIDIA RTX) | Conversión de vídeo SDR a HDR10 con IA en la GPU. Consulte [NVIDIA TrueHDR](../../mediablocks/Nvidia/truehdr.md). |
+| NvidiaEyeContactVideoEffect | 🌍 Multiplataforma (Windows x64, Linux x64, NVIDIA RTX) | Orienta los ojos hacia la cámara o mide la mirada de cada rostro en la GPU. Consulte [NVIDIA Eye Contact](../../mediablocks/Nvidia/eye-contact.md). |
+| NvidiaRelightingVideoEffect | 🌍 Multiplataforma (Windows x64, Linux x64, NVIDIA RTX) | Ilumina a la persona con un panorama HDRI y la coloca sobre el fondo original, una imagen o el panorama, en la GPU. Consulte [NVIDIA Relighting](../../mediablocks/Nvidia/relighting.md). |
+| NvidiaBodyPoseVideoEffect | 🌍 Multiplataforma (Windows x64, Linux x64, NVIDIA RTX) | Sigue a las personas e informa de 77 articulaciones por persona en 2D o 3D en la GPU; puede dibujar los esqueletos sobre el vídeo. Consulte [NVIDIA Body Pose](../../mediablocks/Nvidia/body-pose.md). |
 
 ### Efectos Artísticos y Estilísticos
 

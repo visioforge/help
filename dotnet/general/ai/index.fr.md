@@ -135,7 +135,8 @@ moments qu'elle fait ressortir pour les confirmer ou les étiqueter.
   (flouter les visages, les plaques ou le texte à l'écran) ? Utilisez
   [`PIIRedactionBlock`](pii-redaction.md) — il détecte et masque les trois
   catégories de PII directement dans l'image, sur l'appareil, sans jamais
-  identifier ni exporter le contenu.
+  identifier personne. Il ne signale les numéros de plaque que si vous listez
+  des plaques à laisser visibles.
 - **Besoin de boîtes et d'étiquettes pour des objets, image par image** ?
   Utilisez [`YOLOObjectDetectorBlock`](object-detection.md).
 - **Besoin de détecter des objets que vous ne pouvez décrire qu'avec des

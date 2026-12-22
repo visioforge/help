@@ -92,12 +92,12 @@ La plantilla de Uno usa la administración central de paquetes, así que NuGet e
 
 ```xml
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.15" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.15" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.14" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.17" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.17" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.19" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.22" />
 </ItemGroup>
 ```
 

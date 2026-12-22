@@ -147,6 +147,8 @@ sink.InsertSpliceIn(eventId: 1, spliceTime: TimeSpan.FromSeconds(40));
   are taken by the tables and by the muxer's own streams; a PID outside that range is reported through
   `OnError`. A clash with another stream inside the range is not detected.
 
+The [SCTE35 Splice CLI](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/SCTE35%20Splice%20CLI) console demo writes such a file and reads the events back.
+
 ## Insert splice events into a UDP, SRT or RIST stream
 
 The network MPEG-TS sinks take the same `SCTE35PID` setting and the same `InsertSpliceOut` /

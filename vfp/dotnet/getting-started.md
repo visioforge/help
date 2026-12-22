@@ -97,8 +97,8 @@ dotnet restore
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.15]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.9]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.22]"/>
   
   <!-- Optional: MongoDB integration -->
   <PackageReference Include="VisioForge.DotNet.VideoFingerprinting.MongoDB" Version="[2025.8.6]"/>
@@ -214,6 +214,12 @@ public static void InitializeSDK()
     VFPAnalyzer.SetLicenseKey("YOUR-LICENSE-KEY-HERE");    
 }
 ```
+
+With a valid license key set by `SetLicenseKey`, fingerprints are built from the decoded frames as they are, without the trial watermark. Without a valid key, the trial watermark is part of the frames the fingerprints are built from.
+
+Building fingerprints without the watermark requires version 2026.12.22 or later of both `VisioForge.DotNet.Core` and `VisioForge.DotNet.Core.Redist.VideoFingerprinting`. An older version of either package leaves the trial watermark in the frames even when a valid key is set.
+
+Fingerprints created with an earlier version, or made without a valid key, were built from watermarked frames. Generate them again once a valid key is set: a clean fingerprint compared with a watermarked one scores much worse and can miss a match.
 
 ### License Validation
 

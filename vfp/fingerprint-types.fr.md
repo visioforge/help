@@ -188,7 +188,9 @@ Les empreintes Search utilisent un algorithme différent optimisé pour la déte
 
 !!! warning "Les empreintes Search sont multiplateformes dans le SDK .NET depuis la 2026.10.29"
 
-    Avec le paquet `VisioForge.DotNet.Core.Redist.VideoFingerprinting` 2026.10.29 ou ultérieur, une empreinte Search est identique sous Windows, macOS et Linux : `VFPSearch.Search` retrouve sur chacun d'eux une empreinte créée sur un autre. Les empreintes Search créées sous macOS ou Linux avec une version antérieure de ce paquet utilisent un autre format : la version actuelle les lit de manière incorrecte, ce qui produit des correspondances manquées comme des correspondances fausses ; ne lancez pas de recherche avec elles et générez-les à nouveau. Les empreintes créées sous Windows et toutes les empreintes Compare continuent de fonctionner sans changement.
+    Avec le paquet `VisioForge.DotNet.Core.Redist.VideoFingerprinting` 2026.10.29 ou ultérieur, une empreinte Search est identique sous Windows, macOS et Linux : `VFPSearch.Search` retrouve sur chacun d'eux une empreinte créée sur un autre. Les empreintes Search créées sous macOS ou Linux avec une version antérieure de ce paquet utilisent un autre format : la version actuelle les lit de manière incorrecte, ce qui produit des correspondances manquées comme des correspondances fausses ; ne lancez pas de recherche avec elles et générez-les à nouveau. Ce changement de format ne touche que les empreintes Search créées sous macOS ou Linux avec une version antérieure du paquet ; les empreintes créées sous Windows et toutes les empreintes Compare continuent de fonctionner sans changement.
+
+    Les empreintes créées avant la version 2026.12.22, ou sans clé de licence valide, ont été calculées à partir d'images filigranées. Régénérez-les une fois une clé valide définie ; voir [Activation de la clé de licence](dotnet/getting-started.md#activation-de-la-cle-de-licence).
 
 ### Caractéristiques de performance
 

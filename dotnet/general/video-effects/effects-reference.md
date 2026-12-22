@@ -177,7 +177,12 @@ The following sections list all available effects. Each effect includes SDK avai
 | CropVideoEffect | 🌍 Cross-platform | Cross-platform video cropping to specific dimensions. |
 | AspectRatioCropVideoEffect | 🌍 Cross-platform | Automatically crops video to target aspect ratio. |
 | BoxVideoEffect | 🌍 Cross-platform | Adds letterboxing/pillarboxing with custom fill color. |
-| NvidiaVideoSuperResolutionVideoEffect | 🌍 Cross-platform (Windows x64, NVIDIA RTX) | AI upscaling, denoising or deblurring on the GPU. See [NVIDIA Video Super Resolution](../../mediablocks/Nvidia/video-super-resolution.md). |
+| NvidiaVideoSuperResolutionVideoEffect | 🌍 Cross-platform (Windows x64, Linux x64, NVIDIA RTX) | AI upscaling, denoising or deblurring on the GPU. See [NVIDIA Video Super Resolution](../../mediablocks/Nvidia/video-super-resolution.md). |
+| NvidiaVideoFrameGenerationVideoEffect | 🌍 Cross-platform (Windows x64, Linux x64, NVIDIA RTX 40+) | AI frame generation: 2x or 4x the frame rate on the GPU. See [NVIDIA Video Frame Generation](../../mediablocks/Nvidia/video-frame-generation.md). |
+| NvidiaTrueHdrVideoEffect | 🌍 Cross-platform (Windows x64, Linux x64, NVIDIA RTX) | AI conversion of SDR video to HDR10 on the GPU. See [NVIDIA TrueHDR](../../mediablocks/Nvidia/truehdr.md). |
+| NvidiaEyeContactVideoEffect | 🌍 Cross-platform (Windows x64, Linux x64, NVIDIA RTX) | Turns the eyes toward the camera or measures the gaze of each face on the GPU. See [NVIDIA Eye Contact](../../mediablocks/Nvidia/eye-contact.md). |
+| NvidiaRelightingVideoEffect | 🌍 Cross-platform (Windows x64, Linux x64, NVIDIA RTX) | Relights the person with an HDRI panorama and puts them over the original background, an image or the panorama, on the GPU. See [NVIDIA Relighting](../../mediablocks/Nvidia/relighting.md). |
+| NvidiaBodyPoseVideoEffect | 🌍 Cross-platform (Windows x64, Linux x64, NVIDIA RTX) | Tracks people and reports 77 joints per person in 2D or 3D on the GPU; can draw the skeletons onto the video. See [NVIDIA Body Pose](../../mediablocks/Nvidia/body-pose.md). |
 
 ### Artistic and Stylistic Effects
 

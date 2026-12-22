@@ -55,6 +55,7 @@ Install the following GStreamer packages using apt-get. We require v1.20.0 or la
 - `gstreamer1.0-gl`: OpenGL rendering support
 - `gstreamer1.0-pulseaudio`: PulseAudio integration
 - `libges-1.0-0`: GStreamer Editing Services
+- `libgstrtspserver-1.0-0`: GStreamer RTSP server library, required by `RTSPServerBlock` and `ONVIFServerBlock`
 - `gstreamer1.0-libav`: FFMPEG integration, required by the default AAC audio encoder of the recording and streaming outputs (MP4, MOV, MKV, M4A, MPEG-TS, FLV, HLS, DASH, RTMP, SRT, RIST, pre-event recording) and for broader format support
 
 ### Complete Installation Script
@@ -66,7 +67,7 @@ sudo apt update
 ```
 
 ```bash
-sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-pulseaudio gstreamer1.0-libav libges-1.0-0
+sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-pulseaudio gstreamer1.0-libav libges-1.0-0 libgstrtspserver-1.0-0
 ```
 
 ### Raspberry Pi Additional Requirements
@@ -131,7 +132,7 @@ On ARM64, use `-r linux-arm64` in both commands; the two core packages ship the 
 ```xml
 <ItemGroup>
   <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.arm64" Version="[2026.10.26]" Condition="$(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64')))"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]" Condition="!($(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64'))))"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.12.22]" Condition="!($(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64'))))"/>
 </ItemGroup>
 ```
 

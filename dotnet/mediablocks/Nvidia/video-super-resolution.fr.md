@@ -8,6 +8,7 @@ tags:
   - Video Capture SDK
   - .NET
   - Windows
+  - Linux
 primary_api_classes:
   - NvidiaVideoSuperResolutionBlock
   - NvidiaVideoSuperResolutionVideoEffect
@@ -28,11 +29,11 @@ Les images restent dans la mémoire du GPU de l'envoi jusqu'au téléchargement.
 
 | Élément | Exigence |
 | --- | --- |
-| Système | Windows x64 |
+| Système | Windows x64, ou Linux x64 avec GStreamer 1.24 ou ultérieur (Ubuntu 24.04 et ultérieur) |
 | GPU | NVIDIA RTX avec Tensor Cores : Turing (RTX 20) ou plus récent. Les modes Streaming exigent Ampere (RTX 30) ou plus récent. |
 | Pilote | 570.65 ou ultérieur. Les périphériques Tesla Compute Cluster (TCC) exigent R595 ou ultérieur. |
 | Runtime NVIDIA | NVIDIA Video Effects (VFX) SDK 1.3 avec la fonctionnalité `nvvfxvideosuperres` et ses modèles |
-| Package du SDK | `VisioForge.CrossPlatform.Core.Windows.x64` |
+| Package du SDK | `VisioForge.CrossPlatform.Core.Windows.x64` ou `VisioForge.CrossPlatform.Core.Linux.x64` |
 
 Les packages du SDK n'incluent pas le runtime NVIDIA. Installez-le sur chaque machine qui exécute l'effet.
 
@@ -53,6 +54,8 @@ cd C:\NVIDIA\VideoFX\features
     - définissez `SdkPath` dans les paramètres sur le dossier du SDK ;
     - définissez la variable d'environnement `NV_VIDEO_EFFECTS_PATH` sur ce dossier ;
     - installez dans le dossier par défaut, `%ProgramFiles%\NVIDIA Corporation\NVIDIA Video Effects`.
+
+Sous Linux, installez NVIDIA VFX SDK pour Linux comme le décrit le guide [Get Started on Linux](https://docs.nvidia.com/maxine/vfx/LinuxVFXSDK/GetStartedonLinux.html) de NVIDIA, puis la fonctionnalité `nvvfxvideosuperres` avec `features/install_feature.sh`. Le dossier par défaut y est `/usr/local/VideoFX`. Le GStreamer de la distribution doit aussi fournir `libgstcuda-1.0` et les éléments CUDA (`gstreamer1.0-plugins-bad` sous Ubuntu).
 
 Le runtime se charge une seule fois par processus, depuis le premier dossier utilisé. Pour utiliser un autre dossier, redémarrez l'application.
 
@@ -182,4 +185,4 @@ La démo NVIDIA Video Super Resolution Demo, parmi les exemples WPF de Media Blo
 
 ## Plateformes
 
-Windows x64 avec un GPU NVIDIA RTX.
+Windows x64 et Linux x64 avec un GPU NVIDIA RTX.

@@ -83,8 +83,8 @@ The RTSPServerBlock is configured using `RTSPServerSettings`:
 
 - `Port` (`int`): The TCP port for the RTSP server. Default `8554`.
 - `Point` (`string`): The URL path under which the stream is served (for example `/live`). Default `/live`.
-- `Username` (`string`): Optional username for basic RTSP authentication.
-- `Password` (`string`): Optional password for basic RTSP authentication.
+- `Username` (`string`): Optional username. When it and `Password` are set, clients must log in with HTTP Basic or Digest authentication.
+- `Password` (`string`): Optional password for Basic or Digest authentication.
 - `Address` (`string`): The host name or IP address clients use to reach the server. It only sets the host part of `URL`; it does not choose the interfaces the server listens on. Default `127.0.0.1`.
 - `ListenAddress` (`string`): The local IP address the server listens on. Default `0.0.0.0`, every IPv4 interface; `127.0.0.1` accepts only clients on the same machine. When you set a specific address here, set `Address` too, so `URL` names it.
 - `Name` (`string`): Server display name announced to clients. Default `"VisioForge RTSP Server"`.

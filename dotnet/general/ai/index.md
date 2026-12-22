@@ -120,8 +120,8 @@ confirm or label them.
   accurate and faster than pointing generic OCR at a whole scene.
 - **Need to anonymize video for privacy or compliance** (blur faces, plates, or
   on-screen text)? Use [`PIIRedactionBlock`](pii-redaction.md) — it detects and
-  obscures all three PII categories in-place, on-device, and never identifies or
-  exports the content.
+  obscures all three PII categories in-place, on-device, and never identifies
+  anyone. It reports plate numbers only if you list plates to keep visible.
 - **Need boxes and labels for objects, one frame at a time**? Use
   [`YOLOObjectDetectorBlock`](object-detection.md).
 - **Need to detect objects you can only describe in words** (not a fixed trained class

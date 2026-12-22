@@ -155,6 +155,9 @@ Los motores X leen la misma opción de la vista: `VideoView1.RendererSettings.Ke
 
 - El valor predeterminado es `false`, que mantiene el comportamiento de las versiones anteriores.
 - El fotograma permanece hasta el siguiente inicio. Letterbox se le aplica igual que al video. Una excepción: en Android, `VideoViewTX` (que usan allí las vistas de MAUI y Uno) lo borra si la vista cambia de tamaño o se recrea su superficie mientras está detenida, por ejemplo al girar el dispositivo.
+- En iOS, tvOS y Mac Catalyst, las vistas Metal (`VideoView`, `VideoViewMetal` y las vistas de MAUI, Uno y Avalonia) y `VideoViewSampleBuffer` conservan el fotograma hasta que la sesión siguiente muestra el primero, así que al reiniciar en la misma vista no hay un intervalo en negro. Si la sesión siguiente no tiene video, el fotograma anterior sigue en pantalla.
+- En iOS, `VideoViewGL` conserva el fotograma hasta que empieza la siguiente sesión con video. Si la siguiente sesión no tiene video, el fotograma anterior también sigue en pantalla.
+- En Apple TV, `VideoView` conserva también el modo de pantalla (frecuencia de fotogramas y HDR) mientras mantiene el fotograma, de modo que un reinicio no cambia el modo del televisor dos veces. El modo se devuelve cuando la vista sale de su ventana o se libera.
 - Mientras el pipeline está detenido, `Snapshot_Get` y `Snapshot_GetAsync` devuelven ese fotograma, para que la aplicación pueda guardarlo o usarlo como portada.
 - `LiveVideoCompositor` con `KeepLastFrame` en su vista principal detiene su pipeline principal antes que sus entradas, de modo que la vista conserva la última imagen compuesta y no el fondo del compositor.
 - Los motores DirectShow clásicos (`VideoCaptureCore`, `MediaPlayerCore`, `VideoEditCore`) tienen su propia configuración de renderizado y siguen limpiando la vista al detenerse.

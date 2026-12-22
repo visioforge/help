@@ -592,7 +592,7 @@ El `UniversalSourceBlock` está configurado a través de `UniversalSourceSetting
 - `StartPosition` (`TimeSpan?`): Establece la posición inicial para reproducción.
 - `StopPosition` (`TimeSpan?`): Establece la posición de parada para reproducción.
 - `VideoCustomFrameRate` (`VideoFrameRate?`): Si se establece, los frames de video serán descartados o duplicados para coincidir con esta tasa de frames personalizada.
-- `DisableHWDecoders` (bool, predeterminado `false`; `CreateAsync` establece `true` en Android): Decodificar el vídeo solo por software. En caso contrario, se usa primero un decodificador por hardware (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) cuando el contenedor indica un perfil que admite: H.264 Baseline/Main/High y HEVC Main/Main 10 en MP4, MOV, MKV y flujos RTSP, AV1 Main, VP9 perfiles 0 y 2; el AV1 sin perfil indicado (IVF, MPEG-TS) también va primero al hardware. En Android, establezca `false` para usar MediaCodec.
+- `DisableHWDecoders` (bool, predeterminado `false`; `CreateAsync` establece `true` en Android): Decodificar el vídeo solo por software. En caso contrario, se usa primero un decodificador por hardware (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) cuando el contenedor indica un perfil que admite, o la información de medios leída para el origen lo indica para VP9 en MKV y WebM (sin información de medios, el VP9 allí sigue por software): H.264 Baseline/Main/High y HEVC Main/Main 10 en MP4, MOV, MKV y flujos RTSP, AV1 Main, VP9 perfiles 0 y 2; VP8 no tiene perfil y también va primero al hardware; el AV1 sin perfil indicado (IVF, MPEG-TS) también va primero al hardware. En Android, establezca `false` para usar MediaCodec.
 - `MPEGTSProgramNumber` (int): Para streams MPEG-TS, especifica el número de programa a seleccionar (predeterminado -1, significando automático o primer programa).
 - `EnableSCTE35` (bool): hace que el bloque genere `OnSpliceEvent` por cada sección de empalme SCTE-35 de un stream MPEG-TS.
 - `AudioPassthrough` (bool): en Android, envía las pistas AC-3, E-AC-3 y DTS al receptor HDMI sin decodificar cuando el dispositivo informa del formato.
@@ -2713,7 +2713,7 @@ Nombre: WebView2SourceBlock.
 | `JavaScript` | `string` | `null` | JavaScript a ejecutar cuando se completa la navegación. |
 | `Adapter` | `int` | `-1` | Índice del adaptador DXGI (`-1` para cualquier dispositivo). |
 | `ProcessingDeadline` | `ulong` | `20000000` | Tiempo máximo de procesamiento para un búfer, en nanosegundos. |
-| `UserDataFolder` | `string` | `null` | Ruta absoluta a la carpeta de datos de usuario de WebView2. |
+| `UserDataFolder` | `string` | `null` | Ruta absoluta a la carpeta de datos de usuario de WebView2. `null`: `<exe>.WebView2` junto al ejecutable de la aplicación o, si no se puede escribir en esa carpeta (una aplicación en Program Files), una carpeta dentro de `%LocalAppData%\VisioForge\WebView2`. Una aplicación empaquetada (MSIX) usa la carpeta `LocalState` de su paquete. |
 
 #### El pipeline de muestra
 

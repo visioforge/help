@@ -155,6 +155,9 @@ The X engines read the same setting from the view: `VideoView1.RendererSettings.
 
 - The default is `false`, which keeps the behaviour of earlier versions.
 - The frame stays until the next start. Letterbox applies to it as to the video. One exception: on Android, `VideoViewTX` (which the MAUI and Uno views use there) clears it when the view is resized or its surface is recreated while stopped, for example on rotation.
+- On iOS, tvOS and Mac Catalyst, the Metal views (`VideoView`, `VideoViewMetal` and the MAUI, Uno and Avalonia views) and `VideoViewSampleBuffer` keep the frame until the next session shows its first one, so a restart on the same view has no black gap. If the next session has no video, the old frame stays on screen.
+- On iOS, `VideoViewGL` keeps the frame until the next session with video starts. If the next session has no video, the old frame stays on screen there too.
+- On Apple TV, `VideoView` also keeps the display mode (frame rate and HDR) while it holds the frame, so a restart does not switch the TV twice. The mode is given back when the view leaves its window or is disposed.
 - While the pipeline is stopped, `Snapshot_Get` and `Snapshot_GetAsync` return that frame, so an app can save it or use it as a cover.
 - `LiveVideoCompositor` with `KeepLastFrame` on its main view stops its main pipeline before its inputs, so the view keeps the last composed picture rather than the compositor's background.
 - The classic DirectShow engines (`VideoCaptureCore`, `MediaPlayerCore`, `VideoEditCore`) have their own renderer settings and keep clearing on stop.

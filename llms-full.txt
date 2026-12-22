@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-17 13:15:46 UTC (db4c13985b9)
+**Generated:** 2026-12-22 14:59:41 UTC (b9e4482e7ef)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 138 of 531 pages
+**Content:** 138 of 539 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/SEO/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (3 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261216T062135Z.csv.gz)
 
 ---
@@ -519,14 +519,14 @@ Add platform-specific native dependencies:
 
 ```
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
 
 <!-- macOS -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
 
 <!-- Linux x64 (needs system GStreamer 1.20+) -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.12.22]"/>
 ```
 
 On Linux ARM64, `VisioForge.CrossPlatform.Core.Linux.arm64` replaces the `.Linux.x64` package; see [Ubuntu deployment](../deployment-x/Ubuntu/) for a project fragment that picks one by runtime identifier.
@@ -867,14 +867,14 @@ Add platform-specific native dependencies:
 
 ```
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
 
 <!-- macOS -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
 
 <!-- Linux x64 (needs system GStreamer 1.20+) -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.12.22]"/>
 ```
 
 On Linux ARM64, `VisioForge.CrossPlatform.Core.Linux.arm64` replaces the `.Linux.x64` package; see [Ubuntu deployment](../deployment-x/Ubuntu/) for a project fragment that picks one by runtime identifier.
@@ -6461,7 +6461,7 @@ vs €5,400 buying them separately
 
 Buy Now
 
-[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/6oU3cw2OH8nZfWpfSQg7f0k?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-professional&edition=license&period=lifetime)
+[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/6oU3cw2OH8nZfWpfSQg7f0k?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-professional&edition=license&period=lifetime)
 
 Includes:
 
@@ -6494,7 +6494,7 @@ vs €7,200 buying them separately
 
 Buy Now
 
-[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/aFa3cw60TeMn9y1cGEg7f0m?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-premium&edition=license&period=lifetime)
+[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/aFa3cw60TeMn9y1cGEg7f0m?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-premium&edition=license&period=lifetime)
 
 Includes:
 
@@ -8008,8 +8008,8 @@ dotnet restore
 
 ```
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.15]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.9]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.22]"/>
 
   <!-- Optional: MongoDB integration -->
   <PackageReference Include="VisioForge.DotNet.VideoFingerprinting.MongoDB" Version="[2025.8.6]"/>
@@ -8122,6 +8122,12 @@ public static void InitializeSDK()
     VFPAnalyzer.SetLicenseKey("YOUR-LICENSE-KEY-HERE");
 }
 ```
+
+With a valid license key set by `SetLicenseKey`, fingerprints are built from the decoded frames as they are, without the trial watermark. Without a valid key, the trial watermark is part of the frames the fingerprints are built from.
+
+Building fingerprints without the watermark requires version 2026.12.22 or later of both `VisioForge.DotNet.Core` and `VisioForge.DotNet.Core.Redist.VideoFingerprinting`. An older version of either package leaves the trial watermark in the frames even when a valid key is set.
+
+Fingerprints created with an earlier version, or made without a valid key, were built from watermarked frames. Generate them again once a valid key is set: a clean fingerprint compared with a watermarked one scores much worse and can miss a match.
 
 ### License Validation
 
@@ -12217,7 +12223,7 @@ BEST VALUE
 
 Buy Lifetime·Team License
 
-[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28E5kE9d5aw75hL9usg7f11?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=media-blocks-sdk-net&edition=license&period=lifetime)
+[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28E5kE9d5aw75hL9usg7f11?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=media-blocks-sdk-net&edition=license&period=lifetime)
 
 -   Minor and major updates for the product lifetime
 -   Email support
@@ -12257,7 +12263,7 @@ vs €5,400 buying them separately
 
 Buy Now
 
-[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/6oU3cw2OH8nZfWpfSQg7f0k?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-professional&edition=license&period=lifetime)
+[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/6oU3cw2OH8nZfWpfSQg7f0k?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-professional&edition=license&period=lifetime)
 
 Includes:
 
@@ -12290,7 +12296,7 @@ vs €7,200 buying them separately
 
 Buy Now
 
-[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/aFa3cw60TeMn9y1cGEg7f0m?client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-premium&edition=license&period=lifetime)
+[💳Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/aFa3cw60TeMn9y1cGEg7f0m?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[🧾Invoice / PO / Bank transfer](/buy/invoice-request#product=dotnet-premium&edition=license&period=lifetime)
 
 Includes:
 
@@ -12768,14 +12774,14 @@ The Avalonia template uses central package management, so NuGet writes the versi
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.15" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.15" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="2026.10.26" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.17" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.17" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.19" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="2026.12.22" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Linux.arm64" Version="2026.10.26" />
 </ItemGroup>
 ```
@@ -13760,7 +13766,9 @@ Search fingerprints use a different algorithm optimized for fragment detection:
 
 Search fingerprints are cross-platform in the .NET SDK since 2026.10.29
 
-With the `VisioForge.DotNet.Core.Redist.VideoFingerprinting` package 2026.10.29 or later, a search fingerprint is the same on Windows, macOS and Linux, so one made on any of them is found by `VFPSearch.Search` on the others. Search fingerprints created on macOS or Linux with an older version of that package use a different layout: the current version reads them incorrectly, which gives missed matches as well as false ones, so do not search against them and generate them again. Fingerprints created on Windows and all compare fingerprints keep working unchanged.
+With the `VisioForge.DotNet.Core.Redist.VideoFingerprinting` package 2026.10.29 or later, a search fingerprint is the same on Windows, macOS and Linux, so one made on any of them is found by `VFPSearch.Search` on the others. Search fingerprints created on macOS or Linux with an older version of that package use a different layout: the current version reads them incorrectly, which gives missed matches as well as false ones, so do not search against them and generate them again. This layout change affects only those search fingerprints; fingerprints created on Windows and all compare fingerprints keep working unchanged.
+
+Fingerprints created before 2026.12.22, or without a valid license key, were built from frames with the trial watermark. Generate them again once a valid key is set; see [License Key Activation](../dotnet/getting-started/#license-key-activation).
 
 ### Performance Characteristics
 
@@ -15248,7 +15256,7 @@ Minor and major updates for the product lifetime with Lifetime·Team
 -   Lifetime·Team license included
 -   Best value for long-term
 
-[Buy Now](https://buy.stripe.com/5kQ8wQ9d58nZaC5gWUg7f0S?client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=virtual-camera-sdk&edition=license&period=lifetime)
+[Buy Now](https://buy.stripe.com/5kQ8wQ9d58nZaC5gWUg7f0S?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=virtual-camera-sdk&edition=license&period=lifetime)
 
 ### Source Code License
 
@@ -16865,7 +16873,7 @@ One-time payment with minor and major updates for the product lifetime
 -   One-time payment
 -   Commercial use allowed
 
-[Buy Now](https://buy.stripe.com/cNi7sMdtl33FaC5364g7f0Q?client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=video-encryption-sdk&edition=license&period=lifetime)
+[Buy Now](https://buy.stripe.com/cNi7sMdtl33FaC5364g7f0Q?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=video-encryption-sdk&edition=license&period=lifetime)
 
 Need custom encryption algorithms or special features? [Contact us](mailto:sales@visioforge.com) for tailored solutions.
 
@@ -17164,7 +17172,7 @@ Add the iOS-specific package to your project:
   <!-- The iOS redist version trails the SDK version on purpose - it tracks the
        GStreamer-iOS rebuild cadence, not the wrapper release. Do not bump it to
        match VisioForge.DotNet.*; there is no 2026.x on nuget.org. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
 </ItemGroup>
 ```
 
@@ -17213,7 +17221,7 @@ Add the macOS redistributable package - the same package macOS applications use.
 ```
 <!-- Custom NuGet package and target code for maccatalyst to copy NuGet redist files to app file -->
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]" />
 </ItemGroup>
 ```
 
@@ -18234,7 +18242,7 @@ One-time payment with minor and major updates for the product lifetime
 -   Royalty-free distribution
 -   One-time payment
 
-[Buy Now](https://buy.stripe.com/dRmdRa3SLfQr4dH6igg7f0O?client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=video-fingerprinting-sdk&edition=license&period=lifetime)
+[Buy Now](https://buy.stripe.com/dRmdRa3SLfQr4dH6igg7f0O?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=video-fingerprinting-sdk&edition=license&period=lifetime)
 
 ### Runtime License
 
@@ -21808,7 +21816,7 @@ One-time payment with minor and major updates for the product lifetime
 -   Commercial use allowed
 -   No watermark or nag-screen
 
-[Buy Lifetime·Team License](https://buy.stripe.com/9B6aEYah95bN25z9usg7f0t?client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=encoding-filters-pack&edition=license&period=lifetime)
+[Buy Lifetime·Team License](https://buy.stripe.com/9B6aEYah95bN25z9usg7f0t?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=encoding-filters-pack&edition=license&period=lifetime)
 
 Need custom builds or special features? [Contact us](mailto:sales@visioforge.com) for tailored solutions.
 
@@ -21960,7 +21968,7 @@ The SDK needs the .NET interpreter on tvOS, in Debug and in Release. Without `Mt
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="2026.*" />
-    <PackageReference Include="VisioForge.CrossPlatform.Core.tvOS" Version="[2026.12.14]" />
+    <PackageReference Include="VisioForge.CrossPlatform.Core.tvOS" Version="[2026.12.22]" />
   </ItemGroup>
 </Project>
 ```
@@ -23053,7 +23061,7 @@ One-time purchase with minor and major updates for the product lifetime
 -   Free minor and major upgrades
 -   Commercial use allowed
 
-[Buy Now](https://buy.stripe.com/8x2aEYgFx33FeSlaywg7f0C?client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=ffmpeg-source-directshow-filter&edition=license&period=lifetime)
+[Buy Now](https://buy.stripe.com/8x2aEYgFx33FeSlaywg7f0C?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=ffmpeg-source-directshow-filter&edition=license&period=lifetime)
 
 Need custom builds or enterprise licensing? [Contact us](mailto:sales@visioforge.com) for tailored solutions.
 
@@ -23741,7 +23749,7 @@ One-time payment with minor and major updates for the product lifetime
 -   Never expires
 -   Commercial use allowed
 
-[Buy Now](https://buy.stripe.com/7sYaEYfBtbAb6lP9usg7f0w?client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=processing-filters-pack&edition=license&period=lifetime)
+[Buy Now](https://buy.stripe.com/7sYaEYfBtbAb6lP9usg7f0w?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=processing-filters-pack&edition=license&period=lifetime)
 
 Not sure which license you need? Contact our sales team for guidance on the best option for your project.
 
@@ -23898,12 +23906,12 @@ The Uno template uses central package management, so NuGet writes the versions t
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.15" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.15" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.14" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.14" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.17" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.17" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.19" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.22" />
 </ItemGroup>
 ```
 
@@ -24382,7 +24390,7 @@ Lifetime license for teams
 -   Source code samples
 -   Custom configuration
 
-[Buy Lifetime](https://buy.stripe.com/28EcN61KD7jVcKdeOMg7f0z?client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=vlc-source-directshow-filter&edition=license&period=lifetime)
+[Buy Lifetime](https://buy.stripe.com/28EcN61KD7jVcKdeOMg7f0z?prefilled_promo_code=WINTER2026&client_reference_id=src_md)[Invoice / PO / Bank transfer](/buy/invoice-request#product=vlc-source-directshow-filter&edition=license&period=lifetime)
 
 ### Source Code License
 
@@ -24660,16 +24668,16 @@ The native engines go into the project file instead, each under the condition of
 
 ```
 <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.14]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.14]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]" />
 </ItemGroup>
 ```
 
@@ -25223,17 +25231,17 @@ Buy Now
 -   [Video Capture SDK .NET — Standard, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/28o0056wC6Wq4Lug0G?client_reference_id=src_md)
 -   [Video Capture SDK .NET — Standard, Workgroup: Subscription — renews yearly](https://buy.stripe.com/00weVegFx5bN5hLcGEg7e2r?client_reference_id=src_md)
 -   [Video Capture SDK .NET — Standard, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/cNicN62OH33F5hL8qog7f1k?client_reference_id=src_md)
--   [Video Capture SDK .NET — Standard, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/aFabJ24WP5bN5hLfSQg7f1j?client_reference_id=src_md)
+-   [Video Capture SDK .NET — Standard, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/aFabJ24WP5bN5hLfSQg7f1j?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [Video Capture SDK .NET — Professional, Developer: Subscription — renews yearly](https://buy.stripe.com/aEUcMRcV0cgKem4bIJ?client_reference_id=src_md)
 -   [Video Capture SDK .NET — Professional, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/4gw6ot5sy5Sm6TCdSA?client_reference_id=src_md)
 -   [Video Capture SDK .NET — Professional, Workgroup: Subscription — renews yearly](https://buy.stripe.com/4gM3cw3SL6fR4dHbCAg7e2u?client_reference_id=src_md)
 -   [Video Capture SDK .NET — Professional, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/dRmbJ22OHbAb8tXbCAg7f1i?client_reference_id=src_md)
--   [Video Capture SDK .NET — Professional, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28E14o9d5eMn5hL220g7f1h?client_reference_id=src_md)
+-   [Video Capture SDK .NET — Professional, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28E14o9d5eMn5hL220g7f1h?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [Video Capture SDK .NET — Premium, Developer: Subscription — renews yearly](https://buy.stripe.com/dR628dg7c80ucdW4gi?client_reference_id=src_md)
 -   [Video Capture SDK .NET — Premium, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/8wMcMR6wCfsW5PydSz?client_reference_id=src_md)
 -   [Video Capture SDK .NET — Premium, Workgroup: Subscription — renews yearly](https://buy.stripe.com/dRm3cw0GzeMneSlcGEg7e2x?client_reference_id=src_md)
 -   [Video Capture SDK .NET — Premium, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/28E00k3SL33F25z220g7f1g?client_reference_id=src_md)
--   [Video Capture SDK .NET — Premium, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/eVq9AU9d5eMn5hL0XWg7f1f?client_reference_id=src_md)
+-   [Video Capture SDK .NET — Premium, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/eVq9AU9d5eMn5hL0XWg7f1f?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 
 [Media Player SDK .NET](/media-player-sdk-net#pricing)
 
@@ -25249,17 +25257,17 @@ Buy Now
 -   [Media Player SDK .NET — Standard, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/14k1492gm6Wq0ve8yj?client_reference_id=src_md)
 -   [Media Player SDK .NET — Standard, Workgroup: Subscription — renews yearly](https://buy.stripe.com/3cI8wQbldeMn39D7mkg7e2A?client_reference_id=src_md)
 -   [Media Player SDK .NET — Standard, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/00w8wQah90Vx11v4a8g7f1e?client_reference_id=src_md)
--   [Media Player SDK .NET — Standard, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/7sY7sMfBtdIj4dHeOMg7f1d?client_reference_id=src_md)
+-   [Media Player SDK .NET — Standard, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/7sY7sMfBtdIj4dHeOMg7f1d?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [Media Player SDK .NET — Professional, Developer: Subscription — renews yearly](https://buy.stripe.com/aEU5kpf380y20ve5kx?client_reference_id=src_md)
 -   [Media Player SDK .NET — Professional, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/bIY28d1ci1C61zi8yk?client_reference_id=src_md)
 -   [Media Player SDK .NET — Professional, Workgroup: Subscription — renews yearly](https://buy.stripe.com/5kQ9AUgFx1ZBfWp5ecg7e2D?client_reference_id=src_md)
 -   [Media Player SDK .NET — Professional, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/4gM9AU74XeMnh0tdKIg7f1c?client_reference_id=src_md)
--   [Media Player SDK .NET — Professional, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/aFa9AUexp5bNdOh6igg7f1b?client_reference_id=src_md)
+-   [Media Player SDK .NET — Professional, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/aFa9AUexp5bNdOh6igg7f1b?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [Media Player SDK .NET — Premium, Developer: Subscription — renews yearly](https://buy.stripe.com/5kQ14o1KD6fRdOhfSQg7e3F?client_reference_id=src_md)
 -   [Media Player SDK .NET — Premium, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/8x25kEah9dIj9y16igg7e2l?client_reference_id=src_md)
 -   [Media Player SDK .NET — Premium, Workgroup: Subscription — renews yearly](https://buy.stripe.com/7sYfZi1KDgUv25zgWUg7e2G?client_reference_id=src_md)
 -   [Media Player SDK .NET — Premium, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/3cI9AU60TbAb25z364g7f1a?client_reference_id=src_md)
--   [Media Player SDK .NET — Premium, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28E14oexp6fR7pTbCAg7f19?client_reference_id=src_md)
+-   [Media Player SDK .NET — Premium, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28E14oexp6fR7pTbCAg7f19?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 
 [Video Edit SDK .NET](/video-edit-sdk-net#pricing)
 
@@ -25275,17 +25283,17 @@ Buy Now
 -   [Video Edit SDK .NET — Standard, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/00gfZ33kq1C67XG01L?client_reference_id=src_md)
 -   [Video Edit SDK .NET — Standard, Workgroup: Subscription — renews yearly](https://buy.stripe.com/7sY9AU4WP7jVh0tdKIg7e2J?client_reference_id=src_md)
 -   [Video Edit SDK .NET — Standard, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/8x214odtl47J6lPfSQg7f18?client_reference_id=src_md)
--   [Video Edit SDK .NET — Standard, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/6oU4gA60T47J9y1gWUg7f17?client_reference_id=src_md)
+-   [Video Edit SDK .NET — Standard, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/6oU4gA60T47J9y1gWUg7f17?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [Video Edit SDK .NET — Professional, Developer: Subscription — renews yearly](https://buy.stripe.com/6oEaEJ08ecgK7XGdQX?client_reference_id=src_md)
 -   [Video Edit SDK .NET — Professional, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/7sI4gl3kqdkO7XG29U?client_reference_id=src_md)
 -   [Video Edit SDK .NET — Professional, Workgroup: Subscription — renews yearly](https://buy.stripe.com/28EdRaexp6fRbG90XWg7e2M?client_reference_id=src_md)
 -   [Video Edit SDK .NET — Professional, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/5kQbJ2ah91ZBcKd8qog7f16?client_reference_id=src_md)
--   [Video Edit SDK .NET — Professional, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/eVq14o9d5gUvdOh7mkg7f15?client_reference_id=src_md)
+-   [Video Edit SDK .NET — Professional, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/eVq14o9d5gUvdOh7mkg7f15?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [Video Edit SDK .NET — Premium, Developer: Subscription — renews yearly](https://buy.stripe.com/eVaaEJ08e5Smdi0eV2?client_reference_id=src_md)
 -   [Video Edit SDK .NET — Premium, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/fZeaEJdZ40y2di015h?client_reference_id=src_md)
 -   [Video Edit SDK .NET — Premium, Workgroup: Subscription — renews yearly](https://buy.stripe.com/bJefZi74Xaw75hL7mkg7e2P?client_reference_id=src_md)
 -   [Video Edit SDK .NET — Premium, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/9B600kexp1ZBdOhbCAg7f14?client_reference_id=src_md)
--   [Video Edit SDK .NET — Premium, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/8x214o1KDbAbbG9eOMg7f13?client_reference_id=src_md)
+-   [Video Edit SDK .NET — Premium, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/8x214o1KDbAbbG9eOMg7f13?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 
 [Media Blocks SDK .NET](/media-blocks-sdk-net#pricing)
 
@@ -25301,7 +25309,7 @@ Buy Now
 -   [Media Blocks SDK .NET — License, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/3cseUZ5sy6Wq5Py5mc?client_reference_id=src_md)
 -   [Media Blocks SDK .NET — License, Workgroup: Subscription — renews yearly](https://buy.stripe.com/aFafZi891fQrbG9cGEg7e31?client_reference_id=src_md)
 -   [Media Blocks SDK .NET — License, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/5kQeVe0GzdIj6lP8qog7f12?client_reference_id=src_md)
--   [Media Blocks SDK .NET — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28E5kE9d5aw75hL9usg7f11?client_reference_id=src_md)
+-   [Media Blocks SDK .NET — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28E5kE9d5aw75hL9usg7f11?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 
 [All-in-One Media Framework (Delphi/ActiveX)](/all-in-one-media-framework#pricing)
 
@@ -25315,17 +25323,17 @@ Buy Now
 
 -   [All-in-One Media Framework (Delphi/ActiveX) — Standard, Developer: Subscription — renews yearly](https://buy.stripe.com/8wMdQV7AG6Wq7XG4hO?client_reference_id=src_md)
 -   [All-in-One Media Framework (Delphi/ActiveX) — Standard, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/dR6dQV4ou94ycdW9CA?client_reference_id=src_md)
--   [All-in-One Media Framework (Delphi/ActiveX) — Standard, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/3cI14ogFx8nZ5hLbCAg7f0Y?client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Standard, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/3cI14ogFx8nZ5hLbCAg7f0Y?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Developer: Subscription — renews yearly](https://buy.stripe.com/fZebIN9IOfsW6TC3dJ?client_reference_id=src_md)
 -   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/8wM9AF3kq1C60ve2aa?client_reference_id=src_md)
 -   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Workgroup: Subscription — renews yearly](https://buy.stripe.com/3cI8wQexp6fReSl7mkg7e3e?client_reference_id=src_md)
 -   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/6oUcN63SL0Vxh0tbCAg7f0X?client_reference_id=src_md)
--   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/cNi00k2OH33FcKd220g7f0W?client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Professional, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/cNi00k2OH33FcKd220g7f0W?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Developer: Subscription — renews yearly](https://buy.stripe.com/9AQcMR7AG2Gab9SdSm?client_reference_id=src_md)
 -   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/eVaeUZ2gm6Wq5Py2a9?client_reference_id=src_md)
 -   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Workgroup: Subscription — renews yearly](https://buy.stripe.com/bJe4gAfBtaw77pT9usg7e3h?client_reference_id=src_md)
 -   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/14A4gAdtleMn39D220g7f0V?client_reference_id=src_md)
--   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/00w5kE74X5bNeSlaywg7f0U?client_reference_id=src_md)
+-   [All-in-One Media Framework (Delphi/ActiveX) — Premium, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/00w5kE74X5bNeSlaywg7f0U?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 
 [Virtual Camera SDK](/virtual-camera-sdk#pricing)
 
@@ -25341,7 +25349,7 @@ Buy Now
 -   [Virtual Camera SDK — License, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/fZe28d8EKeoS5Py3e6?client_reference_id=src_md)
 -   [Virtual Camera SDK — License, Workgroup: Subscription — renews yearly](https://buy.stripe.com/9B6bJ2expgUvh0tgWUg7e3k?client_reference_id=src_md)
 -   [Virtual Camera SDK — License, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/cNi4gAdtlaw7bG90XWg7f0T?client_reference_id=src_md)
--   [Virtual Camera SDK — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/5kQ8wQ9d58nZaC5gWUg7f0S?client_reference_id=src_md)
+-   [Virtual Camera SDK — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/5kQ8wQ9d58nZaC5gWUg7f0S?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [Virtual Camera SDK — Source code, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/6oU5kEexp7jV5hLgWUg7f0J?client_reference_id=src_md)
 
 [Video Encryption SDK](/video-encryption-sdk#pricing)
@@ -25358,7 +25366,7 @@ Buy Now
 -   [Video Encryption SDK — License, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/28o7sx3kq6Wqfq85mj?client_reference_id=src_md)
 -   [Video Encryption SDK — License, Workgroup: Subscription — renews yearly](https://buy.stripe.com/dRm9AUbldeMndOhcGEg7e3n?client_reference_id=src_md)
 -   [Video Encryption SDK — License, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/dRmcN6fBtcEfaC5fSQg7f0R?client_reference_id=src_md)
--   [Video Encryption SDK — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/cNi7sMdtl33FaC5364g7f0Q?client_reference_id=src_md)
+-   [Video Encryption SDK — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/cNi7sMdtl33FaC5364g7f0Q?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [Video Encryption SDK — Source code, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/6oU14o74X47J9y1aywg7f0I?client_reference_id=src_md)
 
 [Video Fingerprinting SDK](/video-fingerprinting-sdk#pricing)
@@ -25375,7 +25383,7 @@ Buy Now
 -   [Video Fingerprinting SDK — License, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/3cs4gl5sy6Wq1zi7uv?client_reference_id=src_md)
 -   [Video Fingerprinting SDK — License, Workgroup: Subscription — renews yearly](https://buy.stripe.com/6oU5kEexp9s3fWpgWUg7e3q?client_reference_id=src_md)
 -   [Video Fingerprinting SDK — License, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/8x28wQdtl8nZfWp7mkg7f0P?client_reference_id=src_md)
--   [Video Fingerprinting SDK — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/dRmdRa3SLfQr4dH6igg7f0O?client_reference_id=src_md)
+-   [Video Fingerprinting SDK — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/dRmdRa3SLfQr4dH6igg7f0O?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [Video Fingerprinting SDK — Source code, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/7sY00k1KDcEf8tXcGEg7f0H?client_reference_id=src_md)
 -   [Video Fingerprinting SDK — Runtime, per server core, Developer: Subscription — renews yearly](https://buy.stripe.com/aEUaEJ3kq0y2em4bJE?client_reference_id=src_md)
 -   [Video Fingerprinting SDK — Runtime, per server core, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/8wM6ot2gm6Wq5Pyg12?client_reference_id=src_md)
@@ -25394,7 +25402,7 @@ Buy Now
 -   [FFmpeg Source DirectShow Filter — License, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/00weVe1KD47J9y1gWUg7f0B?client_reference_id=src_md)
 -   [FFmpeg Source DirectShow Filter — License, Workgroup: Subscription — renews yearly](https://buy.stripe.com/8x2eVe2OH33FfWp6igg7e3Y?client_reference_id=src_md)
 -   [FFmpeg Source DirectShow Filter — License, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/14A6oIah9cEf8tX8qog7f0D?client_reference_id=src_md)
--   [FFmpeg Source DirectShow Filter — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/8x2aEYgFx33FeSlaywg7f0C?client_reference_id=src_md)
+-   [FFmpeg Source DirectShow Filter — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/8x2aEYgFx33FeSlaywg7f0C?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [FFmpeg Source DirectShow Filter — Source code, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28EcN62OH47JbG9220g7f0r?client_reference_id=src_md)
 
 [VLC Source DirectShow Filter](/vlc-source-directshow-filter#pricing)
@@ -25411,7 +25419,7 @@ Buy Now
 -   [VLC Source DirectShow Filter — License, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/4gMbJ2ah91ZBdOhbCAg7f0y?client_reference_id=src_md)
 -   [VLC Source DirectShow Filter — License, Workgroup: Subscription — renews yearly](https://buy.stripe.com/cNi7sMbldbAbdOh6igg7e43?client_reference_id=src_md)
 -   [VLC Source DirectShow Filter — License, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/6oUdRa2OHaw7h0t6igg7f0A?client_reference_id=src_md)
--   [VLC Source DirectShow Filter — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28EcN61KD7jVcKdeOMg7f0z?client_reference_id=src_md)
+-   [VLC Source DirectShow Filter — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/28EcN61KD7jVcKdeOMg7f0z?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [VLC Source DirectShow Filter — Source code, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/3cI8wQgFxdIjh0t5ecg7f0q?client_reference_id=src_md)
 
 [DirectShow Processing Filters Pack](/processing-filters-pack#pricing)
@@ -25428,7 +25436,7 @@ Buy Now
 -   [DirectShow Processing Filters Pack — License, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/3cIfZi3SL9s325z220g7f0v?client_reference_id=src_md)
 -   [DirectShow Processing Filters Pack — License, Workgroup: Subscription — renews yearly](https://buy.stripe.com/dRm4gA891gUvcKd5ecg7f00?client_reference_id=src_md)
 -   [DirectShow Processing Filters Pack — License, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/7sY9AU1KD8nZbG90XWg7f0x?client_reference_id=src_md)
--   [DirectShow Processing Filters Pack — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/7sYaEYfBtbAb6lP9usg7f0w?client_reference_id=src_md)
+-   [DirectShow Processing Filters Pack — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/7sYaEYfBtbAb6lP9usg7f0w?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [DirectShow Processing Filters Pack — Source code, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/bJe7sM0Gz6fR4dHgWUg7f0p?client_reference_id=src_md)
 
 [DirectShow Encoding Filters Pack](/encoding-filters-pack#pricing)
@@ -25445,7 +25453,7 @@ Buy Now
 -   [DirectShow Encoding Filters Pack — License, Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/dRmeVe9d5bAbbG9bCAg7f0s?client_reference_id=src_md)
 -   [DirectShow Encoding Filters Pack — License, Workgroup: Subscription — renews yearly](https://buy.stripe.com/eVqbJ274XbAbfWp9usg7f05?client_reference_id=src_md)
 -   [DirectShow Encoding Filters Pack — License, Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/cNidRa0Gz6fRh0t6igg7f0u?client_reference_id=src_md)
--   [DirectShow Encoding Filters Pack — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/9B6aEYah95bN25z9usg7f0t?client_reference_id=src_md)
+-   [DirectShow Encoding Filters Pack — License, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/9B6aEYah95bN25z9usg7f0t?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 -   [DirectShow Encoding Filters Pack — Source code, Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/fZubJ2gFx5bNbG98qog7f0o?client_reference_id=src_md)
 
 ## Save with Bundle Deals
@@ -25470,7 +25478,7 @@ Purchase Options
 -   [.NET Bundle Professional — Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/4gMeVe60T5bN25zfSQg7f0j?client_reference_id=src_md)
 -   [.NET Bundle Professional — Workgroup: Subscription — renews yearly](https://buy.stripe.com/28E14odtl47JbG9eOMg7e34?client_reference_id=src_md)
 -   [.NET Bundle Professional — Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/5kQ9AUcph7jV8tX8qog7f10?client_reference_id=src_md)
--   [.NET Bundle Professional — Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/6oU3cw2OH8nZfWpfSQg7f0k?client_reference_id=src_md)
+-   [.NET Bundle Professional — Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/6oU3cw2OH8nZfWpfSQg7f0k?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 
 #### What's Included:
 
@@ -25504,7 +25512,7 @@ Purchase Options
 -   [.NET Bundle Premium — Developer: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/aFaaEYdtl1ZB4dHdKIg7f0l?client_reference_id=src_md)
 -   [.NET Bundle Premium — Workgroup: Subscription — renews yearly](https://buy.stripe.com/eVq00k74X0Vx4dH6igg7e37?client_reference_id=src_md)
 -   [.NET Bundle Premium — Workgroup: One-time payment — 1 year, no auto-renewal](https://buy.stripe.com/fZu00k891dIjeSl6igg7f0Z?client_reference_id=src_md)
--   [.NET Bundle Premium — Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/aFa3cw60TeMn9y1cGEg7f0m?client_reference_id=src_md)
+-   [.NET Bundle Premium — Lifetime·Team: Pay online (card, SEPA Debit, iDEAL, Klarna…)](https://buy.stripe.com/aFa3cw60TeMn9y1cGEg7f0m?prefilled_promo_code=WINTER2026&client_reference_id=src_md)
 
 #### What's Included:
 
@@ -27444,14 +27452,14 @@ For complete working examples, see the [RTSP demos on GitHub](https://github.com
 Add the Media Blocks SDK NuGet package to your project:
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.15]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.22]"/>
 ```
 
 You also need the platform-specific runtime packages. For Windows:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
 ```
 
 For other platforms (macOS, Linux, Android, iOS), see the [Deployment Guide](../../../deployment-x/).
@@ -27779,9 +27787,9 @@ The package has no dependency on the rest of the VisioForge SDK. It targets .NET
 ## Install
 
 ```
-<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.15]" />
+<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.22]" />
 <!-- The virtual camera and virtual audio card filters -->
-<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.15]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.22]" />
 ```
 
 `Redist.VirtualCamera.x64` carries the filters Zoom, OBS and browsers load: the consumer application loads the filter, and those applications are 64-bit (see below for other consumers). Build your application for x64 or ARM64 so they see its frames: a 32-bit process pushes to a stream that only 32-bit consumers read. Each `Redist.VirtualCamera` package brings the `Redist.Shared` package of its architecture, with the `VisioForge_MFP*.dll` and `VisioForge_MFPX*.dll` its filters load (and `vcomp140.dll` on x64). An application that is not x64 and calls `PushFrameBgra` or `PushFrameBgr24` also references `Redist.Shared` of its own architecture (`.x86` or `.arm64`) for the color conversion.
@@ -29256,7 +29264,7 @@ The `UniversalSourceBlock` is configured through `UniversalSourceSettings`. Crea
 - `StartPosition` (`TimeSpan?`): Sets the starting position for playback.
 - `StopPosition` (`TimeSpan?`): Sets the stopping position for playback.
 - `VideoCustomFrameRate` (`VideoFrameRate?`): If set, video frames will be dropped or duplicated to match this custom frame rate.
-- `DisableHWDecoders` (bool, default `false`; `CreateAsync` sets `true` on Android): Decode video in software only. Otherwise a hardware decoder (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) goes first when the container names a profile it takes: H.264 Baseline/Main/High and HEVC Main/Main 10 in MP4, MOV, MKV and RTSP streams, AV1 Main, VP9 profiles 0 and 2; AV1 without a named profile (IVF, MPEG-TS) also goes to hardware first. Set `false` on Android to use MediaCodec.
+- `DisableHWDecoders` (bool, default `false`; `CreateAsync` sets `true` on Android): Decode video in software only. Otherwise a hardware decoder (Direct3D 11/12, NVIDIA, Intel Quick Sync, VideoToolbox, VA-API, Android MediaCodec) goes first when the container names a profile it takes, or the media info read for the source names it for VP9 in MKV and WebM (without media info, VP9 there stays in software): H.264 Baseline/Main/High and HEVC Main/Main 10 in MP4, MOV, MKV and RTSP streams, AV1 Main, VP9 profiles 0 and 2; VP8 has no profile and goes to hardware first as well; AV1 without a named profile (IVF, MPEG-TS) also goes to hardware first. Set `false` on Android to use MediaCodec.
 - `MPEGTSProgramNumber` (int): For MPEG-TS streams, specifies the program number to select (default -1, meaning automatic selection or first program).
 - `EnableSCTE35` (bool): raises the block's `OnSpliceEvent` for each SCTE-35 splice section of an MPEG-TS stream.
 - `AudioPassthrough` (bool): on Android, hands AC-3, E-AC-3 and DTS tracks to the HDMI receiver undecoded when the device reports the format.
@@ -31364,7 +31372,7 @@ Name: WebView2SourceBlock.
 | `JavaScript` | `string` | `null` | JavaScript to run when navigation completes. |
 | `Adapter` | `int` | `-1` | DXGI adapter index (`-1` for any device). |
 | `ProcessingDeadline` | `ulong` | `20000000` | Maximum processing time for a buffer, in nanoseconds. |
-| `UserDataFolder` | `string` | `null` | Absolute path to the WebView2 user data folder. |
+| `UserDataFolder` | `string` | `null` | Absolute path to the WebView2 user data folder. `null`: `<exe>.WebView2` next to the application's executable or, if that folder can't be written (an app under Program Files), a folder under `%LocalAppData%\VisioForge\WebView2`. A packaged (MSIX) app uses its package's `LocalState` folder. |
 
 #### The sample pipeline
 
@@ -33085,8 +33093,8 @@ The full sample is on [GitHub](https://github.com/visioforge/.Net-SDK-s-samples/
 Two packages: the SDK itself and the MAUI `VideoView` control.
 
 ```
-<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.15]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.15]"/>
+<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.22]"/>
 ```
 
 `VisioForge.DotNet.Core.UI.MAUI` only supplies the `VideoView` control — on its own it cannot compile `VideoEditCoreX`. The `VisioForge.DotNet.VideoEdit` package is what brings the engine in.
@@ -33095,23 +33103,23 @@ Then add the redistributable for each platform you build for. See [Installing in
 
 ```
 <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]"/>
   <ProjectReference Include="..\..\..\AndroidDependency\VisioForge.Core.Android.X10.csproj" />
 </ItemGroup>
 
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
   <!-- The iOS redist version trails the SDK version on purpose - it tracks the
        GStreamer-iOS rebuild cadence, not the wrapper release. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
 </ItemGroup>
 
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
 </ItemGroup>
 
 <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
 </ItemGroup>
 ```
 
@@ -35472,9 +35480,9 @@ Its code: [video-player-short-wpf on GitHub](https://github.com/visioforge/.Net-
 - [VisioForge.CrossPlatform.Libav.Windows.x64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64/) — the FFmpeg (libav) codecs that many formats decode through
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.15]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
 ```
 
 These are the x64 packages, so the project sets `<PlatformTarget>x64</PlatformTarget>`; a 32-bit app takes the `.x86` packages instead. See [Windows deployment](../../../deployment-x/Windows/) for the full list.
@@ -39665,8 +39673,8 @@ The RTSPServerBlock is configured using `RTSPServerSettings`:
 
 - `Port` (`int`): The TCP port for the RTSP server. Default `8554`.
 - `Point` (`string`): The URL path under which the stream is served (for example `/live`). Default `/live`.
-- `Username` (`string`): Optional username for basic RTSP authentication.
-- `Password` (`string`): Optional password for basic RTSP authentication.
+- `Username` (`string`): Optional username. When it and `Password` are set, clients must log in with HTTP Basic or Digest authentication.
+- `Password` (`string`): Optional password for Basic or Digest authentication.
 - `Address` (`string`): The host name or IP address clients use to reach the server. It only sets the host part of `URL`; it does not choose the interfaces the server listens on. Default `127.0.0.1`.
 - `ListenAddress` (`string`): The local IP address the server listens on. Default `0.0.0.0`, every IPv4 interface; `127.0.0.1` accepts only clients on the same machine. When you set a specific address here, set `Address` too, so `URL` names it.
 - `Name` (`string`): Server display name announced to clients. Default `"VisioForge RTSP Server"`.
@@ -41942,9 +41950,9 @@ This guide walks you through building a full-featured video player application i
 ## Required NuGet Packages
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.15]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
 ```
 
 ## Complete VB.NET Video Player Example

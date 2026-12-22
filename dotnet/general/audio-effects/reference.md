@@ -900,6 +900,8 @@ effect.Loop = false;
 
 **Purpose**: AI-based noise reduction.
 
+**Sample rate**: 48 kHz only. A running stream at another rate does not take this effect, so add it before the start. If a Media Blocks pipeline with it does not start, put an `AudioResamplerBlock` set to 48 kHz before `AudioEffectsBlock`.
+
 **Parameters**:
 
 - `VadThreshold` (float): Voice activity detection threshold
@@ -916,11 +918,41 @@ effect.VadThreshold = 0.5f;
 
 ---
 
+### NvidiaStudioVoiceAudioEffect
+
+**GStreamer Element**: `nvafxstudiovoice` (nvafx, VisioForge)
+
+**Purpose**: AI speech enhancement on an NVIDIA RTX GPU: removes noise and room echo and gives the voice a studio microphone sound. Needs Windows x64 or Linux x64 and the NVIDIA Audio Effects SDK. `VideoCaptureCoreX` only, low-latency mode only.
+
+**Parameters** (`Settings`, a `NvidiaStudioVoiceSettings`):
+
+- `MicProfile` (NvidiaStudioVoiceMicProfile): Microphone tone
+    - Options: Passthrough, Bright, Vibrant, Flat, Full, Thin, Warm
+    - Default: Passthrough
+- `Bypass` (bool): Pass the original audio through; can be changed while running
+    - Default: false
+- `SdkPath` (string): NVIDIA AFX SDK folder; null uses `AFX_SDK_ROOT`
+
+**Usage**:
+
+```csharp
+var effect = new NvidiaStudioVoiceAudioEffect(new NvidiaStudioVoiceSettings
+{
+    MicProfile = NvidiaStudioVoiceMicProfile.Warm
+});
+```
+
+See [NVIDIA Studio Voice](../../mediablocks/Nvidia/studio-voice.md).
+
+---
+
 ### AudioLoudNormAudioEffect
 
 **GStreamer Element**: `audioloudnorm` (rsaudiofx)
 
-**Purpose**: EBU R128 loudness normalization.
+**Purpose**: EBU R128 loudness normalization. The output keeps the sample rate and channels of the input.
+
+The effect delays the audio by 3 seconds to measure it. If you add it to a live preview, the preview has no sound for 3 seconds and then plays 3 seconds late. You can remove the effect while the pipeline is running. A Media Blocks recording keeps all of its audio, and a live preview skips the 3 seconds it was behind. `VideoCaptureCoreX` skips them in the recording too. If the source has changed its sample rate since the start, the removal is refused until the pipeline stops.
 
 **Parameters**:
 
@@ -1180,6 +1212,7 @@ videoCaptureCore.Audio_Effects_DS_WavesReverb(0, "reverb",
 | **Noise Reduction** | | | |
 | Remove Silence | Yes | No | Cross-platform |
 | Audio RNNoise | Yes | No | Cross-platform (requires plugin) |
+| NVIDIA Studio Voice | Yes | No | Windows x64, Linux x64 (NVIDIA RTX) |
 | Audio Loud Norm | Yes | No | Cross-platform (requires plugin) |
 | **Analysis** | | | |
 | EBU R128 Level | Yes | No | Cross-platform (requires plugin) |
@@ -1220,6 +1253,7 @@ videoCaptureCore.Audio_Effects_DS_WavesReverb(0, "reverb",
 | Scale Tempo | scaletempo | audiofx |
 | Pitch Shift | pitch | soundtouch |
 | Audio RNNoise | audiornnoise | rsaudiofx |
+| NVIDIA Studio Voice | nvafxstudiovoice | nvafx |
 | Audio Loud Norm | audioloudnorm | rsaudiofx |
 | EBU R128 Level | ebur128level | rsaudiofx |
 | RS Audio Echo | rsaudioecho | rsaudiofx |
@@ -1238,10 +1272,22 @@ videoCaptureCore.Audio_Effects_DS_WavesReverb(0, "reverb",
     Yes. Effect **names** are used as unique identifiers, not effect types. To run multiple instances of the same type simultaneously, give each instance a distinct name. Calling `Audio_Effects_AddOrUpdate()` with an effect whose name matches an existing one replaces that instance; a new name adds a new instance to the chain.
 
 ???+ "What sample rates and channel configurations are supported?"
-    All cross-platform audio effects support standard sample rates (8 kHz to 192 kHz) and channel configurations (mono, stereo, multi-channel). The effects automatically adapt to the audio format of the input stream. Some effects like `BalanceAudioEffect`, `Sound3DAudioEffect` and `WideStereoAudioEffect` require stereo input.
+    All cross-platform audio effects support standard sample rates (8 kHz to 192 kHz) and channel configurations (mono, stereo, multi-channel). The effects adapt to the audio format of the input stream when the pipeline starts. Some effects like `BalanceAudioEffect`, `Sound3DAudioEffect` and `WideStereoAudioEffect` require stereo input, and `AudioRNNoiseAudioEffect` works only at 48 kHz.
+
+    In a running stream an effect has to keep the current sample rate and channel count, because an encoder cannot take a new format in the middle of a recording. These effects are not added to a running stream, during a preview either:
+
+    - `AudioRNNoiseAudioEffect`, unless the stream is 48 kHz
+    - `KaraokeAudioEffect`, `ReverberationAudioEffect`, `BalanceAudioEffect`, `WideStereoAudioEffect` and `HRTFRenderAudioEffect`, unless the stream is stereo
+    - `RemoveSilenceAudioEffect`, unless the stream is mono
+
+    `OnError` is raised and the stream goes on. The effect applies from the next start. If it was meant to replace an effect with the same name, the old one keeps working.
+
+    `MediaPlayerCoreX` refuses only a new sample rate, unless `Custom_Audio_Outputs` or `Audio_OutputBlock` is set. Its effects last for one playback, so add a refused effect again before the next `OpenAsync()`.
 
 ???+ "How do I remove an audio effect during playback?"
-    Use the `Audio_Effects_Remove()` method with the effect type to remove it from the processing chain during playback. The change takes effect immediately without interrupting the audio stream.
+    Use the `Audio_Effects_Remove()` method with the effect type to remove it from the processing chain during playback. The stream goes on without a break. Only `VideoCaptureCoreX` skips the audio the effect still holds: 3 seconds for `AudioLoudNormAudioEffect`, a fraction of a second for pitch shifting and Csound.
+
+    An effect that changes the channel count of the stream, such as `ReverberationAudioEffect` or `KaraokeAudioEffect` on a mono source, stays until the stop, and `OnError` is raised. `MediaPlayerCoreX` removes it during playback, unless `Custom_Audio_Outputs` or `Audio_OutputBlock` is set.
 
 ## See Also
 

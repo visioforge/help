@@ -2,7 +2,7 @@
 
 > VisioForge provides enterprise-grade .NET SDKs for comprehensive video/audio processing, built on proven native libraries (FFmpeg, GStreamer) with managed wrappers. Cross-platform support for Windows, macOS, Linux, iOS, and Android.
 
-**Generated:** 2026-12-17 13:15:46 UTC (db4c13985b9)
+**Generated:** 2026-12-22 14:59:41 UTC (b9e4482e7ef)
 
 ## MCP Server (for AI coding agents)
 
@@ -416,6 +416,7 @@ The following products from the old price list are no longer sold:
 - [Modular Multimedia Processing Pipeline API for C# .NET](https://www.visioforge.com/help/docs/dotnet/mediablocks/): Build custom multimedia pipelines in C# with VisioForge Media Blocks SDK. Connect source, processing, and output blocks for transcoding, capture, and streaming.
 - [Live Video Compositor for Real-Time Mixing in C# .NET](https://www.visioforge.com/help/docs/dotnet/mediablocks/LiveVideoCompositor/): Mix multiple live video and audio sources in real-time using VisioForge Media Blocks SDK. Dynamic source switching for streaming and recording in C#.
 - [NVIDIA CUDA GPU Video Processing Blocks in C# .NET](https://www.visioforge.com/help/docs/dotnet/mediablocks/Nvidia/): Accelerate video conversion, resizing, and data transfer with Nvidia CUDA GPU blocks in VisioForge Media Blocks SDK pipelines for .NET.
+- [ONVIF Camera Server in C# .NET — Media Blocks SDK Guide](https://www.visioforge.com/help/docs/dotnet/mediablocks/ONVIFServer/): Turn a webcam, file or any video source into an ONVIF Profile S camera that NVR and VMS software discover, add and record, with ONVIFServerBlock.
 - [OpenCV Computer Vision Blocks for Video Pipeline in C# .NET](https://www.visioforge.com/help/docs/dotnet/mediablocks/OpenCV/): OpenCV blocks in Media Blocks SDK .NET: face, hand and motion detection, tracking, templates, filters. Windows, Linux, macOS, Mac Catalyst, iOS, Android.
 - [GPU-Accelerated OpenGL Video Effects and Shaders in C# .NET](https://www.visioforge.com/help/docs/dotnet/mediablocks/OpenGL/): Apply GPU-accelerated OpenGL video effects like blur, color correction, and shaders in real-time using VisioForge Media Blocks SDK pipelines.
 - [Media Output Blocks in C# .NET - MP4, MKV, WebM, RTMP](https://www.visioforge.com/help/docs/dotnet/mediablocks/Outputs/): Save video to MP4, AVI, MKV, WebM files or stream via RTMP and HLS using VisioForge Media Blocks SDK output blocks with C# code examples.

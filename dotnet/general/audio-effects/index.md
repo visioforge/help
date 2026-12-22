@@ -220,7 +220,7 @@ For Media Blocks SDK pipeline-based usage with dedicated audio effect blocks, se
     core.Audio_Effects_AddOrUpdate(eq);
     ```
 
-    Effects can be added, updated, and removed during playback. For Media Blocks SDK, use the `AudioEffectsBlock`.
+    Effects can be added, updated, and removed during playback. An effect that would change the sample rate or channel count of a running recording or preview is refused with an `OnError`; the [reference](reference.md) lists these effects. For Media Blocks SDK, use the `AudioEffectsBlock`.
 
 ???+ "Can I chain multiple audio effects together?"
     Yes. Effects are processed in the order they are added. You can create complex processing chains combining filters, EQ, compression, reverb, and other effects. Each effect processes the audio output of the previous one.

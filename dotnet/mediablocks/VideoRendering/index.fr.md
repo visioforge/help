@@ -155,6 +155,9 @@ Les moteurs X lisent le même réglage sur la vue : `VideoView1.RendererSettings
 
 - La valeur par défaut est `false`, ce qui conserve le comportement des versions précédentes.
 - L'image reste affichée jusqu'au démarrage suivant. Le letterbox s'y applique comme à la vidéo. Une exception : sur Android, `VideoViewTX` (qu'utilisent les vues MAUI et Uno sur cette plateforme) l'efface si la vue est redimensionnée ou si sa surface est recréée pendant l'arrêt, par exemple lors d'une rotation.
+- Sur iOS, tvOS et Mac Catalyst, les vues Metal (`VideoView`, `VideoViewMetal` et les vues MAUI, Uno et Avalonia) et `VideoViewSampleBuffer` gardent l'image jusqu'à ce que la session suivante affiche sa première image : un redémarrage sur la même vue ne passe pas par le noir. Si la session suivante n'a pas de vidéo, l'ancienne image reste à l'écran.
+- Sur iOS, `VideoViewGL` conserve l'image jusqu'au démarrage de la session vidéo suivante. Si la session suivante n'a pas de vidéo, l'ancienne image y reste aussi à l'écran.
+- Sur Apple TV, `VideoView` garde aussi le mode d'affichage (fréquence d'images et HDR) tant qu'elle conserve l'image : un redémarrage ne fait pas changer deux fois le mode du téléviseur. Le mode est rendu quand la vue quitte sa fenêtre ou est libérée.
 - Tant que le pipeline est arrêté, `Snapshot_Get` et `Snapshot_GetAsync` renvoient cette image, afin que l'application puisse l'enregistrer ou l'utiliser comme couverture.
 - `LiveVideoCompositor` avec `KeepLastFrame` sur sa vue principale arrête son pipeline principal avant ses entrées : la vue conserve ainsi la dernière image composée plutôt que l'arrière-plan du compositeur.
 - Les moteurs DirectShow classiques (`VideoCaptureCore`, `MediaPlayerCore`, `VideoEditCore`) ont leurs propres réglages de rendu et continuent d'effacer la vue à l'arrêt.

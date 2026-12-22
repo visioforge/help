@@ -965,7 +965,7 @@ public class OverlayManagerWebView2Video : IOverlayManagerElement, IDisposable
 | `Location` | `string` | `"about:blank"` | URL to display in the overlay |
 | `JavaScript` | `string` | `null` | JavaScript code to execute after each navigation completes |
 | `Adapter` | `int` | `-1` | DXGI adapter index for GPU selection (-1 = any available device) |
-| `UserDataFolder` | `string` | `null` | Absolute path to WebView2 user data folder for cache and profile data |
+| `UserDataFolder` | `string` | `null` | Absolute path to WebView2 user data folder for cache and profile data. `null`: `<exe>.WebView2` next to the application's executable or, if that folder can't be written (an app under Program Files), a folder under `%LocalAppData%\VisioForge\WebView2`. A packaged (MSIX) app uses its package's `LocalState` folder. |
 | `X` | `int` | - | X position |
 | `Y` | `int` | - | Y position |
 | `Width` | `int` | - | Overlay width |

@@ -900,6 +900,8 @@ effect.Loop = false;
 
 **Objectif** : réduction de bruit basée sur l'IA.
 
+**Fréquence d'échantillonnage** : 48 kHz uniquement. Un flux en cours à une autre fréquence n'accepte pas cet effet : ajoutez-le avant le démarrage. Si un pipeline Media Blocks ne démarre pas avec lui, placez un `AudioResamplerBlock` réglé sur 48 kHz avant `AudioEffectsBlock`.
+
 **Paramètres** :
 
 - `VadThreshold` (float) : seuil de détection d'activité vocale
@@ -916,11 +918,41 @@ effect.VadThreshold = 0.5f;
 
 ---
 
+### NvidiaStudioVoiceAudioEffect
+
+**Élément GStreamer** : `nvafxstudiovoice` (nvafx, VisioForge)
+
+**Objectif** : amélioration de la voix par IA sur un GPU NVIDIA RTX : supprime le bruit et l'écho de la pièce et donne à la voix le son d'un micro de studio. Nécessite Windows x64 ou Linux x64 et le NVIDIA Audio Effects SDK. `VideoCaptureCoreX` uniquement, mode faible latence uniquement.
+
+**Paramètres** (`Settings`, un `NvidiaStudioVoiceSettings`) :
+
+- `MicProfile` (NvidiaStudioVoiceMicProfile) : timbre du micro
+    - Options : Passthrough, Bright, Vibrant, Flat, Full, Thin, Warm
+    - Par défaut : Passthrough
+- `Bypass` (bool) : laisse passer l'audio d'origine ; modifiable en cours d'exécution
+    - Par défaut : false
+- `SdkPath` (string) : dossier du NVIDIA AFX SDK ; avec null, `AFX_SDK_ROOT` est utilisé
+
+**Utilisation** :
+
+```csharp
+var effect = new NvidiaStudioVoiceAudioEffect(new NvidiaStudioVoiceSettings
+{
+    MicProfile = NvidiaStudioVoiceMicProfile.Warm
+});
+```
+
+Voir [NVIDIA Studio Voice](../../mediablocks/Nvidia/studio-voice.md).
+
+---
+
 ### AudioLoudNormAudioEffect
 
 **Élément GStreamer** : `audioloudnorm` (rsaudiofx)
 
-**Objectif** : normalisation de la sonie EBU R128.
+**Objectif** : normalisation de la sonie EBU R128. La sortie conserve la fréquence d'échantillonnage et les canaux de l'entrée.
+
+L'effet retarde l'audio de 3 secondes pour le mesurer. Si vous l'ajoutez pendant un aperçu en direct, celui-ci reste muet 3 secondes, puis le son a 3 secondes de retard. Vous pouvez retirer l'effet pendant que le pipeline tourne. Un enregistrement avec Media Blocks conserve tout l'audio, et l'aperçu en direct saute les 3 secondes de retard. `VideoCaptureCoreX` les saute aussi dans l'enregistrement. Si la source a changé de fréquence d'échantillonnage depuis le démarrage, le retrait est refusé jusqu'à l'arrêt du pipeline.
 
 **Paramètres** :
 
@@ -1180,6 +1212,7 @@ videoCaptureCore.Audio_Effects_DS_WavesReverb(0, "reverb",
 | **Réduction de bruit** | | | |
 | Remove Silence | Oui | Non | Multiplateforme |
 | Audio RNNoise | Oui | Non | Multiplateforme (nécessite un plugin) |
+| NVIDIA Studio Voice | Oui | Non | Windows x64, Linux x64 (NVIDIA RTX) |
 | Audio Loud Norm | Oui | Non | Multiplateforme (nécessite un plugin) |
 | **Analyse** | | | |
 | EBU R128 Level | Oui | Non | Multiplateforme (nécessite un plugin) |
@@ -1220,6 +1253,7 @@ videoCaptureCore.Audio_Effects_DS_WavesReverb(0, "reverb",
 | Scale Tempo | scaletempo | audiofx |
 | Pitch Shift | pitch | soundtouch |
 | Audio RNNoise | audiornnoise | rsaudiofx |
+| NVIDIA Studio Voice | nvafxstudiovoice | nvafx |
 | Audio Loud Norm | audioloudnorm | rsaudiofx |
 | EBU R128 Level | ebur128level | rsaudiofx |
 | RS Audio Echo | rsaudioecho | rsaudiofx |
@@ -1238,10 +1272,22 @@ videoCaptureCore.Audio_Effects_DS_WavesReverb(0, "reverb",
     Oui. Les **noms** d'effets sont utilisés comme identifiants uniques, pas les types d'effets. Pour exécuter plusieurs instances du même type simultanément, donnez à chaque instance un nom distinct. Appeler `Audio_Effects_AddOrUpdate()` avec un effet dont le nom correspond à un existant remplace cette instance ; un nouveau nom ajoute une nouvelle instance à la chaîne.
 
 ???+ "Quelles fréquences d'échantillonnage et configurations de canaux sont prises en charge ?"
-    Tous les effets audio multiplateformes prennent en charge les fréquences d'échantillonnage standard (8 kHz à 192 kHz) et les configurations de canaux (mono, stéréo, multicanal). Les effets s'adaptent automatiquement au format audio du flux d'entrée. Certains effets comme `BalanceAudioEffect`, `Sound3DAudioEffect` et `WideStereoAudioEffect` nécessitent une entrée stéréo.
+    Tous les effets audio multiplateformes prennent en charge les fréquences d'échantillonnage standard (8 kHz à 192 kHz) et les configurations de canaux (mono, stéréo, multicanal). Les effets s'adaptent au format audio du flux d'entrée au démarrage du pipeline. Certains effets comme `BalanceAudioEffect`, `Sound3DAudioEffect` et `WideStereoAudioEffect` nécessitent une entrée stéréo, et `AudioRNNoiseAudioEffect` ne fonctionne qu'à 48 kHz.
+
+    Dans un flux en cours, un effet doit conserver la fréquence d'échantillonnage et le nombre de canaux actuels, car un encodeur ne peut pas accepter un nouveau format au milieu d'un enregistrement. Ces effets ne sont pas ajoutés à un flux en cours, même pendant un aperçu :
+
+    - `AudioRNNoiseAudioEffect`, sauf si le flux est à 48 kHz
+    - `KaraokeAudioEffect`, `ReverberationAudioEffect`, `BalanceAudioEffect`, `WideStereoAudioEffect` et `HRTFRenderAudioEffect`, sauf si le flux est stéréo
+    - `RemoveSilenceAudioEffect`, sauf si le flux est mono
+
+    `OnError` est déclenché et le flux continue. L'effet s'applique à partir du démarrage suivant. S'il devait remplacer un effet du même nom, l'ancien continue de fonctionner.
+
+    `MediaPlayerCoreX` ne refuse qu'une nouvelle fréquence d'échantillonnage, sauf si `Custom_Audio_Outputs` ou `Audio_OutputBlock` est défini. Ses effets durent une seule lecture : ajoutez de nouveau l'effet refusé avant le prochain `OpenAsync()`.
 
 ???+ "Comment supprimer un effet audio pendant la lecture ?"
-    Utilisez la méthode `Audio_Effects_Remove()` avec le type d'effet pour le supprimer de la chaîne de traitement pendant la lecture. Le changement prend effet immédiatement sans interrompre le flux audio.
+    Utilisez la méthode `Audio_Effects_Remove()` avec le type d'effet pour le supprimer de la chaîne de traitement pendant la lecture. Le flux continue sans interruption. Seul `VideoCaptureCoreX` saute l'audio que l'effet retient encore : 3 secondes pour `AudioLoudNormAudioEffect`, une fraction de seconde pour le changement de hauteur et Csound.
+
+    Un effet qui change le nombre de canaux du flux, comme `ReverberationAudioEffect` ou `KaraokeAudioEffect` sur une source mono, reste jusqu'à l'arrêt, et `OnError` est déclenché. `MediaPlayerCoreX` le retire pendant la lecture, sauf si `Custom_Audio_Outputs` ou `Audio_OutputBlock` est défini.
 
 ## Voir aussi
 

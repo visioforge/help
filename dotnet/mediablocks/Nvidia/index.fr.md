@@ -25,7 +25,9 @@ primary_api_classes:
 
 Les blocs Nvidia exploitent les capacités du GPU Nvidia pour accélérer les tâches de traitement multimédia telles que le transfert de données, la conversion vidéo et le redimensionnement.
 
-Pour l'agrandissement, le débruitage et le défloutage par IA sur GPU RTX, consultez [NVIDIA Video Super Resolution](video-super-resolution.md).
+Pour l'agrandissement, le débruitage et le défloutage par IA sur GPU RTX, consultez [NVIDIA Video Super Resolution](video-super-resolution.md). Pour doubler ou quadrupler la fréquence d'images sur les GPU RTX série 40 et ultérieurs, consultez [NVIDIA Video Frame Generation](video-frame-generation.md). Pour convertir une vidéo SDR en HDR10, consultez [NVIDIA TrueHDR](truehdr.md).
+
+Pour améliorer la voix par IA sur GPU RTX, consultez [NVIDIA Studio Voice](studio-voice.md). Pour tourner le regard vers la caméra ou mesurer où regardent les personnes, consultez [NVIDIA Eye Contact](eye-contact.md). Pour suivre les personnes et obtenir les 77 articulations de chaque corps en 2D ou en 3D, consultez [NVIDIA Body Pose](body-pose.md). Pour éclairer les personnes avec un panorama HDRI et remplacer l'arrière-plan, consultez [NVIDIA Relighting](relighting.md). Pour savoir qui parle et quel audio appartient à quel visage, consultez [NVIDIA Active Speaker Detection](active-speaker-detection.md).
 
 ## NVDataDownloadBlock
 

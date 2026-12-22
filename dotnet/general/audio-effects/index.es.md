@@ -220,7 +220,7 @@ Para el uso basado en pipeline con Media Blocks SDK y bloques de efectos de audi
     core.Audio_Effects_AddOrUpdate(eq);
     ```
 
-    Los efectos se pueden agregar, actualizar y eliminar durante la reproducción. Para Media Blocks SDK, use el `AudioEffectsBlock`.
+    Los efectos se pueden agregar, actualizar y eliminar durante la reproducción. Un efecto que cambiaría la frecuencia de muestreo o el número de canales de una grabación o vista previa en curso se rechaza con `OnError`; la [referencia](reference.md) enumera estos efectos. Para Media Blocks SDK, use el `AudioEffectsBlock`.
 
 ???+ "¿Puedo encadenar múltiples efectos de audio juntos?"
     Sí. Los efectos se procesan en el orden en que se agregan. Puede crear cadenas de procesamiento complejas combinando filtros, EQ, compresión, reverb y otros efectos. Cada efecto procesa la salida de audio del efecto anterior.

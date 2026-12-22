@@ -968,7 +968,7 @@ public class OverlayManagerWebView2Video : IOverlayManagerElement, IDisposable
 | `Location` | `string` | `"about:blank"` | URL a mostrar en la superposición |
 | `JavaScript` | `string` | `null` | Código JavaScript a ejecutar después de cada navegación completada |
 | `Adapter` | `int` | `-1` | Índice del adaptador DXGI para selección de GPU (-1 = cualquier dispositivo disponible) |
-| `UserDataFolder` | `string` | `null` | Ruta absoluta a la carpeta de datos de usuario de WebView2 para caché y datos de perfil |
+| `UserDataFolder` | `string` | `null` | Ruta absoluta a la carpeta de datos de usuario de WebView2 para caché y datos de perfil. `null`: `<exe>.WebView2` junto al ejecutable de la aplicación o, si no se puede escribir en esa carpeta (una aplicación en Program Files), una carpeta dentro de `%LocalAppData%\VisioForge\WebView2`. Una aplicación empaquetada (MSIX) usa la carpeta `LocalState` de su paquete. |
 | `X` | `int` | - | Posición X |
 | `Y` | `int` | - | Posición Y |
 | `Width` | `int` | - | Ancho de la superposición |

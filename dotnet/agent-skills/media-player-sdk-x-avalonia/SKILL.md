@@ -7,7 +7,7 @@ description: Integrate VisioForge Media Player SDK X (cross-platform edition) in
 
 This skill helps you add **VisioForge Media Player SDK X** — the cross-platform "X" edition of the player SDK — to an Avalonia UI application that targets **Windows, Linux, and macOS** from a single codebase. Media Player SDK X exposes a high-level playback god-object (`MediaPlayerCoreX`) — local files, HTTP(S), HLS, RTSP, RTMP, MMS, image sequences — with seek, pause/resume, rate control, volume, audio-device selection, frame-stepping, tag reading, and `MediaInfoReaderX` stream introspection. Same C# code targets all three desktop OSes — only the UI host (Avalonia here) and the per-OS native redist NuGet package change between platforms.
 
-Pinned NuGet versions: wrapper **`2026.12.15`**, Windows, macOS and Linux native redists at the versions shown in the csproj below (matches the [official Simple Media Player Avalonia sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/Avalonia)). Pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
+Pinned NuGet versions: wrapper **`2026.12.22`**, Windows, macOS and Linux native redists at the versions shown in the csproj below (matches the [official Simple Media Player Avalonia sample](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Player%20SDK%20X/Avalonia)). Pin each redist to the newest version published for that package at or before your wrapper's release - the redists are built on their own cadence, so check nuget.org rather than assuming the wrapper's number exists for them, and never let a redist run ahead of the wrapper.
 
 ## When to use this skill
 
@@ -70,8 +70,8 @@ The full minimal csproj is in `references/Sample.csproj`. Adapted from the offic
   <OutputType>WinExe</OutputType>
 </PropertyGroup>
 <ItemGroup Condition="$([MSBuild]::IsOsPlatform('Windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.14]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
 </ItemGroup>
 
 <PropertyGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">
@@ -79,7 +79,7 @@ The full minimal csproj is in `references/Sample.csproj`. Adapted from the offic
   <OutputType>Exe</OutputType>
 </PropertyGroup>
 <ItemGroup Condition="$([MSBuild]::IsOsPlatform('OSX'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.14]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
 </ItemGroup>
 
 <PropertyGroup Condition="$([MSBuild]::IsOsPlatform('Linux'))">
@@ -88,7 +88,7 @@ The full minimal csproj is in `references/Sample.csproj`. Adapted from the offic
 </PropertyGroup>
 <ItemGroup Condition="$([MSBuild]::IsOsPlatform('Linux')) or $(RuntimeIdentifier.StartsWith('linux-'))">
   <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.arm64" Version="[2026.10.26]" Condition="$(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64')))"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]" Condition="!($(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64'))))"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.12.22]" Condition="!($(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64'))))"/>
 </ItemGroup>
 ```
 
@@ -251,9 +251,9 @@ If `gst-play-1.0` is silent too, the issue is below the SDK.
 
 ### 4. Linux: native VideoView is black or window misaligns under Wayland
 
-**Cause**: Avalonia's `VideoView` embeds a native GStreamer video sink. Under a pure Wayland session some sinks (older `xvimagesink`-based paths) need an X11 surface; the SDK negotiates to a Wayland-compatible sink (`gtkwaylandsink` / `glimagesink`) when available, but the negotiation requires `gstreamer1.0-plugins-bad` ≥ 1.20 and a desktop with a working OpenGL context.
+**Cause**: Avalonia's `VideoView` embeds a native GStreamer video sink in an X11 window (an XWayland window under a Wayland session). `autovideosink` picks `xvimagesink` when the X server has XVideo and `glimagesink` when it doesn't. The SDK gives `glimagesink` an X11 OpenGL display, so it draws into that window even with a Wayland compositor running. That needs a working OpenGL driver. If `GST_GL_WINDOW` is set to anything other than `x11`, the SDK does not pass the window to the sink: the video opens in a window of its own, and the log says why.
 
-**Fix**: ensure `gstreamer1.0-plugins-bad` ≥ 1.20 and `gstreamer1.0-libav` are installed, or force XWayland by launching with `GDK_BACKEND=x11` / `QT_QPA_PLATFORM=xcb` (Avalonia honours the platform env vars its hosting toolkit reads). If the panel renders but the video region is black, it's almost always a missing OpenGL/GStreamer integration package, not an SDK bug.
+**Fix**: ensure `gstreamer1.0-gl`, `gstreamer1.0-plugins-bad` ≥ 1.20 and `gstreamer1.0-libav` are installed and `GST_GL_WINDOW` is unset or `x11`, or force XWayland by launching with `GDK_BACKEND=x11` / `QT_QPA_PLATFORM=xcb` (Avalonia honours the platform env vars its hosting toolkit reads). If the panel renders but the video region is black, it's almost always a missing OpenGL/GStreamer integration package, not an SDK bug.
 
 ### 5. Trial-mode message or "SDK TRIAL period (30 days) is over" on `OpenAsync()`
 

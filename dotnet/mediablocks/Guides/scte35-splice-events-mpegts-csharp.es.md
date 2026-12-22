@@ -147,6 +147,8 @@ sink.InsertSpliceIn(eventId: 1, spliceTime: TimeSpan.FromSeconds(40));
   inferiores los ocupan las tablas y los propios flujos del multiplexor; un PID fuera de ese rango se notifica
   mediante `OnError`. Un choque con otro flujo dentro del rango no se detecta.
 
+La demo de consola [SCTE35 Splice CLI](https://github.com/visioforge/.Net-SDK-s-samples/tree/master/Media%20Blocks%20SDK/Console/SCTE35%20Splice%20CLI) escribe un archivo así y vuelve a leer los eventos.
+
 ## Insertar eventos de empalme en un flujo UDP, SRT o RIST
 
 Los bloques sink MPEG-TS de red aceptan la misma propiedad `SCTE35PID` y los mismos métodos `InsertSpliceOut` /

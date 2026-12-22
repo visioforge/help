@@ -97,8 +97,8 @@ dotnet restore
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.15]"/>
-  <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.9]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.22]"/>
   
   <!-- Optionnel : intégration MongoDB -->
   <PackageReference Include="VisioForge.DotNet.VideoFingerprinting.MongoDB" Version="[2025.8.6]"/>
@@ -214,6 +214,12 @@ public static void InitializeSDK()
     VFPAnalyzer.SetLicenseKey("YOUR-LICENSE-KEY-HERE");    
 }
 ```
+
+Avec une clé de licence valide définie avec `SetLicenseKey`, les empreintes sont calculées à partir des images décodées telles quelles, sans le filigrane d'essai. Sans clé valide, le filigrane d'essai fait partie des images à partir desquelles les empreintes sont calculées.
+
+Pour créer des empreintes sans filigrane, il faut la version 2026.12.22 ou ultérieure de `VisioForge.DotNet.Core` et de `VisioForge.DotNet.Core.Redist.VideoFingerprinting`. Une version antérieure de l'un ou l'autre paquet laisse le filigrane d'essai dans les images même lorsqu'une clé valide est définie.
+
+Les empreintes créées avec une version antérieure, ou sans clé valide, ont été calculées à partir d'images filigranées. Régénérez-les une fois une clé valide définie : une empreinte propre comparée à une empreinte filigranée obtient un bien moins bon score et peut manquer une correspondance.
 
 ### Validation de la licence
 

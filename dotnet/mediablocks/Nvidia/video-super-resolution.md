@@ -8,6 +8,7 @@ tags:
   - Video Capture SDK
   - .NET
   - Windows
+  - Linux
 primary_api_classes:
   - NvidiaVideoSuperResolutionBlock
   - NvidiaVideoSuperResolutionVideoEffect
@@ -28,11 +29,11 @@ Frames stay in GPU memory from upload to download. The effect takes 8-bit and 10
 
 | Item | Requirement |
 | --- | --- |
-| OS | Windows x64 |
+| OS | Windows x64, or Linux x64 with GStreamer 1.24 or later (Ubuntu 24.04 and newer) |
 | GPU | NVIDIA RTX with Tensor Cores: Turing (RTX 20) or newer. The Streaming modes need Ampere (RTX 30) or newer. |
 | Driver | 570.65 or later. Tesla Compute Cluster (TCC) devices need R595 or later. |
 | NVIDIA runtime | NVIDIA Video Effects (VFX) SDK 1.3 with the `nvvfxvideosuperres` feature and its models |
-| SDK package | `VisioForge.CrossPlatform.Core.Windows.x64` |
+| SDK package | `VisioForge.CrossPlatform.Core.Windows.x64` or `VisioForge.CrossPlatform.Core.Linux.x64` |
 
 The SDK packages don't include the NVIDIA runtime. Install it on every machine that runs the effect.
 
@@ -53,6 +54,8 @@ cd C:\NVIDIA\VideoFX\features
     - set `SdkPath` in the settings to the SDK folder;
     - set the `NV_VIDEO_EFFECTS_PATH` environment variable to it;
     - install to the default folder, `%ProgramFiles%\NVIDIA Corporation\NVIDIA Video Effects`.
+
+On Linux, install the NVIDIA VFX SDK for Linux as described in NVIDIA's [Get Started on Linux](https://docs.nvidia.com/maxine/vfx/LinuxVFXSDK/GetStartedonLinux.html) guide and the `nvvfxvideosuperres` feature with `features/install_feature.sh`. The default folder there is `/usr/local/VideoFX`. The distribution's GStreamer must also provide `libgstcuda-1.0` and the CUDA elements (`gstreamer1.0-plugins-bad` on Ubuntu).
 
 The runtime loads once per process, from the first folder used. To use another folder, restart the application.
 
@@ -182,4 +185,4 @@ The NVIDIA Video Super Resolution Demo in the Media Blocks SDK WPF samples shows
 
 ## Platforms
 
-Windows x64 with an NVIDIA RTX GPU.
+Windows x64 and Linux x64 with an NVIDIA RTX GPU.

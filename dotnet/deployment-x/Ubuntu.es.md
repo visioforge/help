@@ -55,6 +55,7 @@ Instale los siguientes paquetes GStreamer usando apt-get. Requerimos v1.20.0 o p
 - `gstreamer1.0-gl`: Soporte de renderizado OpenGL
 - `gstreamer1.0-pulseaudio`: Integración con PulseAudio
 - `libges-1.0-0`: GStreamer Editing Services
+- `libgstrtspserver-1.0-0`: biblioteca de servidor RTSP de GStreamer, necesaria para `RTSPServerBlock` y `ONVIFServerBlock`
 - `gstreamer1.0-libav`: Integración FFMPEG, necesaria para el codificador de audio AAC predeterminado de las salidas de grabación y streaming (MP4, MOV, MKV, M4A, MPEG-TS, FLV, HLS, DASH, RTMP, SRT, RIST, grabación previa al evento) y para un soporte de formatos más amplio
 
 ### Script de instalación completo
@@ -66,7 +67,7 @@ sudo apt update
 ```
 
 ```bash
-sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-pulseaudio gstreamer1.0-libav libges-1.0-0
+sudo apt install gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-pulseaudio gstreamer1.0-libav libges-1.0-0 libgstrtspserver-1.0-0
 ```
 
 ### Requisitos adicionales para Raspberry Pi
@@ -131,7 +132,7 @@ En ARM64, use `-r linux-arm64` en ambos comandos; los dos paquetes core contiene
 ```xml
 <ItemGroup>
   <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.arm64" Version="[2026.10.26]" Condition="$(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64')))"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.10.26]" Condition="!($(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64'))))"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.12.22]" Condition="!($(RuntimeIdentifier.EndsWith('-arm64')) or ('$(RuntimeIdentifier)' == '' and $(NETCoreSdkRuntimeIdentifier.EndsWith('-arm64'))))"/>
 </ItemGroup>
 ```
 
