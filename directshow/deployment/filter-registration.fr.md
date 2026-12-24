@@ -23,6 +23,8 @@ primary_api_classes:
 
 Les filtres DirectShow doivent être enregistrés auprès de Windows avant de pouvoir être utilisés dans des applications. Ce guide couvre toutes les méthodes d'enregistrement des filtres DirectShow VisioForge.
 
+Si votre application utilise les filtres via un SDK VisioForge .NET, Delphi ou ActiveX, déployez les filtres fournis avec cette version du SDK. Un filtre d'une autre version y affiche le filigrane d'essai ou un message d'essai, même avec une licence valide. Si vous utilisez le Video Encryption SDK, déployez ses filtres de chiffrement et l'encodeur H.264 issus de la même version.
+
 ---
 ## Méthodes d'enregistrement
 ### Méthode 1 : enregistrement automatique (installeur)

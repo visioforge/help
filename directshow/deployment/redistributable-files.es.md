@@ -22,6 +22,8 @@ tags:
 
 Este documento proporciona una lista completa de archivos requeridos para redistribuir cada SDK DirectShow con su aplicación. Todos los archivos deben incluirse en su instalador o paquete de despliegue.
 
+Si su aplicación usa los filtros a través de un SDK de VisioForge para .NET, Delphi o ActiveX, implemente los filtros que se incluyen con esa versión del SDK. Un filtro de otra versión muestra allí la marca de agua de prueba o un mensaje de prueba, incluso con una licencia válida. Si usa el Video Encryption SDK, implemente sus filtros de cifrado y el codificador H.264 de la misma versión.
+
 ---
 ## Filtro FFMPEG Source
 ### Archivos principales
@@ -398,13 +400,19 @@ El codificador FFMPEG tiene su propio conjunto de bibliotecas FFmpeg:
 - `swresample-7.dll`
 - `swscale-10.dll`
 - `cacert.pem` - Certificados raíz; necesarios para publicar en salidas rtmps:// y tls://
+- `dav1d-license.txt` - Aviso de licencia de dav1d, se distribuye con las bibliotecas FFmpeg
+- `libxml2-license.txt` - Aviso de licencia de libxml2, se distribuye con las bibliotecas FFmpeg
 
 **Información**:
 - `vfffmpeg_info.txt` - Información de compilación de FFmpeg
 
+**Runtime de Visual C++** (junto al filtro, consulte [Dependencias comunes](#dependencias-comunes)):
+- `msvcp140.dll`
+- `vcruntime140.dll`
+
 #### x64
 
-Mismos archivos que x86 pero versiones de 64-bit.
+Mismos archivos que x86 pero versiones de 64-bit, además de `vcruntime140_1.dll` junto a los archivos del runtime de Visual C++.
 
 #### ARM64
 
@@ -564,6 +572,20 @@ bool IsVCRedistInstalled()
     return false;
 }
 ```
+
+### RGB24 a YV12 con cualquier tamaño de fotograma
+
+`VisioForge_MFPX.dll`, `VisioForge_MFPX64.dll` y `VisioForge_MFPX_ARM64.dll`, con versión de archivo 2026.12.22.0 o posterior (incluidas en las versiones del SDK posteriores a la 2026.12.22), exportan `MFPX_RGB24ToYV12Full`, que convierte un fotograma RGB24 almacenado de abajo arriba de cualquier ancho y alto, también impares:
+
+```cpp
+int __stdcall MFPX_RGB24ToYV12Full(BYTE* pSource, BYTE* pDest, int width, int height, int srcStride);
+```
+
+- `srcStride` es la longitud en bytes de una fila de origen, como mínimo `width * 3`.
+- `pDest` recibe el plano Y, después V y después U, sin relleno: `width * height + 2 * ((width + 1) / 2) * ((height + 1) / 2)` bytes. Los planos tienen el tamaño del formato `yuv420p` de FFmpeg, que guarda U antes que V.
+- Un valor de retorno negativo es un error, por ejemplo un puntero nulo o un `srcStride` demasiado corto.
+
+El filtro RGB2YUV de `VisioForge_BaseFilters` escribe la misma disposición, así que distribuya `VisioForge_BaseFilters` y `VisioForge_MFPX` de la misma versión. Con un ancho impar, sus fotogramas YV12 son mayores que en las versiones anteriores: 463 043 bytes en lugar de 462 561 para 641x481.
 
 ### Utilidad de registro
 

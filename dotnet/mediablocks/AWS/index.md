@@ -41,7 +41,7 @@ Name: `AWSS3SinkBlock`.
 
 The `AWSS3SinkBlock` is configured using `AWSS3SinkSettings`. Key properties:
 
-- `Uri` (string): The S3 object URI (e.g., "s3://your-bucket-name/path/to/output/file.mp4"). Alternatively, set `Bucket` and `Key` separately.
+- `Uri` (string): The S3 object URI, in the form `s3://region/bucket/key` (e.g., "s3://us-east-1/your-bucket-name/path/to/output/file.mp4"). The region comes first, unlike the `s3://bucket/key` form in the AWS console. Alternatively, set `Bucket` and `Key` separately.
 - `Bucket` (string): The target S3 bucket name.
 - `Key` (string): The object key (path within the bucket).
 - `AccessKey` (string): Your AWS Access Key.
@@ -99,7 +99,7 @@ var mp4Muxer = new MP4SinkBlock(mp4MuxSettings);
 // Configure AWSS3SinkSettings
 var s3SinkSettings = new AWSS3SinkSettings
 {
-    Uri = "s3://your-bucket-name/output/recorded-video.mp4",
+    Uri = "s3://us-east-1/your-bucket-name/output/recorded-video.mp4",
     AccessKey = "YOUR_AWS_ACCESS_KEY",
     SecretAccessKey = "YOUR_AWS_SECRET_ACCESS_KEY",
     Region = "your-aws-region", // e.g., "us-east-1"

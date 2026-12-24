@@ -68,9 +68,43 @@ Esto crea una salida MXF válida con configuraciones de codificación predetermi
 
 ## Opciones de codificación de video para MXF
 
-La calidad y compatibilidad de su salida MXF depende en gran medida de su elección del codificador de video. `MXFOutput` admite codificadores H.264, por hardware o por software, para equilibrar rendimiento, calidad y compatibilidad. Para opciones detalladas de configuración, consulte la [documentación del codificador H.264](../video-encoders/h264.md).
+La calidad y compatibilidad de su salida MXF depende en gran medida de su elección del codificador de video. Para H.264, `MXFOutput` admite codificadores por hardware y por software, para equilibrar rendimiento, calidad y compatibilidad. Para opciones detalladas de configuración, consulte la [documentación del codificador H.264](../video-encoders/h264.md).
 
 > Las propiedades `Bitrate` de los codificadores de video del espacio X están en **Kbps** (así 8000 = 8 Mbps). No pases bits por segundo directos.
+
+### Codificador predeterminado según el tipo de flujo
+
+Si no indica un codificador de video, `VideoCaptureCoreX` graba con el codificador predeterminado del `videoStreamType` que haya pasado:
+
+| `MXFVideoStreamType` | Codificador de video predeterminado |
+|---|---|
+| `H264` | Codificador H.264 de la GPU si lo hay; si no, OpenH264 |
+| `MPEG2` | `MPEG2VideoEncoderSettings` |
+| `MPEG4` | `MPEG4VideoEncoderSettings` |
+| `MPEG1` | ninguno; use `CustomVideoEncoderSettings("avenc_mpeg1video")` |
+| `JPEG2000` | ninguno; use `CustomVideoEncoderSettings("openjpegenc")` |
+| `DV`, `RGB_YUV_Uncompressed`, `DNxHD` | ninguno; el SDK no tiene codificador para este tipo en MXF |
+
+Con un tipo sin codificador predeterminado, `StartAsync` devuelve `false` y `OnError` indica qué configurar. `CustomVideoEncoderSettings` está en el espacio de nombres `VisioForge.Core.Types.X.VideoEncoder`:
+
+```csharp
+var mxfOutput = new MXFOutput(
+    filename: "output.mxf",
+    videoStreamType: MXFVideoStreamType.MPEG1,
+    videoEnc: new CustomVideoEncoderSettings("avenc_mpeg1video"));
+```
+
+MPEG-1 solo admite velocidades de fotogramas estándar, como 24, 25, 29,97, 30, 50 y 60 fps. Si su fuente usa otra, por ejemplo 20 fps, conviértala antes:
+
+```csharp
+mxfOutput.CustomVideoProcessor = new VideoRateBlock(new VideoFrameRate(25));
+```
+
+`VideoCaptureCoreX` libera este bloque y vacía la propiedad al detener la grabación, así que asigne un `VideoRateBlock` nuevo antes de cada `StartAsync`.
+
+Los codificadores MPEG-1, MPEG-2 y MPEG-4 son de FFmpeg. En Windows, añada el paquete `VisioForge.CrossPlatform.Libav.Windows.x64` (o `.x86`, `.arm64`). Sin él, una salida `MPEG2` o `MPEG4` con el codificador predeterminado no se inicia: `StartAsync` devuelve `false` y `OnError` indica el paquete. El codificador JPEG 2000 funciona en la CPU, así que compruebe que alcanza el tamaño y la velocidad de fotogramas que necesita.
+
+`VideoEditCoreX` solo escribe video H.264 en MXF.
 
 ### Codificadores acelerados por hardware
 
@@ -136,7 +170,7 @@ mxfOutput.Video = openH264Settings;
 
 ### HEVC/H.265
 
-El multiplexor MXF no tiene entrada HEVC, por lo que `MXFOutput` solo admite codificadores H.264. Use [MP4](mp4.md) o [MKV](mkv.md) cuando necesite HEVC.
+El multiplexor MXF no tiene entrada HEVC. Use [MP4](mp4.md) o [MKV](mkv.md) cuando necesite HEVC.
 
 ## Codificación de audio para archivos MXF
 

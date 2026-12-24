@@ -272,7 +272,7 @@ fileSink?.SetFileName(edOutput.Text, null);
 
 ### Set the key
 
-`IVFCryptoConfig` takes the key: `ApplyString` a password, `ApplyFile` any file, `ApplyBinary` a byte array. Set it in `AddEncryptor`, right after the filters above are added and before `RenderStream` connects the encryptor. With a license key, `IVFRegister.SetLicenseKey` registers the filter and the trial notices go away.
+`IVFCryptoConfig` takes the key: `ApplyString` a password, `ApplyFile` any file, `ApplyBinary` a byte array. Set it in `AddEncryptor`, right after the filters above are added and before `RenderStream` connects the encryptor. With a license key, `IVFRegister.SetLicenseKey` registers the filter and the trial notices go away. Set the same license key on the H.264 encoder (`videoEncFilter`) too.
 
 ```csharp
 IVFRegister reg = muxFilter as IVFRegister;

@@ -99,7 +99,7 @@ Propriétés clés de `LVCVideoInput` :
 
 ### Utilisation
 
-Lors de la création d'un objet `LVCVideoInput`, vous devez spécifier le `MediaBlock` à utiliser comme source des données vidéo, ainsi qu'un `VideoFrameInfoX` décrivant la vidéo, un `Rect` pour son placement et indiquer s'il doit `autostart`.
+Lors de la création d'un objet `LVCVideoInput`, vous devez spécifier le `MediaBlock` à utiliser comme source des données vidéo, ainsi qu'un `VideoFrameInfoX` décrivant la vidéo, un `Rect` pour son placement et indiquer s'il doit `autostart`. Avec `autostart: false`, l'entrée attend, masquée et muette, jusqu'à l'appel de sa méthode `StartAsync()`, et attend de nouveau après l'arrêt et le redémarrage du compositeur.
 
 ### Exemple de code
 

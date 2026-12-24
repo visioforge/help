@@ -42,6 +42,8 @@ The VideoCaptureCore engine is optimized specifically for Windows environments a
 
 ## Deployment Methods
 
+Deploy the filters that ship with your SDK version, from its redist packages or installers. With a filter from another release, the SDK shows the trial mark or a trial message, even with a valid license.
+
 ### NuGet Package Distribution (No Administrator Privileges Required)
 
 The NuGet package approach provides a streamlined deployment method that doesn't require administrator privileges, making it ideal for restricted environments or when deploying to multiple systems without elevated access.

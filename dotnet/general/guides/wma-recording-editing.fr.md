@@ -835,6 +835,8 @@ _videoCapture.OnAudioVUMeter += (sender, args) =>
 };
 ```
 
+Pour `VideoCaptureCoreX`, abonnez-vous à `OnAudioVUMeter` avant `StartAsync` et définissez `Audio_VU_Meter_Enabled = true` avant de démarrer. Le bloc VU meter rejoint la chaîne audio au démarrage : un gestionnaire abonné après Start ne reçoit donc de données de niveau que si le compteur est déjà dans le pipeline (un autre gestionnaire s'y est abonné avant Start). Sinon, l'événement ne se déclenche pas dans cette session et `VideoCaptureCoreX` journalise un avertissement.
+
 ## Gestion des erreurs et bonnes pratiques
 
 ### Gestion correcte des ressources

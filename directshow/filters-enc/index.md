@@ -40,9 +40,13 @@ Before using the code samples and integrating the filters into your application,
 
 The installer registers the filters on the system; it does not activate them. A filter that accepts a license key takes it through `IVFRegister`: query the interface on the filter instance and call `SetLicenseKey` before you configure the filter or run the graph. The interface declaration for C++, C# and Delphi is in the [SDK Registration Guide](../how-to-register.md).
 
-Without a key, the H.264 encoder (v10), the MP4 muxer (v10), MF Mux and the FFMPEG Encoder open a modal **Unregistered version** dialog once — at the first call that configures them, setting the output file name or the encoder parameters — and keep running. The RTSP Sink filters take the key and show no dialog either way.
+Without a key, the FFMPEG Encoder, the H.264 encoder (v10), MF Mux and RTSP Sink X put a trial mark in the top-left corner of the video.
 
-`SetLicenseKey` returns `S_OK` whether the key is valid or not: a wrong or expired key shows up as that dialog at run time, not as a failed call.
+The FFMPEG Encoder, the H.264 encoder (v10), the MP4 muxer (v10) and MF Mux also open a modal **Unregistered version** dialog once, at the first call that configures them (setting the output file name or the encoder parameters), and keep running. The RTSP Sink filters take the key and never show a dialog, so set the key on RTSP Sink X before you stream.
+
+`SetLicenseKey` returns `S_OK` whether the key is valid or not. A wrong or expired key shows up at run time, as the mark or the dialog, not as a failed call.
+
+If you have a Video Encryption SDK key, set it on the H.264 encoder (v10) too. The encoder accepts it as well as its own key.
 
 ### License keys by filter
 

@@ -579,6 +579,8 @@ Output | Uncompressed audio | 1
 
 **GStreamer Element**: `audioecho`
 
+The block works with F32LE and F64LE samples and converts input in other formats, such as S16LE. The output is then F64LE, unless the next block asks for F32LE.
+
 #### The sample pipeline
 
 ```mermaid
@@ -641,6 +643,8 @@ Configure via `KaraokeAudioEffect`:
 
 **GStreamer Element**: `audiokaraoke`
 
+The output is always stereo. Input with more channels, such as 5.1, is downmixed.
+
 #### The sample pipeline
 
 ```mermaid
@@ -697,6 +701,8 @@ Configure via `ReverberationAudioEffect`:
 
 **GStreamer Element**: `freeverb`
 
+The output is always stereo. Input with more channels, such as 5.1, is downmixed.
+
 #### The sample pipeline
 
 ```mermaid
@@ -750,6 +756,8 @@ Configure via `WideStereoAudioEffect`:
 
 **GStreamer Element**: `stereo`
 
+The output is always stereo. Input with more channels, such as 5.1, is downmixed.
+
 #### The sample pipeline
 
 ```mermaid
@@ -802,6 +810,8 @@ Output | Uncompressed audio | 1
 | `Balance` | `float` | `0.0` | Stereo balance position (-1.0 = full left, 0.0 = center, +1.0 = full right) |
 
 **GStreamer Element**: `audiopanorama`
+
+The output is always stereo. Input with more channels, such as 5.1, is downmixed.
 
 #### The sample pipeline
 
@@ -1003,6 +1013,8 @@ Configure via `ChebyshevBandPassRejectAudioEffect`:
 
 **GStreamer Element**: `audiochebband`
 
+The block works with F32LE and F64LE samples and converts input in other formats, such as S16LE. The output is then F64LE, unless the next block asks for F32LE.
+
 #### The sample pipeline
 
 ```mermaid
@@ -1059,6 +1071,8 @@ Configure via `ChebyshevLimitAudioEffect`:
 | `Ripple` | `float` | `0.25` | Amount of ripple in dB |
 
 **GStreamer Element**: `audiocheblimit`
+
+The block works with F32LE and F64LE samples and converts input in other formats, such as S16LE. The output is then F64LE, unless the next block asks for F32LE.
 
 #### The sample pipeline
 
@@ -1414,6 +1428,8 @@ Output | Uncompressed audio | 1
 
 **GStreamer Element**: `audiornnoise`
 
+The block takes 48 kHz audio only. If your source has another sample rate, such as a 44.1 kHz file, put an `AudioResamplerBlock` set to 48000 Hz in front of it.
+
 #### The sample pipeline
 
 ```mermaid
@@ -1530,11 +1546,10 @@ Configure via `RemoveSilenceAudioEffect`:
 
 !!! warning "Two limits of the element"
 
-    Its pads are **S16LE mono only**, and the block inserts no converter — a stereo stream is
-    downmixed for everything downstream of it (measured: a 44.1 kHz stereo MP3 arrives past the block
-    as mono PCM16). The graph links at all only because `UniversalSourceBlock` puts its own converter
-    after the decoder; a source without one has nothing to negotiate the stereo down. Put an
-    `AudioConverterBlock` after the block if the rest of the graph needs stereo back.
+    Its pads are **S16LE mono only**. The block converts any other input to that format, so a stereo
+    stream is downmixed for everything downstream of it (measured: a 44.1 kHz stereo MP3 arrives past
+    the block as mono PCM16). Put an `AudioConverterBlock` after the block if the rest of the graph
+    needs two channels; both then carry the same mono mix.
 
     Its detector ANDs the level test with a zero-crossing test: a buffer counts as speech only when it
     is both loud enough *and* low-frequency enough. Noise-like or high-frequency content is treated as
@@ -1782,6 +1797,8 @@ Output | Uncompressed audio | 1
 All properties support real-time updates during playback.
 
 **GStreamer Element**: `rsaudioecho`
+
+The block works with F32LE and F64LE samples and converts input in other formats, such as S16LE. The output is then F64LE, unless the next block asks for F32LE.
 
 #### The sample pipeline
 

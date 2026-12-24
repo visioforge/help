@@ -42,6 +42,8 @@ Le moteur VideoCaptureCore est optimisé spécifiquement pour les environnements
 
 ## Méthodes de déploiement
 
+Déployez les filtres fournis avec votre version du SDK, depuis ses paquets ou installateurs redistribuables. Avec un filtre d'une autre version, le SDK affiche le filigrane d'essai ou un message d'essai, même avec une licence valide.
+
 ### Distribution par paquets NuGet (sans privilèges administrateur)
 
 L'approche par paquets NuGet propose une méthode de déploiement simplifiée qui ne nécessite pas de privilèges administrateur, ce qui la rend idéale pour les environnements restreints ou pour le déploiement vers plusieurs systèmes sans accès élevé.

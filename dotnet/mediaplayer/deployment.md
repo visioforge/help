@@ -46,6 +46,8 @@ The MediaPlayerCore engine is optimized specifically for Windows environments. W
 
 ## Deployment Options
 
+Deploy the filters that ship with your SDK version, from its redist packages or installers. With a filter from another release, the SDK shows the trial mark or a trial message, even with a valid license.
+
 There are three primary methods for deploying the Media Player SDK .NET components:
 
 1. Using NuGet packages (recommended for most scenarios)

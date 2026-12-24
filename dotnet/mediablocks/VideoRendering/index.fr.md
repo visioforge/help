@@ -79,6 +79,7 @@ Nom : VideoRendererBlock
 | --- | :---: | :---: |
 | Vidéo en entrée | vidéo non compressée | un ou plusieurs |
 | Sous-titres en entrée | sous-titres texte ou image | un (facultatif) |
+| Seconds sous-titres en entrée | sous-titres texte | un (facultatif) |
 
 ## Guide d'implémentation
 
@@ -139,6 +140,25 @@ if (fileSource.SubtitleOutput != null)
     pipeline.Connect(fileSource.SubtitleOutput, videoRenderer.SubtitleInput);
 }
 ```
+
+### Afficher deux pistes de sous-titres
+
+`VideoRendererBlock` peut dessiner une deuxième piste de texte en haut de l'image pendant que la piste principale reste en bas, par exemple la langue originale du film et une traduction. Activez `SecondSubtitleEnabled`, puis connectez une sortie de sous-titres à `SecondSubtitleInput` ou indiquez un fichier dans `SecondSubtitleExternalFile`. `SecondSubtitleSettings` a sa propre police, son décalage et sa couleur (`Color`).
+
+```csharp
+var outputs = fileSource.SubtitleOutputs;
+if (outputs.Count > 1)
+{
+    videoRenderer.SubtitleEnabled = true;
+    pipeline.Connect(outputs[0], videoRenderer.SubtitleInput);
+
+    videoRenderer.SecondSubtitleEnabled = true;
+    videoRenderer.SecondSubtitleSettings = new SecondSubtitleOverlaySettings { Color = SKColors.LightBlue };
+    pipeline.Connect(outputs[1], videoRenderer.SecondSubtitleInput);
+}
+```
+
+La deuxième piste doit être du texte. Une piste SSA/ASS est dessinée sans son style et une piste d'images ne peut pas être utilisée. Sous Android, une vidéo HDR est lue en SDR tant que la deuxième piste est active.
 
 ### Conserver la dernière image après l'arrêt
 

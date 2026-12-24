@@ -26,6 +26,8 @@ primary_api_classes:
 
 La bibliothèque TVFVideoEdit fournit de puissantes capacités d'édition vidéo pour vos applications Delphi et ActiveX. Ce guide explique comment déployer correctement tous les composants nécessaires pour que votre application fonctionne sur les systèmes des utilisateurs finaux sans nécessiter l'environnement de développement complet.
 
+Déployez les filtres fournis avec votre version de la bibliothèque, depuis ses installateurs redistribuables. Avec un filtre d'une autre version, le composant affiche le filigrane d'essai ou un message d'essai, même avec une licence valide.
+
 ## Options de déploiement
 
 Vous disposez de deux méthodes principales pour déployer les composants de la bibliothèque TVFVideoEdit : les installateurs automatiques ou l'installation manuelle. Chaque approche présente des avantages spécifiques selon vos besoins de distribution.

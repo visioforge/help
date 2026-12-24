@@ -162,6 +162,8 @@ Hay dos enfoques principales para implementar esta funcionalidad dependiendo de 
     await VideoCapture1.StartAsync();
     ```
     
+    Si la fuente de video o de audio no se puede conectar a la captura separada, `StartAsync` devuelve `false`, la vista previa no aparece y `OnError` indica el motivo. Por ejemplo, con `SeparateCapture_GMFMode = false`, una fuente RGB, como la captura de pantalla, necesita un ancho de fotograma divisible por 16.
+    
     #### Paso 5: Iniciar Captura Cuando Sea Necesario
     
     Cuando quiera comenzar a grabar, inicie el proceso de captura separada:

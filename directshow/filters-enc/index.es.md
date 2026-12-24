@@ -40,9 +40,13 @@ Antes de usar los ejemplos de código e integrar los filtros en su aplicación, 
 
 El instalador registra los filtros en el sistema; no los activa. Un filtro que acepta una clave de licencia la recibe a través de `IVFRegister`: obtenga la interfaz del filtro y llame a `SetLicenseKey` antes de configurarlo o de ejecutar el grafo. La declaración de la interfaz para C++, C# y Delphi está en la [guía de registro del SDK](../how-to-register.md).
 
-Sin clave, el codificador H.264 (v10), el muxer MP4 (v10), MF Mux y el codificador FFMPEG muestran una vez un cuadro de diálogo modal **Unregistered version** —en la primera llamada que los configura, el nombre del archivo de salida o los parámetros del codificador— y siguen funcionando. Los filtros RTSP Sink aceptan la clave y no muestran ningún diálogo.
+Sin clave, el codificador FFMPEG, el codificador H.264 (v10), MF Mux y RTSP Sink X ponen una marca de prueba en la esquina superior izquierda del vídeo.
 
-`SetLicenseKey` devuelve `S_OK` tanto si la clave es válida como si no: una clave incorrecta o caducada se manifiesta como ese diálogo en tiempo de ejecución, no como una llamada fallida.
+El codificador FFMPEG, el codificador H.264 (v10), el muxer MP4 (v10) y MF Mux muestran además una vez un cuadro de diálogo modal **Unregistered version**, en la primera llamada que los configura (el nombre del archivo de salida o los parámetros del codificador), y siguen funcionando. Los filtros RTSP Sink aceptan la clave y nunca muestran un diálogo, así que establezca la clave en RTSP Sink X antes de transmitir.
+
+`SetLicenseKey` devuelve `S_OK` tanto si la clave es válida como si no. Una clave incorrecta o caducada se nota en tiempo de ejecución, por la marca o el diálogo, y no como una llamada fallida.
+
+Si tiene una clave del Video Encryption SDK, establézcala también en el codificador H.264 (v10). El codificador la acepta igual que la suya propia.
 
 ### Claves de licencia por filtro
 

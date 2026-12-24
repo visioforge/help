@@ -16,6 +16,8 @@ tags:
 
 Ce guide complet de déploiement couvre tout ce que vous devez savoir pour déployer les SDK DirectShow VisioForge en environnement de production. De l'enregistrement des filtres à la création d'installeurs professionnels, il vous garantit un déploiement fluide de vos applications.
 
+Si votre application utilise les filtres via un SDK VisioForge .NET, Delphi ou ActiveX, déployez les filtres fournis avec cette version du SDK. Un filtre d'une autre version y affiche le filigrane d'essai ou un message d'essai, même avec une licence valide. Si vous utilisez le Video Encryption SDK, déployez ses filtres de chiffrement et l'encodeur H.264 issus de la même version.
+
 ---
 
 ## Ce qui est traité

@@ -26,6 +26,8 @@ Lorsque vous distribuez des applications construites avec la bibliothèque TVFVi
 
 Vous disposez de deux approches principales pour déployer les composants nécessaires : des programmes d'installation automatiques pour un déploiement plus simple, ou une installation manuelle pour des configurations plus personnalisées.
 
+Déployez les filtres fournis avec votre version de la bibliothèque, depuis ses installateurs redistribuables. Avec un filtre d'une autre version, le composant affiche le filigrane d'essai ou un message d'essai, même avec une licence valide.
+
 ## Programmes d'installation silencieux automatiques (droits d'administrateur requis)
 
 Ces programmes d'installation préconfigurés gèrent automatiquement les dépendances et peuvent être intégrés au processus d'installation de votre application :

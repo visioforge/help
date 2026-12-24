@@ -16,6 +16,8 @@ tags:
 
 Esta guía de despliegue completa cubre todo lo que necesita saber sobre el despliegue de SDKs de VisioForge DirectShow en entornos de producción. Desde el registro de filtros hasta la creación de instaladores profesionales, esta guía asegura que sus aplicaciones se desplieguen sin problemas.
 
+Si su aplicación usa los filtros a través de un SDK de VisioForge para .NET, Delphi o ActiveX, implemente los filtros que se incluyen con esa versión del SDK. Un filtro de otra versión muestra allí la marca de agua de prueba o un mensaje de prueba, incluso con una licencia válida. Si usa el Video Encryption SDK, implemente sus filtros de cifrado y el codificador H.264 de la misma versión.
+
 ---
 
 ## Qué se cubre

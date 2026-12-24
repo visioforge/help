@@ -26,6 +26,8 @@ Al distribuir aplicaciones construidas con la biblioteca TVFVideoCapture, necesi
 
 Tiene dos enfoques principales para desplegar los componentes necesarios: instaladores automáticos para despliegue más simple o instalación manual para configuraciones más personalizadas.
 
+Implemente los filtros que se incluyen con su versión de la biblioteca, desde sus instaladores redistribuibles. Con un filtro de otra versión, el componente muestra la marca de agua de prueba o un mensaje de prueba, incluso con una licencia válida.
+
 ## Instaladores silenciosos automáticos (se requieren derechos de administrador)
 
 Estos instaladores preconfigurados manejan dependencias automáticamente y pueden integrarse en el proceso de instalación de su aplicación:

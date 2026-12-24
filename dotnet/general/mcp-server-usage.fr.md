@@ -297,7 +297,7 @@ Obtient le code de configuration de copie de fichiers / de build propre à la pl
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.DotNet.VideoCapture" Version="[2026.12.24]"/>
   <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]"/>
   <ProjectReference Include="..\AndroidDependency\VisioForge.Core.Android.X10.csproj" />
 </ItemGroup>

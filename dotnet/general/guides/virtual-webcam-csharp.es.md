@@ -47,8 +47,8 @@ La cámara anuncia video YUY2, tamaños de 320x180 a 4096x2160 y velocidades de 
 - **Una clave de licencia de Virtual Camera SDK** para eliminar la franja TRIAL; consulte [Licencias](#licencias).
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.22]" />
-<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.22]" />
+<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.24]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.24]" />
 ```
 
 Compile la aplicación emisora como **x64** (o ARM64 nativa). En Windows x64, Zoom, OBS y los navegadores cargan el filtro x64 de 64 bits, y una aplicación solo ve los fotogramas enviados por un proceso con su mismo número de bits (32 o 64): un proceso de 32 bits envía a un flujo que solo leen las aplicaciones de 32 bits. En Windows ARM64, las aplicaciones ARM64 nativas cargan el filtro arm64 (`Redist.VirtualCamera.arm64`) y las aplicaciones x64 en ejecución bajo emulación cargan el filtro x64 (`Redist.VirtualCamera.x64`); haga referencia a ambos y registre los dos.

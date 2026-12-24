@@ -62,27 +62,27 @@ Todos los objetivos multiplataforma usan una pipeline de decodificación respald
 Paquete principal del SDK (siempre obligatorio):
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.24]"/>
 ```
 
 Runtime nativo para Windows x64:
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.22]"/>
 ```
 
 Runtime nativo para Windows x86:
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.17]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x86" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x86" Version="[2026.12.22]"/>
 ```
 
 macOS (nativo) y MacCatalyst (MAUI macOS):
 
 ```xml
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.24]"/>
 ```
 
 Linux x64 (más GStreamer 1.20+ del sistema):
@@ -97,14 +97,14 @@ Android e iOS:
 
 ```xml
 <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
 ```
 
 Paquetes opcionales de frameworks de UI — agregue el que corresponda a su objetivo:
 
 ```xml
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.22]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.24]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.Avalonia" Version="[2026.12.24]"/>
 ```
 
 Guía completa de instalación por IDE: [install/index.md](../install/index.md).

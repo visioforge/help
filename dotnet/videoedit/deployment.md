@@ -36,6 +36,8 @@ For applications built with the AnyCPU configuration, you must deploy both x86 a
 
 ## Deployment Options Overview
 
+Deploy the filters that ship with your SDK version, from its redist packages or installers. With a filter from another release, the SDK shows the trial mark or a trial message, even with a valid license.
+
 The SDK offers three primary deployment approaches:
 
 1. **NuGet Packages**: Simplest method requiring no administrative privileges

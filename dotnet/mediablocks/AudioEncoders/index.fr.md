@@ -278,7 +278,7 @@ Windows, Linux (nécessite le plugin GStreamer AptX).
 
 `ALAW (algorithme A-law)` : un algorithme de compansion standard utilisé dans les systèmes de communication numérique pour optimiser la plage dynamique d'un signal analogique en vue de sa numérisation.
 
-L'encodeur ALAW est utilisé pour intégrer des flux audio au format WAV ou pour la transmission sur IP.
+L'encodeur ALAW sert à transmettre de l'audio sur IP. Sa sortie est de l'audio A-law brut : écrivez-le dans un fichier avec `FileSinkBlock`.
 
 Utilisez la classe `ALAWEncoderSettings` pour définir les paramètres.
 
@@ -303,7 +303,7 @@ public ALAWEncoderBlock()
 ```mermaid
 graph LR;
     UniversalSourceBlock-->ALAWEncoderBlock;
-    ALAWEncoderBlock-->WAVSinkBlock;
+    ALAWEncoderBlock-->FileSinkBlock;
 ```
 
 ### Exemple de code
@@ -318,8 +318,8 @@ var fileSource = new UniversalSourceBlock(await UniversalSourceSettings.CreateAs
 var alawEncoderBlock = new ALAWEncoderBlock();
 pipeline.Connect(fileSource.AudioOutput, alawEncoderBlock.Input);
 
-var wavSinkBlock = new WAVSinkBlock(@"output.wav");
-pipeline.Connect(alawEncoderBlock.Output, wavSinkBlock.Input);
+var fileSinkBlock = new FileSinkBlock(@"output.alaw");
+pipeline.Connect(alawEncoderBlock.Output, fileSinkBlock.Input);
 
 await pipeline.StartAsync();
 ```

@@ -272,7 +272,7 @@ fileSink?.SetFileName(edOutput.Text, null);
 
 ### Définir la clé
 
-`IVFCryptoConfig` reçoit la clé : `ApplyString` un mot de passe, `ApplyFile` n'importe quel fichier, `ApplyBinary` un tableau d'octets. Définissez-la dans `AddEncryptor`, juste après l'ajout des filtres ci-dessus et avant que `RenderStream` ne connecte le chiffreur. Avec une clé de licence, `IVFRegister.SetLicenseKey` enregistre le filtre et les avis de la version d'essai disparaissent.
+`IVFCryptoConfig` reçoit la clé : `ApplyString` un mot de passe, `ApplyFile` n'importe quel fichier, `ApplyBinary` un tableau d'octets. Définissez-la dans `AddEncryptor`, juste après l'ajout des filtres ci-dessus et avant que `RenderStream` ne connecte le chiffreur. Avec une clé de licence, `IVFRegister.SetLicenseKey` enregistre le filtre et les avis de la version d'essai disparaissent. Définissez la même clé de licence sur l'encodeur H.264 (`videoEncFilter`) également.
 
 ```csharp
 IVFRegister reg = muxFilter as IVFRegister;

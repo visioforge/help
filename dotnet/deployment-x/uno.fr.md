@@ -110,8 +110,8 @@ Ajoutez les paquets suivants à votre projet :
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.22]"/>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.24]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.24]"/>
 </ItemGroup>
 ```
 
@@ -123,8 +123,8 @@ Ajoutez les paquets redistribuables spécifiques à chaque plateforme à votre p
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.22]"/>
 </ItemGroup>
 ```
 
@@ -148,7 +148,7 @@ Vous devez également ajouter la bibliothèque de bindings Java. Clonez-la depui
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
 </ItemGroup>
 ```
 
@@ -156,7 +156,7 @@ Vous devez également ajouter la bibliothèque de bindings Java. Clonez-la depui
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-desktop')) and $([MSBuild]::IsOSPlatform('osx'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.24]"/>
 </ItemGroup>
 ```
 
@@ -217,14 +217,14 @@ Voici un exemple complet de fichier `.csproj` pour une application Uno Platform 
   
   <!-- Références principales VisioForge -->
   <ItemGroup>
-    <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.22]"/>
-    <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.22]"/>
+    <PackageReference Include="VisioForge.DotNet.Core.UI.Uno" Version="[2026.12.24]"/>
+    <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.24]"/>
   </ItemGroup>
   
   <!-- Plateforme Windows -->
   <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
-    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.22]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.22]"/>
   </ItemGroup>
   
   <!-- Plateforme Android -->
@@ -235,12 +235,12 @@ Voici un exemple complet de fichier `.csproj` pour une application Uno Platform 
   
   <!-- Plateforme iOS -->
   <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
   </ItemGroup>
   
   <!-- Plateforme macOS Desktop -->
   <ItemGroup Condition="$(TargetFramework.Contains('-desktop')) and $([MSBuild]::IsOSPlatform('osx'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.24]"/>
   </ItemGroup>
   
   <!-- Plateforme Linux Desktop -->

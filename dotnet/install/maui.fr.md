@@ -208,7 +208,7 @@ Ajoutez le paquet spécifique à iOS à votre projet :
   <!-- La version du redistribuable iOS est volontairement en retard sur celle du SDK - elle suit
        le rythme de reconstruction de GStreamer-iOS, pas celui du wrapper. Ne l'alignez pas sur
        VisioForge.DotNet.* ; il n'existe pas de version 2026.x sur nuget.org. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
 </ItemGroup>
 ```
 
@@ -259,7 +259,7 @@ Ajoutez le paquet redistribuable macOS - celui que les applications macOS utilis
 ```xml
 <!-- Custom NuGet package and target code for maccatalyst to copy NuGet redist files to app file -->
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.24]" />
 </ItemGroup>
 ```
 

@@ -36,6 +36,8 @@ Pour les applications construites avec la configuration AnyCPU, vous devez dépl
 
 ## Vue d'ensemble des options de déploiement
 
+Déployez les filtres fournis avec votre version du SDK, depuis ses paquets ou installateurs redistribuables. Avec un filtre d'une autre version, le SDK affiche le filigrane d'essai ou un message d'essai, même avec une licence valide.
+
 Le SDK propose trois approches principales de déploiement :
 
 1. **Paquets NuGet** : la méthode la plus simple, ne nécessitant pas de privilèges administratifs

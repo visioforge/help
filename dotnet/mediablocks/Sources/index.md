@@ -19,6 +19,7 @@ primary_api_classes:
   - MediaBlocksPipeline
   - AudioRendererBlock
   - UniversalSourceBlock
+  - PlaylistSourceBlock
   - DeviceEnumerator
   - AndroidUVCSourceBlock
 
@@ -696,6 +697,124 @@ await pipeline.StartAsync();
 Windows, macOS, Linux, iOS, Android.
 
 
+### Playlist Source Block
+
+`PlaylistSourceBlock` plays a list of files as one continuous video and audio stream. The first frame of a file follows the last frame of the one before it, with no black or repeated frame between them and no gap in the audio. The output can be shown, recorded or streamed like the output of a single file.
+
+#### Block info
+
+Name: PlaylistSourceBlock.
+
+| Pin direction | Media type | Pins count |
+| --- | :---: | :---: |
+| Output video | Uncompressed video | 1 |
+| Output audio | Uncompressed audio | 1 |
+
+#### Settings
+
+`PlaylistSourceSettings`:
+
+- `Items`: the list of `PlaylistItem` objects, in playing order. After the start, change the list through the block.
+- `Loop` (bool, default `false`): start again after the last item. To repeat the list, use this property and not `Loop` of the pipeline.
+- `VideoStream`, `AudioStream` (bool, default `true`): set one to `false` to have no such output.
+- `VideoInfo`, `AudioInfo` (default `null`): the output format. When not set, it is the format of the first item that has the stream. In a long list where no item has audio, every file is looked at before the start: set `AudioInfo`, or `AudioStream` to `false`, to start sooner.
+- `PrerollTime` (default 5 seconds): how long before the end of an item the next one is opened. Raise it for files on a slow server.
+
+`PlaylistItem` has `FileNameOrUrl`, or `Source` with full `UniversalSourceSettings`, and optional `Start` and `Stop` positions, which are exact to the frame. `Id` and `Name` are for your application.
+
+#### The sample pipeline
+
+```mermaid
+graph LR;
+    PlaylistSourceBlock-->VideoRendererBlock;
+    PlaylistSourceBlock-->AudioRendererBlock;
+```
+
+#### Sample code
+
+```csharp
+var pipeline = new MediaBlocksPipeline();
+
+// The first item sets the output format.
+var settings = new PlaylistSourceSettings
+{
+    Items =
+    {
+        new PlaylistItem("intro.mp4"),
+        new PlaylistItem("interview.mov", start: TimeSpan.FromSeconds(10), stop: TimeSpan.FromSeconds(70)),
+        new PlaylistItem("https://example.com/outro.mp4"),
+    },
+    Loop = false,
+};
+
+var playlist = new PlaylistSourceBlock(settings);
+playlist.OnItemStarted += (s, e) => Console.WriteLine($"Playing {e.Index}: {e.Item.FileNameOrUrl}");
+playlist.OnItemError += (s, e) => Console.WriteLine($"Skipped {e.Item.FileNameOrUrl}: {e.Message}");
+
+var videoRenderer = new VideoRendererBlock(pipeline, VideoView1);
+pipeline.Connect(playlist.VideoOutput, videoRenderer.Input);
+
+var audioRenderer = new AudioRendererBlock();
+pipeline.Connect(playlist.AudioOutput, audioRenderer.Input);
+
+await pipeline.StartAsync();
+```
+
+Control it while it plays:
+
+```csharp
+await playlist.NextAsync();
+await playlist.GoToAsync(0);
+await playlist.SeekAsync(TimeSpan.FromSeconds(30)); // position in the file of the current item
+
+playlist.Insert(1, new PlaylistItem("breaking-news.mp4"));
+playlist.RemoveAt(2);
+playlist.Loop = true;
+```
+
+`NextAsync`, `PreviousAsync`, `GoToAsync` and `SeekAsync` return `true` once the new item or position is ready. The current item plays until then, and so does what the renderer has already buffered, so the change is seen up to about a second later. `CurrentItem`, `CurrentIndex`, `ItemPosition` and `ItemDuration` tell what is playing.
+
+#### Files of different formats
+
+All items are converted to one size, frame rate and audio format. A picture of another shape gets black bars. An item without video plays black, an item without audio plays silence. When the audio and the video of an item differ in length by more than 100 ms, the item plays to the end of the longer one.
+
+To choose the format yourself, set it before the start:
+
+```csharp
+settings.VideoInfo = new VideoFrameInfoX(1920, 1080, VideoFormatX.NV12, new VideoFrameRate(30));
+settings.AudioInfo = new AudioInfoX(AudioFormatX.S16LE, 48000, 2);
+```
+
+Set both for a synchronous `Start()`, which cannot open a file to learn the format. `StartAsync()` does not need them.
+
+!!! warning "Lists without audio"
+
+    When no item has audio and `AudioInfo` is not set, the audio output ends at once and the pipeline logs a warning. Playback works, but an MP4 file recorded with that output connected has an empty audio track, and many tools cannot open it. Set `AudioInfo` to record a silent track, or `AudioStream` to `false`. The same applies to `VideoInfo` and `VideoStream`.
+
+#### Files that cannot be played
+
+An item that cannot be opened, or that breaks off, raises `OnItemError` and is skipped. When no item can be opened, `StartAsync()` returns `false` and the pipeline raises `OnError`. `OnPlaylistCompleted` is raised at the end of the list.
+
+#### Limits
+
+- Live sources are not supported.
+- `PauseOnStop` of the pipeline is not supported: the start fails with an error. To play the list again, start the pipeline again.
+- `Start`, `Stop` and `SeekAsync` need a source that can seek. A link to a server without byte ranges, or to an MKV or WebM file without an index (a live or browser recording, for example), may play only as a whole file; with a range it cannot seek to, it is reported and skipped.
+- Two items are open at the same time near a cut, so the device needs to decode two files at once. On a phone with a single hardware decoder the next file may be decoded in software or be skipped.
+- HDR is not converted to SDR: do not mix the two in one list.
+- Frames pass through system memory. A 4K 60 fps file takes more CPU time than with `UniversalSourceBlock`.
+- If the next file is not ready in time, the output pauses. A recording gets no gap.
+- On Windows, macOS and tvOS, MP3 files with a LAME tag join without silence. An MP3 without the tag, such as one written by ffmpeg, joins with about 40 ms of silence; use FLAC or WAV for a join without one.
+
+#### Sample applications
+
+- Playlist Demo (WPF), in the `Media Blocks SDK/WPF/CSharp/Playlist Demo` folder of the samples
+
+#### Platforms
+
+Windows, macOS, Linux, iOS, Android.
+
+
 ### Subtitle Source Block
 
 The Subtitle Source Block loads subtitles from a file and outputs them as a subtitle stream, which can then be overlaid on video or rendered separately.
@@ -901,7 +1020,7 @@ pipeline.Connect(source.AudioOutput, audioRenderer.Input);
 await pipeline.StartAsync();
 ```
 
-The block decodes with GStreamer's `decodebin3`. Set `UseLegacyDecodeBin = true` before starting the pipeline to use the legacy `decodebin` instead. `MediaPlayerCoreX` takes the same switch as `StreamSourceSettings.UseLegacyDecodeBin`.
+The block decodes with GStreamer's `decodebin3`. Set `UseLegacyDecodeBin = true` before starting the pipeline to use the legacy `decodebin` instead. `MediaPlayerCoreX` takes the same switch as `StreamSourceSettings.UseLegacyDecodeBin`. With `decodebin3`, the player can switch audio and video tracks during playback (`Audio_Stream_Select`, `Video_Stream_Select`). With the legacy `decodebin`, these methods return `false`.
 
 #### Platforms
 

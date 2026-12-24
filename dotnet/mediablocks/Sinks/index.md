@@ -706,7 +706,7 @@ Windows, macOS, Linux, iOS, Android.
 
 WAV (Waveform Audio File Format) is an audio file format standard developed by IBM and Microsoft for storing audio bitstreams on PCs. It is the main format used on Windows systems for raw and typically uncompressed audio.
 
-The sink takes its destination either as a filename argument or as a `WAVSinkSettings` object, which is also the form a saved pipeline document carries. Sample format comes from the upstream `AudioConverterBlock` settings.
+The sink takes its destination either as a filename argument or as a `WAVSinkSettings` object, which is also the form a saved pipeline document carries. It accepts raw audio in any sample format, channel count and layout; planar audio is converted to interleaved. The WAV file keeps the input sample format where WAV supports it; other raw formats are converted to the nearest one WAV takes. To record in a different sample format, sample rate or channel count, put an `AudioResamplerBlock` with `AudioResamplerSettings(format, sampleRate, channels)` in front of the sink.
 
 #### Block info
 
@@ -715,8 +715,6 @@ Name: WAVSinkBlock.
 | Pin direction | Media type | Pins count |
 | --- | :---: | :---: |
 | Input audio | audio/x-raw | one |
-| | audio/x-alaw | |
-| | audio/x-mulaw | |
 
 #### The sample pipeline
 

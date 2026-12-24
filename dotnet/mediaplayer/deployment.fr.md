@@ -46,6 +46,8 @@ Le moteur MediaPlayerCore est optimisé spécifiquement pour les environnements 
 
 ## Options de déploiement
 
+Déployez les filtres fournis avec votre version du SDK, depuis ses paquets ou installateurs redistribuables. Avec un filtre d'une autre version, le SDK affiche le filigrane d'essai ou un message d'essai, même avec une licence valide.
+
 Il existe trois méthodes principales pour déployer les composants Media Player SDK .NET :
 
 1. Utilisation des paquets NuGet (recommandé pour la plupart des scénarios)

@@ -23,6 +23,8 @@ Le déploiement d'applications construites avec la bibliothèque TVFMediaPlayer 
 
 Avant de déployer votre application, il est crucial de comprendre les dépendances de la bibliothèque TVFMediaPlayer. La bibliothèque repose sur plusieurs composants centraux, notamment des runtimes de base, des codecs spécifiques (comme FFMPEG ou VLC pour certaines sources), et les redistribuables Microsoft Visual C++. La méthode de déploiement que vous choisirez déterminera comment ces dépendances sont gérées.
 
+Déployez les filtres fournis avec votre version de la bibliothèque, depuis ses installateurs redistribuables. Avec un filtre d'une autre version, le composant affiche le filigrane d'essai ou un message d'essai, même avec une licence valide.
+
 ### Composants centraux
 
 * **Bibliothèque de base :** contient le moteur essentiel et les filtres DirectShow pour les fonctionnalités de lecture de base.

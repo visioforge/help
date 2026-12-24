@@ -104,6 +104,7 @@ Les [Blocs de source](Sources/index.md) ingèrent les médias depuis des caméra
 - [Traitement vidéo](VideoProcessing/index.md) — Redimensionnement, rognage, rotation, correction colorimétrique, désentrelacement, effets
 - [Rendu vidéo](VideoRendering/index.md) — Afficher la vidéo dans des contrôles WinForms, WPF, MAUI et Avalonia
 - [Compositeur de vidéo en direct](LiveVideoCompositor/index.md) — Mixage et composition multi-source
+- [Sous-titres codés](ClosedCaptions/index.md) — Lire les sous-titres CEA-608/708 en texte, SRT ou VTT, les incruster dans la vidéo, écrire des sous-titres SCC ou SRT en H.264/H.265
 
 ### IA et vision par ordinateur
 

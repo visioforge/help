@@ -136,12 +136,12 @@ public interface IVFVirtualCameraSink
     /// <param name="license">License key string ("TRIAL" for trial version)</param>
     /// <returns>HRESULT (0 for success)</returns>
     [PreserveSig]
-    int set_license([MarshalAs(UnmanagedType.LPStr)] string license);
+    int set_license([MarshalAs(UnmanagedType.LPWStr)] string license);
 }
 ```
 
-!!! note "Native C++/Delphi take ANSI; the SDK's bundled C# demo uses LPWStr"
-    The native `IVFVirtualCameraSink::set_license` parameter is `LPCSTR` (ANSI) in C++ and `PAnsiChar` in Delphi. The C# demo wrapper bundled with the SDK declares `[MarshalAs(UnmanagedType.LPWStr)]` — a known marshaling discrepancy in the demo. Pure-ASCII license keys (e.g., `"TRIAL"`, hex-encoded license strings) round-trip cleanly either way; if you need to match the native ABI exactly, use `LPStr` as shown above.
+!!! note "The license key is a wide string"
+    `IVFVirtualCameraSink::set_license` takes an `LPCWSTR` in C++, a `PWideChar` in Delphi and `UnmanagedType.LPWStr` in C#. If your code declares it with an ANSI string (`LPCSTR`, `PAnsiChar`, `LPStr`), the call returns success, but the filter does not recognize the key and the picture keeps the trial mark.
 
 **Usage Example (C#)**:
 
@@ -177,10 +177,10 @@ DECLARE_INTERFACE_(IVFVirtualCameraSink, IUnknown)
     /// <summary>
     /// Sets the license key for the virtual camera sink filter.
     /// </summary>
-    /// <param name="license">License key ANSI string ("TRIAL" for trial version)</param>
+    /// <param name="license">License key, wide string ("TRIAL" for trial version)</param>
     /// <returns>HRESULT (S_OK for success)</returns>
     STDMETHOD(set_license) (THIS_
-        LPCSTR license
+        LPCWSTR license
         ) PURE;
 };
 ```
@@ -201,8 +201,8 @@ if (SUCCEEDED(hr))
     hr = pSinkFilter->QueryInterface(IID_IVFVirtualCameraSink, (void**)&pSinkIntf);
     if (SUCCEEDED(hr))
     {
-        // Set license — LPCSTR (ANSI), not wide string
-        hr = pSinkIntf->set_license("YOUR-LICENSE-KEY"); // or "TRIAL"
+        // Set license: LPCWSTR (wide string)
+        hr = pSinkIntf->set_license(L"YOUR-LICENSE-KEY"); // or L"TRIAL"
         pSinkIntf->Release();
     }
 }
@@ -227,9 +227,9 @@ type
     /// <summary>
     /// Sets the license key for the virtual camera sink filter.
     /// </summary>
-    /// <param name="license">License key ANSI string ('TRIAL' for trial version)</param>
+    /// <param name="license">License key, wide string ('TRIAL' for trial version)</param>
     /// <returns>HRESULT (S_OK for success)</returns>
-    function set_license(license: PAnsiChar): HRESULT; stdcall;
+    function set_license(license: PWideChar): HRESULT; stdcall;
   end;
 ```
 
@@ -248,8 +248,8 @@ begin
     // Query interface
     if Succeeded(SinkFilter.QueryInterface(IID_IVFVirtualCameraSink, SinkIntf)) then
     begin
-      // Set license — PAnsiChar (ANSI string)
-      SinkIntf.set_license(PAnsiChar(AnsiString('YOUR-LICENSE-KEY'))); // or AnsiString('TRIAL')
+      // Set license: PWideChar (wide string)
+      SinkIntf.set_license('YOUR-LICENSE-KEY'); // or 'TRIAL'
       SinkIntf := nil;
     end;
   end;

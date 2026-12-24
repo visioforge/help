@@ -67,6 +67,8 @@ The setup process varies slightly depending on whether you're using our newer X-
     
     The X-engines architecture automatically enables audio sample grabbing when you subscribe to this event, with no additional configuration required.
     
+    Subscribe `OnAudioFrameBuffer` before you call `StartAsync` or `Start`. The audio sample grabber is added to the pipeline when capture starts, so a handler subscribed after Start receives audio only when the grabber is already in the pipeline (another handler was subscribed before Start). Otherwise the event does not fire in that session, and `VideoCaptureCoreX` logs a warning.
+    
 
 === "Classic engines"
 

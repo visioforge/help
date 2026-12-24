@@ -132,10 +132,38 @@ public string GetFilename()
 public void SetFilename(string filename)
 ```
 
-Estos métodos gestionan el URI del objeto S3:
+Estos métodos gestionan el objeto que se escribe en S3:
 
-- `GetFilename()`: Devuelve el URI S3 actual
-- `SetFilename(string filename)`: Establece el URI S3 para la salida
+- `GetFilename()`: Devuelve el URI S3 actual, con la región, el bucket y la clave del objeto
+- `SetFilename(string filename)`: Establece el objeto, como un URI completo `s3://region/bucket/key` o como una clave de objeto: en la región y el bucket del `Uri` actual cuando el sink lo acepta como un URI `s3://region/bucket/key` con clave, o si no en el bucket indicado en `AWSS3SinkSettings.Bucket`. Un `filename` nulo o vacío borra el URI, y el destino se forma con `Region`, `Bucket` y `Key`.
+
+### Un objeto por grabación
+
+Una salida de captura separada (`autostart: false`) toma el nombre del objeto de `StartCaptureAsync`, de modo que cada grabación va a su propio objeto:
+
+```csharp
+videoCapture.Outputs_Add(s3Output, autostart: false);
+await videoCapture.StartAsync();
+
+await videoCapture.StartCaptureAsync(0, "camera1/2026-12-23-0900.mp4");
+// grabe y luego detenga la salida
+await videoCapture.StopCaptureAsync(0);
+
+await videoCapture.StartCaptureAsync(0, "camera1/2026-12-23-1000.mp4");
+// grabe y luego detenga la salida
+await videoCapture.StopCaptureAsync(0);
+```
+
+El nombre puede darse de dos formas:
+
+- un URI completo `s3://region/bucket/key`, por ejemplo `s3://eu-west-1/recordings/camera1.mp4`. La región va primero, a diferencia de la forma `s3://bucket/key` que muestra la consola de AWS.
+- una clave de objeto: en la región y el bucket del `Uri` actual cuando el sink lo acepta como un URI `s3://region/bucket/key` con clave, o si no en el bucket indicado en `AWSS3SinkSettings.Bucket`, por ejemplo `camera1/2026-12-23-0900.mp4`. Un `Uri` actual que el sink acepta tiene prioridad sobre `Bucket`.
+
+Una clave de objeto se codifica en porcentaje: los espacios, `/` y los caracteres especiales se codifican automáticamente. En la forma de URI se rechaza un `?` o `#` sin codificar: escríbalos como `%3F` y `%23`. El sink rechaza un nombre que no sea ninguna de las dos formas, o una clave de objeto cuando no hay ni un bucket ni un `Uri` utilizable: `StartCaptureAsync` devuelve `false` y `OnError` indica las formas esperadas.
+
+Si el nombre que se pasa a `StartCaptureAsync` es nulo o vacío, se mantiene el destino actual: el último nombre usado o, si aún no se usó ninguno, el `Uri` configurado, o `Region`, `Bucket` y `Key`. Un objeto que ya existe con el mismo nombre se sobrescribe.
+
+Un `Uri` definido directamente en la configuración que el sink no puede interpretar, como `s3://bucket/key` sin región, se ignora cuando `Bucket` y `Key` están definidos: el objeto va a `Region`, `Bucket` y `Key`, y la misma `Key` sobrescribe el objeto anterior. Este respaldo solo registra un aviso cuando `Debug_Mode` está activado.
 
 ### Soporte de codificadores
 

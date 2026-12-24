@@ -415,5 +415,7 @@ El evento `OnVideoFrameBuffer` es más rápido y proporciona el puntero de memor
 
 5. Al usar `OnVideoFrameSKBitmap`, seleccione RGBA o BGRA como el formato del cuadro al crear el VideoSampleGrabberBlock.
 
+6. Suscríbase a los eventos de cuadros antes de iniciar la captura (motores X). `VideoCaptureCoreX` agrega el sample grabber cuando se ejecuta `StartAsync` o `Start`. Un controlador suscrito después de Start recibe cuadros solo cuando el sample grabber ya está en la canalización, por ejemplo con `Snapshot_Grabber_Enabled = true` o con otro controlador de cuadros suscrito antes de Start. De lo contrario, el evento no se dispara en esa sesión y `VideoCaptureCoreX` registra una advertencia que indica que hay que suscribirse antes de Start.
+
 ---
 Visite nuestra página de [GitHub](https://github.com/visioforge/.Net-SDK-s-samples) para obtener más ejemplos de código.

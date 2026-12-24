@@ -210,6 +210,8 @@ motionDetector.DetectorType = MotionDetectorType.CustomFrameDifference;
 
     Los handlers corren en un hilo worker — marshal al hilo UI antes de actualizar controles.
 
+Para `VideoCaptureCoreX`, establezca `Motion_Detection` y suscríbase a `OnMotionDetection` antes de llamar a `StartAsync` o `Start`: el detector se crea cuando inicia la captura. Un controlador suscrito después de Start recibe eventos de movimiento solo cuando `Motion_Detection` se estableció antes de Start y el video sample grabber ya está en la canalización, por ejemplo con otro controlador de movimiento suscrito antes de Start o con `Snapshot_Grabber_Enabled = true`. De lo contrario, el evento no se dispara en esa sesión y `VideoCaptureCoreX` registra una advertencia.
+
 ## Aplicaciones Prácticas
 
 Las capacidades de detección de movimiento permiten a los desarrolladores crear potentes aplicaciones de procesamiento de video:

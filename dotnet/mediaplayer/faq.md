@@ -115,6 +115,22 @@ The current `VisioForge.DotNet.Core.UI.Avalonia` package is built for Avalonia 1
 
 ## Files and formats
 
+### How do I play a phone video that has a rotation tag?
+
+`MediaPlayerCore` reads the rotation tag (90, 180 or 270 degrees) and turns the picture upright before it reaches the video renderer, `Video_Resize`, video effects, `OnVideoFrameBitmap`, `OnVideoFrameBuffer` and snapshots. This is on by default and needs no code. For 90 and 270 degree clips the frame size is the upright one, so a 1920x1080 recording plays and reports as 1080x1920.
+
+If your application already rotates such files itself, for example with `VideoEffectRotate`, turn the automatic rotation off so the picture is not turned twice:
+
+```csharp
+player.Video_AutoRotate = false;
+```
+
+With `Source_FFMPEG_HWDecoder = FFMPEGHWDecoder.DXVA2Native` the clip plays unrotated, because the rotation filter cannot take that decoder's surfaces; a warning is written to the log.
+
+Two paths skip the rotation filter and let the renderer turn the picture: madVR playing behind LAV Splitter, and a Direct2D video window where your application set `RotationAngle` to 90, 180 or 270 (360 acts as 0; any other angle leaves the picture unrotated). The video window plays upright, but `Video_Resize`, video effects, `OnVideoFrameBitmap`, `OnVideoFrameBuffer` and snapshots still get the coded frame.
+
+The rotation tag is read from the file opened for playback. With `Info_UseLibMediaInfo = false`, or for video from memory, an encrypted file, a network stream or timeshift, the tag is not read and the clip plays unrotated.
+
 ### How do I play karaoke CDG files (MP3+G or ZIP) with pitch shifting?
 
 `MediaPlayerCoreX` opens them with `CDGSourceSettings`, for a CDG and audio file pair or a ZIP archive that contains both:

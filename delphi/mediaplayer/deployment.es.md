@@ -23,6 +23,8 @@ El despliegue de aplicaciones construidas con la biblioteca TVFMediaPlayer requi
 
 Antes de desplegar su aplicación, es crucial entender las dependencias de la biblioteca TVFMediaPlayer. La biblioteca depende de varios componentes centrales, incluyendo runtimes base, códecs específicos (como FFMPEG o VLC para ciertas fuentes), y redistribuibles de Microsoft Visual C++. El método de despliegue que elija determinará cómo se manejan estas dependencias.
 
+Implemente los filtros que se incluyen con su versión de la biblioteca, desde sus instaladores redistribuibles. Con un filtro de otra versión, el componente muestra la marca de agua de prueba o un mensaje de prueba, incluso con una licencia válida.
+
 ### Componentes centrales
 
 * **Biblioteca base:** Contiene el motor esencial y filtros DirectShow para funcionalidad básica de reproducción.

@@ -79,6 +79,7 @@ Name: VideoRendererBlock
 | --- | :---: | :---: |
 | Input video | uncompressed video | one or more |
 | Input subtitle | text or subpicture subtitles | one (optional) |
+| Input second subtitle | text subtitles | one (optional) |
 
 ## Implementation Guide
 
@@ -139,6 +140,25 @@ if (fileSource.SubtitleOutput != null)
     pipeline.Connect(fileSource.SubtitleOutput, videoRenderer.SubtitleInput);
 }
 ```
+
+### Showing Two Subtitle Tracks
+
+`VideoRendererBlock` can draw a second text track at the top of the picture while the main one stays at the bottom, for example the film's own language and a translation. Set `SecondSubtitleEnabled`, then connect a subtitle output to `SecondSubtitleInput` or set a file in `SecondSubtitleExternalFile`. `SecondSubtitleSettings` has its own font, offset and `Color`.
+
+```csharp
+var outputs = fileSource.SubtitleOutputs;
+if (outputs.Count > 1)
+{
+    videoRenderer.SubtitleEnabled = true;
+    pipeline.Connect(outputs[0], videoRenderer.SubtitleInput);
+
+    videoRenderer.SecondSubtitleEnabled = true;
+    videoRenderer.SecondSubtitleSettings = new SecondSubtitleOverlaySettings { Color = SKColors.LightBlue };
+    pipeline.Connect(outputs[1], videoRenderer.SecondSubtitleInput);
+}
+```
+
+The second track must be text. An SSA/ASS track is drawn without its styling, and a bitmap track cannot be used. On Android an HDR video plays as SDR while the second track is on.
 
 ### Keeping the Last Frame After Stop
 

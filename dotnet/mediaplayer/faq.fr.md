@@ -115,6 +115,22 @@ Le paquet actuel `VisioForge.DotNet.Core.UI.Avalonia` est compilé pour Avalonia
 
 ## Fichiers et formats
 
+### Comment lire une vidéo de téléphone qui porte une balise de rotation ?
+
+`MediaPlayerCore` lit la balise de rotation (90, 180 ou 270 degrés) et redresse l'image avant qu'elle n'atteigne le moteur de rendu vidéo, `Video_Resize`, les effets vidéo, `OnVideoFrameBitmap`, `OnVideoFrameBuffer` et les instantanés. C'est activé par défaut et ne demande aucun code. Pour les clips à 90 et 270 degrés, la taille d'image est celle redressée : un enregistrement 1920x1080 est lu et signalé en 1080x1920.
+
+Si votre application redresse déjà ces fichiers elle-même, par exemple avec `VideoEffectRotate`, désactivez la rotation automatique pour que l'image ne soit pas tournée deux fois :
+
+```csharp
+player.Video_AutoRotate = false;
+```
+
+Avec `Source_FFMPEG_HWDecoder = FFMPEGHWDecoder.DXVA2Native`, le clip est lu sans rotation, car le filtre de rotation n'accepte pas les surfaces de ce décodeur ; un avertissement est écrit dans le journal.
+
+Deux cas se passent du filtre de rotation et laissent le moteur de rendu vidéo tourner l'image : madVR avec LAV Splitter, et une fenêtre vidéo Direct2D où votre application a fixé `RotationAngle` à 90, 180 ou 270 (360 vaut 0 ; tout autre angle ne tourne pas l'image). La fenêtre vidéo affiche l'image redressée, mais `Video_Resize`, les effets vidéo, `OnVideoFrameBitmap`, `OnVideoFrameBuffer` et les instantanés reçoivent encore l'image encodée.
+
+La balise de rotation est lue dans le fichier ouvert pour la lecture. Avec `Info_UseLibMediaInfo = false`, ou pour une vidéo venant de la mémoire, d'un fichier chiffré, d'un flux réseau ou du timeshift, la balise n'est pas lue et le clip est lu sans rotation.
+
 ### Comment lire des fichiers karaoké CDG (MP3+G ou ZIP) avec changement de hauteur ?
 
 `MediaPlayerCoreX` les ouvre avec `CDGSourceSettings`, pour une paire de fichiers CDG et audio ou pour une archive ZIP contenant les deux :

@@ -706,7 +706,7 @@ Windows, macOS, Linux, iOS, Android.
 
 WAV (Waveform Audio File Format) est un standard de format de fichier audio développé par IBM et Microsoft pour stocker des flux audio sur PC. C'est le format principal utilisé sur les systèmes Windows pour l'audio brut et typiquement non compressé.
 
-Le puits reçoit sa destination soit comme argument de nom de fichier, soit comme un objet `WAVSinkSettings`, qui est aussi la forme que porte un document de pipeline enregistré. Le format des échantillons provient des paramètres du `AudioConverterBlock` en amont.
+Le puits reçoit sa destination soit comme argument de nom de fichier, soit comme un objet `WAVSinkSettings`, qui est aussi la forme que porte un document de pipeline enregistré. Il accepte l'audio brut dans n'importe quel format d'échantillons, nombre de canaux et disposition ; l'audio non entrelacé est converti en entrelacé. Le fichier WAV conserve le format d'échantillons de l'entrée lorsque WAV le prend en charge ; les autres formats bruts sont convertis au plus proche que WAV accepte. Pour enregistrer dans un autre format d'échantillons, une autre fréquence d'échantillonnage ou un autre nombre de canaux, placez un `AudioResamplerBlock` avec `AudioResamplerSettings(format, sampleRate, channels)` devant le puits.
 
 #### Informations sur le bloc
 
@@ -715,8 +715,6 @@ Nom : WAVSinkBlock.
 | Direction du pin | Type de média | Nombre de pins |
 | --- | :---: | :---: |
 | Audio en entrée | audio/x-raw | un |
-| | audio/x-alaw | |
-| | audio/x-mulaw | |
 
 #### Exemple de pipeline
 

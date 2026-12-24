@@ -132,10 +132,38 @@ public string GetFilename()
 public void SetFilename(string filename)
 ```
 
-These methods manage the URI of the S3 object:
+These methods manage the object written to S3:
 
-- `GetFilename()`: Returns the current S3 URI
-- `SetFilename(string filename)`: Sets the S3 URI for the output
+- `GetFilename()`: Returns the current S3 URI, including the region, bucket and object key
+- `SetFilename(string filename)`: Sets the object, as a full `s3://region/bucket/key` URI or as an object key: in the region and bucket of the current `Uri` when the sink accepts it as an `s3://region/bucket/key` URI with a key, otherwise in the bucket set in `AWSS3SinkSettings.Bucket`. A null or empty `filename` clears the URI, and the target is built from `Region`, `Bucket` and `Key`.
+
+### One Object per Recording
+
+A separate capture output (`autostart: false`) takes the object name from `StartCaptureAsync`, so every recording goes to its own object:
+
+```csharp
+videoCapture.Outputs_Add(s3Output, autostart: false);
+await videoCapture.StartAsync();
+
+await videoCapture.StartCaptureAsync(0, "camera1/2026-12-23-0900.mp4");
+// record, then stop the output
+await videoCapture.StopCaptureAsync(0);
+
+await videoCapture.StartCaptureAsync(0, "camera1/2026-12-23-1000.mp4");
+// record, then stop the output
+await videoCapture.StopCaptureAsync(0);
+```
+
+The name can be given in two forms:
+
+- a full `s3://region/bucket/key` URI, for example `s3://eu-west-1/recordings/camera1.mp4`. The region comes first, unlike the `s3://bucket/key` form shown in the AWS console.
+- an object key: in the region and bucket of the current `Uri` when the sink accepts it as an `s3://region/bucket/key` URI with a key, otherwise in the bucket set in `AWSS3SinkSettings.Bucket`, for example `camera1/2026-12-23-0900.mp4`. A current `Uri` the sink accepts takes precedence over `Bucket`.
+
+A plain object key is percent-encoded: spaces, `/` and special characters are encoded for you. In the URI form, a raw `?` or `#` is refused: write them as `%3F` and `%23`. The sink refuses a name that is neither form, or an object key when neither a bucket nor a usable `Uri` is set: `StartCaptureAsync` returns `false` and `OnError` names the expected forms.
+
+A null or empty name passed to `StartCaptureAsync` keeps the current target: the last name used or, if none was used yet, the configured `Uri`, or `Region`, `Bucket` and `Key`. An existing object with the same name is overwritten.
+
+A `Uri` set directly in the settings that the sink cannot parse, such as `s3://bucket/key` without a region, is ignored when `Bucket` and `Key` are both set: the object goes to `Region`, `Bucket` and `Key`, and the same `Key` overwrites the previous object. This fallback logs a warning only when `Debug_Mode` is enabled.
 
 ### Encoder Support
 

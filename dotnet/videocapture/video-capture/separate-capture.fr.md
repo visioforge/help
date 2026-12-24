@@ -162,6 +162,8 @@ Il existe deux approches principales pour implémenter cette fonctionnalité sel
     await VideoCapture1.StartAsync();
     ```
     
+    Si la source vidéo ou audio ne peut pas être connectée à la capture séparée, `StartAsync` renvoie `false`, l'aperçu ne s'affiche pas et `OnError` en donne la raison. Par exemple, avec `SeparateCapture_GMFMode = false`, une source RGB comme la capture d'écran exige une largeur d'image divisible par 16.
+    
     #### Étape 5 : démarrer la capture lorsque nécessaire
     
     Lorsque vous souhaitez commencer l'enregistrement, démarrez le processus de capture séparée :

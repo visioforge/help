@@ -97,7 +97,7 @@ dotnet restore
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.24]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.22]"/>
   
   <!-- Opcional: Integración con MongoDB -->

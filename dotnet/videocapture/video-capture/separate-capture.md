@@ -162,6 +162,8 @@ There are two main approaches to implementing this functionality depending on wh
     await VideoCapture1.StartAsync();
     ```
     
+    If the video or audio source cannot be connected to separate capture, `StartAsync` returns `false`, no preview appears, and `OnError` gives the reason. For example, with `SeparateCapture_GMFMode = false`, an RGB source such as a screen capture needs a frame width divisible by 16.
+    
     #### Step 5: Start Capture When Needed
     
     When you want to begin recording, start the separate capture process:

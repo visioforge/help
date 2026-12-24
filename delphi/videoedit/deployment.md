@@ -26,6 +26,8 @@ primary_api_classes:
 
 The TVFVideoEdit library provides powerful video editing capabilities for your Delphi and ActiveX applications. This guide explains how to properly deploy all necessary components to ensure your application functions correctly on end-user systems without requiring the full development framework.
 
+Deploy the filters that ship with your library version, from its redist installers. With a filter from another release, the component shows the trial mark or a trial message, even with a valid license.
+
 ## Deployment Options
 
 You have two primary methods for deploying the TVFVideoEdit library components: automatic installers or manual installation. Each approach has specific advantages depending on your distribution requirements.

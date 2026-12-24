@@ -68,9 +68,43 @@ Cela crée une sortie MXF valide avec les paramètres d'encodage par défaut. L'
 
 ## Options d'encodage vidéo pour MXF
 
-La qualité et la compatibilité de votre sortie MXF dépendent largement du choix de votre encodeur vidéo. `MXFOutput` prend des encodeurs H.264, matériels ou logiciels, pour équilibrer performance, qualité et compatibilité. Pour des options de configuration détaillées, consultez la [documentation de l'encodeur H.264](../video-encoders/h264.md).
+La qualité et la compatibilité de votre sortie MXF dépendent largement du choix de votre encodeur vidéo. Pour le H.264, `MXFOutput` prend des encodeurs matériels et logiciels, pour équilibrer performance, qualité et compatibilité. Pour des options de configuration détaillées, consultez la [documentation de l'encodeur H.264](../video-encoders/h264.md).
 
 > Les propriétés `Bitrate` des encodeurs vidéo dans l'espace de noms X sont en **Kbps** (donc 8000 = 8 Mbps). Ne passez pas une valeur en bits par seconde bruts.
+
+### Encodeur par défaut selon le type de flux
+
+Si vous n'indiquez pas d'encodeur vidéo, `VideoCaptureCoreX` enregistre avec l'encodeur par défaut du `videoStreamType` que vous avez passé :
+
+| `MXFVideoStreamType` | Encodeur vidéo par défaut |
+|---|---|
+| `H264` | Encodeur H.264 du GPU s'il y en a un, sinon OpenH264 |
+| `MPEG2` | `MPEG2VideoEncoderSettings` |
+| `MPEG4` | `MPEG4VideoEncoderSettings` |
+| `MPEG1` | aucun ; utilisez `CustomVideoEncoderSettings("avenc_mpeg1video")` |
+| `JPEG2000` | aucun ; utilisez `CustomVideoEncoderSettings("openjpegenc")` |
+| `DV`, `RGB_YUV_Uncompressed`, `DNxHD` | aucun ; le SDK n'a pas d'encodeur pour ce type en MXF |
+
+Pour un type sans encodeur par défaut, `StartAsync` renvoie `false` et `OnError` indique quoi configurer. `CustomVideoEncoderSettings` se trouve dans l'espace de noms `VisioForge.Core.Types.X.VideoEncoder` :
+
+```csharp
+var mxfOutput = new MXFOutput(
+    filename: "output.mxf",
+    videoStreamType: MXFVideoStreamType.MPEG1,
+    videoEnc: new CustomVideoEncoderSettings("avenc_mpeg1video"));
+```
+
+Le MPEG-1 n'accepte que des fréquences d'images standard, comme 24, 25, 29,97, 30, 50 et 60 fps. Si votre source en utilise une autre, par exemple 20 fps, convertissez-la d'abord :
+
+```csharp
+mxfOutput.CustomVideoProcessor = new VideoRateBlock(new VideoFrameRate(25));
+```
+
+`VideoCaptureCoreX` libère ce bloc et vide la propriété à l'arrêt de l'enregistrement : affectez un nouveau `VideoRateBlock` avant chaque `StartAsync`.
+
+Les encodeurs MPEG-1, MPEG-2 et MPEG-4 viennent de FFmpeg. Sous Windows, ajoutez le package `VisioForge.CrossPlatform.Libav.Windows.x64` (ou `.x86`, `.arm64`). Sans lui, une sortie `MPEG2` ou `MPEG4` avec l'encodeur par défaut ne démarre pas : `StartAsync` renvoie `false` et `OnError` indique le package. L'encodeur JPEG 2000 tourne sur le CPU : vérifiez qu'il suit la taille et la fréquence d'images dont vous avez besoin.
+
+`VideoEditCoreX` n'écrit que de la vidéo H.264 en MXF.
 
 ### Encodeurs accélérés matériellement
 
@@ -136,7 +170,7 @@ mxfOutput.Video = openH264Settings;
 
 ### HEVC/H.265
 
-Le multiplexeur MXF n'a pas d'entrée HEVC : `MXFOutput` prend uniquement des encodeurs H.264. Utilisez [MP4](mp4.md) ou [MKV](mkv.md) si vous avez besoin de HEVC.
+Le multiplexeur MXF n'a pas d'entrée HEVC. Utilisez [MP4](mp4.md) ou [MKV](mkv.md) si vous avez besoin de HEVC.
 
 ## Encodage audio pour les fichiers MXF
 

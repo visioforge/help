@@ -115,6 +115,22 @@ El paquete actual `VisioForge.DotNet.Core.UI.Avalonia` está compilado para Aval
 
 ## Archivos y formatos
 
+### ¿Cómo reproduzco un video de teléfono que tiene una etiqueta de rotación?
+
+`MediaPlayerCore` lee la etiqueta de rotación (90, 180 o 270 grados) y endereza la imagen antes de que llegue al renderizador de video, a `Video_Resize`, a los efectos de video, a `OnVideoFrameBitmap`, a `OnVideoFrameBuffer` y a las instantáneas. Está activado de forma predeterminada y no requiere código. En los clips de 90 y 270 grados, el tamaño de fotograma es el enderezado, así que una grabación de 1920x1080 se reproduce e informa como 1080x1920.
+
+Si su aplicación ya gira esos archivos por sí misma, por ejemplo con `VideoEffectRotate`, desactive la rotación automática para que la imagen no se gire dos veces:
+
+```csharp
+player.Video_AutoRotate = false;
+```
+
+Con `Source_FFMPEG_HWDecoder = FFMPEGHWDecoder.DXVA2Native`, el clip se reproduce sin girar, porque el filtro de rotación no acepta las superficies de ese decodificador; se escribe una advertencia en el registro.
+
+Dos rutas se saltan el filtro de rotación y dejan que el renderizador gire la imagen: madVR con LAV Splitter y una ventana de video Direct2D en la que su aplicación establece `RotationAngle` en 90, 180 o 270 (360 equivale a 0; cualquier otro ángulo deja la imagen sin girar). La ventana de video se ve enderezada, pero `Video_Resize`, los efectos de video, `OnVideoFrameBitmap`, `OnVideoFrameBuffer` y las instantáneas siguen recibiendo el fotograma codificado.
+
+La etiqueta de rotación se lee del archivo que se abre para la reproducción. Con `Info_UseLibMediaInfo = false`, o en video desde memoria, un archivo cifrado, un flujo de red o timeshift, la etiqueta no se lee y el clip se reproduce sin girar.
+
 ### ¿Cómo reproduzco archivos de karaoke CDG (MP3+G o ZIP) con cambio de tono?
 
 `MediaPlayerCoreX` los abre con `CDGSourceSettings`, para un par de archivos CDG y de audio o para un archivo ZIP que contenga ambos:

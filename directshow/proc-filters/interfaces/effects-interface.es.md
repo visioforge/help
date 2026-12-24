@@ -253,7 +253,7 @@ public interface IVFResize
     int put_ResizeMode([In] VFResizeMode mode, [In] bool letterbox);
 
     /// <summary>
-    /// Sets crop coordinates.
+    /// Sets the crop margins: the pixels to cut from each edge.
     /// </summary>
     [PreserveSig]
     int put_Crop([In] uint left, [In] uint top, [In] uint right, [In] uint bottom);
@@ -276,9 +276,11 @@ public interface IVFResize
 ```csharp
 public enum VFResizeMode
 {
-    rmStretch = 0,      // Stretch to fit (may distort)
-    rmLetterbox = 1,    // Maintain aspect ratio with letterbox
-    rmCrop = 2          // Crop to fit
+    CropOnly = 0,           // Crop without scaling
+    NearestNeighbor = 1,    // Nearest neighbor: fastest, lowest quality
+    Bilinear = 2,           // Bilinear: good quality, fast
+    Bicubic = 3,            // Bicubic: high quality
+    Lancroz = 4             // Lanczos: highest quality, slowest
 }
 ```
 
@@ -286,10 +288,8 @@ public enum VFResizeMode
 ```csharp
 public enum VFResizeFilterMode
 {
-    NearestNeighbor = 0,    // Fastest, lowest quality
-    Bilinear = 1,           // Good quality, fast
-    Bicubic = 2,            // High quality (default)
-    Lanczos = 3             // Highest quality, slower
+    Resize = 0,     // Resize and crop
+    Rotate = 1      // Rotate; the output size follows the input
 }
 ```
 
@@ -309,18 +309,21 @@ public enum VFRotateMode
 var resize = filter as IVFResize;
 if (resize != null)
 {
-    // Resize to 1280x720 with letterbox
+    // Bicubic resize to 1280x720, letterboxed to keep the aspect ratio
+    resize.put_FilterMode(VFResizeFilterMode.Resize);
     resize.put_Resolution(1280, 720);
-    resize.put_ResizeMode(VFResizeMode.rmLetterbox, true);
-
-    // Use high quality bicubic resize
-    resize.put_FilterMode(VFResizeFilterMode.Bicubic);
-
-    // Rotate 90 degrees
-    resize.put_RotateMode(VFRotateMode.RM_90);
+    resize.put_ResizeMode(VFResizeMode.Bicubic, true);
 
     // Crop 10 pixels from each side
     resize.put_Crop(10, 10, 10, 10);
+}
+
+// A second instance of the filter rotates: put_RotateMode resets the output size
+var rotate = rotateFilter as IVFResize;
+if (rotate != null)
+{
+    rotate.put_FilterMode(VFResizeFilterMode.Rotate);
+    rotate.put_RotateMode(VFRotateMode.RM_90);
 }
 ```
 
@@ -752,20 +755,20 @@ public void ApplyMultipleEffects(IBaseFilter effectsFilter)
 ```
 ### Ejemplo 3: Redimensionamiento de Alta Calidad con Rotación (C#)
 ```csharp
-public void ConfigureResizeAndRotate(IBaseFilter resizeFilter)
+public void ConfigureResizeAndRotate(IBaseFilter resizeFilter, IBaseFilter rotateFilter)
 {
     var resize = resizeFilter as IVFResize;
-    if (resize == null) return;
-    // Resize to 4K
+    var rotate = rotateFilter as IVFResize;
+    if (resize == null || rotate == null) return;
+    // Lanczos resize to 4K, letterboxed to keep the aspect ratio
+    resize.put_FilterMode(VFResizeFilterMode.Resize);
     resize.put_Resolution(3840, 2160);
-    // Maintain aspect ratio with letterbox
-    resize.put_ResizeMode(VFResizeMode.rmLetterbox, true);
-    // Use highest quality Lanczos algorithm
-    resize.put_FilterMode(VFResizeFilterMode.Lanczos);
-    // Rotate 90 degrees clockwise
-    resize.put_RotateMode(VFRotateMode.RM_90);
+    resize.put_ResizeMode(VFResizeMode.Lancroz, true);
     // No cropping
     resize.put_Crop(0, 0, 0, 0);
+    // Rotate 90 degrees clockwise in a second instance of the filter
+    rotate.put_FilterMode(VFResizeFilterMode.Rotate);
+    rotate.put_RotateMode(VFRotateMode.RM_90);
 }
 ```
 ### Ejemplo 4: Sample Grabber con Efectos (C#)

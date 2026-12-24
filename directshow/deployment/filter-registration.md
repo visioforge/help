@@ -23,6 +23,8 @@ primary_api_classes:
 
 DirectShow filters must be registered with Windows before they can be used in applications. This guide covers all registration methods for VisioForge DirectShow filters.
 
+If your application uses the filters through a VisioForge .NET, Delphi or ActiveX SDK, deploy the filters that ship with that SDK version. A filter from another release shows the trial mark or a trial message there, even with a valid license. If you use the Video Encryption SDK, deploy its encryption filters and the H.264 encoder from the same release.
+
 ---
 ## Registration Methods
 ### Method 1: Automatic Registration (Installer)

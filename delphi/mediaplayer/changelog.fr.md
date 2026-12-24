@@ -19,6 +19,10 @@ primary_api_classes:
 
 Ce document détaille l'évolution de la bibliothèque TVFMediaPlayer, en retraçant les fonctionnalités majeures, améliorations, optimisations et corrections de bogues introduites au fil des différentes versions. Il sert de référence complète pour les développeurs qui suivent les progrès de la bibliothèque et souhaitent comprendre les capacités ajoutées au fil du temps.
 
+## Version 2026.12.24 — Filtres de la même version
+
+- **Filtres de la même version** : les filtres FFMPEG Source, FFMPEG Encoder, VLC Source, H264 Encoder v10, MP4 Muxer v10, MF Mux, RTSP Sink et Video Encryptor doivent provenir de cette version. Avec une copie plus ancienne, le composant affiche le filigrane d'essai ou un message d'essai, même avec une licence. Mettez à jour les installateurs redistribuables en même temps que la bibliothèque.
+
 ## Version 2026.12.2 — FFMPEG Source remplace LAV Filters
 
 - **LAV Filters supprimé** : les installateurs n'installent et n'enregistrent plus LAV Filters, et `SM_File_LAV` et `IP_Auto_LAV` sont supprimés. Utilisez `SM_File_FFMPEG` et `IP_Auto_FFMPEG`, qui lisent via VisioForge FFMPEG Source. Un formulaire enregistré avec `Source_Mode = SM_File_LAV` ou `IP_Camera_Type = IP_Auto_LAV` ne se charge plus (« Invalid property value ») : sélectionnez `SM_File_FFMPEG` ou `IP_Auto_FFMPEG` dans l'Object Inspector (ou dans le .dfm) et enregistrez-le de nouveau. Les contrôles ActiveX lisent les anciennes valeurs via FFMPEG Source.

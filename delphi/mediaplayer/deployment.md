@@ -23,6 +23,8 @@ Deploying applications built with the TVFMediaPlayer library requires ensuring t
 
 Before deploying your application, it's crucial to understand the dependencies of the TVFMediaPlayer library. The library relies on several core components, including base runtimes, specific codecs (like FFMPEG or VLC for certain sources), and Microsoft Visual C++ Redistributables. The deployment method you choose will determine how these dependencies are handled.
 
+Deploy the filters that ship with your library version, from its redist installers. With a filter from another release, the component shows the trial mark or a trial message, even with a valid license.
+
 ### Core Components
 
 * **Base Library:** Contains the essential engine and DirectShow filters for basic playback functionality.

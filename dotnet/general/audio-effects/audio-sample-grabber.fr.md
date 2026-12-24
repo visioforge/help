@@ -67,6 +67,8 @@ Le processus de configuration varie légèrement selon que vous utilisez nos nou
     
     L'architecture des moteurs X active automatiquement la capture d'échantillons audio dès que vous vous abonnez à cet événement, sans configuration supplémentaire requise.
     
+    Abonnez-vous à `OnAudioFrameBuffer` avant d'appeler `StartAsync` ou `Start`. L'audio sample grabber est ajouté au pipeline au démarrage de la capture : un gestionnaire abonné après Start ne reçoit donc de l'audio que si le sample grabber est déjà dans le pipeline (un autre gestionnaire s'y est abonné avant Start). Sinon, l'événement ne se déclenche pas dans cette session et `VideoCaptureCoreX` journalise un avertissement.
+    
 
 === "Moteurs classiques"
 

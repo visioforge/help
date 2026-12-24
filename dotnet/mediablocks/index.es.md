@@ -104,6 +104,7 @@ Los [Bloques de Fuente](Sources/index.md) ingestan medios desde cámaras, archiv
 - [Procesamiento de Video](VideoProcessing/index.md) — Redimensionar, recortar, rotar, corrección de color, desentrelazar, efectos
 - [Renderizado de Video](VideoRendering/index.md) — Mostrar video en controles WinForms, WPF, MAUI y Avalonia
 - [Compositor de Video en Vivo](LiveVideoCompositor/index.md) — Mezcla y composición multi-fuente
+- [Subtítulos ocultos](ClosedCaptions/index.md) — Leer subtítulos CEA-608/708 como texto, SRT o VTT, dibujarlos sobre el video y escribir subtítulos SCC o SRT en H.264/H.265
 
 ### IA y Visión por Computador
 

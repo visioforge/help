@@ -836,6 +836,8 @@ _videoCapture.OnAudioVUMeter += (sender, args) =>
 };
 ```
 
+For `VideoCaptureCoreX`, subscribe `OnAudioVUMeter` before `StartAsync` and set `Audio_VU_Meter_Enabled = true` before you start. The VU meter block joins the audio chain at start, so a handler subscribed after Start receives level data only when the meter is already in the pipeline (another handler was subscribed before Start). Otherwise the event does not fire in that session, and `VideoCaptureCoreX` logs a warning.
+
 ## Error Handling and Best Practices
 
 ### Proper Resource Management

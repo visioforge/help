@@ -16,6 +16,10 @@ primary_api_classes:
 
 # Bibliothèque TVFVideoEdit : historique complet des versions
 
+## Version 2026.12.24 — Filtres de la même version
+
+- **Filtres de la même version** : les filtres FFMPEG Source, FFMPEG Encoder, VLC Source, H264 Encoder v10, MP4 Muxer v10, MF Mux, RTSP Sink et Video Encryptor doivent provenir de cette version. Avec une copie plus ancienne, le composant affiche le filigrane d'essai ou un message d'essai, même avec une licence. Mettez à jour les installateurs redistribuables en même temps que la bibliothèque.
+
 ## Version 2026.12.2 — FFMPEG Source remplace LAV Filters
 
 - **Un filtre de sortie qui ne peut pas être créé arrête désormais la conversion** : lorsqu'un filtre dont le format sélectionné a besoin — comme le multiplexeur MP4 ou l'encodeur H.264, l'Encryptor, le multiplexeur AVI, DV ou WebM, ou le File Writer — ne peut pas être créé, `Start` signale l'erreur propre à ce filtre via `OnError` et s'arrête immédiatement, en déclenchant `OnStop` comme pour ses autres erreurs de démarrage. Auparavant, la conversion continuait et échouait plus tard avec « Unable to connect … », ou ne produisait aucun fichier. Un encodeur audio qui ne peut pas être créé est optionnel pour les sorties AVI et MKV, MP4, DV et personnalisées : son erreur passe par `OnError` et la conversion continue sans audio, comme auparavant.

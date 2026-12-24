@@ -415,5 +415,7 @@ The `OnVideoFrameBuffer` event is faster and provides the unmanaged memory point
 
 5. When using `OnVideoFrameSKBitmap`, select either RGBA or BGRA as the frame format when creating the VideoSampleGrabberBlock.
 
+6. Subscribe frame events before starting capture (X-engines). `VideoCaptureCoreX` adds the sample grabber when `StartAsync` or `Start` runs. A handler subscribed after Start receives frames only when the grabber is already in the pipeline, for example with `Snapshot_Grabber_Enabled = true` or another frame handler subscribed before Start. Otherwise the event does not fire in that session, and `VideoCaptureCoreX` logs a warning that says to subscribe before Start.
+
 ---
 Visit our [GitHub](https://github.com/visioforge/.Net-SDK-s-samples) page to get more code samples.

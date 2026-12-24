@@ -104,6 +104,7 @@ See: [Pre-Event Recording Guide](Guides/pre-event-recording.md)
 - [Video Processing](VideoProcessing/index.md) — Resize, crop, rotate, color correction, deinterlace, effects
 - [Video Rendering](VideoRendering/index.md) — Display video in WinForms, WPF, MAUI, and Avalonia controls
 - [Live Video Compositor](LiveVideoCompositor/index.md) — Multi-source mixing and compositing
+- [Closed Captions](ClosedCaptions/index.md) — Read CEA-608/708 captions as text, SRT or VTT, draw them on the video, write SCC or SRT captions into H.264/H.265
 
 ### AI and Computer Vision
 

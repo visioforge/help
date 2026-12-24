@@ -67,6 +67,8 @@ El proceso de configuración varía ligeramente dependiendo de si está usando n
     
     La arquitectura de los motores X habilita automáticamente la captura de muestras de audio cuando se suscribe a este evento, sin requerir configuración adicional.
     
+    Suscríbase a `OnAudioFrameBuffer` antes de llamar a `StartAsync` o `Start`. El audio sample grabber se agrega a la canalización cuando inicia la captura, así que un controlador suscrito después de Start recibe audio solo cuando el sample grabber ya está en la canalización (otro controlador se suscribió antes de Start). De lo contrario, el evento no se dispara en esa sesión y `VideoCaptureCoreX` registra una advertencia.
+    
 
 === "Motores Clásicos"
 

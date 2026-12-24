@@ -40,9 +40,13 @@ Avant d'utiliser les exemples de code et d'intégrer les filtres dans votre appl
 
 L'installeur enregistre les filtres sur le système ; il ne les active pas. Un filtre qui accepte une clé de licence la reçoit via `IVFRegister` : récupérez l'interface du filtre et appelez `SetLicenseKey` avant de le configurer ou d'exécuter le graphe. La déclaration de l'interface pour C++, C# et Delphi se trouve dans le [guide d'enregistrement du SDK](../how-to-register.md).
 
-Sans clé, l'encodeur H.264 (v10), le multiplexeur MP4 (v10), MF Mux et l'encodeur FFMPEG affichent une fois une boîte de dialogue modale **Unregistered version** — au premier appel qui les configure, le nom du fichier de sortie ou les paramètres de l'encodeur — puis continuent de fonctionner. Les filtres RTSP Sink acceptent la clé et n'affichent aucune boîte de dialogue.
+Sans clé, l'encodeur FFMPEG, l'encodeur H.264 (v10), MF Mux et RTSP Sink X placent une marque d'essai dans le coin supérieur gauche de la vidéo.
 
-`SetLicenseKey` renvoie `S_OK` que la clé soit valide ou non : une clé incorrecte ou expirée se manifeste par cette boîte de dialogue à l'exécution, pas par un appel en échec.
+L'encodeur FFMPEG, l'encodeur H.264 (v10), le multiplexeur MP4 (v10) et MF Mux affichent aussi une fois une boîte de dialogue modale **Unregistered version**, au premier appel qui les configure (le nom du fichier de sortie ou les paramètres de l'encodeur), puis continuent de fonctionner. Les filtres RTSP Sink acceptent la clé et n'affichent jamais de boîte de dialogue : définissez donc la clé sur RTSP Sink X avant de diffuser.
+
+`SetLicenseKey` renvoie `S_OK` que la clé soit valide ou non. Une clé incorrecte ou expirée se voit à l'exécution, par la marque ou la boîte de dialogue, et non par un appel en échec.
+
+Si vous avez une clé du Video Encryption SDK, définissez-la aussi sur l'encodeur H.264 (v10). L'encodeur l'accepte au même titre que la sienne.
 
 ### Clés de licence par filtre
 

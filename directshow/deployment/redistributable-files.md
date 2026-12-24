@@ -22,6 +22,8 @@ tags:
 
 This document provides a complete list of files required to redistribute each DirectShow SDK with your application. All files must be included in your installer or deployment package.
 
+If your application uses the filters through a VisioForge .NET, Delphi or ActiveX SDK, deploy the filters that ship with that SDK version. A filter from another release shows the trial mark or a trial message there, even with a valid license. If you use the Video Encryption SDK, deploy its encryption filters and the H.264 encoder from the same release.
+
 ---
 ## FFMPEG Source Filter
 ### Core Files
@@ -398,13 +400,19 @@ The FFMPEG Encoder has its own set of FFmpeg libraries:
 - `swresample-7.dll`
 - `swscale-10.dll`
 - `cacert.pem` - Root certificates; required to publish to rtmps:// and tls:// outputs
+- `dav1d-license.txt` - dav1d license notice, shipped with the FFmpeg libraries
+- `libxml2-license.txt` - libxml2 license notice, shipped with the FFmpeg libraries
 
 **Info**:
 - `vfffmpeg_info.txt` - FFmpeg build information
 
+**Visual C++ runtime** (next to the filter, see [Common Dependencies](#common-dependencies)):
+- `msvcp140.dll`
+- `vcruntime140.dll`
+
 #### x64
 
-Same files as x86 but 64-bit versions.
+Same files as x86 but 64-bit versions, with `vcruntime140_1.dll` in addition to the Visual C++ runtime files.
 
 #### ARM64
 
@@ -564,6 +572,20 @@ bool IsVCRedistInstalled()
     return false;
 }
 ```
+
+### RGB24 to YV12 at any frame size
+
+`VisioForge_MFPX.dll`, `VisioForge_MFPX64.dll` and `VisioForge_MFPX_ARM64.dll` with file version 2026.12.22.0 or later, shipped in releases after 2026.12.22, export `MFPX_RGB24ToYV12Full`, which converts a bottom-up RGB24 frame of any width and height, odd ones included:
+
+```cpp
+int __stdcall MFPX_RGB24ToYV12Full(BYTE* pSource, BYTE* pDest, int width, int height, int srcStride);
+```
+
+- `srcStride` is the length of a source row in bytes, at least `width * 3`.
+- `pDest` receives the Y plane, then V, then U, with no padding: `width * height + 2 * ((width + 1) / 2) * ((height + 1) / 2)` bytes. The plane sizes are those of FFmpeg's `yuv420p`, which stores U before V.
+- A negative return value is an error, such as a null pointer or a stride that is too short.
+
+The RGB2YUV filter in `VisioForge_BaseFilters` writes the same layout, so ship `VisioForge_BaseFilters` and `VisioForge_MFPX` from the same release. At an odd width its YV12 frames are larger than in earlier versions: 463,043 bytes instead of 462,561 for 641x481.
 
 ### Registration Utility
 

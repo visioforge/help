@@ -26,6 +26,8 @@ When distributing applications built with the TVFVideoCapture library, you'll ne
 
 You have two primary approaches for deploying the necessary components: automatic installers for simpler deployment or manual installation for more customized setups.
 
+Deploy the filters that ship with your library version, from its redist installers. With a filter from another release, the component shows the trial mark or a trial message, even with a valid license.
+
 ## Automatic Silent Installers (Requires Admin Rights)
 
 These pre-configured installers handle dependencies automatically and can be integrated into your application's installation process:

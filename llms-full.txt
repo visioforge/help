@@ -6,9 +6,9 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-22 14:59:41 UTC (b9e4482e7ef)
+**Generated:** 2026-12-24 22:04:11 UTC (a048fb5a25b)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
-**Content:** 138 of 539 pages
+**Content:** 137 of 540 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/SEO/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (3 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261216T062135Z.csv.gz)
 
 ---
@@ -519,11 +519,11 @@ Add platform-specific native dependencies:
 
 ```
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.22]"/>
 
 <!-- macOS -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.24]"/>
 
 <!-- Linux x64 (needs system GStreamer 1.20+) -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.12.22]"/>
@@ -867,11 +867,11 @@ Add platform-specific native dependencies:
 
 ```
 <!-- Windows x64 -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.22]"/>
 
 <!-- macOS -->
-<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.24]"/>
 
 <!-- Linux x64 (needs system GStreamer 1.20+) -->
 <PackageReference Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="[2026.12.22]"/>
@@ -1993,6 +1993,8 @@ To begin implementing our libraries in your projects, follow the library-specifi
 ## Overview
 
 This comprehensive deployment guide covers everything you need to know about deploying VisioForge DirectShow SDKs in production environments. From filter registration to creating professional installers, this guide ensures your applications deploy smoothly.
+
+If your application uses the filters through a VisioForge .NET, Delphi or ActiveX SDK, deploy the filters that ship with that SDK version. A filter from another release shows the trial mark or a trial message there, even with a valid license. If you use the Video Encryption SDK, deploy its encryption filters and the H.264 encoder from the same release.
 
 ---
 
@@ -8008,7 +8010,7 @@ dotnet restore
 
 ```
 <ItemGroup>
-  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.DotNet.Core" Version="[2026.12.24]"/>
   <PackageReference Include="VisioForge.DotNet.Core.Redist.VideoFingerprinting" Version="[2026.12.22]"/>
 
   <!-- Optional: MongoDB integration -->
@@ -10855,9 +10857,13 @@ Before using the code samples and integrating the filters into your application,
 
 The installer registers the filters on the system; it does not activate them. A filter that accepts a license key takes it through `IVFRegister`: query the interface on the filter instance and call `SetLicenseKey` before you configure the filter or run the graph. The interface declaration for C++, C# and Delphi is in the [SDK Registration Guide](../how-to-register/).
 
-Without a key, the H.264 encoder (v10), the MP4 muxer (v10), MF Mux and the FFMPEG Encoder open a modal **Unregistered version** dialog once — at the first call that configures them, setting the output file name or the encoder parameters — and keep running. The RTSP Sink filters take the key and show no dialog either way.
+Without a key, the FFMPEG Encoder, the H.264 encoder (v10), MF Mux and RTSP Sink X put a trial mark in the top-left corner of the video.
 
-`SetLicenseKey` returns `S_OK` whether the key is valid or not: a wrong or expired key shows up as that dialog at run time, not as a failed call.
+The FFMPEG Encoder, the H.264 encoder (v10), the MP4 muxer (v10) and MF Mux also open a modal **Unregistered version** dialog once, at the first call that configures them (setting the output file name or the encoder parameters), and keep running. The RTSP Sink filters take the key and never show a dialog, so set the key on RTSP Sink X before you stream.
+
+`SetLicenseKey` returns `S_OK` whether the key is valid or not. A wrong or expired key shows up at run time, as the mark or the dialog, not as a failed call.
+
+If you have a Video Encryption SDK key, set it on the H.264 encoder (v10) too. The encoder accepts it as well as its own key.
 
 ### License keys by filter
 
@@ -12516,9 +12522,9 @@ Every block, codec, container and device the SDK supports — sources, encoders,
 
 Install the SDK directly in your project using Package Manager Console:
 
-`Install-Package VisioForge.DotNet.MediaBlocks`
+`Install-Package VisioForge.DotNet.MediaBlocks`Copy
 
-Or search for VisioForge.DotNet.MediaBlocks in Visual Studio's NuGet Package Manager. [View installation guide →](https://www.visioforge.com/help/docs/dotnet/install/)
+Or search for VisioForge.DotNet.MediaBlocks in Visual Studio's NuGet Package Manager. [View on NuGet.org →](https://www.nuget.org/packages/VisioForge.DotNet.MediaBlocks/)[View installation guide →](https://www.visioforge.com/help/docs/dotnet/install/)
 
 Or start from a project template:
 
@@ -12774,13 +12780,13 @@ The Avalonia template uses central package management, so NuGet writes the versi
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.22" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.22" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.17" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.17" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.24" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Avalonia" Version="2026.12.24" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.12.24" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.19" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.24" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="2026.12.22" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Linux.arm64" Version="2026.10.26" />
 </ItemGroup>
@@ -17172,7 +17178,7 @@ Add the iOS-specific package to your project:
   <!-- The iOS redist version trails the SDK version on purpose - it tracks the
        GStreamer-iOS rebuild cadence, not the wrapper release. Do not bump it to
        match VisioForge.DotNet.*; there is no 2026.x on nuget.org. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
 </ItemGroup>
 ```
 
@@ -17221,7 +17227,7 @@ Add the macOS redistributable package - the same package macOS applications use.
 ```
 <!-- Custom NuGet package and target code for maccatalyst to copy NuGet redist files to app file -->
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.24]" />
 </ItemGroup>
 ```
 
@@ -17398,6 +17404,7 @@ See: [Pre-Event Recording Guide](Guides/pre-event-recording/)
 - [Video Processing](VideoProcessing/) — Resize, crop, rotate, color correction, deinterlace, effects
 - [Video Rendering](VideoRendering/) — Display video in WinForms, WPF, MAUI, and Avalonia controls
 - [Live Video Compositor](LiveVideoCompositor/) — Multi-source mixing and compositing
+- [Closed Captions](ClosedCaptions/) — Read CEA-608/708 captions as text, SRT or VTT, draw them on the video, write SCC or SRT captions into H.264/H.265
 
 ### AI and Computer Vision
 
@@ -18827,7 +18834,7 @@ fileSink?.SetFileName(edOutput.Text, null);
 
 ### Set the key
 
-`IVFCryptoConfig` takes the key: `ApplyString` a password, `ApplyFile` any file, `ApplyBinary` a byte array. Set it in `AddEncryptor`, right after the filters above are added and before `RenderStream` connects the encryptor. With a license key, `IVFRegister.SetLicenseKey` registers the filter and the trial notices go away.
+`IVFCryptoConfig` takes the key: `ApplyString` a password, `ApplyFile` any file, `ApplyBinary` a byte array. Set it in `AddEncryptor`, right after the filters above are added and before `RenderStream` connects the encryptor. With a license key, `IVFRegister.SetLicenseKey` registers the filter and the trial notices go away. Set the same license key on the H.264 encoder (`videoEncFilter`) too.
 
 ```
 IVFRegister reg = muxFilter as IVFRegister;
@@ -20569,13 +20576,13 @@ public interface IVFVirtualCameraSink
     /// <param name="license">License key string ("TRIAL" for trial version)</param>
     /// <returns>HRESULT (0 for success)</returns>
     [PreserveSig]
-    int set_license([MarshalAs(UnmanagedType.LPStr)] string license);
+    int set_license([MarshalAs(UnmanagedType.LPWStr)] string license);
 }
 ```
 
-Native C++/Delphi take ANSI; the SDK's bundled C# demo uses LPWStr
+The license key is a wide string
 
-The native `IVFVirtualCameraSink::set_license` parameter is `LPCSTR` (ANSI) in C++ and `PAnsiChar` in Delphi. The C# demo wrapper bundled with the SDK declares `[MarshalAs(UnmanagedType.LPWStr)]` — a known marshaling discrepancy in the demo. Pure-ASCII license keys (e.g., `"TRIAL"`, hex-encoded license strings) round-trip cleanly either way; if you need to match the native ABI exactly, use `LPStr` as shown above.
+`IVFVirtualCameraSink::set_license` takes an `LPCWSTR` in C++, a `PWideChar` in Delphi and `UnmanagedType.LPWStr` in C#. If your code declares it with an ANSI string (`LPCSTR`, `PAnsiChar`, `LPStr`), the call returns success, but the filter does not recognize the key and the picture keeps the trial mark.
 
 **Usage Example (C#)**:
 
@@ -20611,10 +20618,10 @@ DECLARE_INTERFACE_(IVFVirtualCameraSink, IUnknown)
     /// <summary>
     /// Sets the license key for the virtual camera sink filter.
     /// </summary>
-    /// <param name="license">License key ANSI string ("TRIAL" for trial version)</param>
+    /// <param name="license">License key, wide string ("TRIAL" for trial version)</param>
     /// <returns>HRESULT (S_OK for success)</returns>
     STDMETHOD(set_license) (THIS_
-        LPCSTR license
+        LPCWSTR license
         ) PURE;
 };
 ```
@@ -20635,8 +20642,8 @@ if (SUCCEEDED(hr))
     hr = pSinkFilter->QueryInterface(IID_IVFVirtualCameraSink, (void**)&pSinkIntf);
     if (SUCCEEDED(hr))
     {
-        // Set license — LPCSTR (ANSI), not wide string
-        hr = pSinkIntf->set_license("YOUR-LICENSE-KEY"); // or "TRIAL"
+        // Set license: LPCWSTR (wide string)
+        hr = pSinkIntf->set_license(L"YOUR-LICENSE-KEY"); // or L"TRIAL"
         pSinkIntf->Release();
     }
 }
@@ -20661,9 +20668,9 @@ type
     /// <summary>
     /// Sets the license key for the virtual camera sink filter.
     /// </summary>
-    /// <param name="license">License key ANSI string ('TRIAL' for trial version)</param>
+    /// <param name="license">License key, wide string ('TRIAL' for trial version)</param>
     /// <returns>HRESULT (S_OK for success)</returns>
-    function set_license(license: PAnsiChar): HRESULT; stdcall;
+    function set_license(license: PWideChar): HRESULT; stdcall;
   end;
 ```
 
@@ -20682,8 +20689,8 @@ begin
     // Query interface
     if Succeeded(SinkFilter.QueryInterface(IID_IVFVirtualCameraSink, SinkIntf)) then
     begin
-      // Set license — PAnsiChar (ANSI string)
-      SinkIntf.set_license(PAnsiChar(AnsiString('YOUR-LICENSE-KEY'))); // or AnsiString('TRIAL')
+      // Set license: PWideChar (wide string)
+      SinkIntf.set_license('YOUR-LICENSE-KEY'); // or 'TRIAL'
       SinkIntf := nil;
     end;
   end;
@@ -21968,7 +21975,7 @@ The SDK needs the .NET interpreter on tvOS, in Debug and in Release. Without `Mt
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="2026.*" />
-    <PackageReference Include="VisioForge.CrossPlatform.Core.tvOS" Version="[2026.12.22]" />
+    <PackageReference Include="VisioForge.CrossPlatform.Core.tvOS" Version="[2026.12.24]" />
   </ItemGroup>
 </Project>
 ```
@@ -23906,12 +23913,12 @@ The Uno template uses central package management, so NuGet writes the versions t
 
 ```
 <ItemGroup>
-  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.22" />
-  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.22" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.17" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.17" />
+  <PackageVersion Include="VisioForge.DotNet.Core" Version="2026.12.24" />
+  <PackageVersion Include="VisioForge.DotNet.Core.UI.Uno" Version="2026.12.24" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.22" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.19" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.22" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.24" />
 </ItemGroup>
 ```
 
@@ -24668,16 +24675,16 @@ The native engines go into the project file instead, each under the condition of
 
 ```
 <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.22]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.24]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
   <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]" />
 </ItemGroup>
 ```
 
@@ -27452,14 +27459,14 @@ For complete working examples, see the [RTSP demos on GitHub](https://github.com
 Add the Media Blocks SDK NuGet package to your project:
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.24]"/>
 ```
 
 You also need the platform-specific runtime packages. For Windows:
 
 ```
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.22]"/>
 ```
 
 For other platforms (macOS, Linux, Android, iOS), see the [Deployment Guide](../../../deployment-x/).
@@ -27787,9 +27794,9 @@ The package has no dependency on the rest of the VisioForge SDK. It targets .NET
 ## Install
 
 ```
-<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.22]" />
+<PackageReference Include="VisioForge.DotNet.VirtualCamera" Version="[2026.12.24]" />
 <!-- The virtual camera and virtual audio card filters -->
-<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.22]" />
+<PackageReference Include="VisioForge.DotNet.Core.Redist.VirtualCamera.x64" Version="[2026.12.24]" />
 ```
 
 `Redist.VirtualCamera.x64` carries the filters Zoom, OBS and browsers load: the consumer application loads the filter, and those applications are 64-bit (see below for other consumers). Build your application for x64 or ARM64 so they see its frames: a 32-bit process pushes to a stream that only 32-bit consumers read. Each `Redist.VirtualCamera` package brings the `Redist.Shared` package of its architecture, with the `VisioForge_MFP*.dll` and `VisioForge_MFPX*.dll` its filters load (and `vcomp140.dll` on x64). An application that is not x64 and calls `PushFrameBgra` or `PushFrameBgr24` also references `Redist.Shared` of its own architecture (`.x86` or `.arm64`) for the color conversion.
@@ -28700,7 +28707,7 @@ Visit our [GitHub](https://github.com/visioforge/.Net-SDK-s-samples) page to get
 **URL:** https://www.visioforge.com/help/docs/dotnet/mediablocks/Sources/
 **Description:** Connect any input to a Media Blocks pipeline — webcams, video files, RTSP, RTMP, SRT, NDI, Decklink, screen, virtual. C# / .NET device enumeration API.
 **Tags:** Media Blocks SDK, .NET, Windows, macOS, Linux, Android, iOS, Capture, Streaming, USB, UVC
-**API:** VideoRendererBlock, MediaBlocksPipeline, AudioRendererBlock, UniversalSourceBlock, DeviceEnumerator, AndroidUVCSourceBlock
+**API:** VideoRendererBlock, MediaBlocksPipeline, AudioRendererBlock, UniversalSourceBlock, PlaylistSourceBlock, DeviceEnumerator, AndroidUVCSourceBlock
 
 # Source Blocks - VisioForge Media Blocks SDK .NET
 
@@ -29366,6 +29373,123 @@ await pipeline.StartAsync();
 
 Windows, macOS, Linux, iOS, Android.
 
+### Playlist Source Block
+
+`PlaylistSourceBlock` plays a list of files as one continuous video and audio stream. The first frame of a file follows the last frame of the one before it, with no black or repeated frame between them and no gap in the audio. The output can be shown, recorded or streamed like the output of a single file.
+
+#### Block info
+
+Name: PlaylistSourceBlock.
+
+| Pin direction | Media type | Pins count |
+| --- | --- | --- |
+| Output video | Uncompressed video | 1 |
+| Output audio | Uncompressed audio | 1 |
+
+#### Settings
+
+`PlaylistSourceSettings`:
+
+- `Items`: the list of `PlaylistItem` objects, in playing order. After the start, change the list through the block.
+- `Loop` (bool, default `false`): start again after the last item. To repeat the list, use this property and not `Loop` of the pipeline.
+- `VideoStream`, `AudioStream` (bool, default `true`): set one to `false` to have no such output.
+- `VideoInfo`, `AudioInfo` (default `null`): the output format. When not set, it is the format of the first item that has the stream. In a long list where no item has audio, every file is looked at before the start: set `AudioInfo`, or `AudioStream` to `false`, to start sooner.
+- `PrerollTime` (default 5 seconds): how long before the end of an item the next one is opened. Raise it for files on a slow server.
+
+`PlaylistItem` has `FileNameOrUrl`, or `Source` with full `UniversalSourceSettings`, and optional `Start` and `Stop` positions, which are exact to the frame. `Id` and `Name` are for your application.
+
+#### The sample pipeline
+
+```
+graph LR;
+    PlaylistSourceBlock-->VideoRendererBlock;
+    PlaylistSourceBlock-->AudioRendererBlock;
+```
+
+#### Sample code
+
+```
+var pipeline = new MediaBlocksPipeline();
+
+// The first item sets the output format.
+var settings = new PlaylistSourceSettings
+{
+    Items =
+    {
+        new PlaylistItem("intro.mp4"),
+        new PlaylistItem("interview.mov", start: TimeSpan.FromSeconds(10), stop: TimeSpan.FromSeconds(70)),
+        new PlaylistItem("https://example.com/outro.mp4"),
+    },
+    Loop = false,
+};
+
+var playlist = new PlaylistSourceBlock(settings);
+playlist.OnItemStarted += (s, e) => Console.WriteLine($"Playing {e.Index}: {e.Item.FileNameOrUrl}");
+playlist.OnItemError += (s, e) => Console.WriteLine($"Skipped {e.Item.FileNameOrUrl}: {e.Message}");
+
+var videoRenderer = new VideoRendererBlock(pipeline, VideoView1);
+pipeline.Connect(playlist.VideoOutput, videoRenderer.Input);
+
+var audioRenderer = new AudioRendererBlock();
+pipeline.Connect(playlist.AudioOutput, audioRenderer.Input);
+
+await pipeline.StartAsync();
+```
+
+Control it while it plays:
+
+```
+await playlist.NextAsync();
+await playlist.GoToAsync(0);
+await playlist.SeekAsync(TimeSpan.FromSeconds(30)); // position in the file of the current item
+
+playlist.Insert(1, new PlaylistItem("breaking-news.mp4"));
+playlist.RemoveAt(2);
+playlist.Loop = true;
+```
+
+`NextAsync`, `PreviousAsync`, `GoToAsync` and `SeekAsync` return `true` once the new item or position is ready. The current item plays until then, and so does what the renderer has already buffered, so the change is seen up to about a second later. `CurrentItem`, `CurrentIndex`, `ItemPosition` and `ItemDuration` tell what is playing.
+
+#### Files of different formats
+
+All items are converted to one size, frame rate and audio format. A picture of another shape gets black bars. An item without video plays black, an item without audio plays silence. When the audio and the video of an item differ in length by more than 100 ms, the item plays to the end of the longer one.
+
+To choose the format yourself, set it before the start:
+
+```
+settings.VideoInfo = new VideoFrameInfoX(1920, 1080, VideoFormatX.NV12, new VideoFrameRate(30));
+settings.AudioInfo = new AudioInfoX(AudioFormatX.S16LE, 48000, 2);
+```
+
+Set both for a synchronous `Start()`, which cannot open a file to learn the format. `StartAsync()` does not need them.
+
+Lists without audio
+
+When no item has audio and `AudioInfo` is not set, the audio output ends at once and the pipeline logs a warning. Playback works, but an MP4 file recorded with that output connected has an empty audio track, and many tools cannot open it. Set `AudioInfo` to record a silent track, or `AudioStream` to `false`. The same applies to `VideoInfo` and `VideoStream`.
+
+#### Files that cannot be played
+
+An item that cannot be opened, or that breaks off, raises `OnItemError` and is skipped. When no item can be opened, `StartAsync()` returns `false` and the pipeline raises `OnError`. `OnPlaylistCompleted` is raised at the end of the list.
+
+#### Limits
+
+- Live sources are not supported.
+- `PauseOnStop` of the pipeline is not supported: the start fails with an error. To play the list again, start the pipeline again.
+- `Start`, `Stop` and `SeekAsync` need a source that can seek. A link to a server without byte ranges, or to an MKV or WebM file without an index (a live or browser recording, for example), may play only as a whole file; with a range it cannot seek to, it is reported and skipped.
+- Two items are open at the same time near a cut, so the device needs to decode two files at once. On a phone with a single hardware decoder the next file may be decoded in software or be skipped.
+- HDR is not converted to SDR: do not mix the two in one list.
+- Frames pass through system memory. A 4K 60 fps file takes more CPU time than with `UniversalSourceBlock`.
+- If the next file is not ready in time, the output pauses. A recording gets no gap.
+- On Windows, macOS and tvOS, MP3 files with a LAME tag join without silence. An MP3 without the tag, such as one written by ffmpeg, joins with about 40 ms of silence; use FLAC or WAV for a join without one.
+
+#### Sample applications
+
+- Playlist Demo (WPF), in the `Media Blocks SDK/WPF/CSharp/Playlist Demo` folder of the samples
+
+#### Platforms
+
+Windows, macOS, Linux, iOS, Android.
+
 ### Subtitle Source Block
 
 The Subtitle Source Block loads subtitles from a file and outputs them as a subtitle stream, which can then be overlaid on video or rendered separately.
@@ -29570,7 +29694,7 @@ pipeline.Connect(source.AudioOutput, audioRenderer.Input);
 await pipeline.StartAsync();
 ```
 
-The block decodes with GStreamer's `decodebin3`. Set `UseLegacyDecodeBin = true` before starting the pipeline to use the legacy `decodebin` instead. `MediaPlayerCoreX` takes the same switch as `StreamSourceSettings.UseLegacyDecodeBin`.
+The block decodes with GStreamer's `decodebin3`. Set `UseLegacyDecodeBin = true` before starting the pipeline to use the legacy `decodebin` instead. `MediaPlayerCoreX` takes the same switch as `StreamSourceSettings.UseLegacyDecodeBin`. With `decodebin3`, the player can switch audio and video tracks during playback (`Audio_Stream_Select`, `Video_Stream_Select`). With the legacy `decodebin`, these methods return `false`.
 
 #### Platforms
 
@@ -32967,6 +33091,8 @@ When distributing applications built with the TVFVideoCapture library, you'll ne
 
 You have two primary approaches for deploying the necessary components: automatic installers for simpler deployment or manual installation for more customized setups.
 
+Deploy the filters that ship with your library version, from its redist installers. With a filter from another release, the component shows the trial mark or a trial message, even with a valid license.
+
 ## Automatic Silent Installers (Requires Admin Rights)
 
 These pre-configured installers handle dependencies automatically and can be integrated into your application's installation process:
@@ -33093,8 +33219,8 @@ The full sample is on [GitHub](https://github.com/visioforge/.Net-SDK-s-samples/
 Two packages: the SDK itself and the MAUI `VideoView` control.
 
 ```
-<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.22]"/>
-<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.DotNet.VideoEdit" Version="[2026.12.24]"/>
+<PackageReference Include="VisioForge.DotNet.Core.UI.MAUI" Version="[2026.12.24]"/>
 ```
 
 `VisioForge.DotNet.Core.UI.MAUI` only supplies the `VideoView` control — on its own it cannot compile `VideoEditCoreX`. The `VisioForge.DotNet.VideoEdit` package is what brings the engine in.
@@ -33110,16 +33236,16 @@ Then add the redistributable for each platform you build for. See [Installing in
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
   <!-- The iOS redist version trails the SDK version on purpose - it tracks the
        GStreamer-iOS rebuild cadence, not the wrapper release. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
 </ItemGroup>
 
 <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.macOS" Version="[2026.12.24]"/>
 </ItemGroup>
 
 <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
-  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.22]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.22]"/>
 </ItemGroup>
 ```
 
@@ -35480,9 +35606,9 @@ Its code: [video-player-short-wpf on GitHub](https://github.com/visioforge/.Net-
 - [VisioForge.CrossPlatform.Libav.Windows.x64](https://www.nuget.org/packages/VisioForge.CrossPlatform.Libav.Windows.x64/) — the FFmpeg (libav) codecs that many formats decode through
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.22]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.24]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.22]"/>
 ```
 
 These are the x64 packages, so the project sets `<PlatformTarget>x64</PlatformTarget>`; a 32-bit app takes the `.x86` packages instead. See [Windows deployment](../../../deployment-x/Windows/) for the full list.
@@ -41950,9 +42076,9 @@ This guide walks you through building a full-featured video player application i
 ## Required NuGet Packages
 
 ```
-<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.22]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.17]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.17]"/>
+<PackageReference Include="VisioForge.DotNet.MediaPlayer" Version="[2026.12.24]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="[2026.12.22]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="[2026.12.22]"/>
 ```
 
 ## Complete VB.NET Video Player Example
@@ -44528,257 +44654,6 @@ For additional implementation examples and advanced usage scenarios, explore our
 ---
 
 Visit our [GitHub repository](https://github.com/visioforge/.Net-SDK-s-samples) for more comprehensive code samples and demo applications.
-
----END OF PAGE---
-
-
-
-## Implementing Audio VU Meters & Waveform Visualizers
-**URL:** https://www.visioforge.com/help/docs/dotnet/general/code-samples/vu-meters/
-**Description:** Build VU meters and waveform visualizers in WinForms and WPF for real-time audio level monitoring with mono and stereo channel support in .NET.
-**Tags:** Video Capture SDK, Media Player SDK, Video Edit SDK, .NET, Windows, WinForms, WPF, C#
-**API:** AudioLevelEventArgs, VUMeterMaxSampleEventArgs
-
-# Audio Visualization: Implementing VU Meters and Waveform Displays in .NET
-
-[Video Capture SDK .NET](https://www.visioforge.com/video-capture-sdk-net) [Video Edit SDK .NET](https://www.visioforge.com/video-edit-sdk-net) [Media Player SDK .NET](https://www.visioforge.com/media-player-sdk-net)
-
-Audio visualization is a crucial component of modern media applications, providing users with visual feedback about audio levels and waveform patterns. This guide demonstrates how to implement VU (Volume Unit) meters and waveform visualizers in both WinForms and WPF applications.
-
-## Understanding Audio Visualization Components
-
-Before diving into implementation, it's important to understand the two main visualization tools we'll be working with:
-
-### VU Meters
-
-VU meters display the instantaneous audio level of a signal, typically showing how loud the audio is at any given moment. They provide real-time feedback about audio levels, helping users monitor signal strength and prevent distortion or clipping.
-
-### Waveform Painters
-
-Waveform visualizers display the audio signal as a continuous line that represents amplitude changes over time. They provide a more detailed representation of the audio content, showing patterns and characteristics that might not be apparent from listening alone.
-
-## Implementation in WinForms Applications
-
-WinForms provides a straightforward way to implement audio visualization components with minimal code. Let's explore the implementation of both VU meters and waveform painters.
-
-### WinForms VU Meter Implementation
-
-Implementing a VU meter in WinForms requires just a few steps:
-
-1. **Add the VU Meter Control**: First, add the VU meter control to your form. For stereo audio, you'll typically add two controls—one for each channel.
-
-```
-// Add this to your form design
-VisioForge.Core.UI.WinForms.VolumeMeterPro.VolumeMeter volumeMeter1;
-VisioForge.Core.UI.WinForms.VolumeMeterPro.VolumeMeter volumeMeter2; // For stereo
-```
-
-1. **Enable VU Meter in Your Media Control**: Before starting playback or capture, enable the VU meter functionality in your media control.
-
-```
-// Enable VU meter before starting playback/capture
-mediaPlayer.Audio_VUMeter_Pro_Enabled = true;
-```
-
-1. **Implement the Event Handler**: Add an event handler to process the audio level data and update the VU meter display.
-
-```
-private void VideoCapture1_OnAudioVUMeterProVolume(object sender, AudioLevelEventArgs e)
-{
-    volumeMeter1.Amplitude = e.ChannelLevelsDb[0];
-    if (e.ChannelLevelsDb.Length > 1)
-    {
-        volumeMeter2.Amplitude = e.ChannelLevelsDb[1];
-    }
-}
-```
-
-With these steps, your VU meter will dynamically update based on the audio levels of your media playback or capture.
-
-### WinForms Waveform Painter Implementation
-
-The waveform painter implementation follows a similar pattern:
-
-1. **Add the Waveform Painter Control**: Add the waveform painter control to your form. For stereo audio, add two controls.
-
-```
-// Add this to your form design
-VisioForge.Core.UI.WinForms.VolumeMeterPro.WaveformPainter waveformPainter1;
-VisioForge.Core.UI.WinForms.VolumeMeterPro.WaveformPainter waveformPainter2; // For stereo
-```
-
-1. **Enable VU Meter Processing**: Enable the VU meter functionality to provide data for the waveform painter.
-
-```
-// Enable VU meter before starting playback/capture
-mediaPlayer.Audio_VUMeter_Pro_Enabled = true;
-```
-
-1. **Implement the Event Handler**: Add an event handler to process the audio data and update the waveform display.
-
-```
-private void VideoCapture1_OnAudioVUMeterProVolume(object sender, AudioLevelEventArgs e)
-{
-    waveformPainter1.AddMax(e.ChannelLevelsDb[0]);
-    if (e.ChannelLevelsDb.Length > 1)
-    {
-        waveformPainter2.AddMax(e.ChannelLevelsDb[1]);
-    }
-}
-```
-
-## Implementation in WPF Applications
-
-WPF requires a slightly different approach due to its threading model and UI framework. Let's look at how to implement both visualization types in WPF.
-
-### WPF VU Meter Implementation
-
-1. **Add the VU Meter Control**: Add the VU meter control to your XAML layout. For stereo audio, add two controls.
-
-```
-<VisioForge.Core.UI.WPF.VolumeMeterPro.VolumeMeter x:Name="volumeMeter1" />
-<VisioForge.Core.UI.WPF.VolumeMeterPro.VolumeMeter x:Name="volumeMeter2" /> <!-- For stereo -->
-```
-
-1. **Enable VU Meter Processing and Start the Meters**:
-
-```
-VideoCapture1.Audio_VUMeter_Pro_Enabled = true;
-
-volumeMeter1.Start();
-volumeMeter2.Start();
-```
-
-1. **Implement the Event Handler with Dispatcher**: In WPF, you need to use the Dispatcher to update UI elements from non-UI threads.
-
-```
-private delegate void AudioVUMeterProVolumeDelegate(AudioLevelEventArgs e);
-
-private void AudioVUMeterProVolumeDelegateMethod(AudioLevelEventArgs e)
-{
-    volumeMeter1.Amplitude = e.ChannelLevelsDb[0];
-    volumeMeter1.Update();
-
-    if (e.ChannelLevelsDb.Length > 1)
-    {
-        volumeMeter2.Amplitude = e.ChannelLevelsDb[1];
-        volumeMeter2.Update();
-    }
-}
-
-private void VideoCapture1_OnAudioVUMeterProVolume(object sender, AudioLevelEventArgs e)
-{
-    Dispatcher.BeginInvoke(new AudioVUMeterProVolumeDelegate(AudioVUMeterProVolumeDelegateMethod), e);
-}
-```
-
-1. **Clean Up After Playback**: When playback stops, clean up the VU meters to release resources.
-
-```
-volumeMeter1.Stop();
-volumeMeter1.Clear();
-
-volumeMeter2.Stop();
-volumeMeter2.Clear();
-```
-
-### WPF Waveform Painter Implementation
-
-1. **Add the Waveform Painter Control**: Add the waveform painter control to your XAML layout.
-
-```
-<VisioForge.Core.UI.WPF.VolumeMeterPro.WaveformPainter x:Name="waveformPainter" />
-```
-
-1. **Enable VU Meter Processing and Start the Waveform Painter**:
-
-```
-VideoCapture1.Audio_VUMeter_Pro_Enabled = true;
-waveformPainter.Start();
-```
-
-1. **Implement the Maximum Calculated Event Handler**: For waveform painters in WPF, we use a different event.
-
-```
-private delegate void AudioVUMeterProMaximumCalculatedDelegate(VUMeterMaxSampleEventArgs e);
-
-private void AudioVUMeterProMaximumCalculatedelegateMethod(VUMeterMaxSampleEventArgs e)
-{
-    waveformPainter.AddValue(e.MaxSample, e.MinSample);
-}
-
-private void VideoCapture1_OnAudioVUMeterProMaximumCalculated(object sender, VUMeterMaxSampleEventArgs e)
-{
-    Dispatcher.BeginInvoke(new AudioVUMeterProMaximumCalculatedDelegate(AudioVUMeterProMaximumCalculatedelegateMethod), e);
-}
-```
-
-1. **Clean Up After Playback**: When playback stops, clean up the waveform painter.
-
-```
-waveformPainter.Stop();
-waveformPainter.Clear();
-```
-
-## Advanced Customization Options
-
-Both the VU meter and waveform painter controls offer extensive customization options to match your application's design and user experience requirements.
-
-### Customizing VU Meters
-
-The `VolumeMeter` control exposes the following real properties:
-
-- **`MinDb` / `MaxDb`**: decibel range displayed by the meter
-- **`Boost`**: gain multiplier applied before rendering
-- **`Orientation`**: horizontal or vertical bar direction
-- **`ForeColor`**: bar color (inherited from `Control`)
-- **`MinimalUpdateInterval`** (WPF only): throttles redraws
-
-Example of customizing a VU meter:
-
-```
-volumeMeter1.MinDb = -60;
-volumeMeter1.MaxDb = 6;
-volumeMeter1.Boost = 1.0f;
-volumeMeter1.ForeColor = System.Drawing.Color.Green;  // WinForms
-volumeMeter1.Orientation = System.Windows.Forms.Orientation.Vertical;
-```
-
-### Customizing Waveform Painters
-
-The `WaveformPainter` control has a small real surface:
-
-- **`Boost`** (WinForms): pre-render gain multiplier
-- **`ForeColor` / `BackColor`**: line and background colors (inherited from `Control`)
-- **`Clear()`**: resets the painted history
-- **`AddMax(float)`** (WinForms) / **`AddValue(float, float)`** (WPF): append a new sample
-
-Example of customizing a waveform painter:
-
-```
-waveformPainter.ForeColor = System.Drawing.Color.SkyBlue;
-waveformPainter.BackColor = System.Drawing.Color.Black;
-waveformPainter.Boost = 1.5f;
-```
-
-## Performance Considerations
-
-When implementing audio visualization, consider these performance tips:
-
-1. **Update Frequency**: Balance visual responsiveness with CPU usage by adjusting how frequently you update the visuals
-2. **UI Thread Management**: Always update UI elements on the appropriate thread (especially important in WPF)
-3. **Resource Cleanup**: Properly stop and clear visualization controls when not in use
-4. **Buffering**: Consider implementing buffering for smoother visualization during high CPU usage
-
-## Conclusion
-
-Implementing VU meters and waveform painters adds valuable visual feedback to media applications. Whether you're developing in WinForms or WPF, these audio visualization components help users monitor and understand audio levels and patterns more intuitively.
-
-By following the implementation steps outlined in this guide, you can enhance your .NET media applications with professional-quality audio visualization features that improve the overall user experience.
-
----
-
-For more code examples and related SDKs, visit our [GitHub repository](https://github.com/visioforge/.Net-SDK-s-samples).
 
 ---END OF PAGE---
 

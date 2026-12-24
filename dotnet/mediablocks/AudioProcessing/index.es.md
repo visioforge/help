@@ -579,6 +579,8 @@ Salida | Audio sin comprimir | 1
 
 **Elemento GStreamer**: `audioecho`
 
+El bloque trabaja con muestras F32LE y F64LE; si la entrada llega en otro formato, por ejemplo S16LE, la convierte. En ese caso la salida es F64LE, salvo que el bloque siguiente pida F32LE.
+
 #### Pipeline de ejemplo
 
 ```mermaid
@@ -641,6 +643,8 @@ Configure mediante `KaraokeAudioEffect`:
 
 **Elemento GStreamer**: `audiokaraoke`
 
+La salida siempre es estéreo. Una entrada con más canales, como 5.1, se mezcla a estéreo.
+
 #### Pipeline de ejemplo
 
 ```mermaid
@@ -697,6 +701,8 @@ Configure mediante `ReverberationAudioEffect`:
 
 **Elemento GStreamer**: `freeverb`
 
+La salida siempre es estéreo. Una entrada con más canales, como 5.1, se mezcla a estéreo.
+
 #### Pipeline de ejemplo
 
 ```mermaid
@@ -750,6 +756,8 @@ Configure mediante `WideStereoAudioEffect`:
 
 **Elemento GStreamer**: `stereo`
 
+La salida siempre es estéreo. Una entrada con más canales, como 5.1, se mezcla a estéreo.
+
 #### Pipeline de ejemplo
 
 ```mermaid
@@ -802,6 +810,8 @@ Salida | Audio sin comprimir | 1
 | `Balance` | `float` | `0.0` | Posición del balance estéreo (-1.0 = completamente a la izquierda, 0.0 = centro, +1.0 = completamente a la derecha) |
 
 **Elemento GStreamer**: `audiopanorama`
+
+La salida siempre es estéreo. Una entrada con más canales, como 5.1, se mezcla a estéreo.
 
 #### Pipeline de ejemplo
 
@@ -1003,6 +1013,8 @@ Configure mediante `ChebyshevBandPassRejectAudioEffect`:
 
 **Elemento GStreamer**: `audiochebband`
 
+El bloque trabaja con muestras F32LE y F64LE; si la entrada llega en otro formato, por ejemplo S16LE, la convierte. En ese caso la salida es F64LE, salvo que el bloque siguiente pida F32LE.
+
 #### Pipeline de ejemplo
 
 ```mermaid
@@ -1059,6 +1071,8 @@ Configure mediante `ChebyshevLimitAudioEffect`:
 | `Ripple` | `float` | `0.25` | Cantidad de rizado en dB |
 
 **Elemento GStreamer**: `audiocheblimit`
+
+El bloque trabaja con muestras F32LE y F64LE; si la entrada llega en otro formato, por ejemplo S16LE, la convierte. En ese caso la salida es F64LE, salvo que el bloque siguiente pida F32LE.
 
 #### Pipeline de ejemplo
 
@@ -1414,6 +1428,8 @@ Salida | Audio sin comprimir | 1
 
 **Elemento GStreamer**: `audiornnoise`
 
+El bloque solo acepta audio a 48 kHz. Si su fuente tiene otra frecuencia de muestreo, por ejemplo un archivo a 44,1 kHz, coloque delante un `AudioResamplerBlock` configurado a 48000 Hz.
+
 #### Pipeline de ejemplo
 
 ```mermaid
@@ -1530,11 +1546,10 @@ Configure mediante `RemoveSilenceAudioEffect`:
 
 !!! warning "Dos límites del elemento"
 
-    Sus pads son **solo S16LE mono**, y el bloque no inserta ningún conversor: una señal estéreo se
-    mezcla a mono para todo lo que va después (medido: un MP3 estéreo de 44,1 kHz sale del bloque como
-    mono PCM16). El grafo enlaza solo porque `UniversalSourceBlock` coloca su propio conversor tras el
-    decodificador; una fuente sin él no tiene con qué negociar el estéreo. Coloque un
-    `AudioConverterBlock` detrás del bloque si el resto del grafo necesita estéreo.
+    Sus pads son **solo S16LE mono**. El bloque convierte a ese formato cualquier otra entrada, así que
+    una señal estéreo se mezcla a mono para todo lo que va después (medido: un MP3 estéreo de 44,1 kHz
+    sale del bloque como mono PCM16). Coloque un `AudioConverterBlock` detrás del bloque si el resto del
+    grafo necesita dos canales; ambos llevarán entonces la misma mezcla mono.
 
     Su detector combina la prueba de nivel con una de cruces por cero: un búfer cuenta como voz solo
     si es a la vez lo bastante fuerte *y* lo bastante grave. El contenido ruidoso o agudo se trata como
@@ -1782,6 +1797,8 @@ Salida | Audio sin comprimir | 1
 Todas las propiedades soportan actualizaciones en tiempo real durante la reproducción.
 
 **Elemento GStreamer**: `rsaudioecho`
+
+El bloque trabaja con muestras F32LE y F64LE; si la entrada llega en otro formato, por ejemplo S16LE, la convierte. En ese caso la salida es F64LE, salvo que el bloque siguiente pida F32LE.
 
 #### Pipeline de ejemplo
 

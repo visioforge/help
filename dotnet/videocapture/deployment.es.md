@@ -42,6 +42,8 @@ El motor VideoCaptureCore está optimizado específicamente para entornos Window
 
 ## Métodos de Despliegue
 
+Implemente los filtros que se incluyen con su versión del SDK, desde sus paquetes o instaladores redistribuibles. Con un filtro de otra versión, el SDK muestra la marca de agua de prueba o un mensaje de prueba, incluso con una licencia válida.
+
 ### Distribución por Paquete NuGet (Sin Privilegios de Administrador)
 
 El enfoque de paquete NuGet proporciona un método de despliegue simplificado que no requiere privilegios de administrador, haciéndolo ideal para entornos restringidos o al desplegar en múltiples sistemas sin acceso elevado.

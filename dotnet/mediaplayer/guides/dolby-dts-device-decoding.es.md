@@ -58,6 +58,7 @@ AC-3 audio track is not played: VisioForgeX.DolbyDtsDeviceDecodeOnly is on and t
 
 - `UniversalSourceBlock` (con el que reproduce `MediaPlayerCoreX`), `UniversalDemuxDecoderBlock` y `UniversalDecoderBlock` lo emiten mediante el evento `OnError` del pipeline y omiten la pista.
 - Cuando el archivo no tiene ninguna otra secuencia de audio o vídeo, su información multimedia sigue mostrando la pista con su formato; un archivo AC-3 o DTS sin contenedor y un AVI no indican sus canales ni su frecuencia de muestreo, y una transmisión en directo no está incluida. `UniversalSourceBlock` emite el mensaje y la reproducción termina, porque no queda nada que reproducir.
+- `MediaPlayerCoreX` con `StreamSourceSettings` o `HTTPSourceSettings`, y `DecodeBinBlock`, reproducen la primera pista de audio que se puede decodificar, y el vídeo se reproduce en cualquier caso. `OnError` nombra la pista rechazada cuando es la primera del archivo; si va después de la que se reproduce, no se notifica.
 - `UniversalSourceBlockMini` omite la pista, como hace con cualquier pista sin decodificador.
 
 ## Qué no cubre el modo

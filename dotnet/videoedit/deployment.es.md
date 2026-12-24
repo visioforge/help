@@ -36,6 +36,8 @@ Para aplicaciones construidas con la configuración AnyCPU, debe desplegar tanto
 
 ## Descripción General de Opciones de Despliegue
 
+Implemente los filtros que se incluyen con su versión del SDK, desde sus paquetes o instaladores redistribuibles. Con un filtro de otra versión, el SDK muestra la marca de agua de prueba o un mensaje de prueba, incluso con una licencia válida.
+
 El SDK ofrece tres enfoques principales de despliegue:
 
 1. **Paquetes NuGet**: Método más simple que no requiere privilegios administrativos

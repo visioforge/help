@@ -579,6 +579,8 @@ Sortie | Audio non compressé | 1
 
 **Élément GStreamer** : `audioecho`
 
+Le bloc traite des échantillons F32LE et F64LE ; une entrée dans un autre format, par exemple S16LE, est convertie. La sortie est alors en F64LE, sauf si le bloc suivant demande F32LE.
+
 #### Exemple de pipeline
 
 ```mermaid
@@ -641,6 +643,8 @@ Configurez via `KaraokeAudioEffect` :
 
 **Élément GStreamer** : `audiokaraoke`
 
+La sortie est toujours en stéréo. Une entrée avec plus de canaux, comme le 5.1, est mixée en stéréo.
+
 #### Exemple de pipeline
 
 ```mermaid
@@ -697,6 +701,8 @@ Configurez via `ReverberationAudioEffect` :
 
 **Élément GStreamer** : `freeverb`
 
+La sortie est toujours en stéréo. Une entrée avec plus de canaux, comme le 5.1, est mixée en stéréo.
+
 #### Exemple de pipeline
 
 ```mermaid
@@ -750,6 +756,8 @@ Configurez via `WideStereoAudioEffect` :
 
 **Élément GStreamer** : `stereo`
 
+La sortie est toujours en stéréo. Une entrée avec plus de canaux, comme le 5.1, est mixée en stéréo.
+
 #### Exemple de pipeline
 
 ```mermaid
@@ -802,6 +810,8 @@ Sortie | Audio non compressé | 1
 | `Balance` | `float` | `0.0` | Position de balance stéréo (-1.0 = gauche complet, 0.0 = centre, +1.0 = droite complet) |
 
 **Élément GStreamer** : `audiopanorama`
+
+La sortie est toujours en stéréo. Une entrée avec plus de canaux, comme le 5.1, est mixée en stéréo.
 
 #### Exemple de pipeline
 
@@ -1003,6 +1013,8 @@ Configurez via `ChebyshevBandPassRejectAudioEffect` :
 
 **Élément GStreamer** : `audiochebband`
 
+Le bloc traite des échantillons F32LE et F64LE ; une entrée dans un autre format, par exemple S16LE, est convertie. La sortie est alors en F64LE, sauf si le bloc suivant demande F32LE.
+
 #### Exemple de pipeline
 
 ```mermaid
@@ -1059,6 +1071,8 @@ Configurez via `ChebyshevLimitAudioEffect` :
 | `Ripple` | `float` | `0.25` | Quantité d'ondulation en dB |
 
 **Élément GStreamer** : `audiocheblimit`
+
+Le bloc traite des échantillons F32LE et F64LE ; une entrée dans un autre format, par exemple S16LE, est convertie. La sortie est alors en F64LE, sauf si le bloc suivant demande F32LE.
 
 #### Exemple de pipeline
 
@@ -1414,6 +1428,8 @@ Sortie | Audio non compressé | 1
 
 **Élément GStreamer** : `audiornnoise`
 
+Le bloc n'accepte que l'audio à 48 kHz. Si votre source a une autre fréquence d'échantillonnage, par exemple un fichier à 44,1 kHz, placez devant lui un `AudioResamplerBlock` réglé sur 48000 Hz.
+
 #### Exemple de pipeline
 
 ```mermaid
@@ -1530,11 +1546,10 @@ Configurez via `RemoveSilenceAudioEffect` :
 
 !!! warning "Deux limites de l'élément"
 
-    Ses pads sont **S16LE mono uniquement**, et le bloc n'insère aucun convertisseur — un flux stéréo
-    est mixé en mono pour tout ce qui suit (mesuré : un MP3 stéréo 44,1 kHz ressort du bloc en mono
-    PCM16). Le graphe ne se relie que parce que `UniversalSourceBlock` place son propre convertisseur
-    après le décodeur ; une source qui n'en a pas n'a rien pour négocier la stéréo. Placez un
-    `AudioConverterBlock` après le bloc si la suite du graphe a besoin de la stéréo.
+    Ses pads sont **S16LE mono uniquement**. Le bloc convertit toute autre entrée dans ce format : un
+    flux stéréo est donc mixé en mono pour tout ce qui suit (mesuré : un MP3 stéréo 44,1 kHz ressort du
+    bloc en mono PCM16). Placez un `AudioConverterBlock` après le bloc si la suite du graphe a besoin de
+    deux canaux ; les deux portent alors le même mixage mono.
 
     Son détecteur combine le test de niveau avec un test de passages par zéro : un tampon ne compte
     comme parole que s'il est à la fois assez fort *et* assez grave. Un contenu bruité ou aigu est
@@ -1782,6 +1797,8 @@ Sortie | Audio non compressé | 1
 Toutes les propriétés prennent en charge les mises à jour en temps réel pendant la lecture.
 
 **Élément GStreamer** : `rsaudioecho`
+
+Le bloc traite des échantillons F32LE et F64LE ; une entrée dans un autre format, par exemple S16LE, est convertie. La sortie est alors en F64LE, sauf si le bloc suivant demande F32LE.
 
 #### Exemple de pipeline
 

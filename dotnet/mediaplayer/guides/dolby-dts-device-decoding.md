@@ -58,6 +58,7 @@ AC-3 audio track is not played: VisioForgeX.DolbyDtsDeviceDecodeOnly is on and t
 
 - `UniversalSourceBlock` (which `MediaPlayerCoreX` plays through), `UniversalDemuxDecoderBlock` and `UniversalDecoderBlock` raise it through the pipeline's `OnError` event and leave the track out.
 - When the file has no other audio or video stream, its media information still lists the track with its format; a raw AC-3 or DTS file and an AVI give no channels or sample rate for it, and a live stream is not covered. `UniversalSourceBlock` reports the message and the playback ends, because there is nothing left to play.
+- `MediaPlayerCoreX` with `StreamSourceSettings` or `HTTPSourceSettings`, and `DecodeBinBlock`, play the first audio track that can be decoded, and the video plays either way. `OnError` names the refused track when it comes first in the file; a refused track after the one that plays is not reported.
 - `UniversalSourceBlockMini` leaves the track out, as it does for any track without a decoder.
 
 ## What the mode does not cover

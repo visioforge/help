@@ -17,6 +17,10 @@ primary_api_classes:
 
 # TVFVideoCapture Version History
 
+## Release 2026.12.24 - Filters from the same release
+
+- **Filters from the same release**: the FFMPEG Source, FFMPEG Encoder, VLC Source, H264 Encoder v10, MP4 Muxer v10, MF Mux, RTSP Sink and Video Encryptor filters must come from this release. With an older copy, the component shows the trial mark or a trial message even with a license. Update the redist installers together with the library.
+
 ## Release 2026.12.2 - FFMPEG Source and Encoder Replace LAV Filters
 
 - **An output filter that cannot be created stops the start**: when a filter the selected format needs — such as the MP4 muxer or H.264 encoder, the Encryptor, the AVI, DV or WebM muxer, or the File Writer — cannot be created, `Start` reports that filter's own error through `OnError` and stops at once, leaving the component free as with its other start errors. Before, the start continued and failed later with «Unable to connect …», or produced no file. An audio encoder that cannot be created is optional in the AVI and MKV, MP4, DV and custom outputs: its error goes through `OnError` and the recording continues without audio, as before.
