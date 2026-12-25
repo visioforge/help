@@ -213,6 +213,74 @@ Aquí hay un ejemplo completo de un archivo Info.plist con todos los permisos ne
 </plist>
 ```
 
+## Manifiesto de privacidad de App Store
+
+Apple pide un manifiesto de privacidad a la aplicación y a los SDK de terceros que enlaza. A partir de la versión posterior a 2026.12.24, `VisioForge.CrossPlatform.Core.iOS` contiene un `PrivacyInfo.xcprivacy` en la raíz de `GStreamerX.framework`, tanto en el slice de dispositivo como en el de simulador. El runtime nativo enlaza OpenSSL, que está en la lista de SDK de Apple que necesitan un manifiesto.
+
+Apple también pide una firma en algunos SDK de terceros, OpenSSL entre ellos, cuando se añaden como dependencias binarias. `GStreamerX.framework` no lleva ninguna firma de VisioForge: los binarios para dispositivo no están firmados y los binarios para simulador solo llevan una firma ad hoc. Si App Store Connect informa de `ITMS-91065` para `GStreamerX.framework`, escriba al soporte técnico de VisioForge con el texto completo del mensaje.
+
+Su aplicación sigue necesitando su propio `PrivacyInfo.xcprivacy` en la raíz de la app. El runtime de .NET necesita el archivo, la biblioteca estática `VisioForge_VAP` se enlaza en el binario de la aplicación y el runtime nativo llama a `statfs`, una entrada de espacio en disco que el manifiesto del framework no declara. Un manifiesto mínimo para la aplicación:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSPrivacyTracking</key>
+    <false/>
+    <key>NSPrivacyTrackingDomains</key>
+    <array/>
+    <key>NSPrivacyCollectedDataTypes</key>
+    <array/>
+    <key>NSPrivacyAccessedAPITypes</key>
+    <array>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>C617.1</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>35F9.1</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>E174.1</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>
+```
+
+Añada `3B52.1` a `NSPrivacyAccessedAPICategoryFileTimestamp` si su aplicación permite a los usuarios abrir archivos con el selector de documentos.
+
+Si su aplicación lee o escribe `NSUserDefaults` por su cuenta, o usa `Preferences` de MAUI, declare también `NSPrivacyAccessedAPICategoryUserDefaults` con el motivo `CA92.1`.
+
+El runtime de iOS también contiene referencias a `NSUserDefaults` (`standardUserDefaults`) y a `activeInputModes`, la lista de teclados activos, que ningún código del SDK llama. Por eso el manifiesto del framework no declara ninguna de las dos categorías. App Store Connect puede detectar el nombre de la API en el binario, así que un correo `ITMS-91053` puede nombrar UserDefaults o ActiveKeyboards. Declare la categoría en el manifiesto de su propia aplicación solo si la aplicación realiza ese acceso: `NSPrivacyAccessedAPICategoryUserDefaults` con el motivo `CA92.1`, como arriba; para `NSPrivacyAccessedAPICategoryActiveKeyboards`, `54BD.1` exige una aplicación con campos de texto cuya interfaz cambia según el teclado activo, y `3EC4.1` una aplicación de teclado personalizado. Si la referencia proviene únicamente de `GStreamerX`, no se aplica ningún motivo y el runtime tiene que eliminar la referencia; póngase en contacto con el soporte técnico de VisioForge.
+
+Añada el archivo al proyecto como `BundleResource`:
+
+```xml
+<ItemGroup>
+  <BundleResource Include="PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
+</ItemGroup>
+```
+
+En una aplicación de Mac Catalyst, el manifiesto de la aplicación va en la carpeta `Contents/Resources` del bundle.
+
+Si App Store Connect informa de la API de espacio en disco en un correo `ITMS-91053`, declare `NSPrivacyAccessedAPICategoryDiskSpace` con el motivo `E174.1` en el manifiesto de su propia aplicación, como en el ejemplo anterior.
+
 ## Manejo de permisos en tiempo de ejecución
 
 Además de declarar permisos en su archivo Info.plist, también debe solicitar permisos en tiempo de ejecución. Aquí hay un ejemplo de cómo solicitar permisos de cámara y micrófono:

@@ -222,6 +222,12 @@ Buttons on the screen are selected with the remote; a click raises `PrimaryActio
 
 tvOS lets an app write only to its caches and temporary folders, and the system may clear the caches when storage runs low. The SDK keeps its trial data and its licence activation cache in `Library/Caches`. When tvOS clears it, the trial period starts again, and a licensed app validates its licence online on the next start, so the Apple TV needs a network connection then.
 
+## App Store privacy manifest
+
+The tvOS redist carries an Apple privacy manifest inside `GStreamerX.framework` from the release after 2026.12.24, and an app still needs its own `PrivacyInfo.xcprivacy`. See [App Store Privacy Manifest](../deployment-x/iOS.md#app-store-privacy-manifest) for the app's own file and the entries it declares. Your app must also declare `NSPrivacyAccessedAPICategoryUserDefaults` with reason `CA92.1`: on tvOS the SDK's licence code keeps a device identifier in `NSUserDefaults`, inside the app binary, which the framework manifest does not cover.
+
+Apple also asks for a signature on some third-party SDKs, OpenSSL among them, when they are added as binary dependencies. `GStreamerX.framework` carries no VisioForge signature: the device binaries are unsigned, and the simulator binaries carry only an ad-hoc signature. If App Store Connect reports `ITMS-91065` for `GStreamerX.framework`, write to VisioForge support with the full text of the message.
+
 ## Build and run
 
 Build for the device with the `tvos-arm64` runtime identifier, signed with your development certificate, or for the simulator with `tvossimulator-arm64`:

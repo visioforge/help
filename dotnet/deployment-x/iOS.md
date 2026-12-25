@@ -216,6 +216,74 @@ Here's a complete example of an Info.plist file with all necessary permissions:
 </plist>
 ```
 
+## App Store Privacy Manifest
+
+Apple asks for a privacy manifest from the app and from the third-party SDKs it links. Starting with the release after 2026.12.24, `VisioForge.CrossPlatform.Core.iOS` contains a `PrivacyInfo.xcprivacy` at the root of `GStreamerX.framework`, in the device and in the simulator slice. The native runtime links OpenSSL, which is on Apple's list of SDKs that need a manifest.
+
+Apple also asks for a signature on some third-party SDKs, OpenSSL among them, when they are added as binary dependencies. `GStreamerX.framework` carries no VisioForge signature: the device binaries are unsigned, and the simulator binaries carry only an ad-hoc signature. If App Store Connect reports `ITMS-91065` for `GStreamerX.framework`, write to VisioForge support with the full text of the message.
+
+Your app still needs its own `PrivacyInfo.xcprivacy` at the app root. The .NET runtime requires the file, the static `VisioForge_VAP` library is linked into the app binary, and the native runtime calls `statfs`, a disk-space entry the framework manifest does not declare. A minimal app manifest:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSPrivacyTracking</key>
+    <false/>
+    <key>NSPrivacyTrackingDomains</key>
+    <array/>
+    <key>NSPrivacyCollectedDataTypes</key>
+    <array/>
+    <key>NSPrivacyAccessedAPITypes</key>
+    <array>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>C617.1</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>35F9.1</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>E174.1</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>
+```
+
+Add `3B52.1` to `NSPrivacyAccessedAPICategoryFileTimestamp` if your app lets users open files through the document picker.
+
+If your app reads or writes `NSUserDefaults` itself, or uses MAUI `Preferences`, also declare `NSPrivacyAccessedAPICategoryUserDefaults` with reason `CA92.1`.
+
+The iOS runtime also contains references to `NSUserDefaults` (`standardUserDefaults`) and to `activeInputModes`, the list of active keyboards, that no SDK code path calls. The framework manifest therefore declares neither category. App Store Connect can match the API name in the binary, so an `ITMS-91053` email may name UserDefaults or ActiveKeyboards. Declare the category in the app's own manifest only if the app makes that access: `NSPrivacyAccessedAPICategoryUserDefaults` with reason `CA92.1`, as above; for `NSPrivacyAccessedAPICategoryActiveKeyboards`, `54BD.1` requires an app with text fields whose interface changes with the active keyboard, and `3EC4.1` a custom keyboard app. If the reference comes only from `GStreamerX`, no reason applies and the runtime has to drop it; contact VisioForge support.
+
+Add the file to the project as a `BundleResource`:
+
+```xml
+<ItemGroup>
+  <BundleResource Include="PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
+</ItemGroup>
+```
+
+In a Mac Catalyst app, the app manifest goes in the `Contents/Resources` folder of the bundle.
+
+If App Store Connect reports the disk space API in an `ITMS-91053` email, declare `NSPrivacyAccessedAPICategoryDiskSpace` with reason `E174.1` in the app's own manifest, as in the example above.
+
 ## Runtime Permission Handling
 
 In addition to declaring permissions in your Info.plist file, you should also request permissions at runtime. Here's an example of how to request camera and microphone permissions:

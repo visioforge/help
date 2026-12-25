@@ -6,7 +6,7 @@
 
 **Author:** VisioForge
 **License:** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-**Generated:** 2026-12-24 22:04:11 UTC (a048fb5a25b)
+**Generated:** 2026-12-25 07:04:49 UTC (2b9781db378)
 **MCP Server:** https://mcp.visioforge.com/mcp (public, no auth — prefer for structured queries)
 **Content:** 137 of 540 pages
 **Order:** Google Search clicks 2026-08..2026-11 (MARKETING/SEO/seo-reports-2026-12-05/gsc-page-monthly-baseline.csv); AI-answer citations (3 tracker runs, newest MARKETING/archive/ai-answers/monthly/2026-12/answers-20261216T062135Z.csv.gz)
@@ -13174,6 +13174,8 @@ await pipeline.StopAsync();
 await pipeline.StopAsync(force: true);
 ```
 
+When the source is a file, `StopAsync` gives the frames already read from it 3 seconds to pass through the pipeline. If a slow block or encoder needs longer, the remaining frames are left out of the recording so that the output file can be finished.
+
 ## Building Media Processing Chains
 
 ### Connecting Media Processing Blocks
@@ -18692,10 +18694,6 @@ The SDK includes comprehensive code samples for multiple programming languages:
 
 These samples provide practical implementation guidance for developers building secure video applications.
 
-### Demo Application
-
-Explore the included Video Encryptor application for a hands-on demonstration of the SDK's capabilities in a working environment.
-
 ---
 
 ## API Reference
@@ -19049,19 +19047,11 @@ These samples include: - Complete filter graph construction - Encryption configu
 
 ### What we cover
 
-Let's encrypt video files with a password on Windows. First with the ready-made VisioForge Video Encryptor app, then in your own C# code with the Video Encryption SDK. Here's the plan. Video Encryptor encrypts a file with a password, with no code at all. Its Advanced view adds a list of files, the output folder and the codec settings. Then we build the SDK demos in Visual Studio, encrypt an MP4 with AES-256 from C#, and play the encrypted file back with the same password.
+Let's encrypt video files with a password on Windows, in your own C# code, with the VisioForge Video Encryption SDK. Here's the plan. We build the SDK demos in Visual Studio, encrypt an MP4 with AES-256 from C#, and play the encrypted file back with the same password.
 
 ### How it works
 
-How does it work? The video is encoded to H.264 and the audio to AAC. The encryptor filter encrypts both and writes them into one file. Only the decryptor filter, with the same key, can read that file back. Version 9 files use AES-256, version 8 files use AES-128. The key is a string, and version 9 also takes a file or binary data as the key. All of these are DirectShow filters, so they work in any DirectShow graph. You need Windows 10 or 11. For the app part, install Video Encryptor. For the code, install the Video Encryption SDK: it registers the filters, and it includes the FFMPEG Source, which the demo uses to read MP4 files. Without its own license key the FFMPEG Source runs in trial mode and draws a watermark on the video. Then Visual Studio 2022 or 2026 with the .NET desktop development workload, and the demos from the directshow-samples repository on GitHub. Both installers are on visioforge.com.
-
-### Video Encryptor: Simple view
-
-Video Encryptor opens in Simple view. Type a password first. Then click the lock, or drop a file on it, and pick the video. The unregistered version shows a few trial notices before it starts; they're cut here. The encrypted file lands next to the source, with the .evf extension. Encryption completed.
-
-### Video Encryptor: Advanced view
-
-Advanced view takes a list of files. Click Add files and pick one or more videos. On the Settings tab, choose the output folder: the source folder, or a folder of your own. Output format holds the H.264 settings for the video, with the bit rate, and the AAC settings for the audio. Type the password, and click Start. The preview shows the video while it's encrypted, and the progress bar runs to the end. Done: a second .evf file, next to its source.
+How does it work? The video is encoded to H.264 and the audio to AAC. The encryptor filter encrypts both and writes them into one file. Only the decryptor filter, with the same key, can read that file back. Version 9 files use AES-256, version 8 files use AES-128. The key is a string, and version 9 also takes a file or binary data as the key. All of these are DirectShow filters, so they work in any DirectShow graph. You need Windows 10 or 11. Install the Video Encryption SDK: it registers the filters, and it includes the FFMPEG Source, which the demo uses to read MP4 files. Without its own license key the FFMPEG Source runs in trial mode and draws a watermark on the video. Then Visual Studio 2022 or 2026 with the .NET desktop development workload, and the demos from the directshow-samples repository on GitHub. The installer is on visioforge.com.
 
 ### The SDK demos
 
@@ -19085,7 +19075,7 @@ Run the Encryption Demo. Set the source file, the output file, and the password.
 
 ### Play it back
 
-Now the Player Demo. A plain File Source reads the encrypted file: it's just bytes until the decryptor sees them. The decryptor filter matches the encryptor: version 9 for AES-256. It takes the key through the same IVFCryptoConfig interface. The source connects to the decryptor. The decryptor's video goes through the FFMPEG Video Decoder to the VMR-9 renderer, and its audio, if the file has any, through the FFMPEG Audio Decoder to the default sound device. Set Player Demo as the startup project and run it. Pick the encrypted file and type the same password. Start, and it plays. The same player opens the file Video Encryptor made. That one is a version 8 file, so choose AES-128. In the trial, this one shows a small Unregistered mark in its corner.
+Now the Player Demo. A plain File Source reads the encrypted file: it's just bytes until the decryptor sees them. The decryptor filter matches the encryptor: version 9 for AES-256. It takes the key through the same IVFCryptoConfig interface. The source connects to the decryptor. The decryptor's video goes through the FFMPEG Video Decoder to the VMR-9 renderer, and its audio, if the file has any, through the FFMPEG Audio Decoder to the default sound device. Set Player Demo as the startup project and run it. Pick the encrypted file and type the same password. Start, and it plays.
 
 ### Good to know
 
@@ -22129,6 +22119,12 @@ Buttons on the screen are selected with the remote; a click raises `PrimaryActio
 ## Trial and licence data on tvOS
 
 tvOS lets an app write only to its caches and temporary folders, and the system may clear the caches when storage runs low. The SDK keeps its trial data and its licence activation cache in `Library/Caches`. When tvOS clears it, the trial period starts again, and a licensed app validates its licence online on the next start, so the Apple TV needs a network connection then.
+
+## App Store privacy manifest
+
+The tvOS redist carries an Apple privacy manifest inside `GStreamerX.framework` from the release after 2026.12.24, and an app still needs its own `PrivacyInfo.xcprivacy`. See [App Store Privacy Manifest](../../deployment-x/iOS/#app-store-privacy-manifest) for the app's own file and the entries it declares. Your app must also declare `NSPrivacyAccessedAPICategoryUserDefaults` with reason `CA92.1`: on tvOS the SDK's licence code keeps a device identifier in `NSUserDefaults`, inside the app binary, which the framework manifest does not cover.
+
+Apple also asks for a signature on some third-party SDKs, OpenSSL among them, when they are added as binary dependencies. `GStreamerX.framework` carries no VisioForge signature: the device binaries are unsigned, and the simulator binaries carry only an ad-hoc signature. If App Store Connect reports `ITMS-91065` for `GStreamerX.framework`, write to VisioForge support with the full text of the message.
 
 ## Build and run
 

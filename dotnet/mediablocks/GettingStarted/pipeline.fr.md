@@ -207,6 +207,8 @@ await pipeline.StopAsync();
 await pipeline.StopAsync(force: true);
 ```
 
+Lorsque la source est un fichier, `StopAsync` laisse 3 secondes aux images déjà lues pour traverser le pipeline. Si un bloc ou un encodeur lent a besoin de plus de temps, les images restantes ne sont pas enregistrées, afin que le fichier de sortie puisse être finalisé.
+
 ## Construction de chaînes de traitement multimédia
 
 ### Connexion des blocs de traitement multimédia

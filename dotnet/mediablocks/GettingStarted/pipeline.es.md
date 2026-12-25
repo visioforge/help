@@ -207,6 +207,8 @@ await pipeline.StopAsync();
 await pipeline.StopAsync(force: true);
 ```
 
+Cuando la fuente es un archivo, `StopAsync` da 3 segundos a los fotogramas ya leídos para que pasen por el pipeline. Si un bloque o un codificador lento necesita más tiempo, los fotogramas restantes no se graban, para que el archivo de salida pueda finalizarse.
+
 ## Construyendo Cadenas de Procesamiento de Medios
 
 ### Conectando Bloques de Procesamiento de Medios

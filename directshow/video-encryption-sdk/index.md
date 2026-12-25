@@ -117,10 +117,6 @@ The SDK includes comprehensive code samples for multiple programming languages:
 
 These samples provide practical implementation guidance for developers building secure video applications.
 
-### Demo Application
-
-Explore the included Video Encryptor application for a hands-on demonstration of the SDK's capabilities in a working environment.
-
 ---
 
 ## API Reference
@@ -494,19 +490,11 @@ These samples include:
 
 ### What we cover
 
-Let's encrypt video files with a password on Windows. First with the ready-made VisioForge Video Encryptor app, then in your own C# code with the Video Encryption SDK. Here's the plan. Video Encryptor encrypts a file with a password, with no code at all. Its Advanced view adds a list of files, the output folder and the codec settings. Then we build the SDK demos in Visual Studio, encrypt an MP4 with AES-256 from C#, and play the encrypted file back with the same password.
+Let's encrypt video files with a password on Windows, in your own C# code, with the VisioForge Video Encryption SDK. Here's the plan. We build the SDK demos in Visual Studio, encrypt an MP4 with AES-256 from C#, and play the encrypted file back with the same password.
 
 ### How it works
 
-How does it work? The video is encoded to H.264 and the audio to AAC. The encryptor filter encrypts both and writes them into one file. Only the decryptor filter, with the same key, can read that file back. Version 9 files use AES-256, version 8 files use AES-128. The key is a string, and version 9 also takes a file or binary data as the key. All of these are DirectShow filters, so they work in any DirectShow graph. You need Windows 10 or 11. For the app part, install Video Encryptor. For the code, install the Video Encryption SDK: it registers the filters, and it includes the FFMPEG Source, which the demo uses to read MP4 files. Without its own license key the FFMPEG Source runs in trial mode and draws a watermark on the video. Then Visual Studio 2022 or 2026 with the .NET desktop development workload, and the demos from the directshow-samples repository on GitHub. Both installers are on visioforge.com.
-
-### Video Encryptor: Simple view
-
-Video Encryptor opens in Simple view. Type a password first. Then click the lock, or drop a file on it, and pick the video. The unregistered version shows a few trial notices before it starts; they're cut here. The encrypted file lands next to the source, with the .evf extension. Encryption completed.
-
-### Video Encryptor: Advanced view
-
-Advanced view takes a list of files. Click Add files and pick one or more videos. On the Settings tab, choose the output folder: the source folder, or a folder of your own. Output format holds the H.264 settings for the video, with the bit rate, and the AAC settings for the audio. Type the password, and click Start. The preview shows the video while it's encrypted, and the progress bar runs to the end. Done: a second .evf file, next to its source.
+How does it work? The video is encoded to H.264 and the audio to AAC. The encryptor filter encrypts both and writes them into one file. Only the decryptor filter, with the same key, can read that file back. Version 9 files use AES-256, version 8 files use AES-128. The key is a string, and version 9 also takes a file or binary data as the key. All of these are DirectShow filters, so they work in any DirectShow graph. You need Windows 10 or 11. Install the Video Encryption SDK: it registers the filters, and it includes the FFMPEG Source, which the demo uses to read MP4 files. Without its own license key the FFMPEG Source runs in trial mode and draws a watermark on the video. Then Visual Studio 2022 or 2026 with the .NET desktop development workload, and the demos from the directshow-samples repository on GitHub. The installer is on visioforge.com.
 
 ### The SDK demos
 
@@ -530,7 +518,7 @@ Run the Encryption Demo. Set the source file, the output file, and the password.
 
 ### Play it back
 
-Now the Player Demo. A plain File Source reads the encrypted file: it's just bytes until the decryptor sees them. The decryptor filter matches the encryptor: version 9 for AES-256. It takes the key through the same IVFCryptoConfig interface. The source connects to the decryptor. The decryptor's video goes through the FFMPEG Video Decoder to the VMR-9 renderer, and its audio, if the file has any, through the FFMPEG Audio Decoder to the default sound device. Set Player Demo as the startup project and run it. Pick the encrypted file and type the same password. Start, and it plays. The same player opens the file Video Encryptor made. That one is a version 8 file, so choose AES-128. In the trial, this one shows a small Unregistered mark in its corner.
+Now the Player Demo. A plain File Source reads the encrypted file: it's just bytes until the decryptor sees them. The decryptor filter matches the encryptor: version 9 for AES-256. It takes the key through the same IVFCryptoConfig interface. The source connects to the decryptor. The decryptor's video goes through the FFMPEG Video Decoder to the VMR-9 renderer, and its audio, if the file has any, through the FFMPEG Audio Decoder to the default sound device. Set Player Demo as the startup project and run it. Pick the encrypted file and type the same password. Start, and it plays.
 
 ### Good to know
 

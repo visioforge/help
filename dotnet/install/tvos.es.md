@@ -222,6 +222,12 @@ Los botones de la pantalla se seleccionan con el mando; un clic genera `PrimaryA
 
 tvOS solo permite a una aplicación escribir en sus carpetas de caché y temporales, y el sistema puede vaciar la caché cuando queda poco espacio. El SDK guarda sus datos del periodo de prueba y su caché de activación de licencia en `Library/Caches`. Cuando tvOS la vacía, el periodo de prueba vuelve a empezar, y una aplicación con licencia valida su licencia en línea en el siguiente inicio, por lo que el Apple TV necesita entonces conexión de red.
 
+## Manifiesto de privacidad de App Store
+
+El redist de tvOS incluye un manifiesto de privacidad de Apple dentro de `GStreamerX.framework` a partir de la versión posterior a 2026.12.24, y la aplicación sigue necesitando su propio `PrivacyInfo.xcprivacy`. Consulte [Manifiesto de privacidad de App Store](../deployment-x/iOS.md#manifiesto-de-privacidad-de-app-store) para ver el archivo de la aplicación y las entradas que declara. Su aplicación también debe declarar `NSPrivacyAccessedAPICategoryUserDefaults` con el motivo `CA92.1`: en tvOS, el código de licencia del SDK guarda un identificador de dispositivo en `NSUserDefaults`, dentro del binario de la aplicación, y el manifiesto del framework no lo cubre.
+
+Apple también pide una firma en algunos SDK de terceros, OpenSSL entre ellos, cuando se añaden como dependencias binarias. `GStreamerX.framework` no lleva ninguna firma de VisioForge: los binarios para dispositivo no están firmados y los binarios para simulador solo llevan una firma ad hoc. Si App Store Connect informa de `ITMS-91065` para `GStreamerX.framework`, escriba al soporte técnico de VisioForge con el texto completo del mensaje.
+
 ## Compilar y ejecutar
 
 Compile para el dispositivo con el identificador de runtime `tvos-arm64`, firmado con su certificado de desarrollo, o para el simulador con `tvossimulator-arm64`:

@@ -207,6 +207,8 @@ await pipeline.StopAsync();
 await pipeline.StopAsync(force: true);
 ```
 
+When the source is a file, `StopAsync` gives the frames already read from it 3 seconds to pass through the pipeline. If a slow block or encoder needs longer, the remaining frames are left out of the recording so that the output file can be finished.
+
 ## Building Media Processing Chains
 
 ### Connecting Media Processing Blocks

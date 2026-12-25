@@ -26,6 +26,12 @@ primary_api_classes:
 
 Changes and updates for all .NET SDKs.
 
+## 2026.12.25
+
+* [Media Blocks SDK .NET] Fixed: stopping a recording made from a file through a slow block or encoder, such as `PIIRedactionBlock` on the CPU, could leave an MP4 that does not play. If the frames already read from the file are not processed within 3 seconds, `StopAsync` now leaves the rest out of the recording and finishes the file.
+* [Demos] Fixed: Polygon Zone, Tripwire Analytics and PII Redaction now ship their model files with the demo; the WebRTC WHIP, RIST Streamer, Overlay Manager, Karaoke, Face Detector Live, Live Video Compositor, Live Subtitles, Mobile Streamer, Video Edit SDK X, Simple Video Capture and Networks Streamer demos now carry every package and bundled file they use.
+* [Core] [iOS] [tvOS] Added: the `VisioForge.CrossPlatform.Core.iOS` and `VisioForge.CrossPlatform.Core.tvOS` packages now contain an Apple privacy manifest (`PrivacyInfo.xcprivacy`) for the native runtime.
+
 ## 2026.12.24
 
 * [Media Blocks SDK .NET] Added: CEA-608/708 closed captions can be read, shown and written. `CCExtractorBlock`, `H264CCExtractorBlock` and `H265CCExtractorBlock` read them, `ClosedCaptionDecoderBlock` returns the CEA-608 text and saves SRT and VTT files, and `ClosedCaptionOverlayBlock` draws the captions on the video. `H264CCInserterBlock` and `H265CCInserterBlock` write captions from SCC or SRT files into H.264 and H.265 for MP4 and MPEG-TS. The overlay is not available on Android and Ubuntu 24.04, and the H.264/H.265 extractors are not available on Ubuntu 24.04. Guide: [Closed Captions](https://www.visioforge.com/help/docs/dotnet/mediablocks/ClosedCaptions/).
