@@ -117,7 +117,7 @@ The native engines go into the project file instead, each under the condition of
   <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.25]" />
 </ItemGroup>
 ```
 

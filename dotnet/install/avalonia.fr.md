@@ -87,7 +87,7 @@ Le modèle Avalonia utilise la gestion centralisée des paquets : NuGet écrit d
   <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.22" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.macOS" Version="2026.12.24" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.19" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.24" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.25" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Linux.x64" Version="2026.12.22" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Linux.arm64" Version="2026.10.26" />
 </ItemGroup>

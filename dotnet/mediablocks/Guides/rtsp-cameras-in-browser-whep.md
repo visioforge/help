@@ -345,14 +345,25 @@ Put this file in `wwwroot/index.html`. The `play` function is the demo's player 
             else pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && resolve();
         });
 
-        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/sdp' }, body: pc.localDescription.sdp });
+        // Without a hardware H.264 decoder Edge and Chrome play High profile, which most cameras send, but do not offer it: the server would answer
+        // with no video. Their High 4:4:4 offer (f4001f) gives them away. Name High in the copy of the offer the server gets, in place of an unused
+        // Baseline format, and give the browser its own line back in the answer.
+        const offer = pc.localDescription.sdp;
+        const own = /=6400/.test(offer) || !/=f4001f/.test(offer) ? null : offer.match(/a=fmtp:(9[6-9]|1[0-2]\d) .*packetization-mode=0;profile-level-id=42001f/);
+        const high = own && own[0].replace('mode=0', 'mode=1').replace('42001f', '64001f');
+
+        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/sdp' }, body: own ? offer.replace(own[0], high) : offer });
         if (response.status !== 201) throw new Error(`${endpoint}: HTTP ${response.status}`);
-        await pc.setRemoteDescription({ type: 'answer', sdp: await response.text() });
+        const answer = await response.text();
+        await pc.setRemoteDescription({ type: 'answer', sdp: own ? answer.replace(new RegExp(`a=fmtp:${own[1]} .*`), own[0]) : answer });
 
         // End the session on the server when the page closes.
         const session = response.headers.get('Location');
         addEventListener('pagehide', () => fetch(session, { method: 'DELETE', keepalive: true }));
-        pc.onconnectionstatechange = () => caption.textContent = `${caption.dataset.name} - ${pc.connectionState}`;
+        const noVideo = pc.getTransceivers()[0].currentDirection === 'inactive' ? " - no video: this browser cannot decode the camera's H.264 profile" : '';
+        const showState = () => caption.textContent = `${caption.dataset.name} - ${pc.connectionState}${noVideo}`;
+        pc.onconnectionstatechange = showState;
+        showState();
     }
 
     const caption = document.getElementById('caption');
@@ -485,7 +496,11 @@ The block's input accepts encoded H.264 only. Raw video, or any other codec, fai
 
 ### H.264 profiles and browsers
 
-The camera's stream reaches the browser untouched, so the browser's WebRTC decoder must take the camera's profile. Chromium-based browsers (Chrome, Edge) played a camera's 1080p Main profile H.264 in our tests. A browser whose WebRTC decoder takes only constrained baseline shows no picture for a Main or High profile camera. When one viewer sees an empty tile and another does not, open the page in Chrome or Edge, or switch the camera's stream to the Baseline profile if the camera offers one.
+The camera's stream reaches the browser untouched, so the browser's WebRTC decoder must take the camera's profile. Chrome and Edge played Baseline, Main and High profile H.264 in our tests.
+
+On a computer without a hardware H.264 decoder, such as a virtual machine, Chrome and Edge can play High profile but leave it out of their offer. The server would then answer with no video, and the tile would stay empty while the sound connects. The page above handles this: it names High in the copy of the offer it sends to the server and restores the browser's own line in the answer. If your page uses the player from an earlier version of this guide or of the demos, copy the new `play` function.
+
+A browser that takes only constrained baseline still shows no picture for a Main or High profile camera. The caption then says `no video: this browser cannot decode the camera's H.264 profile`. Open the page in Chrome or Edge, or switch the camera's stream to the Baseline profile if the camera offers one.
 
 The SDK's own `WHEPSourceBlock` offers H.264 only as constrained baseline with the exact `profile-level-id` `42e016`, which camera streams do not match, so it gets no picture from this block. Use a browser, or a player that sends `level-asymmetry-allowed=1` as browsers do.
 
@@ -554,7 +569,8 @@ Windows x64 with `VisioForge.CrossPlatform.Core.Windows.Adds.x64`, macOS with `V
 | The page shows a `fetch` error such as `Failed to fetch` | The page and the endpoint are on different origins. Serve the page from the server that forwards `/whep/`, never from disk or from another port. |
 | The page shows `HTTP 404` or `HTTP 502` | The page server did not forward the path, or the WHEP server is not running on the forwarded port. |
 | The caption stays at `connecting`, then `failed` | The browser cannot reach the application machine over WebRTC. Check the firewall on that machine; for viewers outside the local network set STUN/TURN on both sides — `StunServer` and `TurnServer` for the server, `iceServers` in the page. |
-| The caption says `connected`, the tile stays black | The browser's decoder does not take the camera's H.264 profile. Try Chrome or Edge, or the camera's Baseline profile. |
+| The caption says `no video: this browser cannot decode the camera's H.264 profile` | The browser did not offer the camera's H.264 profile. Try Chrome or Edge, or the camera's Baseline profile. |
+| The caption says `connected`, the tile stays black | A page with the older player shows this in Chrome or Edge on a computer without a hardware H.264 decoder. Copy the `play` function from this guide; see [H.264 profiles and browsers](#h264-profiles-and-browsers). |
 | No `ConsumerRemoved` for a viewer that is gone | The page sends its `DELETE` on `pagehide`; a browser that crashes or loses the network does not send it. Viewers still connected when the pipeline stops raise no event. |
 | `HttpListener.Start` throws `HttpListenerException` | The page port is taken, or the prefix is not `localhost` and needs administrator rights. Choose another port or keep `localhost`. |
 

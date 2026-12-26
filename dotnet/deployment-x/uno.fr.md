@@ -148,7 +148,7 @@ Vous devez également ajouter la bibliothèque de bindings Java. Clonez-la depui
 
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.25]"/>
 </ItemGroup>
 ```
 
@@ -235,7 +235,7 @@ Voici un exemple complet de fichier `.csproj` pour une application Uno Platform 
   
   <!-- Plateforme iOS -->
   <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-    <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
+    <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.25]"/>
   </ItemGroup>
   
   <!-- Plateforme macOS Desktop -->

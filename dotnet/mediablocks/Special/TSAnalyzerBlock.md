@@ -122,7 +122,7 @@ await pipeline.StartAsync();
 // ... run until end-of-stream or a user stop ...
 await pipeline.StopAsync();
 
-// You can also pull a snapshot on demand at any time:
+// After a stop, GetReport() returns the last report of the run:
 TSAnalyzerReport final = analyzer.GetReport();
 ```
 
@@ -302,7 +302,7 @@ if (tr != null && !tr.AllOk)
 There are two ways to read the report:
 
 - **`OnAnalysisUpdated`** — raised every `StatisticsInterval` with a fresh snapshot, and once more at end-of-stream with `IsFinal == true`. Periodic updates run on a background timer thread; the final report runs on the GStreamer thread. Marshal to the UI thread before touching UI elements.
-- **`GetReport()`** — returns the current snapshot on demand (or `null` if the block has not been built). It does not perturb the periodic instant/peak bitrate accounting.
+- **`GetReport()`** — returns the current snapshot while the pipeline runs. After the pipeline stops, at the end of a file or through `StopAsync()`, it returns the last report of that run until the next start. Before the first start it returns `null`. It does not perturb the periodic instant/peak bitrate accounting.
 
 ```csharp
 analyzer.OnAnalysisUpdated += (sender, e) =>

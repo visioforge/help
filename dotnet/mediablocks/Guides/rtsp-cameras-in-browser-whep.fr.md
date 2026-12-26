@@ -345,14 +345,25 @@ Placez ce fichier dans `wwwroot/index.html`. La fonction `play` est le lecteur d
             else pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && resolve();
         });
 
-        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/sdp' }, body: pc.localDescription.sdp });
+        // Sans décodeur H.264 matériel, Edge et Chrome lisent le profil High, celui de la plupart des caméras, mais ne le proposent pas :
+        // le serveur répondrait sans vidéo. Leur offre High 4:4:4 (f4001f) les trahit. On nomme High dans la copie de l'offre envoyée au serveur,
+        // à la place d'un format Baseline inutilisé, et on rend au navigateur sa propre ligne dans la réponse.
+        const offer = pc.localDescription.sdp;
+        const own = /=6400/.test(offer) || !/=f4001f/.test(offer) ? null : offer.match(/a=fmtp:(9[6-9]|1[0-2]\d) .*packetization-mode=0;profile-level-id=42001f/);
+        const high = own && own[0].replace('mode=0', 'mode=1').replace('42001f', '64001f');
+
+        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/sdp' }, body: own ? offer.replace(own[0], high) : offer });
         if (response.status !== 201) throw new Error(`${endpoint}: HTTP ${response.status}`);
-        await pc.setRemoteDescription({ type: 'answer', sdp: await response.text() });
+        const answer = await response.text();
+        await pc.setRemoteDescription({ type: 'answer', sdp: own ? answer.replace(new RegExp(`a=fmtp:${own[1]} .*`), own[0]) : answer });
 
         // Terminer la session sur le serveur à la fermeture de la page.
         const session = response.headers.get('Location');
         addEventListener('pagehide', () => fetch(session, { method: 'DELETE', keepalive: true }));
-        pc.onconnectionstatechange = () => caption.textContent = `${caption.dataset.name} - ${pc.connectionState}`;
+        const noVideo = pc.getTransceivers()[0].currentDirection === 'inactive' ? " - no video: this browser cannot decode the camera's H.264 profile" : '';
+        const showState = () => caption.textContent = `${caption.dataset.name} - ${pc.connectionState}${noVideo}`;
+        pc.onconnectionstatechange = showState;
+        showState();
     }
 
     const caption = document.getElementById('caption');
@@ -485,7 +496,11 @@ L'entrée du bloc n'accepte que du H.264 encodé. La vidéo brute, ou tout autre
 
 ### Profils H.264 et navigateurs
 
-Le flux de la caméra arrive intact au navigateur : le décodeur WebRTC du navigateur doit donc accepter le profil de la caméra. Les navigateurs basés sur Chromium (Chrome, Edge) ont lu le H.264 profil Main en 1080p d'une caméra lors de nos tests. Un navigateur dont le décodeur WebRTC n'accepte que le constrained baseline n'affiche aucune image pour une caméra en profil Main ou High. Quand un spectateur voit une vignette vide et pas un autre, ouvrez la page dans Chrome ou Edge, ou passez le flux de la caméra en profil Baseline si la caméra le propose.
+Le flux de la caméra arrive intact au navigateur : le décodeur WebRTC du navigateur doit donc accepter le profil de la caméra. Chrome et Edge ont lu du H.264 en profils Baseline, Main et High lors de nos tests.
+
+Sur un ordinateur sans décodeur H.264 matériel, par exemple une machine virtuelle, Chrome et Edge savent lire le profil High mais ne l'indiquent pas dans leur offre. Le serveur répondrait alors sans vidéo, et la vignette resterait vide alors que le son se connecte. La page ci-dessus en tient compte : elle nomme High dans la copie de l'offre envoyée au serveur et rétablit la ligne du navigateur dans la réponse. Si votre page utilise le lecteur d'une version précédente de ce guide ou des démos, copiez la nouvelle fonction `play`.
+
+Un navigateur qui n'accepte que le constrained baseline n'affiche toujours aucune image pour une caméra en profil Main ou High. La légende indique alors `no video: this browser cannot decode the camera's H.264 profile`. Ouvrez la page dans Chrome ou Edge, ou passez le flux de la caméra en profil Baseline si la caméra le propose.
 
 Le `WHEPSourceBlock` du SDK lui-même ne propose le H.264 qu'en constrained baseline avec le `profile-level-id` exact `42e016`, auquel les flux des caméras ne correspondent pas : il n'obtient donc aucune image de ce bloc. Utilisez un navigateur, ou un lecteur qui envoie `level-asymmetry-allowed=1` comme le font les navigateurs.
 
@@ -554,7 +569,8 @@ Windows x64 avec `VisioForge.CrossPlatform.Core.Windows.Adds.x64`, macOS avec `V
 | La page affiche une erreur de `fetch` comme `Failed to fetch` | La page et le endpoint sont sur des origines différentes. Servez la page depuis le serveur qui transfère `/whep/`, jamais depuis le disque ni depuis un autre port. |
 | La page affiche `HTTP 404` ou `HTTP 502` | Le serveur de la page n'a pas transféré le chemin, ou le serveur WHEP ne tourne pas sur le port de transfert. |
 | La légende reste sur `connecting`, puis passe à `failed` | Le navigateur ne peut pas joindre la machine de l'application en WebRTC. Vérifiez le pare-feu de cette machine ; pour des spectateurs hors du réseau local, réglez STUN/TURN des deux côtés : `StunServer` et `TurnServer` pour le serveur, `iceServers` dans la page. |
-| La légende indique `connected`, la vignette reste noire | Le décodeur du navigateur n'accepte pas le profil H.264 de la caméra. Essayez Chrome ou Edge, ou le profil Baseline de la caméra. |
+| La légende indique `no video: this browser cannot decode the camera's H.264 profile` | Le navigateur n'a pas proposé le profil H.264 de la caméra. Essayez Chrome ou Edge, ou le profil Baseline de la caméra. |
+| La légende indique `connected`, la vignette reste noire | Cela arrive avec l'ancien lecteur dans Chrome ou Edge sur un ordinateur sans décodeur H.264 matériel. Copiez la fonction `play` de ce guide ; voir [Profils H.264 et navigateurs](#profils-h264-et-navigateurs). |
 | Pas de `ConsumerRemoved` pour un spectateur parti | La page envoie son `DELETE` sur `pagehide` ; un navigateur qui plante ou perd le réseau ne l'envoie pas. Les spectateurs encore connectés à l'arrêt du pipeline ne déclenchent aucun événement. |
 | `HttpListener.Start` lève `HttpListenerException` | Le port de la page est occupé, ou le préfixe n'est pas `localhost` et exige des droits d'administrateur. Choisissez un autre port ou gardez `localhost`. |
 

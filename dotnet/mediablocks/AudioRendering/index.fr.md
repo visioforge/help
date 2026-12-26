@@ -60,7 +60,7 @@ L'`AudioRendererBlock` prend en charge diverses technologies de rendu audio spé
   - Un accès matériel direct
   - Une prise en charge complète des périphériques
   - Une intégration avec la pile audio Linux
-- **iOS** : utilise CoreAudio, optimisé pour le mobile, permettant des fonctionnalités telles que :
+- **iOS et tvOS** : utilise CoreAudio, optimisé pour le mobile, permettant des fonctionnalités telles que :
   - Un rendu économe en énergie
   - Des capacités audio en arrière-plan
   - L'intégration avec la gestion des sessions audio iOS
@@ -68,6 +68,23 @@ L'`AudioRendererBlock` prend en charge diverses technologies de rendu audio spé
 - **Android** : utilise OpenSL ES pour fournir :
   - Une sortie audio à faible latence
   - L'accélération matérielle lorsqu'elle est disponible
+
+### Sortie multicanal sur iOS et tvOS
+
+`AudioRendererBlock` lit le flux à sa fréquence d'échantillonnage et avec autant de ses canaux que la sortie audio en accepte. Un récepteur HDMI, un appareil AirPlay ou une interface USB qui accepte le 5.1 ou le 7.1 reçoit les canaux tels quels. Sur une sortie qui en accepte moins, comme le haut-parleur intégré ou des écouteurs, l'audio est réduit à ce qu'elle accepte. Si la sortie change pendant la lecture, le bloc passe à ce que la nouvelle accepte.
+
+Le bloc ne demande plus de deux canaux à la sortie que si le flux les contient. La demande vaut pour toute l'application et reste en place après la libération du bloc, jusqu'à ce qu'un flux mono ou stéréo démarre sans qu'aucun flux multicanal ne soit en cours de lecture.
+
+Une application qui lit du 5.1 ou du 7.1 doit l'indiquer elle-même au système. Le SDK ne modifie pas ce réglage de la session audio de l'application :
+
+```csharp
+using AVFoundation;
+
+// Avant de démarrer le pipeline
+var session = AVAudioSession.SharedInstance();
+session.SetCategory(AVAudioSessionCategory.Playback);
+session.SetSupportsMultichannelContent(true, out var error);
+```
 
 ## ASIOSinkBlock : sortie audio ASIO
 

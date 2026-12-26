@@ -60,7 +60,7 @@ The `AudioRendererBlock` supports various platform-specific audio rendering tech
   - Direct hardware access
   - Comprehensive device support
   - Integration with the Linux audio stack
-- **iOS**: Employs CoreAudio, optimized for mobile, enabling features like:
+- **iOS and tvOS**: Employs CoreAudio, optimized for mobile, enabling features like:
   - Power-efficient rendering
   - Background audio capabilities
   - Integration with iOS audio session management
@@ -68,6 +68,23 @@ The `AudioRendererBlock` supports various platform-specific audio rendering tech
 - **Android**: Uses OpenSL ES to provide:
   - Low-latency audio output
   - Hardware acceleration when available
+
+### Multichannel output on iOS and tvOS
+
+`AudioRendererBlock` plays the sample rate of the stream and as many of its channels as the audio route takes. An HDMI receiver, AirPlay device or USB interface that takes 5.1 or 7.1 gets the channels as they are. On a route that takes fewer channels, such as the built-in speaker or headphones, the audio is downmixed. If the route changes during playback, the block switches to what the new route takes.
+
+The block asks the route for more than two channels only when the stream has them. The request applies to the whole app and stays after the block is disposed, until a mono or stereo stream starts with no multichannel one playing.
+
+An app that plays 5.1 or 7.1 has to tell the system so itself. The SDK does not change this setting of the app's audio session:
+
+```csharp
+using AVFoundation;
+
+// Before the pipeline starts
+var session = AVAudioSession.SharedInstance();
+session.SetCategory(AVAudioSessionCategory.Playback);
+session.SetSupportsMultichannelContent(true, out var error);
+```
 
 ## ASIOSinkBlock: ASIO Audio Output
 

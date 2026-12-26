@@ -195,7 +195,7 @@ await pipeline.StartAsync();
 
 - **`HasPAT` es false / no hay programas.** Probablemente la entrada no sea un flujo de bytes MPEG-TS válido, o el tamaño de paquete se detectó mal. Fuércelo mediante `TSAnalyzerSettings.PacketSize` (`Size188` o `Size192`), o verifique el URI de la fuente.
 - **Muchas entradas `PCR_repetition_error` en un archivo válido.** Esto es esperable cuando el muxer emite el PCR más lento que el límite de 40 ms de TR 101 290 (común en el muxing orientado a archivos). El flujo se reproduce igual; sencillamente no es conforme con PCR de 40 ms.
-- **`GetReport()` devuelve null.** El bloque aún no se ha construido — llámelo después de `StartAsync()`.
+- **`GetReport()` devuelve null.** El pipeline aún no se ha iniciado. Llame al método después de `StartAsync()`; el último reporte sigue disponible después de `StopAsync()`. En la versión 2026.12.24 y anteriores también devolvía null tras una detención.
 - **No se reciben paquetes multicast.** Verifique que `AutoJoinMulticast` sea `true` (el valor por defecto) y configure `MulticastInterface` si el host tiene varias interfaces de red.
 - **CPU alta en un flujo pesado.** Desactive las etapas que no necesite mediante `TSAnalyzerSettings` — `ParseEPG` está desactivado por defecto; también puede desactivar `ParseCodecDetails` o `TrackPtsDts`.
 

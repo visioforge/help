@@ -282,6 +282,8 @@ await DeviceEnumerator.Shared.StartAudioSinkMonitorAsync();
 
 Al iniciar el monitoreo de fuentes de video, las cámaras se enumeran de nuevo y se genera `OnVideoSourceAdded` para cada cámara conectada en ese momento, incluidas las que ya devolvió una llamada anterior a `VideoSourcesAsync`. Una lista de cámaras construida a partir de los eventos debe empezar vacía, o vaciarse antes de iniciar el monitoreo.
 
+Los eventos de conexión, desconexión y fin de enumeración pueden llegar en un hilo en segundo plano, así que usa el dispatcher para actualizar la interfaz desde el manejador. Los métodos síncronos `StartVideoSourceMonitor`, `StartAudioSourceMonitor` y `StartAudioSinkMonitor` normalmente los generan en el hilo que los llama, antes de retornar. Si en ese momento otro hilo sigue ejecutando uno de tus manejadores, los eventos restantes llegan en ese hilo después de que la llamada haya retornado.
+
 ### Saber cuándo terminó la primera enumeración
 
 Iniciar un monitor llena la lista de dispositivos a partir de las notificaciones que envía la

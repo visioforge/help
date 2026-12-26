@@ -97,7 +97,7 @@ Le modèle Uno utilise la gestion centralisée des paquets : NuGet écrit donc l
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Windows.x64" Version="2026.12.22" />
   <PackageVersion Include="VisioForge.CrossPlatform.Libav.Windows.x64" Version="2026.12.22" />
   <PackageVersion Include="VisioForge.CrossPlatform.Core.Android" Version="2026.12.19" />
-  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.24" />
+  <PackageVersion Include="VisioForge.CrossPlatform.Core.iOS" Version="2026.12.25" />
 </ItemGroup>
 ```
 

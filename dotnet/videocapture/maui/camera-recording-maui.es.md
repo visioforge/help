@@ -106,7 +106,7 @@ Agregue los siguientes paquetes NuGet a su proyecto según la plataforma objetiv
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
   <!-- La versión del redistribuable de iOS va por detrás de la versión del SDK a propósito - sigue
        el ciclo de reconstrucción de GStreamer-iOS, no el lanzamiento del wrapper. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.25]"/>
 </ItemGroup>
 ```
 

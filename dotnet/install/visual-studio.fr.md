@@ -117,7 +117,7 @@ Les moteurs natifs vont, eux, dans le fichier projet, chacun sous la condition d
   <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]" />
 </ItemGroup>
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]" />
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.25]" />
 </ItemGroup>
 ```
 

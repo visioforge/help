@@ -100,7 +100,7 @@ Puede agregar estos paquetes usando el NuGet Package Manager en su IDE o agregan
 ```xml
 <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
   <PackageReference Include="VisioForge.DotNet.Core" Version="2026.*" />
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.25]"/>
 </ItemGroup>
 ```
 
@@ -126,7 +126,7 @@ Las aplicaciones iOS requieren permisos explícitos para acceder a característi
 
 ### Acceso a cámara
 
-Requerido para funcionalidad de captura de video:
+Toda aplicación iOS que usa el SDK necesita esta clave, incluso si solo reproduce archivos. El runtime nativo contiene código de cámara, y App Store Connect rechaza una compilación sin la clave con el error `ITMS-90683`. iOS muestra el texto al usuario solo cuando la aplicación abre la cámara:
 
 ```xml
 <key>NSCameraUsageDescription</key>

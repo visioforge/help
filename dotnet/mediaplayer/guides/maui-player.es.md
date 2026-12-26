@@ -69,7 +69,7 @@ primary_api_classes:
 <PackageReference Include="VisioForge.CrossPlatform.Core.Android"
                   Condition="$(TargetFramework.Contains('android'))" Version="[2026.12.19]"/>
 <PackageReference Include="VisioForge.CrossPlatform.Core.iOS"
-                  Condition="$(TargetFramework.Contains('ios'))" Version="[2026.12.24]"/>
+                  Condition="$(TargetFramework.Contains('ios'))" Version="[2026.12.25]"/>
 ```
 
 ## MauiProgram.cs

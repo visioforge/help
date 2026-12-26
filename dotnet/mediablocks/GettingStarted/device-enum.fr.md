@@ -282,6 +282,8 @@ await DeviceEnumerator.Shared.StartAudioSinkMonitorAsync();
 
 Le démarrage de la surveillance des sources vidéo énumère de nouveau les caméras et déclenche `OnVideoSourceAdded` pour chaque caméra actuellement connectée, y compris celles déjà renvoyées par un appel précédent à `VideoSourcesAsync`. Une liste de caméras construite à partir des événements doit partir vide, ou être vidée avant de démarrer la surveillance.
 
+Les événements d'ajout, de retrait et de fin d'énumération peuvent arriver sur un thread d'arrière-plan : passez par le dispatcher pour mettre à jour l'interface depuis un gestionnaire. Les méthodes synchrones `StartVideoSourceMonitor`, `StartAudioSourceMonitor` et `StartAudioSinkMonitor` les déclenchent normalement sur le thread appelant, avant de rendre la main. Si un autre thread exécute encore l'un de vos gestionnaires à ce moment-là, les événements restants arrivent sur ce thread après le retour de l'appel.
+
 ### Savoir quand la première énumération est terminée
 
 Le démarrage d'une surveillance remplit la liste des périphériques à partir des notifications envoyées

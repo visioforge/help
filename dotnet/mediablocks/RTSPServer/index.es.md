@@ -83,21 +83,21 @@ El RTSPServerBlock se configura usando `RTSPServerSettings`:
 
 - `Port` (`int`): El puerto TCP del servidor RTSP. Predeterminado `8554`.
 - `Point` (`string`): La ruta URL bajo la que se sirve el stream (por ejemplo `/live`). Predeterminado `/live`.
-- `Username` (`string`): Nombre de usuario opcional. Cuando se establecen este y `Password`, los clientes deben iniciar sesión con autenticación HTTP Basic o Digest.
+- `Username` (`string`): Nombre de usuario opcional. Cuando se establecen este y `Password`, los clientes deben iniciar sesión con autenticación HTTP Basic o Digest. El constructor `Uri` establece ambos a partir de las credenciales de la dirección, como `rtsp://user:password@host:8554/live`, con el porcentaje decodificado; un nombre de usuario sin contraseña en la dirección produce `ArgumentException`.
 - `Password` (`string`): Contraseña opcional para la autenticación Basic o Digest.
 - `Address` (`string`): El nombre de host o la dirección IP con que los clientes llegan al servidor. Solo define el host de `URL`; no elige las interfaces en las que escucha el servidor. Predeterminado `127.0.0.1`.
 - `ListenAddress` (`string`): La dirección IP local en la que escucha el servidor. Predeterminado `0.0.0.0`, todas las interfaces IPv4; `127.0.0.1` acepta solo clientes del mismo equipo. Si indica aquí una dirección concreta, establezca también `Address` para que `URL` la muestre.
 - `Name` (`string`): Nombre del servidor anunciado a los clientes. Predeterminado `"VisioForge RTSP Server"`.
 - `Description` (`string`): Descripción legible. Predeterminado `"VisioForge RTSP Server"`.
 - `Latency` (`TimeSpan`): Latencia de buffering aplicada por el servidor. Predeterminado `250 ms`.
-- `URL` (`string`, solo lectura): URL computada `rtsp://{Address}:{Port}{Point}` — úsela tras construir los settings para registrar la URL visible al cliente.
+- `URL` (`string`, solo lectura): URL computada `rtsp://{Address}:{Port}{Point}` — úsela tras construir los settings para registrar la URL visible al cliente. Nunca incluye el nombre de usuario ni la contraseña.
 - `VideoEncoder` (`IVideoEncoder`): Configuración del codificador de video: H.264, H.265 o VP9. Pase `null` para deshabilitar el stream de video.
 - `AudioEncoder` (`IAudioEncoder`): Configuración del codificador de audio: AAC, MP3, Opus o Vorbis. Pase `null` para deshabilitar el stream de audio.
 
 `RTSPServerSettings` **no tiene constructor sin parámetros**. Use uno de:
 
 - `new RTSPServerSettings(IVideoEncoder videoEncoder, IAudioEncoder audioEncoder)`
-- `new RTSPServerSettings(Uri uri, IVideoEncoder videoEncoder, IAudioEncoder audioEncoder)` — parsea host / puerto / point desde el URI; no establece `ListenAddress`, así que para un host IPv6 establezca también `ListenAddress` en una dirección IPv6.
+- `new RTSPServerSettings(Uri uri, IVideoEncoder videoEncoder, IAudioEncoder audioEncoder)` — parsea host / puerto / point desde el URI y establece `Username` y `Password` (con el porcentaje decodificado) cuando el URI lleva credenciales, como `rtsp://user:password@host:8554/live`; el servidor pide entonces a los clientes que inicien sesión. `URL` no incluye esas credenciales. Un URI con nombre de usuario pero sin contraseña produce `ArgumentException`. No establece `ListenAddress`, así que para un host IPv6 establezca también `ListenAddress` en una dirección IPv6.
 
 ## Código de ejemplo
 

@@ -98,7 +98,7 @@ Android et iOS :
 
 ```xml
 <PackageReference Include="VisioForge.CrossPlatform.Core.Android" Version="[2026.12.19]"/>
-<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
+<PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.25]"/>
 ```
 
 Paquets d'intégration UI (optionnels, par framework) :

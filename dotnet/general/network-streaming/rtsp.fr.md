@@ -127,8 +127,9 @@ Cette classe encapsule tous les paramètres nécessaires pour définir le compor
     *   `AudioEncoder` (IAudioEncoder) : instance `IAudioEncoder` (par exemple, `AVENCAACEncoderSettings`). Définit les paramètres du codec audio.
     *   `Latency` (TimeSpan) : contrôle le délai de mise en tampon introduit par le serveur pour lisser la gigue du réseau. Valeur par défaut : 250 millisecondes. Des valeurs plus élevées augmentent la stabilité mais aussi le délai.
 *   **Authentification :**
-    *   `Username` (string) : si défini, les clients doivent fournir ce nom d'utilisateur pour l'authentification basique.
-    *   `Password` (string) : si défini, les clients doivent fournir ce mot de passe avec le nom d'utilisateur.
+    *   `Username` (string) : le nom d'utilisateur que les clients doivent fournir pour l'authentification HTTP Basic ou Digest. Définissez à la fois `Username` et `Password` ; si un seul des deux est défini, le flux est diffusé sans connexion.
+    *   `Password` (string) : le mot de passe que les clients doivent fournir avec le nom d'utilisateur.
+    *   Le constructeur `Uri` renseigne les deux depuis les identifiants de l'adresse, par exemple `rtsp://user:password@host:port/live`, en décodant le pourcentage. `URL` ne les contient jamais ; un nom d'utilisateur sans mot de passe dans l'adresse lève `ArgumentException`.
 *   **Identité du serveur :**
     *   `Name` (string) : nom convivial pour le serveur, parfois affiché par les applications clientes.
     *   `Description` (string) : description plus détaillée du contenu du flux ou de la finalité du serveur.

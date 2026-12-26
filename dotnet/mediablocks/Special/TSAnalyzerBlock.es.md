@@ -122,7 +122,7 @@ await pipeline.StartAsync();
 // ... ejecutar hasta el final del flujo o una detención del usuario ...
 await pipeline.StopAsync();
 
-// También puede obtener una instantánea bajo demanda en cualquier momento:
+// Tras una detención, GetReport() devuelve el último reporte de la ejecución:
 TSAnalyzerReport final = analyzer.GetReport();
 ```
 
@@ -302,7 +302,7 @@ if (tr != null && !tr.AllOk)
 Hay dos formas de leer el reporte:
 
 - **`OnAnalysisUpdated`** — se genera cada `StatisticsInterval` con una instantánea nueva, y una vez más al final del flujo con `IsFinal == true`. Las actualizaciones periódicas se ejecutan en un hilo de temporizador en segundo plano; el reporte final se ejecuta en el hilo de GStreamer. Marshalle al hilo de UI antes de tocar elementos de UI.
-- **`GetReport()`** — devuelve la instantánea actual bajo demanda (o `null` si el bloque no se ha construido). No perturba la contabilidad periódica de bitrate instantáneo/de pico.
+- **`GetReport()`** — devuelve la instantánea actual mientras el pipeline se ejecuta. Cuando el pipeline se detiene, al final de un archivo o mediante `StopAsync()`, devuelve el último reporte de esa ejecución hasta el próximo inicio. Antes del primer inicio devuelve `null`. No perturba la contabilidad periódica de bitrate instantáneo/de pico.
 
 ```csharp
 analyzer.OnAnalysisUpdated += (sender, e) =>

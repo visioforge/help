@@ -122,7 +122,7 @@ await pipeline.StartAsync();
 // ... exécuter jusqu'à la fin du flux ou un arrêt utilisateur ...
 await pipeline.StopAsync();
 
-// Vous pouvez aussi récupérer une capture à la demande à tout moment :
+// Après un arrêt, GetReport() retourne le dernier rapport de l'exécution :
 TSAnalyzerReport final = analyzer.GetReport();
 ```
 
@@ -302,7 +302,7 @@ if (tr != null && !tr.AllOk)
 Il y a deux façons de lire le rapport :
 
 - **`OnAnalysisUpdated`** — déclenché à chaque `StatisticsInterval` avec une capture fraîche, et une fois de plus en fin de flux avec `IsFinal == true`. Les mises à jour périodiques s'exécutent sur un thread de minuteur en arrière-plan ; le rapport final s'exécute sur le thread GStreamer. Marshalez vers le thread d'interface utilisateur avant de toucher aux éléments d'interface.
-- **`GetReport()`** — retourne la capture courante à la demande (ou `null` si le bloc n'a pas été construit). Elle ne perturbe pas la comptabilité périodique du débit instantané/de crête.
+- **`GetReport()`** — retourne la capture courante pendant l'exécution du pipeline. Après l'arrêt du pipeline, en fin de fichier ou par `StopAsync()`, la méthode retourne le dernier rapport de cette exécution jusqu'au prochain démarrage. Avant le premier démarrage, elle retourne `null`. Elle ne perturbe pas la comptabilité périodique du débit instantané/de crête.
 
 ```csharp
 analyzer.OnAnalysisUpdated += (sender, e) =>

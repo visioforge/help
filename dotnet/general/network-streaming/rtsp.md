@@ -127,8 +127,9 @@ This class encapsulates all the parameters needed to define the behavior and pro
     *   `AudioEncoder` (IAudioEncoder): An `IAudioEncoder` instance (e.g., `AVENCAACEncoderSettings`). Defines audio codec parameters.
     *   `Latency` (TimeSpan): Controls the buffering delay introduced by the server to smooth out network jitter. Default is 250 milliseconds. Higher values increase stability but also delay.
 *   **Authentication:**
-    *   `Username` (string): If set, clients must provide this username for basic authentication.
-    *   `Password` (string): If set, clients must provide this password along with the username.
+    *   `Username` (string): The user name clients must provide for HTTP Basic or Digest authentication. Set both `Username` and `Password`; if only one of the two is set, the stream is served without a login.
+    *   `Password` (string): The password clients must provide along with the user name.
+    *   The `Uri` constructor sets both from credentials in the address, such as `rtsp://user:password@host:port/live`, with percent-encoding decoded. `URL` never includes them; a user name without a password in the address throws `ArgumentException`.
 *   **Server Identity:**
     *   `Name` (string): A friendly name for the server, sometimes displayed by client applications.
     *   `Description` (string): A more detailed description of the stream content or server purpose.

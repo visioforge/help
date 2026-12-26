@@ -103,7 +103,7 @@ You can add these packages using the NuGet Package Manager in your IDE or by add
   <!-- The iOS redist version trails the SDK version on purpose - it tracks the
        GStreamer-iOS rebuild cadence, not the wrapper release. Do not bump it to
        match VisioForge.DotNet.*; there is no 2026.x on nuget.org. -->
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.25]"/>
 </ItemGroup>
 ```
 
@@ -129,7 +129,7 @@ iOS applications require explicit permissions for accessing device features like
 
 ### Camera Access
 
-Required for video capture functionality:
+Every iOS app that uses the SDK needs this key, even one that only plays files. The native runtime contains camera code, and App Store Connect rejects a build without the key with error `ITMS-90683`. iOS shows the text to the user only when the app opens the camera:
 
 ```xml
 <key>NSCameraUsageDescription</key>

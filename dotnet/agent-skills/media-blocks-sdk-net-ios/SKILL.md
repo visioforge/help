@@ -41,7 +41,7 @@ Two packages — the .NET wrapper plus the iOS native redist. The redist is **no
   <PackageReference Include="VisioForge.DotNet.MediaBlocks" Version="[2026.12.24]"/>
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.24]"/>
+  <PackageReference Include="VisioForge.CrossPlatform.Core.iOS" Version="[2026.12.25]"/>
 </ItemGroup>
 ```
 

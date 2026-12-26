@@ -282,6 +282,8 @@ await DeviceEnumerator.Shared.StartAudioSinkMonitorAsync();
 
 Starting the video source monitor lists the cameras again and raises `OnVideoSourceAdded` for every camera currently connected, including the ones an earlier `VideoSourcesAsync` call returned. A camera list built from the events should start empty, or be cleared before the monitor starts.
 
+The added, removed and completed events can arrive on a background thread, so use the dispatcher to update the UI from a handler. The synchronous `StartVideoSourceMonitor`, `StartAudioSourceMonitor` and `StartAudioSinkMonitor` normally raise them on the calling thread before they return. If another thread is still running one of your handlers at that moment, the remaining events arrive on that thread after the call has returned.
+
 ### Knowing when the first enumeration finished
 
 Starting a monitor fills the device list from the notifications the platform sends, so a UI can start
